@@ -37,3 +37,5 @@ Run `python3 tests/check_second_batch.py` to verify selected results in P4 throu
 Run `python3 tests/check_third_batch.py` for P7 through P9. It checks all numerical entries and selected multiple-choice answers, including the conditional mixture, threshold prediction and circular adjacency problems.
 
 Run `python3 tests/check_fourth_batch.py` to check P10 through P12 using enumeration, exact fractions and Poisson probability recurrences. The checks cover all numerical entries and the single-answer multiple-choice keys.
+
+Run `python3 tests/check_fifth_batch.py` for numerical integration and probability checks on all MCQ and NAT items in P13 through P15.
