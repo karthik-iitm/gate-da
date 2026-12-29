@@ -33,3 +33,5 @@ The original sets in src/originals use one JSON array per topic code. IDs are pe
 Run node tests/originals.mjs for structural and KaTeX checks. Run python3 tests/check_probability.py for independent finite enumerations of selected counting and probability answers.
 
 Run `python3 tests/check_second_batch.py` to verify selected results in P4 through P6 using exact arithmetic and enumeration, including every numerical answer in those sets.
+
+Run `python3 tests/check_third_batch.py` for P7 through P9. It checks all numerical entries and selected multiple-choice answers, including the conditional mixture, threshold prediction and circular adjacency problems.
