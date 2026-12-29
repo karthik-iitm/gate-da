@@ -1,0 +1,217 @@
+[
+  {
+    "id": "P4-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Restricting the sample space",
+    "prompt": "Of 80 records, 32 are tagged and 12 of the tagged records are duplicates. A record is drawn uniformly. Given that it is tagged, what is the probability it is a duplicate?",
+    "options": [
+      "$0.15$",
+      "$0.375$",
+      "$0.4$",
+      "$0.625$"
+    ],
+    "answer": "B",
+    "solution": "Conditioning leaves 32 equally likely records. Exactly 12 qualify, giving $\\frac{12}{32}=\\frac38=0.375$.",
+    "pitfall": "Dividing by all 80 records"
+  },
+  {
+    "id": "P4-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Joint probability",
+    "prompt": "A delivery is local with probability $0.7$. Given that it is local, it arrives early with probability $0.4$. Find the probability that it is both local and early.",
+    "options": [],
+    "answer": "0.28",
+    "solution": "Write $L$ for local and $E$ for early. The multiplication rule gives $P(L\\cap E)=P(L)P(E\\mid L)=0.7(0.4)=0.28$. No independence assumption is needed.",
+    "pitfall": "Reporting the conditional probability alone"
+  },
+  {
+    "id": "P4-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Conditional complements",
+    "prompt": "Given $P(B)>0$ and $P(A\\mid B)=0.3$, which statements must hold?",
+    "options": [
+      "$P(A^c\\mid B)=0.7$",
+      "$P(B\\mid A)=0.3$",
+      "$P(A\\cap B)=0.3P(B)$",
+      "$P(A)=0.3$"
+    ],
+    "answer": "AC",
+    "solution": "Within $B$, the two complementary outcomes sum to one. Multiplying by $P(B)$ gives the intersection. For a counterexample to both remaining claims, put $A\\subset B$ with probabilities $0.15$ and $0.5$. Then $P(B\\mid A)=1$.",
+    "pitfall": "Reversing the conditioning event"
+  },
+  {
+    "id": "P4-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Conditional counting",
+    "prompt": "Two independent fair six-sided dice are rolled. Given that their sum is eight, what is the probability that one die shows six?",
+    "options": [
+      "$\\dfrac16$",
+      "$\\dfrac15$",
+      "$\\dfrac13$",
+      "$\\dfrac25$"
+    ],
+    "answer": "D",
+    "solution": "The ordered pairs are $(2,6),(3,5),(4,4),(5,3),(6,2)$. They have equal probability, and two contain a six. The answer is $\\frac25$.",
+    "pitfall": "Giving unordered pairs equal weight"
+  },
+  {
+    "id": "P4-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Total probability",
+    "prompt": "A service sends 30% of jobs to a fast queue and the rest to a standard queue. Their respective timeout probabilities are $0.02$ and $0.08$. Find the overall timeout probability.",
+    "options": [],
+    "answer": "0.062",
+    "solution": "The two routes partition the jobs. Their timeout contributions are $0.3(0.02)=0.006$ and $0.7(0.08)=0.056$. Adding gives $0.062$.",
+    "pitfall": "Weighting the queues equally"
+  },
+  {
+    "id": "P4-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Joint and marginal masses",
+    "prompt": "The joint probabilities of binary $(X,Y)$ at $(0,0),(0,1),(1,0),(1,1)$ are $0.1,0.2,0.3,0.4$, respectively. Which statements hold?",
+    "options": [
+      "$P(X=1)=0.6$",
+      "$P(Y=1)=0.6$",
+      "$P(X=0\\mid Y=1)=\\dfrac13$",
+      "$P(Y=0\\mid X=1)=\\dfrac37$"
+    ],
+    "answer": "BCD",
+    "solution": "Summing over the other variable gives $P(X=1)=0.7$ and $P(Y=1)=0.6$. The conditional probabilities are $\\frac{0.2}{0.6}=\\frac13$ and $\\frac{0.3}{0.7}=\\frac37$.",
+    "pitfall": "Using the wrong marginal as denominator"
+  },
+  {
+    "id": "P4-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Sequential sampling",
+    "prompt": "A bag holds four red and three blue tokens. Three are drawn uniformly without replacement. Given that the first two differ in colour, what is the probability that the third matches the first?",
+    "options": [
+      "$\\dfrac12$",
+      "$\\dfrac35$",
+      "$\\dfrac25$",
+      "$\\dfrac47$"
+    ],
+    "answer": "A",
+    "solution": "Red-blue and blue-red have equal probability since each order has $4\\cdot3$ choices. Both leave three red and two blue tokens. Average the two matching probabilities to get $\\frac12(\\frac35+\\frac25)=\\frac12$.",
+    "pitfall": "Assuming the first token must have been red"
+  },
+  {
+    "id": "P4-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Unknown mixture",
+    "prompt": "A ticket is urgent with probability $p$. It is escalated with probability $0.85$ if urgent and $0.10$ otherwise. Overall, 55% of tickets are escalated. Find $p$.",
+    "options": [],
+    "answer": "0.6",
+    "solution": "Split the escalation probability by urgency.$$0.55=0.85p+0.10(1-p).$$Subtracting $0.10$ gives $0.75p=0.45$, so $p=0.6$.",
+    "pitfall": "Forgetting that the nonurgent proportion decreases with $p$"
+  },
+  {
+    "id": "P4-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Conditioning on a union",
+    "prompt": "Suppose $P(A)=0.5$, $P(B)=0.4$ and $P(A\\cap B)=0.2$. Let $U=A\\cup B$. Which statements hold?",
+    "options": [
+      "$P(A\\mid U)=\\dfrac57$",
+      "$P(A\\cap B\\mid U)=\\dfrac27$",
+      "$P(A^c\\mid U)=\\dfrac12$",
+      "$P(A\\mid B\\cap U)=\\dfrac12$"
+    ],
+    "answer": "ABD",
+    "solution": "The union has mass $0.5+0.4-0.2=0.7$. Dividing the masses of $A$ and the overlap by $0.7$ gives $\\frac57$ and $\\frac27$. The complement within $U$ has probability $\\frac27$. Since $B\\cap U=B$, the final conditional is $0.2/0.4=0.5$.",
+    "pitfall": "Using the unconditional complement inside the union"
+  },
+  {
+    "id": "P4-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Conditional dependence",
+    "prompt": "Four independent fair bits $W,X,Y,Z$ are observed. Given that at least two bits are one, what is the probability that $X=Y$?",
+    "options": [
+      "$\\dfrac4{11}$",
+      "$\\dfrac12$",
+      "$\\dfrac5{11}$",
+      "$\\dfrac6{11}$"
+    ],
+    "answer": "C",
+    "solution": "Exclude the all-zero string and four strings with one set bit. This leaves $16-5=11$ equally likely strings. If $X=Y=1$, the other two bits are unrestricted, giving four strings. If $X=Y=0$, both remaining bits must be one. Hence the probability is $\\frac{4+1}{11}=\\frac5{11}$.",
+    "pitfall": "Using independence after selection without checking it"
+  },
+  {
+    "id": "P4-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Three-stage conditioning",
+    "prompt": "A test has stages A, B and C. For a random candidate, $P(A)=0.8$, $P(B\\mid A)=0.75$ and $P(C\\mid A\\cap B)=0.5$, where each event denotes passing that stage. Given that the candidate failed to pass all three together, find the probability they passed A and B. Enter seven times this probability.",
+    "options": [],
+    "answer": "3",
+    "solution": "The probability of passing A and B is $0.8(0.75)=0.6$. Passing all three has probability $0.3$. Among the mass $1-0.3=0.7$ failing at least one stage, $0.6-0.3=0.3$ passed A and B. The conditional is $\\frac37$, so the requested value is 3.",
+    "pitfall": "Including candidates who passed all three in the numerator"
+  },
+  {
+    "id": "P4-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Conditioning on a partition",
+    "prompt": "Events $H_1,H_2,H_3$ partition the sample space and each has positive probability. The values $P(E\\mid H_i)$ are $0.1,0.4,0.9$ respectively. Given $P(E)=0.4$, which conclusions follow?",
+    "options": [
+      "$P(H_1)=P(H_3)$",
+      "$3P(H_1)=5P(H_3)$",
+      "$P(E\\mid H_1\\cup H_3)=0.4$",
+      "$P(H_2)$ is uniquely determined."
+    ],
+    "answer": "BC",
+    "solution": "Write $p_i=P(H_i)$. Subtracting $0.4\\sum_i p_i$ from the total probability equation gives $-0.3p_1+0.5p_3=0$. Thus the outer weights are in ratio $5:3$ and their weighted mean is $\\frac{5(0.1)+3(0.9)}8=0.4$. Their combined weight can be any number strictly between zero and one.",
+    "pitfall": "Assuming equal weights for the outer groups"
+  },
+  {
+    "id": "P4-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Stopping rules",
+    "prompt": "A fair coin is tossed independently until HH or TH first appears. Given that the game ends on an even-numbered toss, what is the probability that HH wins?",
+    "options": [
+      "$\\dfrac14$",
+      "$\\dfrac38$",
+      "$\\dfrac12$",
+      "$\\dfrac34$"
+    ],
+    "answer": "B",
+    "solution": "The game ends at the first head from toss two onward. HH can win only at toss two, with probability $\\frac14$. The probability of an even finish is$$\\frac12+\\frac18+\\frac1{32}+\\cdots=\\frac{1/2}{1-1/4}=\\frac23.$$The required ratio is $\\frac{1/4}{2/3}=\\frac38$.",
+    "pitfall": "Allowing an earlier head after the first toss without stopping"
+  },
+  {
+    "id": "P4-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Selection by a maximum",
+    "prompt": "Four independent fair six-sided dice are rolled. Given that the maximum is exactly four, let $p$ be the probability that exactly two dice show four. Find $175p$.",
+    "options": [],
+    "answer": "54",
+    "solution": "The number of ordered outcomes with maximum four is $4^4-3^4=175$. Choose the two positions of the fours and fill each other position from $\\{1,2,3\\}$. This gives $\\binom42 3^2=54$ outcomes, so $175p=54$.",
+    "pitfall": "Conditioning on a maximum of at most four"
+  },
+  {
+    "id": "P4-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Induced association",
+    "prompt": "Two independent fair bits $X,Y$ are passed to a gate. The probability of acceptance given inputs $00,01,10,11$ is $1,\\frac12,\\frac12,q$, respectively, with $0\\le q\\le1$. Let $S$ denote acceptance. Which statements hold?",
+    "options": [
+      "Given $S$, the bits are independent exactly when $q=\\frac14$.",
+      "$P(X=1\\mid S)$ increases strictly with $q$.",
+      "At $q=1$, the bits are independent given $S$.",
+      "At $q=0$, $P(X=1\\mid Y=1,S)=0$."
+    ],
+    "answer": "ABD",
+    "solution": "After conditioning, the four weights are divided by $2+q$. The joint mass for $11$ equals the product of the two marginals when $q(2+q)=(q+1/2)^2$, giving $q=1/4$. The marginal is $1-\\frac{3/2}{2+q}$, strictly increasing. With $q=0$ the pair $11$ cannot be accepted, while $01$ can.",
+    "pitfall": "Assuming a symmetric selection rule preserves independence"
+  }
+]

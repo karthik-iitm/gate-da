@@ -1,0 +1,217 @@
+[
+  {
+    "id": "P5-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Prior and posterior",
+    "prompt": "A machine is faulty with probability $0.1$. Its alarm sounds with probability $0.9$ when faulty and $0.2$ otherwise. Which expression gives the probability of a fault given an alarm?",
+    "options": [
+      "$0.9$",
+      "$0.1(0.9)$",
+      "$\\dfrac{0.1(0.9)}{0.1(0.9)+0.9(0.2)}$",
+      "$\\dfrac{0.1(0.9)}{0.1(0.9)+0.2}$"
+    ],
+    "answer": "C",
+    "solution": "Faults with alarms have mass $0.1(0.9)$. Working machines with alarms contribute $0.9(0.2)$. Divide the first mass by their sum to obtain $\\frac{0.09}{0.27}=\\frac13$.",
+    "pitfall": "Using the alarm sensitivity as the posterior"
+  },
+  {
+    "id": "P5-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Equal priors",
+    "prompt": "A box is chosen uniformly from two boxes. A random draw is red with probability $0.8$ in box A and $0.2$ in box B. Given a red draw, find the probability that A was chosen.",
+    "options": [],
+    "answer": "0.8",
+    "solution": "The red contributions are $0.5(0.8)=0.4$ and $0.5(0.2)=0.1$. Normalizing gives $\\frac{0.4}{0.4+0.1}=0.8$.",
+    "pitfall": "Stopping at the joint probability of A and red"
+  },
+  {
+    "id": "P5-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Uninformative evidence",
+    "prompt": "Hypotheses $H$ and $H^c$ both have positive prior probability. Evidence $E$ has probability $0.3$ under either hypothesis. Which statements hold?",
+    "options": [
+      "$P(E)=0.3$",
+      "$P(H\\mid E)=P(H)$",
+      "$P(H\\mid E)=0.5$ regardless of the prior.",
+      "$P(H\\mid E^c)=P(H)$"
+    ],
+    "answer": "ABD",
+    "solution": "A weighted average of identical likelihoods is $0.3$. In Bayes’ formula the factor $0.3$ cancels. For the complement the common factor is $0.7$, so that update also leaves the prior unchanged. A prior of $0.2$ therefore stays $0.2$.",
+    "pitfall": "Replacing unchanged priors with equal priors"
+  },
+  {
+    "id": "P5-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Base rates",
+    "prompt": "One percent of transactions are fraudulent. A detector flags 90% of frauds and 9% of genuine transactions. What fraction of flagged transactions are fraudulent?",
+    "options": [
+      "$\\dfrac{10}{109}$",
+      "$\\dfrac1{10}$",
+      "$\\dfrac{10}{11}$",
+      "$\\dfrac9{100}$"
+    ],
+    "answer": "A",
+    "solution": "Per 10,000 transactions the expected counts are 90 flagged frauds and $9900(0.09)=891$ flagged genuine transactions. The fraction is $\\frac{90}{981}=\\frac{10}{109}$.",
+    "pitfall": "Ignoring the large number of genuine transactions"
+  },
+  {
+    "id": "P5-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Negative evidence",
+    "prompt": "A component is faulty with probability $0.2$. A check passes 20% of faulty components and 95% of working ones. Given a pass, find the probability of a fault.",
+    "options": [],
+    "answer": "0.05",
+    "solution": "Faulty passes have mass $0.2(0.2)=0.04$ and working passes have mass $0.8(0.95)=0.76$. The posterior is $\\frac{0.04}{0.8}=0.05$.",
+    "pitfall": "Using the failure probability for a check that passed"
+  },
+  {
+    "id": "P5-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Odds update",
+    "prompt": "Prior odds for $H$ against $H^c$ are $1:4$. Evidence $E$ is six times as likely under $H$ as under $H^c$, with both likelihoods positive. Which statements are true?",
+    "options": [
+      "The posterior odds are $6:1$.",
+      "The posterior probability of $H$ is $0.6$.",
+      "The posterior odds are $3:2$.",
+      "$P(E\\mid H^c)\\le\\frac16$."
+    ],
+    "answer": "BCD",
+    "solution": "Multiply the prior odds by six to get $6:4=3:2$. Thus the probability is $\\frac35$. Also $6P(E\\mid H^c)=P(E\\mid H)\\le1$, which bounds the smaller likelihood.",
+    "pitfall": "Equating a likelihood ratio with posterior odds"
+  },
+  {
+    "id": "P5-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Multiple sources",
+    "prompt": "Three factories A, B and C supply 20%, 30% and 50% of a stock. Their defect rates are 5%, 4% and 2%, respectively. For a random defective item, what is the probability that its source was B?",
+    "options": [
+      "$\\dfrac3{10}$",
+      "$\\dfrac13$",
+      "$\\dfrac25$",
+      "$\\dfrac38$"
+    ],
+    "answer": "D",
+    "solution": "The three defective masses are $0.010,0.012,0.010$. Their sum is $0.032$. Factory B contributes $\\frac{0.012}{0.032}=\\frac38$ of the defects.",
+    "pitfall": "Comparing defect rates without production shares"
+  },
+  {
+    "id": "P5-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Recovering a prior",
+    "prompt": "A binary classifier returns positive with probability $0.8$ for class A and $0.2$ for class B. The posterior probability of A given a positive result is $0.5$. Find the prior probability of A.",
+    "options": [],
+    "answer": "0.2",
+    "solution": "Equal posterior masses require equal weighted likelihoods. For prior $p$, solve $0.8p=0.2(1-p)$. Collecting terms gives $p=0.2$.",
+    "pitfall": "Inferring equal priors from equal posteriors"
+  },
+  {
+    "id": "P5-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Sequential updates",
+    "prompt": "A hypothesis $H$ has prior probability $\\frac13$. Tests A and B are independent conditional on $H$ and also conditional on $H^c$. Their observed outcomes have likelihood ratios 4 and $\\frac12$, respectively, in favour of $H$. Which statements hold?",
+    "options": [
+      "After A alone the posterior is $\\frac23$.",
+      "After both the posterior is $\\frac12$.",
+      "After B alone the posterior is $\\frac14$.",
+      "Reversing test order gives the same final posterior."
+    ],
+    "answer": "ABD",
+    "solution": "The prior odds are $1:2$. A alone gives odds $2:1$, while B alone gives $1:4$, corresponding to probability $\\frac15$. Together their factors multiply to two, giving odds $1:1$. Multiplication commutes, so order does not matter.",
+    "pitfall": "Confusing odds of one to four with probability one quarter"
+  },
+  {
+    "id": "P5-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Posterior prediction",
+    "prompt": "One of two coins is chosen uniformly and retained. Its probability of heads is either $\\frac14$ or $\\frac34$. Tosses are independent given the coin. After two heads, what is the probability of heads on the third toss?",
+    "options": [
+      "$\\dfrac58$",
+      "$\\dfrac7{10}$",
+      "$\\dfrac34$",
+      "$\\dfrac9{10}$"
+    ],
+    "answer": "B",
+    "solution": "The likelihoods for two heads are $\\frac1{16}$ and $\\frac9{16}$, giving posterior weights $\\frac1{10}$ and $\\frac9{10}$. Average the two head probabilities with these weights.$$P(H_3\\mid H_1,H_2)=\\frac{1+27}{40}=\\frac7{10}.$$",
+    "pitfall": "Reporting the probability of the more biased coin instead of predicting a toss"
+  },
+  {
+    "id": "P5-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Decision threshold",
+    "prompt": "A device has fault probability $0.1$. A positive test occurs with probability $0.9$ under a fault and $f$ otherwise. What is the largest $f$ for which a positive result implies a posterior fault probability of at least $0.8$?",
+    "options": [],
+    "answer": "0.025",
+    "solution": "Faulty positives contribute $0.09$ and other positives $0.9f$. For the former to constitute at least four fifths, the latter can be at most one quarter of $0.09$. Hence $f\\le0.0225/0.9=0.025$. Equality meets the threshold.",
+    "pitfall": "Applying the posterior threshold directly to the false positive rate"
+  },
+  {
+    "id": "P5-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Repeated evidence",
+    "prompt": "A switch is on with probability $0.5$. A sensor reports high with probability $0.8$ when on and $0.2$ when off. A display copies that same report twice without error. Which statements hold?",
+    "options": [
+      "Seeing two high copies gives posterior on probability $\\frac{16}{17}$.",
+      "Seeing two high copies gives posterior on probability $0.8$.",
+      "Two separate high readings, independent given the switch state and with the same sensor rates, give posterior $\\frac{16}{17}$.",
+      "The two copies are independent conditional on the switch being on."
+    ],
+    "answer": "BC",
+    "solution": "A duplicated high is a single observation, with likelihood ratio four and posterior $\\frac45$. Independent readings instead square the ratio, giving odds $16:1$. Given on, both copies are high with probability $0.8$, whereas independence would give $0.64$.",
+    "pitfall": "Counting the same observation as fresh evidence"
+  },
+  {
+    "id": "P5-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Observation protocol",
+    "prompt": "A coin is chosen uniformly from two coins with head probabilities $\\frac14$ and $\\frac34$. It is tossed twice independently given the choice. A reporter announces heads with probability 1 for two heads, 0 for two tails and $r$ for exactly one head. Given a heads announcement, the probability of two heads is $\\frac{10}{19}$. What is $r$?",
+    "options": [
+      "$\\dfrac14$",
+      "$\\dfrac13$",
+      "$\\dfrac12$",
+      "$\\dfrac34$"
+    ],
+    "answer": "D",
+    "solution": "Averaging over the two coins gives $P(HH)=\\frac12(\\frac1{16}+\\frac9{16})=\\frac5{16}$. Each coin gives exactly one head with probability $\\frac6{16}$. Only these cases can generate the announcement. Bayes’ formula gives$$\\frac{5}{5+6r}=\\frac{10}{19}.$$Hence $95=50+60r$, so $r=\\frac34$.",
+    "pitfall": "Treating the two tosses of a shared random coin as independent fair tosses"
+  },
+  {
+    "id": "P5-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Bayesian stopping",
+    "prompt": "A coin is chosen with prior odds $1:8$ for a coin with head probability $\\frac23$ against one with head probability $\\frac13$. Tosses are independent given the coin. Stop when heads first outnumber tails by three. Given that stopping occurs on toss seven, find the posterior probability of the higher-head coin.",
+    "options": [],
+    "answer": "0.5",
+    "solution": "Every admissible sequence has five heads and two tails. The first-passage restriction removes some orderings, but the same orderings are removed under either coin. Each retained sequence has likelihood ratio $2^5(1/2)^2=8$. At least one exists, for example TTHHHHH. The posterior odds ratio is $8\\cdot\\frac18=1$. Thus the posterior is $0.5$.",
+    "pitfall": "Treating the first-passage condition as an extra independent observation"
+  },
+  {
+    "id": "P5-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Unknown test dependence",
+    "prompt": "A hypothesis $H$ has prior probability $\\frac12$. Under $H$, two tests each return positive with probability $0.8$. Under $H^c$, each returns positive with probability $0.3$. No dependence assumptions are given. After two positives, which posterior probabilities for $H$ are attainable?",
+    "options": [
+      "$\\dfrac35$",
+      "$\\dfrac23$",
+      "$\\dfrac45$",
+      "$1$"
+    ],
+    "answer": "BCD",
+    "solution": "The double-positive mass under $H$ can be any $a\\in[0.6,0.8]$ by the intersection bounds. Under $H^c$ it can be any $b\\in[0,0.3]$. The posterior $\\frac a{a+b}$ is at least $\\frac{0.6}{0.9}=\\frac23$. Taking $a=0.6$ and $b=0.3,0.15,0$ gives the three attainable values. The two conditional tables can be chosen separately.",
+    "pitfall": "Multiplying test probabilities without conditional independence"
+  }
+]

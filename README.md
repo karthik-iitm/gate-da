@@ -31,3 +31,5 @@ Treat src/pyq.json as the edited source of record. Re-running the initial PDF ex
 The original sets in src/originals use one JSON array per topic code. IDs are permanent. Each record stores a skill, level, marks, prompt, options, answer, solution and pitfall. Empty options indicate NAT. Store exact decimal answers as strings and use sorted letters for option keys. The starter bank remains the separate timed test.
 
 Run node tests/originals.mjs for structural and KaTeX checks. Run python3 tests/check_probability.py for independent finite enumerations of selected counting and probability answers.
+
+Run `python3 tests/check_second_batch.py` to verify selected results in P4 through P6 using exact arithmetic and enumeration, including every numerical answer in those sets.
