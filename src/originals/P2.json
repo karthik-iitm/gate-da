@@ -1,0 +1,217 @@
+[
+  {
+    "id": "P2-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Sample spaces",
+    "prompt": "A coin is tossed until heads appears or three tosses have been made, whichever occurs first. Which is the sample space of complete observed sequences?",
+    "options": [
+      "$\\{H,TH,TTH\\}$",
+      "All eight strings of length three.",
+      "$\\{H,T,HH,HT,TH,TT\\}$",
+      "$\\{H,TH,TTH,TTT\\}$"
+    ],
+    "answer": "D",
+    "solution": "Heads ends the experiment immediately. The first head may occur on toss one, two or three. If all three tosses are tails the experiment also stops. These four possibilities give exactly the set in D.",
+    "pitfall": "Continuing to record tosses after the stopping rule is met"
+  },
+  {
+    "id": "P2-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Complements",
+    "prompt": "A randomly selected record has at least one missing field with probability $0.18$. What is the probability that all its fields are present?",
+    "options": [],
+    "answer": "0.82",
+    "solution": "Every record either has a missing field or is complete. The events are disjoint and exhaustive, so the required probability is $1-0.18=0.82$.",
+    "pitfall": "Interpreting at least one missing field as exactly one"
+  },
+  {
+    "id": "P2-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Probability axioms",
+    "prompt": "For arbitrary events $A,B$ in sample space $\\Omega$, which statements always hold?",
+    "options": [
+      "$P(A)+P(A^c)=1$",
+      "$P(\\varnothing)=0$",
+      "$P(A\\cup B)=P(A)+P(B)$",
+      "$P(A)\\le P(\\Omega)$"
+    ],
+    "answer": "ABD",
+    "solution": "The empty event has mass zero and $\\Omega$ has mass one. Every event is contained in $\\Omega$, and an event and its complement partition $\\Omega$. Option C fails for $A=B=\\Omega$, where the proposed sum is two.",
+    "pitfall": "Adding probabilities of overlapping events without a correction"
+  },
+  {
+    "id": "P2-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Unions",
+    "prompt": "A message is flagged by filter A with probability $0.45$, by filter B with probability $0.35$, and by both with probability $0.20$. What is the probability that neither filter flags it?",
+    "options": [
+      "$0.60$",
+      "$0.80$",
+      "$0.20$",
+      "$0.40$"
+    ],
+    "answer": "D",
+    "solution": "The union has probability $0.45+0.35-0.20=0.60$. Its complement has probability $1-0.60=0.40$.",
+    "pitfall": "Subtracting both marginal probabilities directly from one"
+  },
+  {
+    "id": "P2-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Unequal outcomes",
+    "prompt": "A device returns one of $1,2,3,4$. The probability of returning $k$ is proportional to $k$. Find the probability of an even return value.",
+    "options": [],
+    "answer": "0.6",
+    "solution": "The weights sum to $1+2+3+4=10$. Even outcomes have combined weight $2+4=6$, giving $6/10=0.6$.",
+    "pitfall": "Assuming that the four outcomes have equal probabilities"
+  },
+  {
+    "id": "P2-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Mutual exclusion",
+    "prompt": "Disjoint events $A$ and $B$ have probabilities $0.3$ and $0.4$. Which statements are correct?",
+    "options": [
+      "$P(A^c\\cap B)=0.4$",
+      "$P(A^c\\cup B^c)=0.7$",
+      "$P(A^c\\cap B^c)=0.3$",
+      "$P(A\\setminus B)=0.3$"
+    ],
+    "answer": "ACD",
+    "solution": "Disjointness gives $B\\subseteq A^c$ and $A\\setminus B=A$. Their union has probability $0.7$, so neither occurs with probability $0.3$. By De Morgan’s law, $A^c\\cup B^c=(A\\cap B)^c=\\Omega$.",
+    "pitfall": "Exchanging the union and intersection of the complements"
+  },
+  {
+    "id": "P2-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Symmetric difference",
+    "prompt": "Exactly one of events $A,B$ occurs with probability $0.52$. Neither occurs with probability $0.18$. Given $P(A)=0.49$, find $P(B)$.",
+    "options": [
+      "$0.82$",
+      "$0.33$",
+      "$0.52$",
+      "$0.63$"
+    ],
+    "answer": "D",
+    "solution": "Both occur with probability $1-0.52-0.18=0.30$. A alone has probability $0.49-0.30=0.19$, leaving $0.52-0.19=0.33$ for B alone. Adding back the overlap gives $P(B)=0.63$.",
+    "pitfall": "Reporting the probability of B alone"
+  },
+  {
+    "id": "P2-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Three-event inclusion and exclusion",
+    "prompt": "Among 200 applicants, 90 know Python, 80 know SQL and 70 know R. The pairwise intersection counts are 35, 30 and 25, including 15 who know all three. How many know none of these languages?",
+    "options": [],
+    "answer": "35",
+    "solution": "The sum of individual counts is 240. Subtracting all pair counts removes 90 but also leaves each triple member counted zero times. Add back 15 to get $240-90+15=165$ in the union. Thus $200-165=35$ know none.",
+    "pitfall": "Reading inclusive pair counts as counts of exactly two languages"
+  },
+  {
+    "id": "P2-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Sharp probability bounds",
+    "prompt": "Suppose $P(A)=0.7$ and $P(B)=0.6$. Which values can $P(A\\cap B)$ take for some joint distribution?",
+    "options": [
+      "$0.30$",
+      "$0.42$",
+      "$0.60$",
+      "$0.20$"
+    ],
+    "answer": "ABC",
+    "solution": "Write $x=P(A\\cap B)$. The other masses are $0.7-x$, $0.6-x$ and $x-0.3$. They are all nonnegative exactly when $0.3\\le x\\le0.6$. Each value in this interval gives a valid distribution, including both endpoints.",
+    "pitfall": "Assuming the product of the marginals is the only possible value"
+  },
+  {
+    "id": "P2-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Multiplicity of coverage",
+    "prompt": "Three alarms have individual trigger probabilities summing to $1.7$. At least one triggers with probability $0.9$, and all three trigger with probability $0.2$. What is the probability that exactly one triggers?",
+    "options": [
+      "$0.1$",
+      "$0.3$",
+      "$0.4$",
+      "$0.5$"
+    ],
+    "answer": "B",
+    "solution": "Let $p_i$ be the probability of exactly $i$ triggers. The sum of marginals counts each outcome once per trigger. Subtract the union to obtain $p_2+2p_3=1.7-0.9=0.8$. Hence $p_2=0.4$ and $p_1=0.9-0.4-0.2=0.3$.",
+    "pitfall": "Counting a triple trigger only once in the excess over the union"
+  },
+  {
+    "id": "P2-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Extremal unions",
+    "prompt": "Events $A,B,C$ have probabilities $0.6,0.5,0.4$, respectively. Also $P(A\\cap B)=0.3$ and $P(B\\cap C)=0.2$. What is the smallest possible value of $P(A\\cup B\\cup C)$?",
+    "options": [],
+    "answer": "0.8",
+    "solution": "The union already includes $A\\cup B$, of mass $0.6+0.5-0.3=0.8$. To attain this bound put $0.2$ of C inside B and the remaining $0.2$ inside $A\\setminus B$, which has capacity $0.3$. C then adds no mass outside the union.",
+    "pitfall": "Giving a lower bound without checking that it can be achieved"
+  },
+  {
+    "id": "P2-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Almost sure containment",
+    "prompt": "On an arbitrary probability space, $P(A\\cup B)=P(A)=0.6$ and $P(B)=0.4$. Which conclusions must hold?",
+    "options": [
+      "$P(A\\cap B)=0.4$",
+      "$P(A^c\\cup B)=0.8$",
+      "$P(B\\setminus A)=0$",
+      "$B\\subseteq A$ as sets"
+    ],
+    "answer": "ABC",
+    "solution": "The extra part $B\\setminus A$ has zero mass, so the intersection has mass $0.4$. The union of $A^c$ and B then has mass $0.4+0.4-0=0.8$. For a counterexample to option D, use a uniform point on $[0,1]$ with $A=[0,0.6]$ and $B=[0,0.4]\\cup\\{1\\}$. The extra point has probability zero.",
+    "pitfall": "Equating a zero-probability event with the empty set"
+  },
+  {
+    "id": "P2-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Feasible intersections",
+    "prompt": "Each of three events has probability $0.5$. The pairwise intersection probabilities are $P(A\\cap B)=0.35$, $P(A\\cap C)=0.30$ and $P(B\\cap C)=0.25$. Which is the exact feasible interval for $t=P(A\\cap B\\cap C)$?",
+    "options": [
+      "$[0.10,0.25]$",
+      "$[0.15,0.20]$",
+      "$[0.15,0.25]$",
+      "$[0,0.25]$"
+    ],
+    "answer": "C",
+    "solution": "The three single-only masses are $t-0.15,t-0.10,t-0.05$. Thus $t\\ge0.15$. The pair-only masses are $0.35-t,0.30-t,0.25-t$, giving $t\\le0.25$. Inclusion and exclusion leaves $0.40-t$ for none. These seven masses together with $t$ sum to one and are nonnegative throughout the stated interval.",
+    "pitfall": "Checking only the upper bound from the smallest pairwise overlap"
+  },
+  {
+    "id": "P2-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Extremal coverage",
+    "prompt": "Four sensors each trigger with probability $0.6$. The probability that all four trigger is $0.1$. What is the maximum possible probability that exactly two trigger?",
+    "options": [],
+    "answer": "0.7",
+    "solution": "Let $x$ be the probability of two triggers. The expected count is $4(0.6)=2.4$. Outside the two- and four-trigger cases there are at most three triggers. Hence$$2.4\\le 2x+4(0.1)+3(0.9-x)=3.1-x.$$Thus $x\\le0.7$. Assign probabilities $0.7,0.2,0.1$ to counts two, three and four. For each count choose the triggering subset uniformly. By symmetry every sensor has probability $2.4/4=0.6$, attaining $0.7$.",
+    "pitfall": "Forgetting to verify all four marginal probabilities in the extremal construction"
+  },
+  {
+    "id": "P2-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Event distances",
+    "prompt": "Write $d(E,F)=P(E\\triangle F)$, where $\\triangle$ denotes symmetric difference. Given $d(A,B)=0.65$ and $d(B,C)=0.55$, which values of $d(A,C)$ are possible?",
+    "options": [
+      "$0.90$",
+      "$0.05$",
+      "$0.10$",
+      "$0.75$"
+    ],
+    "answer": "CD",
+    "solution": "Set $U=A\\triangle B$ and $V=B\\triangle C$. Disagreement with B cancels when both comparisons disagree, so $A\\triangle C=U\\triangle V$. The overlap $t=P(U\\cap V)$ ranges from $0.20$ to $0.55$. Thus $1.20-2t$ ranges from $0.10$ to $0.80$. Every such overlap is realizable by taking $B=\\varnothing$, $A=U$ and $C=V$.",
+    "pitfall": "Using only the triangle inequality and overlooking the upper bound from total mass"
+  }
+]

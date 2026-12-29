@@ -1,0 +1,794 @@
+import { useState, useEffect } from "react";
+import {
+  Layers,
+  LayoutDashboard,
+  BookOpen,
+  Files,
+  Timer,
+  History,
+  Bookmark,
+  ChartColumn,
+  ClipboardList,
+  ArrowRight,
+  ChevronRight,
+  Target,
+  Flame,
+  CheckCircle2,
+  BookMarked,
+  ExternalLink,
+  Menu,
+  Clock,
+} from "lucide-react";
+import {
+  subjects,
+  topics,
+  questions as Q,
+  levels,
+  papers,
+  starter,
+  originals,
+  day,
+  record,
+} from "./content";
+
+import Practice from "./Practice";
+import "./hub.css";
+const routes = {
+  Dashboard: LayoutDashboard,
+  Practice: BookOpen,
+  PYQs: Files,
+  Tests: Timer,
+  Revision: History,
+  Bookmarks: Bookmark,
+  Analytics: ChartColumn,
+  Syllabus: ClipboardList,
+};
+const key = "gate-da.practice.v1",
+  T = Object.entries(topics),
+  S = Object.entries(subjects),
+  scored = Q.filter((x) => x.level).length;
+const percent = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "—");
+const name = (q) => topics[q.t][0];
+const practiceOrder = [...originals, ...starter, ...Q.filter((q) => q.year)];
+function defaultGroup(q) {
+  if (q.year) return Q.filter((x) => x.year === q.year);
+  return q.skill ? originals.filter((x) => x.t === q.t) : starter;
+}
+function Hub() {
+  const [d, set] = useState({}),
+    [page, route] = useState("Dashboard"),
+    [fail, warn] = useState(false),
+    [filters, F] = useState({}),
+    [menu, toggle] = useState(false),
+    [now, tick] = useState(0),
+    [result, R] = useState(0),
+    [idx, I] = useState(0);
+  useEffect(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(key)) || {};
+      for (const { id } of Q)
+        if (stored[id]) {
+          delete stored[id].stage;
+          delete stored[id].due;
+        }
+      set(stored);
+    } catch {
+      warn(true);
+    }
+    function sync() {
+      route(decodeURIComponent(location.hash.slice(1)) || "Dashboard");
+      F({});
+      toggle(false);
+      window.scrollTo(0, 0);
+    }
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  function show(p) {
+    location.hash = p;
+    route(p);
+    toggle(false);
+    F({});
+    window.scrollTo(0, 0);
+  }
+  function save(patch) {
+    const next = { ...d, ...patch };
+    set(next);
+    try {
+      localStorage.setItem(key, JSON.stringify(next));
+    } catch {
+      warn(true);
+    }
+  }
+  const { log = [], checks = {}, tests = [], test } = d;
+  const current =
+      Q.find((q) => q.id === d.currentId) || Q[d.position] || originals[0],
+    done = Q.filter((x) => d[x.id]?.attempts),
+    solved = done.filter((x) => d[x.id].solved);
+  const wrong = done.filter(
+    (x) => !d[x.id].first || d[x.id].missed || d[x.id].correct === false,
+  );
+  const dates = new Set(log.map((x) => x.day));
+  let streak = 0,
+    start = dates.has(day()) ? 0 : 1;
+  while (dates.has(day(-start - streak))) streak++;
+  const checkCount = T.filter(([t]) => checks[t]).length;
+  const stats = (
+    <div className="stats">
+      {[
+        [CheckCircle2, "Questions solved", solved.length + " / " + scored],
+        [
+          Target,
+          "First-try accuracy",
+          percent(done.filter((x) => d[x.id].first).length, done.length),
+        ],
+        [Flame, "Study streak", streak + (streak === 1 ? " day" : " days")],
+        [BookMarked, "Topics completed", checkCount + " / " + T.length],
+      ].map(([Icon, title, n]) => (
+        <section key={title}>
+          <Icon />
+          <div>
+            <small>{title}</small>
+            <h2>{n}</h2>
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+  function open(q, group = defaultGroup(q), retry = false) {
+    save({
+      position: Q.indexOf(q),
+      currentId: q.id,
+      group: group.map((x) => x.id),
+      ...(retry
+        ? { [q.id]: { ...d[q.id], correct: undefined, value: "" } }
+        : {}),
+    });
+    show("Solve");
+  }
+  function update(p) {
+    const id = Object.keys(p)[0],
+      r = p[id];
+    if ((r.attempts || 0) > (d[id]?.attempts || 0)) {
+      const prior = d[id] || {};
+      save({
+        [id]: {
+          ...record(prior, r.correct),
+          value: r.value,
+          missed: prior.missed || !r.correct,
+        },
+        log: [{ id, ok: r.correct, day: day() }, ...log],
+      });
+    } else save(p);
+  }
+  const timer = test
+    ? Math.max(0, Math.ceil((test.end - (now || Date.now())) / 1000))
+    : 0;
+  function finish() {
+    let score = 0,
+      answers = {},
+      answered = 0;
+    for (const { id, q, format } of starter) {
+      const value = test[id]?.value || "",
+        correct =
+          value !== "" &&
+          (format === "NAT"
+            ? /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(value)
+              ? Number(value)
+              : null
+            : value) === q[5];
+      if (value) answered++;
+      score += correct ? q[2] : value && format === "MCQ" ? -q[2] / 3 : 0;
+      answers[id] = {
+        value,
+        correct,
+        attempts: value ? 1 : 0,
+        solved: correct,
+      };
+    }
+    save({
+      test: null,
+      tests: [{ score, answers, answered, day: day() }, ...tests],
+    });
+    R(0);
+    show("Tests");
+  }
+  useEffect(() => {
+    if (!test) return;
+    const id = setInterval(() => tick(Date.now()), 500);
+    return () => clearInterval(id);
+  }, [test?.end]);
+  useEffect(() => {
+    if (test && Date.now() >= test.end) finish();
+  }, [now, test?.end]);
+  const select = (k, title, opts) => (
+    <select
+      aria-label={title}
+      value={filters[k] || ""}
+      onChange={(e) =>
+        F({
+          ...filters,
+          [k]: e.target.value,
+          ...(k === "subject" ? { topic: "" } : {}),
+        })
+      }
+    >
+      <option value="">{title}</option>
+      {opts.map(([v, l]) => (
+        <option key={v} value={v}>
+          {l}
+        </option>
+      ))}
+    </select>
+  );
+  const matches = (t, l, k) =>
+    t.startsWith(filters.subject || "") &&
+    (!filters.topic || filters.topic === t) &&
+    (!filters.level || filters.level == l) &&
+    (!filters.format || filters.format === k);
+  const controls = (
+    <div className="filters">
+      {page === "Practice" &&
+        select("source", "All sources", [
+          ["original", "Original sets"],
+          ["starter", "Starter questions"],
+          ["paper", "Past papers"],
+        ])}
+      {select("subject", "All subjects", S)}
+      {select(
+        "topic",
+        "All topics",
+        T.filter(([t]) => t.startsWith(filters.subject || "")).map(
+          ([t, [n]]) => [t, n],
+        ),
+      )}
+      {select("level", "All levels", levels.map((l, i) => [i, l]).slice(0))}
+      {select(
+        "format",
+        "All formats",
+        ["MCQ", "MSQ", "NAT"].map((x) => [x, x]),
+      )}
+      {page === "PYQs" &&
+        select(
+          "year",
+          "All years",
+          Object.keys(papers).map((y) => [y, y]),
+        )}
+      <button onClick={() => F({})}>Reset</button>
+    </div>
+  );
+  function list(group, retry = false) {
+    return group.length ? (
+      group.map((q) => (
+        <div className="item" key={q.id}>
+          <button onClick={() => open(q, retry ? [q] : group, retry)}>
+            <span>
+              <b>
+                {q.id.toUpperCase()} · {name(q)}
+                {q.skill && " · " + q.skill}
+              </b>
+              <small>
+                {q.format} · {levels[q.level]} · {q.q[2]} mark
+                {q.q[2] > 1 ? "s" : ""}
+              </small>
+            </span>
+            <small>
+              {retry
+                ? "Review"
+                : d[q.id]?.correct
+                  ? "Correct"
+                  : d[q.id]?.correct === false
+                    ? "Incorrect"
+                    : d[q.id]?.attempts
+                      ? "Retry"
+                      : "Start"}
+            </small>
+            <ChevronRight />
+          </button>
+          <button
+            aria-label={"Bookmark " + q.id}
+            aria-pressed={!!d[q.id]?.saved}
+            onClick={() =>
+              save({ [q.id]: { ...d[q.id], saved: !d[q.id]?.saved } })
+            }
+          >
+            <Bookmark fill={d[q.id]?.saved ? "currentColor" : "none"} />
+          </button>
+        </div>
+      ))
+    ) : (
+      <p className="empty">
+        {page === "Bookmarks"
+          ? "Bookmark a question to find it here."
+          : page === "Revision"
+            ? "No mistakes yet. Incorrect practice answers will appear here."
+            : "No matches. Try clearing the filters."}
+      </p>
+    );
+  }
+  const practice = practiceOrder.filter(
+    (q) =>
+      matches(q.t, q.level, q.format) &&
+      (!filters.source ||
+        filters.source ===
+          (q.year ? "paper" : q.skill ? "original" : "starter")),
+  );
+  const past = practice.filter(
+    (q) => q.year && (!filters.year || q.year == filters.year),
+  );
+  function content() {
+    switch (page) {
+      case "Dashboard":
+        return (
+          <>
+            <div className="hero">
+              <svg viewBox="0 0 400 220" aria-hidden="true">
+                {Array.from({ length: 28 }, (_, i) => (
+                  <rect
+                    key={i}
+                    x={108 + i * 2}
+                    y={5 + i * 1.1}
+                    width={204 - i * 3}
+                    height={204 - i * 3}
+                    rx="26"
+                    transform={"rotate(" + i * 3 + " 211 108)"}
+                    fill="none"
+                    stroke="#9befbe"
+                    strokeWidth="1.4"
+                  />
+                ))}
+              </svg>
+              <div className="eyebrow">
+                {current.year
+                  ? "GATE DA　/　" + current.year
+                  : current.skill
+                    ? "Original practice　 /　 " + current.id
+                    : "Practice set　 /　 12 questions"}
+              </div>
+              <h2>{subjects[current.t[0]]}</h2>
+              <p>
+                {current.skill
+                  ? name(current) + " · " + levels[current.level]
+                  : "Question " +
+                    (current.n || Q.indexOf(current) + 1) +
+                    " · " +
+                    name(current)}
+              </p>
+              <button className="primary" onClick={() => show("Solve")}>
+                {done.length ? "Resume" : "Start"} practice <ArrowRight />
+              </button>
+            </div>
+            {stats}
+            <button className="archiveLink" onClick={() => show("PYQs")}>
+              <Files />
+              Previous year questions · 2024–2026 <ArrowRight />
+            </button>
+            <div className="columns">
+              <section>
+                <div className="row">
+                  <strong>Subject progress</strong>
+                  <button onClick={() => show("Syllabus")}>
+                    Syllabus <ArrowRight />
+                  </button>
+                </div>
+                {S.map(([s, n]) => {
+                  const ids = T.filter(([t]) => t.startsWith(s)),
+                    a = ids.filter(([t]) => checks[t]).length;
+                  return (
+                    <button
+                      className="subject"
+                      key={s}
+                      onClick={() => {
+                        location.hash = "Syllabus-" + s;
+                      }}
+                    >
+                      <span>{n}</span>
+                      <small>
+                        {a}/{ids.length}
+                      </small>
+                      <ChevronRight />
+                    </button>
+                  );
+                })}
+              </section>
+              <div>
+                <section>
+                  <strong>Mistake notebook</strong>
+                  <p>{wrong.length} questions missed in practice</p>
+                  <button className="link" onClick={() => show("Revision")}>
+                    Open notebook <ArrowRight />
+                  </button>
+                </section>
+                <section>
+                  <strong>Recent activity</strong>
+                  {!log.length && !tests.length && (
+                    <p>Practice and test results will appear here.</p>
+                  )}
+                  {log.slice(0, 4).map((x, j) => (
+                    <button
+                      className="subject"
+                      key={j}
+                      onClick={() => open(Q.find((q) => q.id === x.id))}
+                    >
+                      {x.id.toUpperCase()}
+                      <small>{x.day}</small>
+                      <b>{x.ok ? "Correct" : "Incorrect"}</b>
+                    </button>
+                  ))}
+                  {tests.length > 0 && (
+                    <button className="link" onClick={() => show("Tests")}>
+                      Latest test · {tests[0].score.toFixed(2)} marks
+                    </button>
+                  )}
+                </section>
+              </div>
+            </div>
+          </>
+        );
+      case "Practice":
+      case "Bookmarks":
+        return (
+          <section>
+            {page === "Practice" && (
+              <div className="row">
+                <strong>
+                  {originals.length} original questions · Probability and
+                  Statistics
+                </strong>
+                <button
+                  className="primary"
+                  onClick={() => F({ source: "original" })}
+                >
+                  Show originals
+                </button>
+              </div>
+            )}
+            {controls}
+            <p>
+              {
+                practice.filter((q) => page === "Practice" || d[q.id]?.saved)
+                  .length
+              }{" "}
+              matching questions
+            </p>
+            {list(
+              practice.filter((q) => page === "Practice" || d[q.id]?.saved),
+            )}
+          </section>
+        );
+      case "Solve": {
+        const group = (
+          d.group?.includes(current.id)
+            ? d.group
+            : defaultGroup(current).map((x) => x.id)
+        )
+          .map((id) => Q.find((q) => q.id === id))
+          .filter(Boolean);
+        return (
+          <Practice
+            bank={group.map((q) => q.q)}
+            data={d}
+            save={update}
+            i={group.indexOf(current)}
+            move={(i) =>
+              save({ position: Q.indexOf(group[i]), currentId: group[i].id })
+            }
+            show={show}
+          />
+        );
+      }
+      case "PYQs":
+        return (
+          <section>
+            <strong>GATE DA · 2024–2026</strong>
+            <p>
+              Practise here with official keys and worked explanations. Text and
+              notation have been adapted for the web. Each question includes its
+              original layout for comparison.
+            </p>
+            <div className="years">
+              {[2026, 2025, 2024].map((y) => (
+                <button
+                  key={y}
+                  aria-pressed={filters.year == y}
+                  onClick={() =>
+                    F({ ...filters, year: filters.year == y ? "" : String(y) })
+                  }
+                >
+                  <strong>{y}</strong>
+                  <small>
+                    {done.filter((q) => q.year === y).length} /{" "}
+                    {y === 2024 ? 64 : 65} attempted
+                  </small>
+                </button>
+              ))}
+            </div>
+            {controls}
+            <p>
+              {past.length} questions · Filtered by primary topic · Difficulty
+              levels are estimates
+            </p>
+            {list(past)}
+          </section>
+        );
+      case "Revision":
+        return (
+          <section>
+            <strong>Previously missed</strong>
+            <p>
+              Retry any question here. Correct retries stay in the notebook and
+              preserve your first attempt.
+            </p>
+            {controls}
+            {list(
+              wrong.filter((q) => matches(q.t, q.level, q.format)),
+              true,
+            )}
+          </section>
+        );
+      case "Analytics":
+        return (
+          <>
+            {stats}
+            <section>
+              <strong>Topic performance</strong>
+              <p>
+                Practice only · Lowest first-try accuracy first. Select a topic
+                to practise it.
+              </p>
+              {[...new Set(Q.filter((x) => x.level).map((x) => x.t))]
+                .map((t) => {
+                  let g = Q.filter((x) => x.t === t && x.level),
+                    a = g.filter((x) => d[x.id]?.attempts),
+                    c = a.filter((x) => d[x.id].first).length;
+                  return { g, a, c, rate: a.length ? c / a.length : 2 };
+                })
+                .sort((x, y) => x.rate - y.rate)
+                .map(({ g, a, c }) => (
+                  <button
+                    className="subject"
+                    key={g[0].id}
+                    onClick={() => open(g[0], g)}
+                  >
+                    {name(g[0])}
+                    <small>
+                      {a.length}/{g.length} attempted
+                    </small>
+                    <b>{percent(c, a.length)}</b>
+                    <ChevronRight />
+                  </button>
+                ))}
+            </section>
+            <section>
+              <strong>Practice history</strong>
+              {list(done)}
+            </section>
+          </>
+        );
+      case "Tests":
+        return (
+          <>
+            <section>
+              <strong>Linear Algebra · Sectional test</strong>
+              <p>
+                12 starter questions · 30 minutes · {max} marks. Answers save
+                automatically. Wrong MCQs lose one third of their marks. MSQs
+                require the exact set. Other errors and skips score zero. The
+                timer continues while you are away.
+              </p>
+              {test ? (
+                <button className="primary" onClick={() => show("Exam")}>
+                  Resume · {clock}
+                </button>
+              ) : (
+                <button
+                  className="primary"
+                  onClick={() => {
+                    tick(Date.now());
+                    save({ test: { end: Date.now() + 1800000, i: 0 } });
+                    show("Exam");
+                  }}
+                >
+                  Start test <Timer />
+                </button>
+              )}
+            </section>
+            <section>
+              <strong>Test history</strong>
+              {!tests.length && (
+                <p>
+                  No submissions yet. Full-length simulations are planned for
+                  Phase 5.
+                </p>
+              )}
+              {tests.map((x, j) => (
+                <button
+                  key={j}
+                  className="subject"
+                  onClick={() => {
+                    R(j);
+                    I(0);
+                    show("Review");
+                  }}
+                >
+                  {x.day} · {x.answered} answered{" "}
+                  <b>
+                    {x.score.toFixed(2)} / {max}
+                  </b>{" "}
+                  Review <ChevronRight />
+                </button>
+              ))}
+            </section>
+          </>
+        );
+      case "Review":
+      case "Exam": {
+        const timed = page === "Exam",
+          x = timed ? test : tests[result];
+        if (!x)
+          return <button onClick={() => show("Tests")}>Return to tests</button>;
+        const submit = () => {
+          if (confirm("Submit this test and see your score?")) finish();
+        };
+        return (
+          <>
+            <div className="row bar">
+              <strong>
+                {timed
+                  ? clock + " remaining"
+                  : x.score.toFixed(2) + " / " + max}
+              </strong>
+              <button onClick={() => (timed ? submit() : show("Tests"))}>
+                {timed ? "Submit test" : "All results"}
+              </button>
+            </div>
+            <Practice
+              test={timed}
+              review={!timed}
+              bank={starter.map((q) => q.q)}
+              data={timed ? test : x.answers}
+              i={timed ? test.i : idx}
+              move={(i) => (timed ? save({ test: { ...test, i } }) : I(i))}
+              save={(patch) => save({ test: { ...test, ...patch } })}
+              finish={submit}
+              show={show}
+            />
+          </>
+        );
+      }
+      default:
+        return (
+          <>
+            <section>
+              <strong>
+                {checkCount} of {T.length} topics completed
+              </strong>
+              <p>
+                Check each topic when you finish studying it. This checklist is
+                independent of practice scores.
+              </p>
+              <input
+                type="search"
+                placeholder="Search topics and subtopics"
+                aria-label="Search syllabus"
+                value={filters.q || ""}
+                onChange={(e) => F({ q: e.target.value })}
+              />
+            </section>
+            {S.map(([s, n]) => {
+              const group = T.filter(
+                ([t, a]) =>
+                  t.startsWith(s) &&
+                  a
+                    .join(" ")
+                    .toLowerCase()
+                    .includes((filters.q || "").toLowerCase()),
+              );
+              return group.length ? (
+                <details key={s} open={!!filters.q || page === "Syllabus-" + s}>
+                  <summary>
+                    {n} · {group.filter(([t]) => checks[t]).length}/
+                    {group.length}
+                  </summary>
+                  {group.map(([t, [title, scope]]) => (
+                    <label className="subject" key={t}>
+                      <input
+                        type="checkbox"
+                        checked={!!checks[t]}
+                        onChange={() =>
+                          save({ checks: { ...checks, [t]: !checks[t] } })
+                        }
+                      />
+                      <span>
+                        {title}
+                        <small>{scope}</small>
+                      </span>
+                    </label>
+                  ))}
+                </details>
+              ) : null;
+            })}
+          </>
+        );
+    }
+  }
+  const max = starter.reduce((a, x) => a + x.q[2], 0),
+    clock = Math.floor(timer / 60) + ":" + String(timer % 60).padStart(2, "0");
+  const active = page.split("-")[0],
+    title =
+      {
+        Solve: current.year
+          ? "GATE DA " + current.year + " · Q" + current.n
+          : current.skill
+            ? name(current) + " · " + current.id
+            : "Linear Algebra",
+        Revision: "Mistake notebook",
+        PYQs: "Previous year questions",
+        Exam: "Sectional test",
+        Review: "Test review",
+        Tests: "Mock tests",
+        Dashboard: "Study dashboard",
+      }[active] || active;
+  return (
+    <div className="shell">
+      <div className="rail">
+        <a href="#Dashboard" className="brand">
+          <Layers />
+          GATE <em>DA</em>
+        </a>
+        <button
+          className="mobile"
+          aria-label="Toggle menu"
+          onClick={() => toggle(!menu)}
+        >
+          <Menu />
+        </button>
+        <div className={menu ? "links expanded" : "links"}>
+          {Object.entries(routes).map(([n, Icon]) => (
+            <a
+              key={n}
+              className={
+                (active === "Solve"
+                  ? current.year
+                    ? "PYQs"
+                    : "Practice"
+                  : ["Exam", "Review"].includes(active)
+                    ? "Tests"
+                    : active) === n
+                  ? "chosen"
+                  : ""
+              }
+              href={"#" + n}
+              onClick={() => toggle(false)}
+            >
+              <Icon />
+              {n === "Tests" ? "Mock tests" : n === "Revision" ? "Mistakes" : n}
+            </a>
+          ))}
+          <a href="phase-1/">
+            <ExternalLink />
+            Paper analysis
+          </a>
+        </div>
+      </div>
+      <main>
+        <div className="row">
+          <div className="eyebrow">GATE DA　/　2027</div>
+          <small>
+            {fail ? "Storage unavailable" : "Saved in this browser"}
+          </small>
+        </div>
+        <h1>{title}</h1>
+        {test && page !== "Exam" && (
+          <button className="bar" onClick={() => show("Exam")}>
+            <Clock />
+            Resume test · {clock}
+          </button>
+        )}
+        {content()}
+      </main>
+    </div>
+  );
+}
+export default Hub;

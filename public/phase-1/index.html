@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GATE DA · Syllabus and paper analysis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f6;color:#17322e;font:16px/1.55 system-ui}main,header div{width:min(1060px,93%);margin:auto}header{background:#102f2b;color:white;padding:20px 0}header a{color:#a4f3cf;float:right}a{color:#006750}h1{font-size:clamp(31px,5vw,48px);line-height:1.1;letter-spacing:-.045em;margin:14px 0}h2{margin:0 0 12px;letter-spacing:-.03em}main{padding:35px 0}section{background:white;border:1px solid #dae5df;padding:clamp(14px,3vw,30px);border-radius:16px;margin:22px 0}small,label{color:#006750;font-weight:650}p{max-width:84ch}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:10px;border-bottom:1px solid #e1ebe6;text-align:right}td:first-child,th:first-child{text-align:left;min-width:145px}th{background:#ecf6f0}select,input{font:inherit;padding:9px;border:1px solid #bccfc6;border-radius:7px;margin:4px 4px 4px 0;max-width:100%}summary{color:#006750;cursor:pointer;font-weight:600}details{padding:12px 0;border-top:1px solid #dae5df}#list td:first-child{width:49%}#list td{vertical-align:top}b{color:#006750}.plan{background:#e0f4e9}button{background:none;border:0;color:#006750;text-decoration:underline;cursor:pointer;font:inherit;text-align:left;padding:0}
+</style>
+<header><div><a href="../">Practice →</a><strong>GATE DA</strong>　/　Phase 1</div></header>
+<main><small>2027 SYLLABUS　 /　 2024–2026 PAPERS</small><h1>Practice coverage plan</h1>
+<p>Every topic gets practice at every difficulty. The three papers show how examiners have approached the syllabus so far. They cannot tell us what will appear next.</p>
+<section class="plan"><h2>2,000 proposed questions</h2>
+<p><b>1,710 focused questions.</b> Each of 114 topics gets three questions at each of five levels. Within each level, vary the task across explanation, calculation or execution, and reasoning about a changed assumption. Adapt these to the subject. Cover every named subtopic before repeating a template.</p>
+<p><b>290 mixed questions.</b> Reserve 58 per level. Give each topic one pairing per level, making 57 pairs. Add one more pair per level for broader subtopics. Rotate partners across levels and check that both concepts are needed to solve each question.</p>
+<p id="policy">Use the same five levels even for topics with no prior examples. A new syllabus topic earns its own allocation. Rebalance the total explicitly if the taxonomy expands.</p>
+<details><summary>Difficulty rubric and an example without a primary PYQ</summary>
+<p>For LU decomposition, all five levels stay within the same syllabus entry.</p>
+<ol><li><strong>Foundational</strong> · Identify a unit lower triangular factor.</li><li><strong>Easy</strong> · Find one missing multiplier in a 2 × 2 factorization.</li><li><strong>Moderate</strong> · Solve a system by two triangular substitutions.</li><li><strong>Hard</strong> · Determine when a parameter forces a row exchange.</li><li><strong>Challenge</strong> · Construct two nonsingular matrices with the same determinant but different first-pivot requirements and justify both.</li></ol>
+<p>Increase reasoning depth through edge cases, inference and construction. Keep prerequisites within the syllabus. Verify each solution independently, check alternatives and numerical tolerances, and revisit ratings using first-attempt data when available.</p></details></section>
+<section><h2>Marks by subject</h2><p>Each year totals 100. The final column counts proposed focused questions only. The mixed pool is separate.</p><div class="scroll" id="weights"></div>
+<p>Database marks rose from 7 to 18 while calculus fell from 8 to 2. The plan still assigns 105 focused questions to calculus, including 15 on continuity. Database coverage includes file organization even though indexing was more visible.</p>
+<h2>Paper composition</h2><div class="scroll" id="mix"></div>
+<p>Counts include General Aptitude. Each paper has 30 one-mark and 35 two-mark questions. MCQ means single choice, MSQ multiple select and NAT numerical answer.</p>
+<div class="scroll" id="diff"></div>
+<p>Difficulty is an editorial estimate of reasoning steps and novelty, independent of marks. L1 uses recognition, L2 one routine step, L3 linked steps, L4 interacting constraints, and L5 a substantial insight. The 2024 key awards marks to all for Q59. Its two marks count under conditional moments, with no difficulty rating. No student response data was available.</p></section>
+<section><h2>Recurring ideas and new directions</h2>
+<p><b>Binary search</b> · 2024 Q40 asks for a recurrence, 2025 Q27 examines input assumptions and 2026 Q31 counts comparisons. Extend practice to duplicate keys, empty intervals and termination under different midpoint rules.</p>
+<p><b>Bayesian reasoning</b> · 2024 Q58, 2025 Q31 and 2026 Q57 move from event notation to sampling boxes to medical tests. Vary the unknown by asking for the prior or the threshold at which a decision changes.</p>
+<p><b>Projection matrices</b> · 2024 Q49 connects dimension and nullity, 2025 Q50 links a projector to its singular values and 2026 Q52 tests centering. Add oblique projections and counterexamples to claims about symmetry.</p>
+<p><b>SQL</b> · 2024 Q31 filters a join, 2025 Q33 compares against an aggregate and 2026 Q60 counts higher and lower balances. Add ties, missing values and queries that agree only under a key constraint.</p></section>
+<section><h2>Explore the syllabus</h2>
+<p>25 topics have no primary question. Of these, 11 have a supporting tag and 14 have no recorded match. Tags are selective. A zero means no match in this review, and cannot establish that a concept never occurred. Select a topic to inspect its questions.</p>
+<select id="area" aria-label="Subject"><option value="">All subjects</option></select><select id="mode" aria-label="Coverage"><option value="all">All coverage</option><option value="zero">No primary question</option><option value="none">No recorded match</option><option value="repeat">Primary in all years</option></select>
+<input type="search" placeholder="Find a topic or subtopic" aria-label="Find topic" id="query">
+<p id="count"></p><div class="scroll" id="list"></div></section>
+<section id="audit"><h2>Question register</h2><p>Each question contributes once to its primary topic. Supporting tags show selected overlaps. For example, 2026 Q45 uses a Poisson limit and is assigned to the central limit theorem. Q35 uses a geometric series and is grouped with limits as a boundary case. These labels are editorial.</p>
+<select id="topic" aria-label="Register topic"><option value="">All topics</option></select><select id="year" aria-label="Year"><option value="">All years</option><option>2024</option><option>2025</option><option>2026</option></select>
+<a href="audit.csv">Download CSV</a><p id="matches"></p><div class="scroll" id="register"></div></section>
+<section><h2>Official sources</h2><div id="sources"></div><p>Question numbers follow the master papers. The keys supply format, section and marks. Topic boundaries, difficulty levels and practice allocations are recommendations for this project.</p></section>
+</main>
+<script src="data.js"></script><script>
+const el=id=>document.getElementById(id),years=[2024,2025,2026],entries=Object.entries(topics)
+function table(id,h,body){el(id).innerHTML='<table><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const annual=y=>rows.filter(r=>r[0]==y)
+table('weights',['Subject',...years,'Focused'],Object.entries(subjects).map(([s,name])=>{
+el('area').add(new Option(name,s))
+return [name,...years.map(y=>annual(y).reduce((n,r)=>n+(r[2][0]==s?r[4]:0),0)),entries.filter(([t])=>t[0]==s).length*15]}))
+for(const [id,i,labels] of [['mix',3,['MCQ','MSQ','NAT']],['diff',5,[1,2,3,4,5]]]){
+const dist=a=>labels.map(x=>a.filter(r=>r[i]==x).length)
+table(id,['Paper',...labels.map(x=>i==5?'L'+x:x)],[...years.map(y=>[y,...dist(annual(y))]),['All papers',...dist(rows)]])}
+for(const [t,[name]] of entries)el('topic').add(new Option(t+' · '+name,t))
+function refresh(){
+let a=[],mode=el('mode').value
+for(const [t,[name,sub]] of entries){
+if(!t.startsWith(el('area').value)||!(name+' '+sub).toLowerCase().includes(el('query').value.toLowerCase()))continue
+let n=years.map(y=>annual(y).filter(r=>r[2]==t).length),k=rows.filter(r=>r[6].includes(t)).length
+if(mode=='repeat'&&n.includes(0)||['zero','none'].includes(mode)&&n.some(Boolean)||mode=='none'&&k)continue
+a.push(['<button data-id="'+t+'">'+t+' · '+name+'</button><br>'+sub,...n,k])}
+el('count').textContent=a.length+' topics · '+15*a.length+' focused questions planned'
+table('list',['Topic and scope',...years,'Supporting'],a)}
+function audit(){let t=el('topic').value,y=el('year').value,a=rows.filter(r=>(!y||r[0]==y)&&(!t||r[2]==t||r[6].includes(t)))
+el('matches').textContent=a.length+' questions including supporting matches'
+table('register',['Paper','Primary topic','Type','Marks','Level','Supporting topics'],a.map(([y,n,t,k,m,l,e])=>[y+' Q'+n,topics[t][0],k,m,l?'L'+l:'MTA',e.map(i=>topics[i][0]).join(', ')||'—']))}
+el('list').onclick=e=>{if(e.target.dataset.id){el('topic').value=e.target.dataset.id;el('year').value='';audit();el('audit').scrollIntoView()}}
+for(let id of ['area','mode','query'])el(id).oninput=refresh
+for(let id of ['topic','year'])el(id).oninput=audit
+refresh();audit()
+el('sources').innerHTML=['DA','GA'].map(s=>['2027 '+s+' syllabus','GATE2027_Syllabus/'+s+'_GATE2027_Syllabus']).concat(['2024/DA24S1','2024/DAFinalAnswerKey','2025/DA2025','2025_Key/DA_Keys','2026/QPs/DA','2026/Keys/DA_Keys'].map((p,i)=>[p.slice(0,4)+(i%2?' key':' paper'),'download/'+p])).map(([n,p])=>'<a href="https://gate2027.iitm.ac.in/static/doc/'+p+'.pdf">'+n+'</a>').join(' · ')
+</script></html>

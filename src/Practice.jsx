@@ -1,0 +1,421 @@
+import {
+  Layers,
+  BookOpen,
+  Bookmark,
+  ChartNoAxesColumn,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Check,
+  Grid2X2,
+  CloudCheck,
+  RotateCcw,
+} from "lucide-react";
+import { grade, levels } from "./content";
+import katex from "katex";
+function Formula({ s }) {
+  return s
+    .split("`")
+    .map((piece, i) =>
+      i % 2 ? <pre key={i}>{piece}</pre> : <MathText key={i} s={piece} />,
+    );
+}
+import { memo, useEffect, useRef } from "react";
+const Equation = memo(function Equation({ tex, display, standalone }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    function fit() {
+      const box = el.querySelector(".katex-html");
+      if (!box) return;
+      el.style.fontSize = "";
+      const width = box.getBoundingClientRect().width;
+      if (width > el.clientWidth && el.clientWidth)
+        el.style.fontSize = Math.max(0.78, (el.clientWidth - 3) / width) + "em";
+    }
+    const observer = new ResizeObserver(fit);
+    observer.observe(el.parentElement);
+    document.fonts.ready.then(fit);
+    return () => observer.disconnect();
+  }, [tex]);
+  return (
+    <span
+      ref={ref}
+      className={
+        display
+          ? "equation displayEq"
+          : standalone
+            ? "equation standalone"
+            : "equation"
+      }
+      dangerouslySetInnerHTML={{
+        __html: katex.renderToString(tex, { displayMode: display }),
+      }}
+    />
+  );
+});
+function MathText({ s }) {
+  return s.split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$[?.,!;:]?)/).map((chunk, i) => {
+    if (i % 2 === 0) return chunk;
+    const display = chunk.startsWith("$$");
+    return (
+      <Equation
+        key={i}
+        standalone={chunk === s}
+        tex={display ? chunk.slice(2, -2) : chunk.slice(1).replace("$", "")}
+        display={display}
+      />
+    );
+  });
+}
+
+export default function Practice({
+  bank,
+  data,
+  save,
+  show,
+  i,
+  move,
+  test,
+  review,
+  finish,
+}) {
+  const total = bank.length,
+    [id, topic, marks, prompt, options, answer, solution, meta] = bank[i];
+  const r = data[id] || {},
+    value = r.value || "",
+    nat = !options.length,
+    multi = meta ? meta.format === "MSQ" : !nat && answer.length > 1;
+  const mta = answer === "MTA",
+    graded = bank.filter((q) => q[5] !== "MTA").length;
+  const source = import.meta.env.BASE_URL.replace(/\/$/, "") + "/pyq/" + id;
+  const done = mta || r.correct !== undefined,
+    valid = nat ? /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(value) : !!value;
+
+  function update(patch) {
+    save({ [id]: { ...r, ...patch } });
+  }
+  function go(n) {
+    move(n);
+    window.scrollTo(0, 0);
+  }
+  const count = (test) => bank.filter(([k]) => test(data[k] || {})).length;
+  const tried = count((x) => x.attempts),
+    first = count((x) => x.first),
+    solved = count((x) => x.solved);
+  const status = (x) =>
+    x?.solved ? "Correct" : x?.attempts ? "Incorrect" : "Unattempted";
+  return (
+    <div className="layout">
+      {" "}
+      <section>
+        <div className="row">
+          <strong>
+            Question {i + 1} <small>of {total}</small>
+          </strong>
+          {!test && !review && (
+            <button
+              aria-label="Save question"
+              aria-pressed={!!r.saved}
+              onClick={() => update({ saved: !r.saved })}
+            >
+              <Bookmark fill={r.saved ? "currentColor" : "none"} />
+              {r.saved ? "Saved" : "Save"}
+            </button>
+          )}
+        </div>
+        <div className="badges">
+          <b>{nat ? "NAT" : multi ? "MSQ" : "MCQ"}</b>
+          <span>
+            {marks} mark{marks > 1 ? "s" : ""}
+          </span>
+          <span>{topic}</span>
+          {meta && <span>{levels[meta.level]}</span>}
+          {meta?.level > 0 && (
+            <span>Est. {[0, 1, 1.5, 2, 3, 4][meta.level]} min</span>
+          )}
+        </div>
+        <div className={"prompt" + (meta ? " native" : "")}>
+          <Formula s={prompt} />
+          {meta?.figure && (
+            <img
+              className="diagram"
+              src={source + (id === "2025-Q10" ? "-chart.svg" : "-fig.webp")}
+              alt={
+                id === "2025-Q10"
+                  ? "5, 6, 7 and 8 patients occurred in 20, 40, 30 and 10 shifts respectively."
+                  : "Figure for GATE DA " + id
+              }
+            />
+          )}
+        </div>
+        {meta?.year && (
+          <details className="source" key={id}>
+            <summary>Original question layout · {id}</summary>
+            <img
+              loading="lazy"
+              src={source + ".webp"}
+              alt={"Original GATE DA " + id}
+            />
+          </details>
+        )}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (test || !valid || done) return;
+            const correct = grade(answer, value, nat);
+            update({
+              correct,
+              attempts: (r.attempts || 0) + 1,
+              first: r.first ?? correct,
+              solved: correct,
+            });
+          }}
+        >
+          {!mta && (
+            <>
+              {" "}
+              <p>
+                {nat
+                  ? "Enter a numerical answer"
+                  : multi
+                    ? "Select all correct options"
+                    : "Select one option"}
+              </p>
+              {nat ? (
+                <input
+                  aria-label="Numerical answer"
+                  disabled={done}
+                  value={value}
+                  placeholder="Your answer"
+                  onChange={(e) => update({ value: e.target.value })}
+                />
+              ) : (
+                options.map((o, j) => {
+                  const letter = "ABCD"[j],
+                    chosen = value.includes(letter);
+                  return (
+                    <button
+                      type="button"
+                      key={letter}
+                      disabled={done}
+                      aria-pressed={chosen}
+                      className={
+                        "choice " +
+                        (done && answer.includes(letter)
+                          ? "good"
+                          : chosen
+                            ? done
+                              ? "bad"
+                              : "selected"
+                            : "")
+                      }
+                      onClick={() =>
+                        update({
+                          value: multi
+                            ? chosen
+                              ? value.replace(letter, "")
+                              : [...value, letter].sort().join("")
+                            : letter,
+                        })
+                      }
+                    >
+                      <b>{letter}</b>
+                      <span className="optionText">
+                        <Formula s={o} />
+                      </span>
+                      <i className={multi ? "square" : ""}>
+                        {chosen && <Check />}
+                      </i>
+                    </button>
+                  );
+                })
+              )}
+            </>
+          )}{" "}
+          {done && (
+            <article
+              role="status"
+              className={mta ? "neutral" : r.correct ? "good" : "bad"}
+            >
+              <strong>
+                {mta ? (
+                  "Marks to all · Unscored"
+                ) : (
+                  <>
+                    {" "}
+                    {!value
+                      ? "Skipped"
+                      : r.correct
+                        ? "Correct!"
+                        : "Incorrect"}{" "}
+                    · {meta?.year ? "Official answer" : "Answer"} {answer}
+                  </>
+                )}
+              </strong>
+              <div>
+                {meta && <h3>Worked solution</h3>}
+                <Formula s={solution} />
+                {meta && (
+                  <>
+                    <h3>Common mistake</h3>
+                    {meta.pitfall}.
+                    {meta.related.length > 0 && (
+                      <>
+                        <h3>Related topics</h3>
+                        {meta.related.join(" · ")}
+                      </>
+                    )}
+                  </>
+                )}
+              </div>
+            </article>
+          )}
+          <footer>
+            <button type="button" disabled={!i} onClick={() => go(i - 1)}>
+              <ChevronLeft />
+              Previous
+            </button>
+            {test ? (
+              <>
+                <button type="button" onClick={() => update({ value: "" })}>
+                  Clear
+                </button>
+                <button
+                  type="button"
+                  className="primary"
+                  onClick={() => (i + 1 < total ? go(i + 1) : finish())}
+                >
+                  {i + 1 < total ? "Next" : "Submit test"}
+                </button>
+              </>
+            ) : review ? (
+              <button
+                type="button"
+                className="primary"
+                onClick={() => (i + 1 < total ? go(i + 1) : show("Tests"))}
+              >
+                {i + 1 < total ? "Next" : "Results"}
+              </button>
+            ) : (
+              <>
+                {mta ? null : done ? (
+                  <button
+                    type="button"
+                    onClick={() => update({ value: "", correct: undefined })}
+                  >
+                    <RotateCcw />
+                    Retry
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      i + 1 < total ? go(i + 1) : show("Analytics")
+                    }
+                  >
+                    {i + 1 < total ? "Skip" : "Progress"}
+                    <ChevronRight />
+                  </button>
+                )}
+                <button
+                  className="primary"
+                  disabled={!done && !valid}
+                  type={done ? "button" : "submit"}
+                  key={done ? "next" : "check"}
+                  onClick={
+                    done
+                      ? () => (i + 1 < total ? go(i + 1) : show("Analytics"))
+                      : undefined
+                  }
+                >
+                  {done
+                    ? i + 1 < total
+                      ? "Next question"
+                      : "View progress"
+                    : "Check answer"}
+                  <ArrowRight />
+                </button>
+              </>
+            )}
+          </footer>
+        </form>
+      </section>
+      <aside>
+        <section>
+          <strong className="flex gap-2 items-center">
+            <Grid2X2 />
+            Question palette
+          </strong>
+          <div
+            className="palette"
+            ref={(node) => {
+              if (node) {
+                let b = node.children[i];
+                if (
+                  b &&
+                  (b.offsetTop < node.scrollTop ||
+                    b.offsetTop + 44 > node.scrollTop + node.clientHeight)
+                )
+                  node.scrollTop = b.offsetTop - 70;
+              }
+            }}
+          >
+            {bank.map(([k], j) => (
+              <button
+                key={k}
+                title={k}
+                aria-label={"Open " + k}
+                className={
+                  (test
+                    ? data[k]?.value
+                      ? "Answered"
+                      : "Unattempted"
+                    : status(data[k])) + (i === j ? " current" : "")
+                }
+                onClick={() => go(j)}
+              >
+                {j + 1}
+                {data[k]?.saved && <Bookmark />}
+              </button>
+            ))}
+          </div>
+          <div className="legend">
+            {(test
+              ? ["Current", "Answered", "Unattempted"]
+              : ["Current", "Correct", "Incorrect", "Unattempted"]
+            ).map((s) => (
+              <span key={s}>
+                <i className={s} />
+                {s}
+              </span>
+            ))}
+          </div>
+        </section>
+        {!test && !review && (
+          <>
+            <section>
+              <div className="row">
+                <strong>Scored progress</strong>
+                <b>
+                  {tried}/{graded}
+                </b>
+              </div>
+              <progress value={tried} max={graded || 1} />
+              <p className="row">
+                Solved <b>{solved}</b>
+              </p>
+              <p className="row">
+                First-attempt accuracy{" "}
+                <b>{tried ? Math.round((first / tried) * 100) + "%" : "—"}</b>
+              </p>
+              <button className="link" onClick={() => show("Analytics")}>
+                View progress <ArrowRight />
+              </button>
+            </section>
+          </>
+        )}{" "}
+      </aside>
+    </div>
+  );
+}

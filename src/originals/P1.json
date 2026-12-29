@@ -1,0 +1,217 @@
+[
+  {
+    "id": "P1-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Ordered roles",
+    "prompt": "Six analysts are available. How many ways can a lead and a distinct reviewer be appointed?",
+    "options": [
+      "$30$",
+      "$36$",
+      "$12$",
+      "$15$"
+    ],
+    "answer": "A",
+    "solution": "There are six choices for lead and five remaining choices for reviewer. Thus $6\\cdot5=30$. Swapping the two people changes the assignment.",
+    "pitfall": "Treating the roles as interchangeable"
+  },
+  {
+    "id": "P1-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Unordered selection",
+    "prompt": "A sensor array has eight distinct channels. A snapshot records exactly three channels simultaneously. How many different channel subsets are possible?",
+    "options": [],
+    "answer": "56",
+    "solution": "There are $8\\cdot7\\cdot6$ ordered triples. Each subset occurs in $3!$ orders, so the count is $\\binom83=336/6=56$.",
+    "pitfall": "Counting every ordering as a different subset"
+  },
+  {
+    "id": "P1-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Repetition",
+    "prompt": "A two-character tag uses only the letters A, B and C. Which statements are true?",
+    "options": [
+      "Allowing repetition gives nine tags.",
+      "Forbidding repetition gives three tags.",
+      "Exactly three tags have identical characters.",
+      "Exactly six tags contain A at least once."
+    ],
+    "answer": "AC",
+    "solution": "Each position has three choices, giving $3^2=9$. Three tags repeat a letter, leaving six without repetition. Excluding A leaves $2^2=4$ tags, so only $9-4=5$ contain A.",
+    "pitfall": "Counting AA twice when counting tags containing A"
+  },
+  {
+    "id": "P1-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Repeated objects",
+    "prompt": "How many distinct strings can be formed by rearranging all letters of BANANA?",
+    "options": [
+      "$720$",
+      "$20$",
+      "$60$",
+      "$120$"
+    ],
+    "answer": "C",
+    "solution": "Choose three of the six positions for A, then two of the remaining three for N. B occupies the last position. This gives $\\binom63\\binom32=20\\cdot3=60$.",
+    "pitfall": "Distinguishing copies of the same letter"
+  },
+  {
+    "id": "P1-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Leading zeros",
+    "prompt": "How many four-digit even integers use only the digits $0,1,2,3,4$ with no digit repeated?",
+    "options": [],
+    "answer": "60",
+    "solution": "Ending in zero gives $4\\cdot3\\cdot2=24$ integers. Ending in 2 or 4 gives two choices for the units digit, three nonzero choices for the first digit and $3\\cdot2$ choices for the middle pair. The total is $24+36=60$.",
+    "pitfall": "Allowing zero as the first digit"
+  },
+  {
+    "id": "P1-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Selection constraints",
+    "prompt": "A committee of three is chosen from six people including R and S. Which counts are correct?",
+    "options": [
+      "Exactly one of R and S serves in eight committees.",
+      "Neither serves in four committees.",
+      "At least one serves in sixteen committees.",
+      "Both R and S serve in four committees."
+    ],
+    "answer": "BCD",
+    "solution": "Both serving leaves one place for any of four people. Exactly one serving gives $2\\binom42=12$ committees. Neither serving gives $\\binom43=4$. Thus at least one serves in $4+12=16$.",
+    "pitfall": "Choosing only one of the remaining two members"
+  },
+  {
+    "id": "P1-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Separated positions",
+    "prompt": "How many binary strings of length nine have exactly four ones and no adjacent ones?",
+    "options": [
+      "$10$",
+      "$15$",
+      "$35$",
+      "$126$"
+    ],
+    "answer": "B",
+    "solution": "Write the five zeros first. The two ends and four internal gaps give six places. At most one 1 can enter any gap, so choose four different gaps in $\\binom64=15$ ways.",
+    "pitfall": "Omitting one or both end gaps"
+  },
+  {
+    "id": "P1-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Circular permutations",
+    "prompt": "Seven distinct people sit around a circular table. Rotations are equivalent and reflections are distinct. How many arrangements keep A and B apart, meaning they are not neighbors?",
+    "options": [],
+    "answer": "480",
+    "solution": "Fix A to remove rotations. Of six possible seats for B, two are adjacent to A. Choose one of the other four and permute the remaining five people. The answer is $4\\cdot5!=480$.",
+    "pitfall": "Dividing by two again for reflections"
+  },
+  {
+    "id": "P1-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Labeled allocations",
+    "prompt": "Four distinct jobs are assigned to three labeled servers. Every server must receive a job. Which statements hold?",
+    "options": [
+      "A specified server receives two jobs in 12 assignments.",
+      "If the jobs become indistinguishable, there are three allocations.",
+      "Exactly one server receives two jobs.",
+      "There are 24 valid assignments."
+    ],
+    "answer": "ABC",
+    "solution": "The loads must be $2,1,1$. For a fixed double-load server, choose its pair and assign the rest in $\\binom42\\,2!=12$ ways. Three choices of that server give 36 assignments. With identical jobs only the choice of double-load server remains.",
+    "pitfall": "Confusing load patterns with assignments"
+  },
+  {
+    "id": "P1-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Bounded compositions",
+    "prompt": "Ten identical units are distributed among four labeled bins. Each bin receives between one and four units inclusive. How many distributions are possible?",
+    "options": [
+      "$44$",
+      "$60$",
+      "$84$",
+      "$40$"
+    ],
+    "answer": "A",
+    "solution": "Give each bin one unit. Six remain, with a cap of three more per bin. Without the cap, stars and bars gives $\\binom93=84$. A specified violating bin uses at least four more units, leaving two to distribute in $\\binom53=10$ ways. Two violations require eight units, so the answer is $84-4(10)=44$.",
+    "pitfall": "Subtracting cases where a bin reaches the allowed cap"
+  },
+  {
+    "id": "P1-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Fixed points",
+    "prompt": "Six students each submit one distinct report. Reports are randomly permuted among them, one per student. How many permutations give exactly two students their own reports?",
+    "options": [],
+    "answer": "135",
+    "solution": "Choose the two fixed students in $\\binom62=15$ ways. The other four must form either one cycle of length four, with $3!=6$ possibilities, or two swaps, with three possible pairings. Thus $15(6+3)=135$.",
+    "pitfall": "Permitting additional fixed points among the remaining students"
+  },
+  {
+    "id": "P1-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Overlapping adjacency constraints",
+    "prompt": "All five distinct symbols A, B, C, D, E are permuted in a line. Adjacency is undirected. Which counts are correct?",
+    "options": [
+      "A is adjacent to neither B nor C in 36 permutations.",
+      "A is adjacent to B in 48 permutations.",
+      "A is adjacent to both B and C in 24 permutations.",
+      "A is adjacent to exactly one of B and C in 72 permutations."
+    ],
+    "answer": "ABD",
+    "solution": "Joining A and B gives $2\\cdot4!=48$ permutations. For both adjacencies the block must be BAC or CAB, giving $2\\cdot3!=12$. Exactly one occurs in $2(48-12)=72$, and neither in $120-72-12=36$.",
+    "pitfall": "Allowing A to sit at the end of the three-letter block"
+  },
+  {
+    "id": "P1-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Indistinguishable groups",
+    "prompt": "Eight distinct projects are partitioned into three nonempty unlabeled groups. No group may contain more than four projects. How many partitions are possible?",
+    "options": [
+      "$770$",
+      "$980$",
+      "$280$",
+      "$490$"
+    ],
+    "answer": "A",
+    "solution": "The only size patterns are $(4,3,1)$, $(4,2,2)$ and $(3,3,2)$. Choose the unique-sized groups first, correcting for equal sizes.$$ \\begin{aligned}N_{431}&=\\binom84\\binom43=280,\\\\N_{422}&=\\binom84\\binom42/2=210,\\\\N_{332}&=\\binom82\\binom63/2=280.\\end{aligned} $$Adding gives $770$.",
+    "pitfall": "Dividing every size pattern by the same symmetry factor"
+  },
+  {
+    "id": "P1-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Overlapping substrings",
+    "prompt": "How many binary strings of length eight contain the substring 101 exactly twice? Count overlaps, so 10101 has two occurrences.",
+    "options": [],
+    "answer": "38",
+    "solution": "There are six possible starts. Adjacent starts conflict. Four pairs at distance two each fix five bits. Six pairs at distance at least three each fix six bits. Thus the sum over pairs is $4\\cdot8+6\\cdot4=56$. Three starts must have gaps $(2,2),(2,3)$ or $(3,2)$. The first has two placements with one free bit each. The other two have one placement each with no free bits. Hence six strings have three occurrences and none have four. Four occurrences would require a seventh start position. Each triple contributed three pairs, so exactly $56-3\\cdot6=38$ strings qualify.",
+    "pitfall": "Treating two overlapping occurrences as disjoint blocks"
+  },
+  {
+    "id": "P1-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Constrained paths",
+    "prompt": "A path from $(0,0)$ to $(4,4)$ uses unit right and up steps and never goes above $y=x$. Which statements are true?",
+    "options": [
+      "There are 14 such paths.",
+      "Exactly four pass through $(2,2)$.",
+      "Exactly five meet the diagonal only at the endpoints.",
+      "Exactly seven begin with two right steps."
+    ],
+    "answer": "ABC",
+    "solution": "Let $C_n$ count allowed paths to $(n,n)$. Splitting at the first return to the diagonal gives$$C_n=\\sum_{i=0}^{n-1}C_iC_{n-1-i}.$$Indeed, removing the first right and matching up step leaves an inner path and a suffix. From $C_0=1$ we obtain $1,2,5,14$ for $n=1,2,3,4$. Passing through $(2,2)$ gives $C_2^2=4$. Returning only at the end gives $C_3=5$. A right-up prefix leaves $C_3=5$ paths, so $14-5=9$ start right-right.",
+    "pitfall": "Assuming the two possible second steps are equally frequent"
+  }
+]

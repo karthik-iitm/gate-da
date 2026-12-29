@@ -1,0 +1,122 @@
+#P Probability and Statistics
+Counting|Permutations, combinations, constrained selections
+Events|Sample spaces, axioms, unions, complements, mutual exclusion
+Independence|Pairwise and mutual independence, repeated trials
+Conditional probability|Joint and marginal probabilities, conditioning, total probability
+Bayes’ theorem|Priors, likelihoods, posterior odds
+Random variables|Discrete variables, PMFs, expectation, variance
+Conditional moments|Conditional expectation, conditional variance, iterated expectation
+Descriptive statistics|Mean, median, mode, standard deviation, transformations
+Dependence|Covariance, correlation, uncorrelated variables
+Discrete uniform|Support, normalization, moments
+Bernoulli and binomial|Indicators, counts, tails
+Poisson|Mass, moments, independent sums
+Continuous densities|Continuous variables, PDFs, joint support, marginalization
+Cumulative distributions|Jumps, intervals, tails, quantiles
+Conditional densities|Support, normalization, conditional PDF
+Continuous uniform|Lengths, areas, transformations
+Exponential|Survival, memorylessness, rate versus scale
+Normal|Standard normal, standardization, linear combinations
+Student’s t|Degrees of freedom, tails, pivots
+Chi-squared|Squared normals, sums, degrees of freedom
+Central limit theorem|Sums, sample means, approximation conditions
+Confidence intervals|Coverage, width, sample size
+z-tests|Null models, tails, standard errors
+t-tests|Estimated variance, paired and independent samples
+Chi-squared tests|Expected counts, independence, goodness of fit
+#L Linear Algebra
+Vector spaces|Subspaces, span, basis, dimension
+Linear independence|Dependence, linear combinations, Gram matrices
+Matrix operations|Products, powers, transpose, inverse
+Partitioned matrices|Block operations and conformability
+Projections|Projection matrices, orthogonal residuals
+Orthogonal matrices|Isometries, rotations, inverses
+Idempotent matrices|Image, kernel, spectrum
+Quadratic forms|Definiteness, extrema, spectral bounds
+Linear systems|Consistency, uniqueness, solution sets
+Gaussian elimination|Pivots, row reduction, operation counts
+Eigenvalues and eigenvectors|Characteristic roots, eigenspaces, polynomial maps
+Determinants|Row operations, products, singularity
+Rank and nullity|Kernel, image, rank bounds
+LU decomposition|Triangular factors, pivoting, substitution
+Singular value decomposition|Singular vectors, spectrum, low rank
+#C Calculus and Optimization
+Single-variable functions|Domain, range, composition, piecewise functions
+Limits|One-sided limits, infinity, sequence limits
+Continuity|Jumps, removable discontinuities, matching values
+Differentiability|Chain rule, higher derivatives, one-sided slopes
+Taylor series|Coefficients, local approximations, leading terms
+Maxima and minima|Stationary points, derivative tests, local extrema
+Single-variable optimization|Global optima, endpoints, attainment
+#D Programming, Data Structures and Algorithms
+Python semantics|Types, scope, mutation, aliasing, defaults
+Program tracing|Loops, control flow, sequences, invariants
+Recursion|Base cases, return values, call trees
+Stacks|LIFO, call frames, push and pop
+Queues|FIFO, deques, circular queues
+Linked lists|Links, insertion, deletion, reversal
+Trees|Binary trees, height, reconstruction, traversal
+Hash tables|Collisions, probing, load factors
+Linear search|Successful and unsuccessful comparisons
+Binary search|Invariants, boundaries, comparison counts
+Elementary sorting|Selection, bubble and insertion sort, stability
+Merge sort|Divide and conquer, merging, recurrences
+Quicksort|Pivot choice, partitions, complexity
+Graph theory|Directed and undirected graphs, paths, connectivity, DAGs
+Graph traversal|BFS, DFS, reachability, discovery order
+Shortest paths|Distances, relaxation, weight assumptions
+#B Database Management and Warehousing
+ER modelling|Entities, cardinality, participation, mapping
+Relational model|Schemas, tuples, domains, relational semantics
+Relational algebra|Selection, projection, joins, division
+Tuple calculus|Predicates, quantifiers, safe expressions
+SQL|Joins, NULL, grouping, subqueries, duplicates
+Integrity constraints|Primary and foreign keys, updates
+Dependencies and keys|Closure, inference, candidate keys
+Normal forms|Decomposition, lossless join, dependency preservation
+File organization|Records, blocks, access costs
+Indexing|Hash indexes, B+ trees, range scans
+Data types|Domains, representations, conversions
+Data transformation|Normalization, discretization, sampling, compression
+Warehouse schemas|Facts, dimensions, multidimensional cubes
+Concept hierarchies|Granularity, roll-up, drill-down
+Measures|Categories, additivity, aggregation computations
+#M Machine Learning
+Prediction tasks|Regression versus classification, losses, supervised learning
+Classification|Decision boundaries, separability, evaluation metrics
+Simple linear regression|Least squares, intercept, residuals
+Multiple linear regression|Design matrices, coefficients, identifiability
+Ridge regression|Regularization, shrinkage, objectives
+Logistic regression|Log odds, probabilities, thresholds
+Nearest neighbours|Distance, voting, choice of k
+Naive Bayes|Conditional independence, parameter counts, prediction
+Linear discriminant analysis|Scatter, discriminants, shared covariance
+Support vector machines|Margins, support vectors, separating planes
+Decision trees|Impurity, information gain, splits
+Bias and variance|Error decomposition, capacity, overfitting
+Cross-validation|Leave-one-out, k-fold, leakage
+Neural networks|Multilayer perceptrons, feed-forward computation, activations
+Partitional clustering|Cluster objectives, k-means, k-medoids
+Hierarchical clustering|Top-down, bottom-up, single and multiple linkage
+Dimensionality reduction|Representation, projection, reconstruction
+Principal component analysis|Centering, variance, principal directions
+#A Artificial Intelligence
+Uninformed search|Breadth, depth, uniform cost, frontier order
+Informed search|Heuristics, A*, admissibility, consistency
+Adversarial search|Minimax, alpha-beta pruning, move ordering
+Propositional logic|Entailment, tautologies, equivalence
+Predicate logic|Quantifiers, translation, validity
+Conditional independence|Graphical representation, factorization, separation
+Exact inference|Variable elimination, factors, marginal queries
+Approximate inference|Sampling, weighting, estimation
+#G General Aptitude
+Grammar|Tenses, articles, adjectives, prepositions, conjunctions, agreement, parts of speech
+Vocabulary|Words, phrases, idioms in context
+Comprehension|Reading, inference, narrative sequencing
+Data interpretation|Graphs, 2D and 3D plots, maps, tables
+Numerical computation|Estimation, ratios, percentages, powers, exponents, logarithms
+Counting and series|Permutations, combinations, series
+Geometry|Mensuration, area, volume, angles
+Elementary statistics|Averages, spread, probability
+Analytical reasoning|Deduction, induction, analogy, numerical relations
+Spatial reasoning|Translation, rotation, scaling, mirroring, assembly, grouping, folding, cutting, 2D and 3D patterns
