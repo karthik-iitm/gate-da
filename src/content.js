@@ -1,5 +1,5 @@
 import raw from "./catalog.json";
-import bank from "./questions";
+
 export const [subjects, topics, rows] = raw;
 export const levels = [
   "MTA",
@@ -9,16 +9,6 @@ export const levels = [
   "Hard",
   "Challenge",
 ];
-const tags = "L11 L13 L6 L12 L5 L9 L7 L15 L13 L9 L6 L8".split(" ");
-export const starter = bank.map((q, i) => ({
-  ...{
-    q,
-    id: q[0],
-    t: tags[i],
-    level: [2, 1, 3, 2, 2, 1, 4, 2, 3, 2, 1, 3][i],
-    format: !q[4].length ? "NAT" : q[5].length > 1 ? "MSQ" : "MCQ",
-  },
-}));
 import archive from "./pyq.json";
 export const previous = rows.map(
   ([year, n, t, format, marks, level, secondary]) => {
@@ -89,8 +79,7 @@ export const originals = Object.values(sets)
       };
     },
   );
-// Append after the original banks to preserve saved position indices.
-export const questions = [...starter, ...previous, ...originals];
+export const questions = [...previous, ...originals];
 export const papers = { 2024: true, 2025: true, 2026: true };
 export function grade(answer, value, nat) {
   if (!nat) return answer === value;

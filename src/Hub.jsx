@@ -12,10 +12,9 @@ import {
   ArrowRight,
   ChevronRight,
   Target,
-  Flame,
+  House,
   CheckCircle2,
   BookMarked,
-  ExternalLink,
   Menu,
   Clock,
 } from "lucide-react";
@@ -25,7 +24,6 @@ import {
   questions as Q,
   levels,
   papers,
-  starter,
   originals,
   day,
   record,
@@ -33,11 +31,17 @@ import {
 
 import Practice from "./Practice";
 import "./hub.css";
+import Home from "./Home";
+
+const mockBank = [];
+const testsEnabled = mockBank.length > 0;
+const questionIds = new Set(Q.map(q => q.id));
 const routes = {
+  Home: House,
   Dashboard: LayoutDashboard,
   Practice: BookOpen,
   PYQs: Files,
-  Tests: Timer,
+  ...(testsEnabled ? { Tests: Timer } : {}),
   Revision: History,
   Bookmarks: Bookmark,
   Analytics: ChartColumn,
@@ -49,14 +53,14 @@ const key = "gate-da.practice.v1",
   scored = Q.filter((x) => x.level).length;
 const percent = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "—");
 const name = (q) => topics[q.t][0];
-const practiceOrder = [...originals, ...starter, ...Q.filter((q) => q.year)];
+const practiceOrder = [...originals, ...Q.filter((q) => q.year)];
 function defaultGroup(q) {
   if (q.year) return Q.filter((x) => x.year === q.year);
-  return q.skill ? originals.filter((x) => x.t === q.t) : starter;
+  return originals.filter((x) => x.t === q.t);
 }
 function Hub() {
   const [d, set] = useState({}),
-    [page, route] = useState("Dashboard"),
+    [page, route] = useState("Home"),
     [fail, warn] = useState(false),
     [filters, F] = useState({}),
     [menu, toggle] = useState(false),
@@ -71,12 +75,21 @@ function Hub() {
           delete stored[id].stage;
           delete stored[id].due;
         }
+      // Older saves indexed the 12 retired questions before the PYQs.
+      if (!stored.currentId && Number.isInteger(stored.position))
+        stored.currentId = Q[stored.position - 12]?.id;
+      stored.log = (stored.log || []).filter(entry => questionIds.has(entry.id));
       set(stored);
     } catch {
       warn(true);
     }
     function sync() {
-      route(decodeURIComponent(location.hash.slice(1)) || "Dashboard");
+      const next = decodeURIComponent(location.hash.slice(1)) || "Home";
+      route(
+        !testsEnabled && ["Tests", "Exam", "Review"].includes(next)
+          ? "Home"
+          : next,
+      );
       F({});
       toggle(false);
       window.scrollTo(0, 0);
@@ -101,18 +114,15 @@ function Hub() {
       warn(true);
     }
   }
-  const { log = [], checks = {}, tests = [], test } = d;
+  const { log = [], checks = {}, tests = [] } = d;
+  const test = testsEnabled ? d.test : null;
   const current =
-      Q.find((q) => q.id === d.currentId) || Q[d.position] || originals[0],
+      Q.find((q) => q.id === d.currentId) || originals[0],
     done = Q.filter((x) => d[x.id]?.attempts),
     solved = done.filter((x) => d[x.id].solved);
   const wrong = done.filter(
     (x) => !d[x.id].first || d[x.id].missed || d[x.id].correct === false,
   );
-  const dates = new Set(log.map((x) => x.day));
-  let streak = 0,
-    start = dates.has(day()) ? 0 : 1;
-  while (dates.has(day(-start - streak))) streak++;
   const checkCount = T.filter(([t]) => checks[t]).length;
   const stats = (
     <div className="stats">
@@ -123,7 +133,6 @@ function Hub() {
           "First-try accuracy",
           percent(done.filter((x) => d[x.id].first).length, done.length),
         ],
-        [Flame, "Study streak", streak + (streak === 1 ? " day" : " days")],
         [BookMarked, "Topics completed", checkCount + " / " + T.length],
       ].map(([Icon, title, n]) => (
         <section key={title}>
@@ -169,7 +178,7 @@ function Hub() {
     let score = 0,
       answers = {},
       answered = 0;
-    for (const { id, q, format } of starter) {
+    for (const { id, q, format } of mockBank) {
       const value = test[id]?.value || "",
         correct =
           value !== "" &&
@@ -232,7 +241,6 @@ function Hub() {
       {page === "Practice" &&
         select("source", "All sources", [
           ["original", "Original sets"],
-          ["starter", "Starter questions"],
           ["paper", "Past papers"],
         ])}
       {select("subject", "All subjects", S)}
@@ -312,13 +320,15 @@ function Hub() {
       matches(q.t, q.level, q.format) &&
       (!filters.source ||
         filters.source ===
-          (q.year ? "paper" : q.skill ? "original" : "starter")),
+          (q.year ? "paper" : "original")),
   );
   const past = practice.filter(
     (q) => q.year && (!filters.year || q.year == filters.year),
   );
   function content() {
     switch (page) {
+      case "Home":
+        return <Home />;
       case "Dashboard":
         return (
           <>
@@ -342,9 +352,7 @@ function Hub() {
               <div className="eyebrow">
                 {current.year
                   ? "GATE DA　/　" + current.year
-                  : current.skill
-                    ? "Original practice　 /　 " + current.id
-                    : "Practice set　 /　 12 questions"}
+                  : "Original practice　 /　 " + current.id}
               </div>
               <h2>{subjects[current.t[0]]}</h2>
               <p>
@@ -402,8 +410,8 @@ function Hub() {
                 </section>
                 <section>
                   <strong>Recent activity</strong>
-                  {!log.length && !tests.length && (
-                    <p>Practice and test results will appear here.</p>
+                  {!log.length && (!testsEnabled || !tests.length) && (
+                    <p>Practice results will appear here.</p>
                   )}
                   {log.slice(0, 4).map((x, j) => (
                     <button
@@ -416,7 +424,7 @@ function Hub() {
                       <b>{x.ok ? "Correct" : "Incorrect"}</b>
                     </button>
                   ))}
-                  {tests.length > 0 && (
+                  {testsEnabled && tests.length > 0 && (
                     <button className="link" onClick={() => show("Tests")}>
                       Latest test · {tests[0].score.toFixed(2)} marks
                     </button>
@@ -570,9 +578,9 @@ function Hub() {
         return (
           <>
             <section>
-              <strong>Linear Algebra · Sectional test</strong>
+              <strong>Sectional test</strong>
               <p>
-                12 starter questions · 30 minutes · {max} marks. Answers save
+                {mockBank.length} questions · 30 minutes · {max} marks. Answers save
                 automatically. Wrong MCQs lose one third of their marks. MSQs
                 require the exact set. Other errors and skips score zero. The
                 timer continues while you are away.
@@ -646,7 +654,7 @@ function Hub() {
             <Practice
               test={timed}
               review={!timed}
-              bank={starter.map((q) => q.q)}
+              bank={mockBank.map((q) => q.q)}
               data={timed ? test : x.answers}
               i={timed ? test.i : idx}
               move={(i) => (timed ? save({ test: { ...test, i } }) : I(i))}
@@ -713,27 +721,26 @@ function Hub() {
         );
     }
   }
-  const max = starter.reduce((a, x) => a + x.q[2], 0),
+  const max = mockBank.reduce((a, x) => a + x.q[2], 0),
     clock = Math.floor(timer / 60) + ":" + String(timer % 60).padStart(2, "0");
   const active = page.split("-")[0],
     title =
       {
         Solve: current.year
           ? "GATE DA " + current.year + " · Q" + current.n
-          : current.skill
-            ? name(current) + " · " + current.id
-            : "Linear Algebra",
+          : name(current) + " · " + current.id,
         Revision: "Mistake notebook",
         PYQs: "Previous year questions",
         Exam: "Sectional test",
         Review: "Test review",
         Tests: "Mock tests",
+        Home: "GATE DA practice guide",
         Dashboard: "Study dashboard",
       }[active] || active;
   return (
     <div className="shell">
       <div className="rail">
-        <a href="#Dashboard" className="brand">
+        <a href="#Home" className="brand" onClick={() => toggle(false)}>
           <Layers />
           GATE <em>DA</em>
         </a>
@@ -766,10 +773,6 @@ function Hub() {
               {n === "Tests" ? "Mock tests" : n === "Revision" ? "Mistakes" : n}
             </a>
           ))}
-          <a href="phase-1/">
-            <ExternalLink />
-            Paper analysis
-          </a>
         </div>
       </div>
       <main>
