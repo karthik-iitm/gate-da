@@ -32,8 +32,9 @@ export default function Home() {
             Practice <ArrowRight />
           </span>
           <p>
-            {originals.length} original Probability and Statistics questions
-            across five difficulty levels.
+            {originals.length + previous.length} questions across GATE DA
+            subjects. Choose from {originals.length} originals and{" "}
+            {previous.length} previous-year questions.
           </p>
         </a>
         <a href="#PYQs">
@@ -55,8 +56,7 @@ export default function Home() {
               <p>
                 Search the <a href="#Syllabus">Syllabus</a> for a topic. In{" "}
                 <a href="#Practice">Practice</a>, filter by subject, topic,
-                level or format. Select <b>Show originals</b> for the new
-                question sets.
+                level or format. Choose <b>Originals</b> for AI-generated practice questions or <b>Past papers</b> for previous-year questions.
               </p>
             </div>
           </li>

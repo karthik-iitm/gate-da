@@ -2,7 +2,7 @@ import raw from "./catalog.json";
 
 export const [subjects, topics, rows] = raw;
 export const levels = [
-  "MTA",
+  "Marks to all · Unscored",
   "Foundational",
   "Easy",
   "Moderate",

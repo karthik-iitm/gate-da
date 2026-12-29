@@ -1,0 +1,1 @@
+Only push when the user explicitly requests it. Before every push, compare README.md with src/Home.jsx and the current question bank. Update the disclaimer, counts, subject coverage, navigation, grading and storage guidance as needed in the same push. Keep technical instructions in MAINTENANCE.md.

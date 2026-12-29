@@ -1,0 +1,217 @@
+[
+  {
+    "id": "C3-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Matching values",
+    "prompt": "Let $f(x)=2x+3$ for $x\\ne1$ and $f(1)=a$. Find $a$ for continuity.",
+    "options": [],
+    "answer": "5",
+    "solution": "The limit is $2(1)+3=5$. Continuity requires the assigned value to equal this limit.",
+    "pitfall": "Leaving the exceptional value unconstrained"
+  },
+  {
+    "id": "C3-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Basic examples",
+    "prompt": "Which functions are continuous on all of $\\mathbb R$?",
+    "options": [
+      "$\\lvert x\\rvert$",
+      "$e^x$",
+      "$\\sin x$",
+      "$1/x$"
+    ],
+    "answer": "ABC",
+    "solution": "Absolute value, sine and exponential are continuous everywhere. The reciprocal is undefined at zero.",
+    "pitfall": "Treating a corner as a discontinuity"
+  },
+  {
+    "id": "C3-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Jump size",
+    "prompt": "The left and right limits at 2 are 7 and 4. What is the absolute jump size?",
+    "options": [
+      "11",
+      "3",
+      "4",
+      "7"
+    ],
+    "answer": "B",
+    "solution": "Subtract the one-sided limits and take the magnitude, $\\lvert4-7\\rvert=3$. The value assigned at 2 cannot change the jump.",
+    "pitfall": "Using the function value instead of the side limits"
+  },
+  {
+    "id": "C3-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Removable hole",
+    "prompt": "What value at 2 makes $(x^3-8)/(x-2)$ continuous there?",
+    "options": [
+      "4",
+      "6",
+      "8",
+      "12"
+    ],
+    "answer": "D",
+    "solution": "Factoring gives $x^2+2x+4$ off the hole. At 2 the extension takes value $4+4+4=12$.",
+    "pitfall": "Substituting before cancelling"
+  },
+  {
+    "id": "C3-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Joining branches",
+    "prompt": "A function equals $ax-1$ for $x<2$ and $x^2+1$ otherwise. Find $a$ for continuity.",
+    "options": [],
+    "answer": "3",
+    "solution": "The left limit $2a-1$ must equal the right value 5. Thus $2a=6$ and $a=3$.",
+    "pitfall": "Matching slopes instead of values"
+  },
+  {
+    "id": "C3-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Continuity rules",
+    "prompt": "If $f,g$ are continuous at $a$, which are necessarily continuous there?",
+    "options": [
+      "$f+g$",
+      "$fg$",
+      "$f/g$",
+      "$\\lvert f\\rvert$"
+    ],
+    "answer": "ABD",
+    "solution": "Sums, products and composition with absolute value preserve continuity. Taking $g$ identically zero makes the quotient undefined.",
+    "pitfall": "Omitting the nonzero denominator condition"
+  },
+  {
+    "id": "C3-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Floor function",
+    "prompt": "How many discontinuities does $x\\lfloor x\\rfloor$ have in the open interval $(-3,3)$?",
+    "options": [],
+    "answer": "4",
+    "solution": "Only integers are candidates. At integer $k$ the jump is $k^2-k(k-1)=k$. Zero cancels, leaving $-2,-1,1,2$.",
+    "pitfall": "Counting the cancelled jump at zero"
+  },
+  {
+    "id": "C3-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Intermediate values",
+    "prompt": "A continuous function on $[0,3]$ has values $1,-2,4,-1$ at consecutive integers starting at zero. What is the minimum possible number of distinct zeros?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "C",
+    "solution": "Each of the three disjoint open unit intervals has a sign change and hence a zero. Linear interpolation between the given points attains exactly three.",
+    "pitfall": "Counting sign changes without checking attainability"
+  },
+  {
+    "id": "C3-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Oscillatory extensions",
+    "prompt": "Which functions on $x\\ne0$ extend continuously to zero?",
+    "options": [
+      "$x\\cos(1/x)$",
+      "$\\sin(1/x)$",
+      "$\\sin x/x$",
+      "$\\lvert x\\rvert/x$"
+    ],
+    "answer": "AC",
+    "solution": "The first tends to zero by squeezing and the third to one. The second oscillates without a limit and the fourth has opposite side limits.",
+    "pitfall": "Assuming every undefined point is removable"
+  },
+  {
+    "id": "C3-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Two junctions",
+    "prompt": "A function equals $x^2$ for $x<1$, $ax+b$ for $1\\le x<3$ and $2x+1$ thereafter. For continuity find $ab$.",
+    "options": [],
+    "answer": "-6",
+    "solution": "Matching gives $a+b=1$ and $3a+b=7$. Subtracting gives $a=3$, then $b=-2$, so $ab=-6$.",
+    "pitfall": "Checking only the first junction"
+  },
+  {
+    "id": "C3-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Dense subsets",
+    "prompt": "Let $f(x)=x^2$ for rational $x$ and $f(x)=2x$ otherwise. Where is $f$ continuous?",
+    "options": [
+      "Only at 0",
+      "Only at 2",
+      "Everywhere",
+      "Exactly at 0 and 2"
+    ],
+    "answer": "D",
+    "solution": "Both subsets are dense, so the branch limits must agree. Solving $x^2=2x$ gives 0 and 2. At either point both continuous branch formulas approach the assigned value.",
+    "pitfall": "Testing only rational sequences"
+  },
+  {
+    "id": "C3-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Gluing by multiplication",
+    "prompt": "Let $g$ have finite unequal one-sided limits at zero and be defined there. Which functions must be continuous at zero?",
+    "options": [
+      "$g(x)^2$",
+      "$xg(x)$",
+      "$\\sin(x)g(x)$",
+      "$g(x)-g(0)$"
+    ],
+    "answer": "BC",
+    "solution": "The finite limits bound $g$ locally, so multiplying by either vanishing factor gives limit and value zero. Side limits 1 and 2 remain unequal after squaring or subtracting a constant.",
+    "pitfall": "Assuming squaring always removes a jump"
+  },
+  {
+    "id": "C3-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Fixed points",
+    "prompt": "A continuous $f:[0,1]\\to[0,1]$ satisfies $f(f(x))=x$. Which statements must hold?",
+    "options": [
+      "It is injective.",
+      "It is onto.",
+      "It has a fixed point.",
+      "It is the identity."
+    ],
+    "answer": "ABC",
+    "solution": "Applying $f$ to equal outputs proves injectivity. Each $x$ is the image of $f(x)$. The continuous difference $f(x)-x$ is nonnegative at zero and nonpositive at one, so has a zero. Reflection $1-x$ disproves identity.",
+    "pitfall": "Confusing an involution with the identity"
+  },
+  {
+    "id": "C3-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Infinite jumps",
+    "prompt": "For $x\\ne0$, define $f(x)=x^2\\lfloor1/x\\rfloor$, and set $f(0)=0$. Which describes continuity at zero and at $1/3$, respectively?",
+    "options": [
+      "Continuous at both",
+      "Continuous only at zero",
+      "Continuous only at $1/3$",
+      "Discontinuous at both"
+    ],
+    "answer": "B",
+    "solution": "The floor bounds imply $x-x^2<f(x)\\le x$, so the limit at zero is zero. At $1/3$ the left and right limits are $3/9$ and $2/9$, a genuine jump.",
+    "pitfall": "Assuming nearby discontinuities prevent continuity at their accumulation point"
+  },
+  {
+    "id": "C3-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Continuous difference",
+    "prompt": "A continuous $f$ on $[0,1]$ satisfies $f(0)=f(1)$. For how many integers $n$ from 2 through 10 must some $x\\in[0,1-1/n]$ satisfy $f(x)=f(x+1/n)$?",
+    "options": [],
+    "answer": "9",
+    "solution": "For fixed $n$, let $g(x)=f(x+1/n)-f(x)$. Its values at $k/n$ for $0\\le k<n$ sum to zero by telescoping. Either one vanishes or there are opposite signs. Continuity gives a zero in both cases. All nine integers work.",
+    "pitfall": "Assuming the same point must work for every spacing"
+  }
+]

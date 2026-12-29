@@ -1,0 +1,217 @@
+[
+  {
+    "id": "C2-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Substitution",
+    "prompt": "Evaluate $\\lim_{x\\to2}(x^3-3x+4)$.",
+    "options": [],
+    "answer": "6",
+    "solution": "Polynomials are continuous. Substitution gives $8-6+4=6$.",
+    "pitfall": "Differentiating an already defined expression"
+  },
+  {
+    "id": "C2-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "One-sided sign",
+    "prompt": "Find $\\lim_{x\\to0^-}\\lvert x\\rvert/x$.",
+    "options": [
+      "0",
+      "1",
+      "$-1$",
+      "Does not exist"
+    ],
+    "answer": "C",
+    "solution": "For negative $x$, $\\lvert x\\rvert=-x$. The quotient is constantly $-1$ on this side.",
+    "pitfall": "Considering both sides of a one-sided limit"
+  },
+  {
+    "id": "C2-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Vanishing sequences",
+    "prompt": "Which sequences converge to zero as $n\\to\\infty$?",
+    "options": [
+      "$1/n$",
+      "$(-1)^n/n$",
+      "$n/(n+1)$",
+      "$2^{-n}$"
+    ],
+    "answer": "ABD",
+    "solution": "The alternating term has magnitude $1/n$, which vanishes. The geometric term has ratio $1/2$. Dividing the third numerator and denominator by $n$ gives limit 1.",
+    "pitfall": "Assuming oscillating signs preclude convergence"
+  },
+  {
+    "id": "C2-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Cancellation",
+    "prompt": "Evaluate $\\lim_{x\\to3}(x^2-9)/(x-3)$.",
+    "options": [
+      "0",
+      "3",
+      "6",
+      "9"
+    ],
+    "answer": "C",
+    "solution": "For $x\\ne3$ the quotient equals $x+3$. Its limit is 6 regardless of the missing value at 3.",
+    "pitfall": "Interpreting zero over zero as zero"
+  },
+  {
+    "id": "C2-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Leading powers",
+    "prompt": "Find $\\lim_{x\\to\\infty}(5x^2+x)/(2x^2-7)$.",
+    "options": [],
+    "answer": "2.5",
+    "solution": "Divide by $x^2$. The terms $1/x$ and $7/x^2$ vanish, leaving $5/2$.",
+    "pitfall": "Subtracting leading coefficients"
+  },
+  {
+    "id": "C2-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Oscillation",
+    "prompt": "As $x\\to0$, which expressions have finite two-sided limits?",
+    "options": [
+      "$\\sin(1/x)$",
+      "$x\\sin(1/x)$",
+      "$x^2\\cos(1/x)$",
+      "$\\cos x$"
+    ],
+    "answer": "BCD",
+    "solution": "The middle expressions have magnitudes bounded by $\\lvert x\\rvert$ and $x^2$, so both vanish. Cosine tends to 1. The first expression repeatedly reaches both signs of 1.",
+    "pitfall": "Treating every oscillatory factor as fatal"
+  },
+  {
+    "id": "C2-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Rationalization",
+    "prompt": "Evaluate $\\lim_{n\\to\\infty}(\\sqrt{4n^2+6n}-2n)$.",
+    "options": [],
+    "answer": "1.5",
+    "solution": "Multiplying by the conjugate gives $6n/(\\sqrt{4n^2+6n}+2n)$. Divide by $n$ to get $6/(2+2)=1.5$.",
+    "pitfall": "Subtracting divergent terms separately"
+  },
+  {
+    "id": "C2-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Trigonometric scale",
+    "prompt": "Find $\\lim_{x\\to0}(1-\\cos 3x)/x^2$.",
+    "options": [
+      "$3/2$",
+      "$9/2$",
+      "3",
+      "9"
+    ],
+    "answer": "B",
+    "solution": "Use $1-\\cos3x=2\\sin^2(3x/2)$. The standard sine ratio tends to one, leaving $2(3/2)^2=9/2$.",
+    "pitfall": "Forgetting to square the frequency"
+  },
+  {
+    "id": "C2-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Infinite limits",
+    "prompt": "Which tend to positive infinity as $x\\to0^+$?",
+    "options": [
+      "$x\\ln x$",
+      "$1/x^2$",
+      "$-\\ln x$",
+      "$e^{-1/x}$"
+    ],
+    "answer": "BC",
+    "solution": "The logarithm tends to negative infinity and the reciprocal square diverges positively. Setting $u=1/x$ makes the first and fourth expressions $-\\ln u/u$ and $e^{-u}$, both tending to zero.",
+    "pitfall": "Ignoring the sign in an exponential"
+  },
+  {
+    "id": "C2-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Variable exponent",
+    "prompt": "Find $\\lim_{x\\to0}(1+2x)^{3/x}$.",
+    "options": [
+      "$e^2$",
+      "$e^3$",
+      "$e^5$",
+      "$e^6$"
+    ],
+    "answer": "D",
+    "solution": "The logarithm is $6\\ln(1+2x)/(2x)$ and tends to 6. Exponentiating gives $e^6$.",
+    "pitfall": "Substituting directly into an indeterminate power"
+  },
+  {
+    "id": "C2-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Matched rates",
+    "prompt": "Evaluate $\\lim_{x\\to0}(e^{2x}-1-2x)/x^2$.",
+    "options": [],
+    "answer": "2",
+    "solution": "Both numerator and denominator vanish to second order. Applying l’Hôpital twice gives $4e^{2x}/2$, tending to 2.",
+    "pitfall": "Omitting the factorial in the quadratic term"
+  },
+  {
+    "id": "C2-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Squeeze arguments",
+    "prompt": "Suppose $\\lvert f(x)\\rvert\\le x^2$ near zero for $x\\ne0$. Which must tend to zero?",
+    "options": [
+      "$f(x)/x$",
+      "$f(x)/x^2$",
+      "$f(x)\\sin(1/x)$",
+      "$\\sqrt{\\lvert f(x)\\rvert}$"
+    ],
+    "answer": "ACD",
+    "solution": "The first, third and fourth magnitudes are bounded by $\\lvert x\\rvert,x^2,\\lvert x\\rvert$. Taking $f(x)=x^2$ makes the second ratio one.",
+    "pitfall": "Confusing a bounded ratio with a vanishing ratio"
+  },
+  {
+    "id": "C2-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Nested radicals",
+    "prompt": "Let $a_1=1$ and $a_{n+1}=\\sqrt{6+a_n}$. Find the limit.",
+    "options": [],
+    "answer": "3",
+    "solution": "The increasing map sends $[1,3]$ into itself. Since $a_2>a_1$, induction gives an increasing bounded sequence. Its limit solves $L^2-L-6=0$. Only 3 lies in the interval.",
+    "pitfall": "Solving for a fixed point without proving convergence"
+  },
+  {
+    "id": "C2-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Second-order powers",
+    "prompt": "Evaluate $\\lim_{n\\to\\infty}n[(1+1/n)^n/e-1]$.",
+    "options": [
+      "$-1/2$",
+      "0",
+      "$1/2$",
+      "$-1$"
+    ],
+    "answer": "A",
+    "solution": "The log of the ratio is $n\\ln(1+1/n)-1=-1/(2n)+O(n^{-2})$. Exponentiating gives $1-1/(2n)+O(n^{-2})$. Subtract one and scale by $n$.",
+    "pitfall": "Replacing the ratio by its limit before scaling"
+  },
+  {
+    "id": "C2-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Cancellation constraints",
+    "prompt": "For real $a,b$, suppose $(\\sin x-ax-bx^2)/x^3$ has a finite two-sided limit at zero. Which follow?",
+    "options": [
+      "$a=1$",
+      "$b=0$",
+      "The limit is zero.",
+      "The limit is $-1/6$."
+    ],
+    "answer": "ABD",
+    "solution": "Using $\\sin x=x-x^3/6+O(x^5)$ leaves $(1-a)/x^2-b/x-1/6+O(x^2)$. Finiteness forces both divergent coefficients to vanish, leaving $-1/6$.",
+    "pitfall": "Cancelling only the lowest-order term"
+  }
+]

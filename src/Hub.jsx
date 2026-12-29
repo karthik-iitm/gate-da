@@ -35,7 +35,7 @@ import Home from "./Home";
 
 const mockBank = [];
 const testsEnabled = mockBank.length > 0;
-const questionIds = new Set(Q.map(q => q.id));
+const questionIds = new Set(Q.map((q) => q.id));
 const routes = {
   Home: House,
   Dashboard: LayoutDashboard,
@@ -53,6 +53,10 @@ const key = "gate-da.practice.v1",
   scored = Q.filter((x) => x.level).length;
 const percent = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "—");
 const name = (q) => topics[q.t][0];
+const originalCounts = S.map(([code, subject]) => ({
+  subject,
+  count: originals.filter((q) => q.t[0] === code).length,
+})).filter(({ count }) => count > 0);
 const practiceOrder = [...originals, ...Q.filter((q) => q.year)];
 function defaultGroup(q) {
   if (q.year) return Q.filter((x) => x.year === q.year);
@@ -78,7 +82,9 @@ function Hub() {
       // Older saves indexed the 12 retired questions before the PYQs.
       if (!stored.currentId && Number.isInteger(stored.position))
         stored.currentId = Q[stored.position - 12]?.id;
-      stored.log = (stored.log || []).filter(entry => questionIds.has(entry.id));
+      stored.log = (stored.log || []).filter((entry) =>
+        questionIds.has(entry.id),
+      );
       set(stored);
     } catch {
       warn(true);
@@ -116,8 +122,7 @@ function Hub() {
   }
   const { log = [], checks = {}, tests = [] } = d;
   const test = testsEnabled ? d.test : null;
-  const current =
-      Q.find((q) => q.id === d.currentId) || originals[0],
+  const current = Q.find((q) => q.id === d.currentId) || originals[0],
     done = Q.filter((x) => d[x.id]?.attempts),
     solved = done.filter((x) => d[x.id].solved);
   const wrong = done.filter(
@@ -238,11 +243,6 @@ function Hub() {
     (!filters.format || filters.format === k);
   const controls = (
     <div className="filters">
-      {page === "Practice" &&
-        select("source", "All sources", [
-          ["original", "Original sets"],
-          ["paper", "Past papers"],
-        ])}
       {select("subject", "All subjects", S)}
       {select(
         "topic",
@@ -251,7 +251,7 @@ function Hub() {
           ([t, [n]]) => [t, n],
         ),
       )}
-      {select("level", "All levels", levels.map((l, i) => [i, l]).slice(0))}
+      {select("level", "All levels", levels.map((l, i) => [i, l]).slice(1))}
       {select(
         "format",
         "All formats",
@@ -318,9 +318,7 @@ function Hub() {
   const practice = practiceOrder.filter(
     (q) =>
       matches(q.t, q.level, q.format) &&
-      (!filters.source ||
-        filters.source ===
-          (q.year ? "paper" : "original")),
+      (!filters.source || filters.source === (q.year ? "paper" : "original")),
   );
   const past = practice.filter(
     (q) => q.year && (!filters.year || q.year == filters.year),
@@ -435,36 +433,56 @@ function Hub() {
           </>
         );
       case "Practice":
-      case "Bookmarks":
+      case "Bookmarks": {
+        const visible = practice.filter(
+          (q) => page === "Practice" || d[q.id]?.saved,
+        );
         return (
           <section>
             {page === "Practice" && (
-              <div className="row">
-                <strong>
-                  {originals.length} original questions · Probability and
-                  Statistics
-                </strong>
-                <button
-                  className="primary"
-                  onClick={() => F({ source: "original" })}
+              <div className="bankOverview">
+                <h2>{Q.length} practice questions</h2>
+                <p>
+                  {Q.length - originals.length} previous-year questions and{" "}
+                  {originals.length} originals
+                </p>
+                <p>
+                  Originals by subject{" · "}
+                  {originalCounts.map(({ subject, count }) => subject + " (" + count + ")").join(" · ")}
+                </p>
+                <div
+                  className="sourceSwitch"
+                  role="group"
+                  aria-label="Question source"
                 >
-                  Show originals
-                </button>
+                  {[
+                    ["", "All questions"],
+                    ["original", "Originals"],
+                    ["paper", "Past papers"],
+                  ].map(([source, label]) => (
+                    <button
+                      key={source}
+                      aria-pressed={(filters.source || "") === source}
+                      onClick={() => F({ ...filters, source })}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
             {controls}
-            <p>
-              {
-                practice.filter((q) => page === "Practice" || d[q.id]?.saved)
-                  .length
-              }{" "}
-              matching questions
+            <p role="status">
+              Showing {visible.length} of{" "}
+              {page === "Practice"
+                ? Q.length
+                : Q.filter((q) => d[q.id]?.saved).length}{" "}
+              questions
             </p>
-            {list(
-              practice.filter((q) => page === "Practice" || d[q.id]?.saved),
-            )}
+            {list(visible)}
           </section>
         );
+      }
       case "Solve": {
         const group = (
           d.group?.includes(current.id)
@@ -580,10 +598,10 @@ function Hub() {
             <section>
               <strong>Sectional test</strong>
               <p>
-                {mockBank.length} questions · 30 minutes · {max} marks. Answers save
-                automatically. Wrong MCQs lose one third of their marks. MSQs
-                require the exact set. Other errors and skips score zero. The
-                timer continues while you are away.
+                {mockBank.length} questions · 30 minutes · {max} marks. Answers
+                save automatically. Wrong MCQs lose one third of their marks.
+                MSQs require the exact set. Other errors and skips score zero.
+                The timer continues while you are away.
               </p>
               {test ? (
                 <button className="primary" onClick={() => show("Exam")}>

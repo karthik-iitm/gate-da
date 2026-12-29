@@ -1,0 +1,217 @@
+[
+  {
+    "id": "C5-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Constant term",
+    "prompt": "Find the constant term in the Maclaurin series of $3e^x+2\\cos x$.",
+    "options": [],
+    "answer": "5",
+    "solution": "The constant term is the function value at zero. Both exponential and cosine equal one, so the result is 5.",
+    "pitfall": "Using the first derivative"
+  },
+  {
+    "id": "C5-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Factorials",
+    "prompt": "If $f^{(3)}(0)=18$, what is the coefficient of $x^3$ in the Taylor polynomial at zero?",
+    "options": [
+      "18",
+      "9",
+      "6",
+      "3"
+    ],
+    "answer": "D",
+    "solution": "The cubic coefficient is $f^{(3)}(0)/3!=18/6=3$.",
+    "pitfall": "Forgetting the factorial divisor"
+  },
+  {
+    "id": "C5-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Parity of series",
+    "prompt": "Which Maclaurin series contain only even powers, counting the constant term as even?",
+    "options": [
+      "$\\cos x$",
+      "$\\cos(2x)$",
+      "$1/(1+x^2)$",
+      "$e^x$"
+    ],
+    "answer": "ABC",
+    "solution": "The three even functions are analytic near zero and have vanishing odd coefficients. The exponential has linear coefficient one.",
+    "pitfall": "Confusing even powers with positive coefficients"
+  },
+  {
+    "id": "C5-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Linear approximation",
+    "prompt": "Use the first-order Taylor polynomial of $\\sqrt x$ about 4 to estimate $\\sqrt{4.2}$.",
+    "options": [],
+    "answer": "2.05",
+    "solution": "The value at 4 is 2 and the derivative there is $1/4$. Adding $0.2/4$ gives 2.05.",
+    "pitfall": "Using the input instead of its displacement"
+  },
+  {
+    "id": "C5-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Quadratic term",
+    "prompt": "What is the coefficient of $x^2$ in $\\ln(1+3x)$ at zero?",
+    "options": [
+      "$-3/2$",
+      "$-9/2$",
+      "$9/2$",
+      "3"
+    ],
+    "answer": "B",
+    "solution": "Substitute $u=3x$ into $u-u^2/2+O(u^3)$. The quadratic term is $-9x^2/2$.",
+    "pitfall": "Scaling the quadratic term only once"
+  },
+  {
+    "id": "C5-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Expansion centre",
+    "prompt": "Let $P$ be the second-order Taylor polynomial of $e^x$ at 1. Which hold?",
+    "options": [
+      "$P(1)=e$",
+      "$P'(1)=e$",
+      "$P''(1)=e$",
+      "$P(0)=1$"
+    ],
+    "answer": "ABC",
+    "solution": "The polynomial is $e[1+(x-1)+(x-1)^2/2]$. Its first two derivatives match at 1. At zero it gives $e/2$, different from 1.",
+    "pitfall": "Expecting exact values away from the centre"
+  },
+  {
+    "id": "C5-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Coefficient extraction",
+    "prompt": "Find the coefficient of $x^6$ in $e^{2x^2}$.",
+    "options": [
+      "$4/3$",
+      "$8$",
+      "$1/6$",
+      "$2/3$"
+    ],
+    "answer": "A",
+    "solution": "The exponent $2k=6$ requires $k=3$. The term $(2x^2)^3/3!$ contributes coefficient $8/6=4/3$.",
+    "pitfall": "Using the sixth exponential term"
+  },
+  {
+    "id": "C5-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Leading cancellation",
+    "prompt": "Find $\\lim_{x\\to0}6(x-\\sin x)/x^3$.",
+    "options": [],
+    "answer": "1",
+    "solution": "The sine expansion gives $x-\\sin x=x^3/6+O(x^5)$. Scaling and dividing leaves $1+O(x^2)$, tending to one.",
+    "pitfall": "Stopping at the linear term"
+  },
+  {
+    "id": "C5-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Geometric expansion",
+    "prompt": "For the Maclaurin series of $1/(1-2x)$, which statements hold?",
+    "options": [
+      "The coefficient of $x^n$ is $2^n$.",
+      "It converges at $x=-1/2$.",
+      "Its radius is $1/2$.",
+      "Its sum at $x=1/4$ is 2."
+    ],
+    "answer": "ACD",
+    "solution": "The ratio is $2x$, requiring $\\lvert2x\\rvert<1$. At the negative endpoint the terms alternate without tending to zero. At $1/4$ the ratio is one half and the sum is 2.",
+    "pitfall": "Including a boundary point without testing its terms"
+  },
+  {
+    "id": "C5-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Product series",
+    "prompt": "Find the fourth derivative of $e^x\\cos x$ at zero.",
+    "options": [],
+    "answer": "-4",
+    "solution": "The coefficient of $x^4$ is $1/24-1/4+1/24=-1/6$ from the three even cosine terms. Multiply by $4!=24$ to get $-4$.",
+    "pitfall": "Returning the coefficient instead of the derivative"
+  },
+  {
+    "id": "C5-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Remainder bound",
+    "prompt": "On $[0,0.2]$, $\\lvert f^{(3)}(x)\\rvert\\le6$. What is the sharp universal upper bound for absolute error at 0.2 using the quadratic Maclaurin polynomial?",
+    "options": [
+      "0.048",
+      "0.04",
+      "0.008",
+      "0.004"
+    ],
+    "answer": "C",
+    "solution": "Taylor’s remainder is bounded by $6(0.2)^3/3!=0.008$. The function $x^3$ attains equality, proving sharpness.",
+    "pitfall": "Ignoring the factorial in the error term"
+  },
+  {
+    "id": "C5-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Local information",
+    "prompt": "Suppose $f(x)=2-3x^2+O(x^4)$ near zero and $f(0)=2$. Which must hold?",
+    "options": [
+      "$f'(0)=0$",
+      "Zero is a strict local maximum.",
+      "$f$ is even.",
+      "$\\lim_{x\\to0}(f(x)-2)/x^2=-3$"
+    ],
+    "answer": "ABD",
+    "solution": "Dividing the increment by $x$ gives limit zero and dividing by $x^2$ gives $-3$. The negative leading term ensures a strict local maximum. An added $x^5$ term violates evenness while meeting the bound.",
+    "pitfall": "Inferring global symmetry from the displayed terms"
+  },
+  {
+    "id": "C5-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Series inversion",
+    "prompt": "For the inverse $g$ of $f(x)=x+x^3$, find the coefficient of $y^5$ in the expansion of $g(y)$ about zero.",
+    "options": [],
+    "answer": "3",
+    "solution": "The inverse is odd and analytic near zero since $f'(0)=1$. Put $g=y+ay^3+by^5+O(y^7)$. Matching $g+g^3=y$ gives $a+1=0$ and $b+3a=0$. Hence $b=3$.",
+    "pitfall": "Dropping the cross term in the cube"
+  },
+  {
+    "id": "C5-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Nested expansion",
+    "prompt": "What is the coefficient of $x^4$ in $\\ln(\\cos x)$ near zero?",
+    "options": [
+      "$1/24$",
+      "$-1/12$",
+      "$1/12$",
+      "$-1/8$"
+    ],
+    "answer": "B",
+    "solution": "Put $u=\\cos x-1=-x^2/2+x^4/24+O(x^6)$. In $\\ln(1+u)=u-u^2/2+O(u^3)$ the coefficient is $1/24-1/8=-1/12$.",
+    "pitfall": "Retaining only the linear logarithm term"
+  },
+  {
+    "id": "C5-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Flat functions",
+    "prompt": "Define $f(0)=0$ and $f(x)=e^{-1/x^2}$ otherwise. Which statements hold?",
+    "options": [
+      "Its Maclaurin series diverges for $x\\ne0$.",
+      "Every derivative at zero vanishes.",
+      "No open interval around zero has $f$ equal to its Maclaurin series.",
+      "$f(x)=o(x^6)$ at zero."
+    ],
+    "answer": "BCD",
+    "solution": "The exponential decays faster than any power of $\\lvert x\\rvert$. Off zero each derivative is a polynomial in $1/x$ times the exponential. Successive difference quotients therefore tend to zero at zero. The zero series converges everywhere but misses every positive function value off zero.",
+    "pitfall": "Assuming smoothness implies analyticity"
+  }
+]

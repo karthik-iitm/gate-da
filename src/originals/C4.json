@@ -1,0 +1,217 @@
+[
+  {
+    "id": "C4-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Slope",
+    "prompt": "Find the derivative of $x^3-4x$ at 2.",
+    "options": [],
+    "answer": "8",
+    "solution": "Differentiate to get $3x^2-4$. Evaluation gives $12-4=8$.",
+    "pitfall": "Evaluating the function instead of its derivative"
+  },
+  {
+    "id": "C4-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Chain rule",
+    "prompt": "What is the derivative of $\\sin(3x)$?",
+    "options": [
+      "$\\cos(3x)$",
+      "$3\\cos(3x)$",
+      "$-3\\cos(3x)$",
+      "$3\\sin x$"
+    ],
+    "answer": "B",
+    "solution": "Differentiate sine at the inner argument and multiply by the inner derivative 3.",
+    "pitfall": "Dropping the inner derivative"
+  },
+  {
+    "id": "C4-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Differentiability at zero",
+    "prompt": "Which functions are differentiable at zero?",
+    "options": [
+      "$\\lvert x\\rvert$",
+      "$x^2$",
+      "$x^3$",
+      "$\\cos x$"
+    ],
+    "answer": "BCD",
+    "solution": "The polynomials and cosine have derivatives everywhere. Absolute value has left slope $-1$ and right slope 1.",
+    "pitfall": "Assuming continuity guarantees a derivative"
+  },
+  {
+    "id": "C4-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Product rule",
+    "prompt": "For $f(x)=xe^x$, find $f'(0)$.",
+    "options": [],
+    "answer": "1",
+    "solution": "The product rule gives $e^x+xe^x$. At zero only the first term remains, giving one.",
+    "pitfall": "Differentiating both factors simultaneously"
+  },
+  {
+    "id": "C4-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Logarithmic derivative",
+    "prompt": "For $f(x)=\\ln(1+x^2)$, find $f'(2)$.",
+    "options": [
+      "$1/5$",
+      "$2/5$",
+      "$4/5$",
+      "4"
+    ],
+    "answer": "C",
+    "solution": "Divide the inner derivative $2x$ by $1+x^2$. At 2 this is $4/5$.",
+    "pitfall": "Using the reciprocal without the chain rule"
+  },
+  {
+    "id": "C4-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Second derivatives",
+    "prompt": "Which functions satisfy $f''(0)=0$?",
+    "options": [
+      "$\\sin x$",
+      "$e^x$",
+      "$x^3+x$",
+      "$2x+1$"
+    ],
+    "answer": "ACD",
+    "solution": "The second derivatives are $-\\sin x,e^x,6x,0$ respectively. Only the exponential gives a nonzero value at zero.",
+    "pitfall": "Confusing the first and second derivatives"
+  },
+  {
+    "id": "C4-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Piecewise slope",
+    "prompt": "Let $f(x)=x^2$ for $x\\le2$ and $ax+b$ otherwise. If $f$ is differentiable at 2, find $b$.",
+    "options": [],
+    "answer": "-4",
+    "solution": "The left derivative is 4, forcing $a=4$. Continuity requires $2a+b=4$, hence $b=-4$.",
+    "pitfall": "Matching derivatives without ensuring continuity"
+  },
+  {
+    "id": "C4-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Inverse slope",
+    "prompt": "Let $g$ invert $f(x)=x^3+x$. Find $g'(10)$.",
+    "options": [
+      "$1/13$",
+      "$1/31$",
+      "13",
+      "$1/301$"
+    ],
+    "answer": "A",
+    "solution": "Since $f(2)=10$ and $f'(x)=3x^2+1>0$, the inverse derivative equals $1/f'(2)=1/13$.",
+    "pitfall": "Evaluating the original derivative at the output"
+  },
+  {
+    "id": "C4-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "One-sided slopes",
+    "prompt": "For $f(x)=x\\lvert x\\rvert$, which hold?",
+    "options": [
+      "$f'(0)=0$",
+      "$f'(x)=2\\lvert x\\rvert$ everywhere.",
+      "$f''(0)=0$",
+      "$f'$ is continuous at zero."
+    ],
+    "answer": "ABD",
+    "solution": "The difference quotient at zero is $\\lvert h\\rvert$, tending to zero. Differentiating the two quadratic branches gives $2\\lvert x\\rvert$. This is continuous but has opposite slopes at zero.",
+    "pitfall": "Assuming a continuous first derivative has a derivative"
+  },
+  {
+    "id": "C4-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Higher product derivative",
+    "prompt": "Find the fifth derivative of $x^2e^x$ at zero.",
+    "options": [],
+    "answer": "20",
+    "solution": "In the repeated product rule only terms differentiating $x^2$ exactly twice survive at zero. There are $\\binom52$ such choices, each contributing $2e^0=2$. The total is 20.",
+    "pitfall": "Forgetting the binomial multiplicity"
+  },
+  {
+    "id": "C4-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Composed curvature",
+    "prompt": "If $f(1)=1$, $f'(1)=2$ and $f''(1)=3$, find $(f\\circ f)''(1)$.",
+    "options": [
+      "6",
+      "9",
+      "12",
+      "18"
+    ],
+    "answer": "D",
+    "solution": "Differentiate $f'(f(x))f'(x)$. At 1 the two terms give $3(2^2)+2(3)=18$.",
+    "pitfall": "Omitting the second derivative of the inner function"
+  },
+  {
+    "id": "C4-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Derivative discontinuity",
+    "prompt": "Define $f(0)=0$ and $f(x)=x^2\\sin(1/x)$ elsewhere. Which hold?",
+    "options": [
+      "$f'$ is continuous at zero.",
+      "$f'(0)=0$",
+      "$f$ is continuous at zero.",
+      "$f'$ is bounded near zero."
+    ],
+    "answer": "BCD",
+    "solution": "The difference quotient is $h\\sin(1/h)$, tending to zero. Off zero the derivative is $2x\\sin(1/x)-\\cos(1/x)$, bounded but oscillatory. Differentiability implies continuity of $f$.",
+    "pitfall": "Differentiating the off-zero expression at zero"
+  },
+  {
+    "id": "C4-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Implicit inverse",
+    "prompt": "The strictly increasing function $f(x)=x+e^x$ has inverse $g$. Find $8g''(1)$.",
+    "options": [],
+    "answer": "-1",
+    "solution": "Since $g(1)=0$, differentiating $f(g(y))=y$ gives $g'(1)=1/2$. Differentiating again gives $1(1/2)^2+2g''(1)=0$. Thus $g''(1)=-1/8$.",
+    "pitfall": "Taking the reciprocal of a second derivative"
+  },
+  {
+    "id": "C4-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Oscillation threshold",
+    "prompt": "For positive integer $m$, define $f(0)=0$ and $f(x)=x^m\\sin(1/x)$ otherwise. What is the least $m$ for which $f''(0)$ exists?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": "C",
+    "solution": "For $m=1$ the first derivative fails. For $m>1$ it is zero at zero. The next difference quotient is$$mx^{m-2}\\sin(1/x)-x^{m-3}\\cos(1/x).$$At $m=2,3$ the cosine term has no limit, as seen along reciprocal multiples of $\\pi$. Both terms vanish for $m=4$.",
+    "pitfall": "Testing continuity of the second derivative instead of existence"
+  },
+  {
+    "id": "C4-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Symmetric differences",
+    "prompt": "Suppose $\\lim_{h\\to0}[f(h)-f(-h)]/(2h)=2$. Which statements must hold?",
+    "options": [
+      "If $f'(0)$ exists it equals 2.",
+      "$f$ is continuous at zero.",
+      "Adding any even function preserves the stated limit.",
+      "If both one-sided derivatives exist finitely, their sum is 4."
+    ],
+    "answer": "ACD",
+    "solution": "The symmetric quotient averages the right and left difference quotients. Even terms cancel. Adding the indicator of zero to $2x$ leaves the quotient unchanged yet destroys continuity.",
+    "pitfall": "Interpreting a symmetric derivative as an ordinary derivative"
+  }
+]

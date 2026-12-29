@@ -674,3 +674,42 @@ article.bad strong {
     gap: 10px;
   }
 }
+.bankOverview h2 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.bankOverview p {
+  margin: 6px 0 16px;
+  line-height: 1.55;
+  color: #49615b;
+  font-size: 14px;
+}
+.sourceSwitch {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sourceSwitch button {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 11px 16px;
+  background: white;
+  color: #275248;
+  font-weight: 600;
+}
+.sourceSwitch button:hover {
+  background: #e2f5ec;
+}
+.sourceSwitch button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+@media (max-width: 480px) {
+  .sourceSwitch button {
+    padding: 10px 7px;
+    font-size: 12px;
+    flex: auto;
+  }
+}
