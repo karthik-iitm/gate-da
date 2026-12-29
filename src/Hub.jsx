@@ -1,3 +1,4 @@
+import Appearance from "./Appearance";
 import { useState, useEffect } from "react";
 import {
   Layers,
@@ -342,7 +343,7 @@ function Hub() {
                     rx="26"
                     transform={"rotate(" + i * 3 + " 211 108)"}
                     fill="none"
-                    stroke="#9befbe"
+                    stroke="var(--on)"
                     strokeWidth="1.4"
                   />
                 ))}
@@ -796,9 +797,10 @@ function Hub() {
       <main>
         <div className="row">
           <div className="eyebrow">GATE DA　/　2027</div>
-          <small>
+          <small className="storageHint">
             {fail ? "Storage unavailable" : "Saved in this browser"}
           </small>
+          <Appearance />
         </div>
         <h1>{title}</h1>
         {test && page !== "Exam" && (

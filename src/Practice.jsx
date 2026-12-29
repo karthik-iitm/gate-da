@@ -30,8 +30,11 @@ const Equation = memo(function Equation({ tex, display, standalone }) {
       if (!box) return;
       el.style.fontSize = "";
       const width = box.getBoundingClientRect().width;
-      if (width > el.clientWidth && el.clientWidth)
-        el.style.fontSize = Math.max(0.78, (el.clientWidth - 3) / width) + "em";
+      // Keep fractional pixels on both sides. Rounding a single glyph's
+      // container down to an integer can falsely trigger the shrink rule.
+      const available = el.getBoundingClientRect().width;
+      if (available > 0 && width > available + 1)
+        el.style.fontSize = Math.max(0.78, (available - 3) / width) + "em";
     }
     const observer = new ResizeObserver(fit);
     observer.observe(el.parentElement);

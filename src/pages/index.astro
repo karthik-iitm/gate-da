@@ -1,7 +1,16 @@
 ---
+import '@fontsource-variable/jetbrains-mono'
+import '@fontsource-variable/manrope'
 import Practice from '../Hub.jsx'
 import '@fontsource-variable/inter'
 import 'katex/dist/katex.min.css'
 import '../style.css'
 ---
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>GATE DA · Practice hub</title></head><body><Practice client:load/></body></html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>GATE DA · Practice hub</title><script is:inline>
+const root = document.documentElement;
+root.dataset.mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+try {
+  const mode = localStorage.getItem("gate.mode") ?? JSON.parse(localStorage.getItem("gate.appearance"))?.[1];
+  if (mode === "light" || mode === "dark") root.dataset.mode = mode;
+} catch {}
+</script></head><body><Practice client:load/></body></html>

@@ -4,8 +4,8 @@
   min-height: 100vh;
 }
 .rail {
-  background: white;
-  border-right: 1px solid #dee6e1;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
   padding: 36px 18px;
 }
 .rail .brand {
@@ -17,7 +17,7 @@
 }
 .rail .brand svg,
 .rail em {
-  color: #008465;
+  color: var(--green);
 }
 .links a {
   display: flex;
@@ -27,7 +27,7 @@
   border-radius: 10px;
   font-size: 14px;
   font-weight: 550;
-  color: #50625e;
+  color: var(--muted);
   margin-bottom: 6px;
 }
 .links .chosen,
@@ -35,8 +35,8 @@
 button.subject:hover,
 a.subject:hover,
 .item:hover {
-  background: #e2f5ec;
-  color: #00654c;
+  background: var(--tint);
+  color: var(--green);
 }
 .shell main {
   width: min(92%, 1080px);
@@ -45,10 +45,10 @@ a.subject:hover,
   margin-top: 0;
 }
 .hero {
-  background: linear-gradient(110deg, #103630, #086752);
+  background: linear-gradient(110deg, var(--green), color-mix(in srgb,var(--green) 80%,var(--accent)));
   position: relative;
   overflow: hidden;
-  color: white;
+  color: var(--on);
   padding: 30px 34px;
   border-radius: 18px;
 }
@@ -62,7 +62,7 @@ a.subject:hover,
 }
 .hero .eyebrow,
 .hero p {
-  color: #c3f0dc;
+  color: var(--on);
 }
 .hero h2 {
   font-weight: 650;
@@ -71,12 +71,12 @@ a.subject:hover,
   letter-spacing: -1px;
 }
 .hero .primary {
-  background: #a1f3ce;
-  color: #13382d;
+  background: var(--on);
+  color: var(--green);
   margin-top: 20px;
 }
 .hero .primary:hover {
-  background: white;
+  background: var(--surface);
 }
 .hero button svg {
   position: static;
@@ -104,16 +104,16 @@ a.subject:hover,
   height: 34px;
   padding: 7px;
   border-radius: 10px;
-  background: #def7ea;
-  color: #057557;
+  background: var(--tint);
+  color: var(--green);
 }
 .stats section:nth-child(2) svg {
   background: #eeebff;
   color: #624cad;
 }
 .stats section:nth-child(3) svg {
-  background: #fff1db;
-  color: #cd6618;
+  background: var(--warm);
+  color: var(--warn);
 }
 .stats section:last-child svg {
   background: #e1efff;
@@ -153,7 +153,7 @@ section > p,
 }
 .subject,
 .item {
-  border-bottom: 1px solid #e8efed;
+  border-bottom: 1px solid var(--border);
 }
 .subject small,
 .subject > b:last-of-type:not(:first-child),
@@ -172,7 +172,7 @@ section > p,
 }
 .item button:last-child {
   padding: 12px;
-  color: #007557;
+  color: var(--green);
 }
 .subject svg,
 .item svg,
@@ -189,7 +189,7 @@ section > p,
 .filters select,
 .filters div {
   padding: 11px;
-  border: 1px solid #dae4df;
+  border: 1px solid var(--border);
   max-width: 100%;
   border-radius: 8px;
   font-size: 14px;
@@ -198,14 +198,14 @@ section > p,
 .filters button,
 .subject b,
 .bar {
-  color: #006952;
+  color: var(--green);
 }
 details {
-  background: white;
+  background: var(--surface);
   padding: 19px;
   border-radius: 12px;
   margin-bottom: 10px;
-  border: 1px solid #dee6e1;
+  border: 1px solid var(--border);
 }
 summary,
 label {
@@ -219,16 +219,16 @@ label input {
   height: 19px;
   flex: none;
   margin: 0;
-  accent-color: #006952;
+  accent-color: var(--green);
 }
 .bar {
   padding: 15px;
-  background: #def7ea;
+  background: var(--tint);
   margin-bottom: 15px;
   border-radius: 10px;
 }
 .Answered {
-  background: #d8e7ff;
+  background: var(--tint);
 }
 .mobile {
   display: none;
@@ -336,7 +336,7 @@ label input {
   margin: 14px 0;
   padding: 16px;
   border-radius: 10px;
-  background: #f3f7f6;
+  background: var(--soft);
   font: 14px/1.6 monospace;
   white-space: pre;
   overflow: auto;
@@ -363,7 +363,7 @@ label input {
 .source {
   margin: 10px 0 20px;
   padding: 11px 14px;
-  color: #437566;
+  color: var(--muted);
   font-size: 13px;
 }
 .source img {
@@ -371,7 +371,7 @@ label input {
   margin: auto;
 }
 .neutral {
-  background: #fff3da;
+  background: var(--warm);
 }
 .palette {
   position: relative;
@@ -418,11 +418,11 @@ article {
 }
 .years button,
 .archiveLink {
-  border: 1px solid #cfe4da;
+  border: 1px solid var(--border);
   padding: 16px 10px;
-  background: #f3faf6;
+  background: var(--tint);
   border-radius: 12px;
-  color: #07644d;
+  color: var(--green);
 }
 .years button {
   flex-direction: column;
@@ -430,7 +430,7 @@ article {
 .years button[aria-pressed="true"],
 .years button:hover,
 .archiveLink:hover {
-  background: #d8f5e5;
+  background: var(--ok);
   border-color: #208464;
 }
 .archiveLink {
@@ -453,11 +453,11 @@ article {
 .prompt,
 .optionText,
 article[role="status"] {
-  font-family: KaTeX_Main, "Times New Roman", serif;
+  font-family: var(--body), sans-serif;
   font-size: 20px;
   line-height: 1.57;
   font-weight: 400;
-  color: #172d2a;
+  color: var(--ink);
   letter-spacing: 0;
   min-width: 0;
 }
@@ -467,13 +467,13 @@ article[role="status"] {
 }
 article[role="status"] strong,
 article[role="status"] h3 {
-  font-family: "Inter Variable", sans-serif;
+  font-family: var(--body), sans-serif;
 }
 article.good strong {
-  color: #006952;
+  color: var(--green);
 }
 article.bad strong {
-  color: #aa3333;
+  color: var(--error);
 }
 .equation {
   display: inline-block;
@@ -539,7 +539,7 @@ article.bad strong {
   letter-spacing: -0.6px;
 }
 .welcome p {
-  color: #49615b;
+  color: var(--muted);
   line-height: 1.65;
   margin-top: 6px;
   font-size: 15px;
@@ -547,7 +547,7 @@ article.bad strong {
 .welcome .notice {
   display: flex;
   gap: 14px;
-  background: #fff9ed;
+  background: var(--warm);
   border-color: #ebd4a3;
   box-shadow: none;
   padding: 22px 24px;
@@ -555,14 +555,14 @@ article.bad strong {
 }
 .notice h2 {
   font-size: 18px;
-  color: #764909;
+  color: var(--warn);
 }
 .notice p {
-  color: #57462b;
+  color: var(--warn);
 }
 .notice svg {
   flex: none;
-  color: #975e0f;
+  color: var(--warn);
   width: 22px;
   height: 22px;
   margin-top: 2px;
@@ -576,11 +576,11 @@ article.bad strong {
 .startLinks a {
   border-radius: 16px;
   padding: 22px 24px;
-  background: #0b5346;
-  color: white;
+  background: var(--green);
+  color: var(--on);
 }
 .startLinks a:hover {
-  background: #063d34;
+  background: var(--green);
 }
 .startLinks span {
   display: flex;
@@ -590,18 +590,18 @@ article.bad strong {
   font-weight: 650;
 }
 .startLinks p {
-  color: #ddf6eb;
+  color: var(--on);
   font-size: 14px;
 }
 .startLinks a + a {
-  background: #e1f4eb;
-  color: #07513e;
+  background: var(--tint);
+  color: var(--green);
 }
 .startLinks a + a:hover {
-  background: #cfeddf;
+  background: var(--tint);
 }
 .startLinks a + a p {
-  color: #325b50;
+  color: var(--ink);
 }
 .guide ol {
   counter-reset: step;
@@ -613,8 +613,8 @@ article.bad strong {
 }
 .guide li:before {
   content: counter(step);
-  background: #e2f5ec;
-  color: #00654c;
+  background: var(--tint);
+  color: var(--green);
   font-size: 14px;
   font-weight: 700;
   display: grid;
@@ -682,7 +682,7 @@ article.bad strong {
 .bankOverview p {
   margin: 6px 0 16px;
   line-height: 1.55;
-  color: #49615b;
+  color: var(--muted);
   font-size: 14px;
 }
 .sourceSwitch {
@@ -694,16 +694,16 @@ article.bad strong {
   border: 1px solid var(--border);
   border-radius: 9px;
   padding: 11px 16px;
-  background: white;
-  color: #275248;
+  background: var(--surface);
+  color: var(--ink);
   font-weight: 600;
 }
 .sourceSwitch button:hover {
-  background: #e2f5ec;
+  background: var(--tint);
 }
 .sourceSwitch button[aria-pressed="true"] {
   background: var(--green);
-  color: white;
+  color: var(--on);
   border-color: var(--green);
 }
 @media (max-width: 480px) {

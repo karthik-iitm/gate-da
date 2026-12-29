@@ -17,7 +17,7 @@ Previous-year questions and answer keys come from official GATE papers. Transcri
 
 ## How to use the website
 
-Use the sidebar on desktop or the menu on your phone.
+Use the sidebar on desktop or the menu on your phone. The site uses the Emerald theme and starts in your device’s preferred light or dark mode. Use the sun or moon button at the top right to switch modes. This browser remembers your choice.
 
 1. **Choose a topic.** Search the Syllabus or filter Practice by subject, topic, difficulty or format. Choose Originals or Past papers to narrow the list.
 2. **Try a question.** Pick one option for MCQ, select every correct option for MSQ or enter a number for NAT. Choose **Check answer** to see the result and worked solution. Jump between questions using the numbered palette.

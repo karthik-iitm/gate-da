@@ -1,0 +1,55 @@
+:root {
+  --heading:"Manrope Variable";
+  --body:"Inter Variable";
+  --green:#006b57;
+  --accent:#d97706;
+  --page:#f6f8f7;
+  --ink:#172b27;
+  --surface:white;
+  --on:white;
+  --muted:color-mix(in srgb,var(--ink) 70%, var(--surface));
+  --border:color-mix(in srgb,var(--ink) 18%,var(--surface));
+  --soft:color-mix(in srgb,var(--ink) 6%,var(--surface));
+  --tint:color-mix(in srgb,var(--green) 10%,var(--surface));
+  --warn:#764909;
+  --warm:#fff5df;
+  --success:#00624a;
+  --ok:#edf9f4;
+  --error:#aa3333;
+  --wrong:#fff0ee;
+}
+html[data-mode=dark] {
+  --green:#68dfbe;
+  --accent:#ffc172;
+  --page:#0d1a18;
+  --ink:#edf1f5;
+  color-scheme:dark;
+  --surface:color-mix(in srgb,var(--page) 94%,white);
+  --on:var(--page);
+  --warn:#ffd693;
+  --warm:#352c20;
+  --success:#85e7bc;
+  --ok:#173b32;
+  --error:#ffb3af;
+  --wrong:#44252c;
+}
+.shell :is(h1,h2,h3), .startLinks span {font-family:var(--heading),serif}
+.shell .native pre, .shell code {font-family:"JetBrains Mono Variable",monospace}
+.shell .prompt {font-size:18px;line-height:1.8}
+.shell .hero :is(p,.eyebrow){color:var(--on)}
+.shell .primary:hover,.shell .startLinks a:hover {filter:brightness(.9)}
+.shell .hero .primary:hover {background:var(--on)}
+.shell article.good strong {color:var(--success)}
+.shell select option {background:var(--surface);color:var(--ink)}
+.shell img {background:white}
+.storageHint {margin-left:auto}
+.row .modeToggle {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.row .modeToggle:hover { border-color: var(--green); color: var(--green); }
+@media (max-width: 800px) { .storageHint { display: none; } }

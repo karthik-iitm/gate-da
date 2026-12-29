@@ -24,7 +24,7 @@ export default function Home() {
       <h2>How to use this website</h2>
       <p>
         Choose a section in the sidebar or open the menu on your phone. You can
-        also start here.
+        also start here. Use the sun or moon button at the top right to switch between light and dark modes.
       </p>
       <div className="startLinks">
         <a href="#Practice">
