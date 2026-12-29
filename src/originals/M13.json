@@ -1,0 +1,217 @@
+[
+  {
+    "id": "M13-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Leave one out",
+    "prompt": "For 25 observations, how many fits does direct leave-one-out validation require for one configuration?",
+    "options": [
+      "1",
+      "24",
+      "25",
+      "625"
+    ],
+    "answer": "C",
+    "solution": "Each observation is held out once. There are 25 distinct training subsets of size 24.",
+    "pitfall": "Counting training rows"
+  },
+  {
+    "id": "M13-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Fold size",
+    "prompt": "In equal 5-fold cross-validation on 150 samples, how many samples train each model?",
+    "options": [],
+    "answer": "120",
+    "solution": "Each fold contains 30. Training uses the remaining $150-30=120$.",
+    "pitfall": "Returning validation size"
+  },
+  {
+    "id": "M13-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Data roles",
+    "prompt": "Which practices preserve a final independent test set?",
+    "options": [
+      "Select hyperparameters using training-only cross-validation",
+      "Choose a random seed by best test accuracy",
+      "Evaluate the locked model once on untouched test data",
+      "Choose features using test labels"
+    ],
+    "answer": "AC",
+    "solution": "Both test-driven choices adapt the fitted procedure to the evaluation data. Reserve test information until all choices are fixed.",
+    "pitfall": "Treating a seed as exempt from tuning"
+  },
+  {
+    "id": "M13-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Scaling",
+    "prompt": "Where should a standard scaler learn its means and variances during ordinary inductive cross-validation?",
+    "options": [
+      "Only the training part of each fold",
+      "Only validation rows",
+      "Separately on each validation batch",
+      "All rows before splitting"
+    ],
+    "answer": "A",
+    "solution": "Validation inputs must be transformed using parameters available from training. Fitting elsewhere leaks distributional information or changes coordinate systems.",
+    "pitfall": "Assuming unsupervised preprocessing cannot leak"
+  },
+  {
+    "id": "M13-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Fold coverage",
+    "prompt": "In one ordinary disjoint exhaustive $k$-fold run, $k\\ge2$, which hold for each observation?",
+    "options": [
+      "It participates in $k-1$ training sets",
+      "It is validated once",
+      "It is never used for training",
+      "It occurs in every validation fold"
+    ],
+    "answer": "AB",
+    "solution": "Its own fold excludes it from training once. Every other held-out fold leaves it in training.",
+    "pitfall": "Confusing repeated and ordinary cross-validation"
+  },
+  {
+    "id": "M13-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Fit count",
+    "prompt": "Evaluate 7 fixed hyperparameter settings using 4 folds each and then refit the selected setting once. Count total fits.",
+    "options": [],
+    "answer": "29",
+    "solution": "There are $7(4)=28$ validation fits plus one final fit.",
+    "pitfall": "Skipping the refit"
+  },
+  {
+    "id": "M13-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Leakage",
+    "prompt": "For inductive evaluation, which procedures can leak validation information?",
+    "options": [
+      "Select variables by correlation with labels before splitting",
+      "Apply a fixed predeclared physical unit conversion",
+      "Fit PCA on the entire dataset before splitting",
+      "Impute missing values using all observed rows before splitting"
+    ],
+    "answer": "ACD",
+    "solution": "Feature selection, PCA and imputation all estimate quantities from data. A predetermined conversion does not learn from held-out rows.",
+    "pitfall": "Checking label leakage only"
+  },
+  {
+    "id": "M13-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Unequal folds",
+    "prompt": "Three validation folds have sizes 10, 20 and 30 and errors 2, 2 and 5 respectively. Find the pooled misclassification rate.",
+    "options": [],
+    "answer": "0.15",
+    "solution": "Pool nine errors over sixty observations. The pooled rate is $9/60=0.15$.",
+    "pitfall": "Averaging rates without weights"
+  },
+  {
+    "id": "M13-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Grouped data",
+    "prompt": "Multiple readings come from each machine. Deployment predicts on entirely unseen machines. Which split best matches that goal?",
+    "options": [
+      "Shuffle readings independently",
+      "Hold out entire machines",
+      "Use the same machines in every fold",
+      "Duplicate rare machine records into every fold"
+    ],
+    "answer": "B",
+    "solution": "Grouping by machine prevents identity-specific information crossing the split and matches the intended deployment unit.",
+    "pitfall": "Counting correlated readings as independent machines"
+  },
+  {
+    "id": "M13-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Nested validation",
+    "prompt": "Use 5 outer folds. Within each outer training set compare 6 configurations by 4-fold validation, then fit the chosen model once on that outer training set. No final deployment fit. How many fits occur?",
+    "options": [],
+    "answer": "125",
+    "solution": "Each outer fold uses $6(4)+1=25$ fits. Multiply by five outer iterations for 125.",
+    "pitfall": "Adding only one refit overall"
+  },
+  {
+    "id": "M13-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Overlap",
+    "prompt": "In equal disjoint 5-fold validation on 100 samples, which are true of any two different training sets?",
+    "options": [
+      "They share 60 samples",
+      "Their union contains 100 samples",
+      "Each has 80 samples",
+      "They are independent samples by construction"
+    ],
+    "answer": "ABC",
+    "solution": "Each excludes a different group of 20. Both include the remaining 60 and together cover everyone. Shared observations generally induce dependence.",
+    "pitfall": "Treating fold estimates as independent replicates"
+  },
+  {
+    "id": "M13-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Time ordering",
+    "prompt": "For one-step forecasting from the past with possible drift, which scheme most closely reproduces sequential use?",
+    "options": [
+      "Expanding training windows followed by the next observation",
+      "Train only on future values",
+      "Shuffle timestamps before extracting lags",
+      "Randomly split overlapping windows"
+    ],
+    "answer": "A",
+    "solution": "Train through time $t$ and predict $t+1$, then advance. This preserves the information available at each forecast origin.",
+    "pitfall": "Letting later observations influence earlier forecasts"
+  },
+  {
+    "id": "M13-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "LOO shortcut",
+    "prompt": "A constant mean model is trained on five targets with total squared deviation from their full mean equal to 16. Compute leave-one-out MSE.",
+    "options": [],
+    "answer": "5",
+    "solution": "Deleting row $i$ changes its residual to $5(y_i-\\bar y)/4$. Thus MSE is $(25/16)(16/5)=5$.",
+    "pitfall": "Using full-sample residuals unchanged"
+  },
+  {
+    "id": "M13-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Nearest validation",
+    "prompt": "Distinct input locations 0, 1, 4, 10 have labels A, A, B, B. What is the leave-one-out classification error of 1-NN?",
+    "options": [
+      "0.5",
+      "0",
+      "0.25",
+      "0.75"
+    ],
+    "answer": "C",
+    "solution": "Inputs 0 and 1 retrieve each other. Input 4 retrieves 1 rather than 10 and is wrong. Input 10 retrieves 4 correctly. One of four fails.",
+    "pitfall": "Allowing a point to retrieve itself"
+  },
+  {
+    "id": "M13-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Selection bias",
+    "prompt": "Two models both have true error 0.2. Their validation estimates independently equal 0.1 or 0.3 with equal probability. Choose the smaller estimate. Which hold?",
+    "options": [
+      "Expected reported minimum is 0.15",
+      "The reported minimum equals 0.3 with probability 0.25",
+      "The selected model’s true error remains 0.2",
+      "The minimum is unbiased"
+    ],
+    "answer": "ABC",
+    "solution": "Only two high estimates give minimum 0.3. Otherwise it is 0.1. The weighted mean is $0.25(0.3)+0.75(0.1)=0.15$. Selection changes neither true error.",
+    "pitfall": "Assuming unbiased estimates remain unbiased after selection"
+  }
+]

@@ -1,0 +1,217 @@
+[
+  {
+    "id": "M16-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Merge count",
+    "prompt": "Starting from 12 singleton clusters, how many binary merges leave 5 clusters?",
+    "options": [],
+    "answer": "7",
+    "solution": "Each merge reduces the count by one. Subtract $12-5=7$.",
+    "pitfall": "Counting the starting state"
+  },
+  {
+    "id": "M16-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Dendrograms",
+    "prompt": "For an agglomerative tree on distinct indexed observations with binary merges, which hold?",
+    "options": [
+      "Each nonroot cluster has one parent",
+      "Each internal node represents a merge",
+      "Every merge joins equal-sized clusters",
+      "Each leaf represents one observation"
+    ],
+    "answer": "ABD",
+    "solution": "Nested unions give one parent to each merged cluster. The two children may have arbitrary positive sizes.",
+    "pitfall": "Assuming a balanced tree"
+  },
+  {
+    "id": "M16-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Direction",
+    "prompt": "Which process is divisive hierarchical clustering?",
+    "options": [
+      "Start with one cluster and recursively split",
+      "Project onto principal components",
+      "Start from singleton clusters and merge",
+      "Repeatedly update a fixed number of means"
+    ],
+    "answer": "A",
+    "solution": "Divisive clustering builds the hierarchy from the root down. Singleton merging is agglomerative.",
+    "pitfall": "Reversing top-down and bottom-up"
+  },
+  {
+    "id": "M16-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Single linkage",
+    "prompt": "For $A=\\{1,6\\}, B=\\{9,15\\}$ on the line, find the single-linkage distance.",
+    "options": [],
+    "answer": "3",
+    "solution": "The closest cross pair is 6 and 9. Their separation is 3.",
+    "pitfall": "Using the closest within-cluster pair"
+  },
+  {
+    "id": "M16-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Complete linkage",
+    "prompt": "For clusters $\\{0,3\\}$ and $\\{5,8\\}$ under absolute distance, find complete linkage.",
+    "options": [
+      "5",
+      "3",
+      "8",
+      "2"
+    ],
+    "answer": "C",
+    "solution": "The farthest cross pair is 0 and 8. Complete linkage uses that maximum.",
+    "pitfall": "Using the nearest pair"
+  },
+  {
+    "id": "M16-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Linkage comparison",
+    "prompt": "For any two nonempty finite clusters, let $s,a,c$ denote minimum, mean and maximum cross-pair distance. Which always hold?",
+    "options": [
+      "$a\\le c$",
+      "$s=c$ implies all cross distances agree",
+      "$s\\le a$",
+      "$a=(s+c)/2$ always"
+    ],
+    "answer": "ABC",
+    "solution": "A mean lies between the extremes. Matching extremes force equality throughout. Distances 1, 2, 6 have mean 3, different from midrange 3.5.",
+    "pitfall": "Averaging only extreme distances"
+  },
+  {
+    "id": "M16-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Average linkage",
+    "prompt": "For clusters $\\{0,2,4\\}$ and $\\{7,9\\}$, find average linkage using all absolute cross distances.",
+    "options": [],
+    "answer": "6",
+    "solution": "All right points exceed all left points. The average difference equals the difference of means $8-2=6$.",
+    "pitfall": "Averaging within-cluster distances"
+  },
+  {
+    "id": "M16-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Chain effect",
+    "prompt": "Under single linkage, cut after all merges of height at most $t$. Which hold?",
+    "options": [
+      "Different clusters have all cross distances above $t$",
+      "Points joined by a path of edges of length at most $t$ are together",
+      "Each cluster has diameter at most $t$",
+      "Replacing minimum by maximum gives identical clusters for all data"
+    ],
+    "answer": "AB",
+    "solution": "Single linkage produces connected components of the threshold graph. A chain 0, 1, 2 at threshold 1 joins its endpoints despite distance 2. Complete linkage cannot join all three then.",
+    "pitfall": "Confusing paths with direct edges"
+  },
+  {
+    "id": "M16-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "First merges",
+    "prompt": "For points 0, 1, 4 and 9 on a line, which merge follows the first under complete linkage?",
+    "options": [
+      "Join 4 to the pair 0 and 1",
+      "All remaining distances tie",
+      "Join 9 to the pair 0 and 1",
+      "Join 4 and 9"
+    ],
+    "answer": "A",
+    "solution": "First merge 0 and 1. Distances to 4 and 9 become 4 and 9, while 4 to 9 is 5. The minimum is 4.",
+    "pitfall": "Using distance from a new centroid"
+  },
+  {
+    "id": "M16-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Weighted update",
+    "prompt": "Clusters of sizes 2 and 6 merge. Their average cross distances to a third cluster are 3 and 11. Find the new average over all cross pairs.",
+    "options": [],
+    "answer": "9",
+    "solution": "Pair counts are proportional to cluster sizes. Thus the new distance is $(2\\cdot3+6\\cdot11)/8=9$.",
+    "pitfall": "Giving both clusters equal weight"
+  },
+  {
+    "id": "M16-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Monotone transforms",
+    "prompt": "Apply a strictly increasing nonnegative function to all nonnegative dissimilarities between distinct observations. With unchanged tie handling, which linkage rules always preserve merge order?",
+    "options": [
+      "Average of all cross pairs",
+      "Single",
+      "Root mean square of all cross distances",
+      "Complete"
+    ],
+    "answer": "BD",
+    "solution": "Minimum and maximum commute with increasing maps. For example, first merge A and B at 0.5. Let their distances to C be 1 and 8 and to D be 5 and 5, with CD at 10. Average linkage chooses C since $4.5<5$. After squaring it chooses D since $32.5>25$. Taking square roots of the original distances reverses this comparison for root mean square linkage.",
+    "pitfall": "Assuming nonlinear transforms preserve means"
+  },
+  {
+    "id": "M16-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Minimax path",
+    "prompt": "The six pairwise dissimilarities are $AB=2$, $BC=4$, $CD=3$, $AC=7$, $BD=8$ and $AD=9$. At what single-linkage height do A and D first share a cluster?",
+    "options": [
+      "4",
+      "9",
+      "2",
+      "3"
+    ],
+    "answer": "A",
+    "solution": "The path A–B–C–D has maximum edge 4. Below 4 the pairs AB and CD are disconnected. Hence the merge height is 4.",
+    "pitfall": "Using direct distance"
+  },
+  {
+    "id": "M16-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Tree distances",
+    "prompt": "A binary dendrogram merges A and B at 2, C and D at 3, and the two groups at 7. What is the mean first-common-cluster height over all six unordered leaf pairs?",
+    "options": [
+      "5",
+      "7",
+      "5.5",
+      "4"
+    ],
+    "answer": "C",
+    "solution": "Four cross pairs meet at 7. The other pairs meet at 2 and 3. Divide $2+3+28=33$ by six.",
+    "pitfall": "Averaging internal nodes equally"
+  },
+  {
+    "id": "M16-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Tied merges",
+    "prompt": "Three points have dissimilarities $AB=BC=1,AC=2$. Which statements hold when tied minima may be resolved arbitrarily?",
+    "options": [
+      "Single linkage joins all three by height 1",
+      "Complete linkage finishes at height 2",
+      "Both rules permit AB as the first merge",
+      "The two-cluster partition is unique"
+    ],
+    "answer": "ABC",
+    "solution": "Either unit edge can merge first. The distances to the remaining point are then 1 and 2, so minimum and maximum give different final heights. The initial pair is not unique.",
+    "pitfall": "Assuming a fixed hierarchy under ties"
+  },
+  {
+    "id": "M16-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Divisive cost",
+    "prompt": "A divisive method starts with 0, 1, 5, 6 and 12 on the line and chooses a threshold split minimizing total within-child squared deviations from child means. Find the reduction in squared error.",
+    "options": [],
+    "answer": "64.8",
+    "solution": "The full mean is 4.8. For each cut compute the between-group sum $n_Ln_R(\\bar x_L-\\bar x_R)^2/5$. The four reductions are 28.8, about 61.63, 58.8 and 64.8. The largest isolates 12.",
+    "pitfall": "Choosing the largest gap without comparing costs"
+  }
+]

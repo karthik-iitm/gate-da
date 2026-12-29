@@ -1,0 +1,217 @@
+[
+  {
+    "id": "M15-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Centroid",
+    "prompt": "Find the one-dimensional centroid of points 2, 4 and 12.",
+    "options": [],
+    "answer": "6",
+    "solution": "The arithmetic mean is $(2+4+12)/3=6$.",
+    "pitfall": "Using the median"
+  },
+  {
+    "id": "M15-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Representatives",
+    "prompt": "Which claims about standard k-means and k-medoids are true?",
+    "options": [
+      "A centroid need not be observed",
+      "The two methods always agree",
+      "Each medoid is an observed object",
+      "Medoids can use pairwise dissimilarities without coordinates"
+    ],
+    "answer": "ACD",
+    "solution": "A medoid minimizes cost among candidate objects. A mean can lie between observations, as for points 0 and 2. Computing sums of supplied dissimilarities requires no coordinates.",
+    "pitfall": "Treating every representative as a sample"
+  },
+  {
+    "id": "M15-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Objective",
+    "prompt": "What does ordinary Euclidean k-means minimize?",
+    "options": [
+      "Sum of squared distances to assigned centers",
+      "Classification error",
+      "Largest pairwise distance",
+      "Sum of distances to the origin"
+    ],
+    "answer": "A",
+    "solution": "Each cluster contributes squared deviations from its own centroid. Labels and the coordinate origin play no role.",
+    "pitfall": "Using an unsquared objective"
+  },
+  {
+    "id": "M15-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Assignment",
+    "prompt": "Centers are 1 and 9. For point 6 find its contribution to the k-means objective after nearest-center assignment.",
+    "options": [],
+    "answer": "9",
+    "solution": "Distances are 5 and 3. The nearer center contributes $3^2=9$.",
+    "pitfall": "Returning the distance"
+  },
+  {
+    "id": "M15-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Lloyd steps",
+    "prompt": "Assume no empty clusters. Which steps cannot increase squared-error cost in exact Lloyd iterations?",
+    "options": [
+      "Move each center to its farthest assigned point",
+      "Assign each point to a nearest center",
+      "Reinitialize all centers arbitrarily",
+      "Replace centers by means of their assigned points"
+    ],
+    "answer": "BD",
+    "solution": "Assignment minimizes each point’s cost for fixed centers. The mean minimizes each cluster cost with assignments fixed. Arbitrary moves lack those guarantees.",
+    "pitfall": "Assuming every center update improves cost"
+  },
+  {
+    "id": "M15-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Medoid",
+    "prompt": "For points 0, 2 and 10 with absolute distance, which is the one-cluster medoid?",
+    "options": [
+      "4",
+      "10",
+      "0",
+      "2"
+    ],
+    "answer": "D",
+    "solution": "Candidate total distances are 12 at zero, 10 at 2 and 18 at 10. Thus 2 minimizes the sum.",
+    "pitfall": "Using the arithmetic mean"
+  },
+  {
+    "id": "M15-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Shift cost",
+    "prompt": "A cluster of 6 points has mean 4 and squared-error cost 15 about its mean. What is the cost about center 6?",
+    "options": [
+      "27",
+      "39",
+      "51",
+      "19"
+    ],
+    "answer": "B",
+    "solution": "The cross term vanishes because centered deviations sum to zero. Add $6(6-4)^2=24$ to 15.",
+    "pitfall": "Adding only one squared shift"
+  },
+  {
+    "id": "M15-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Invariances",
+    "prompt": "Which transforms preserve the set of globally optimal k-means assignments for every Euclidean dataset?",
+    "options": [
+      "Uniform positive scaling",
+      "Translation",
+      "Independent arbitrary coordinate rescaling",
+      "Orthogonal transformation"
+    ],
+    "answer": "ABD",
+    "solution": "Distances are preserved or uniformly scaled in the first three cases. Unequal axis scaling can switch the preferred split of a rectangle from horizontal to vertical.",
+    "pitfall": "Assuming feature scales never matter"
+  },
+  {
+    "id": "M15-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Single iteration",
+    "prompt": "For inputs 0, 2, 3, 9, 11 and starting centers 0 and 8, perform one assignment and mean update. Find the sum of the new centers, rounded to two decimals.",
+    "options": [],
+    "answer": "11.67",
+    "solution": "The boundary is 4. The left mean is $5/3$ and the right mean is 10. Their sum is $35/3$, rounding to 11.67.",
+    "pitfall": "Returning the initial boundary"
+  },
+  {
+    "id": "M15-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Merge cost",
+    "prompt": "Two clusters have sizes 4 and 12, with centroids distance 5 apart. Find the increase in within-cluster squared error when merged and recentered.",
+    "options": [],
+    "answer": "75",
+    "solution": "The between-centroid cost is $\\frac{4\\cdot12}{4+12}5^2=75$. Internal centered deviations cancel.",
+    "pitfall": "Multiplying by total sample size"
+  },
+  {
+    "id": "M15-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Optimal cost",
+    "prompt": "Let $J_k$ be the globally minimal k-means cost on $n$ points, with $k$ nonempty clusters. Which hold?",
+    "options": [
+      "$J_n=0$",
+      "$J_{k+1}\\le J_k$ for $k<n$",
+      "Every Lloyd run attains $J_k$",
+      "Cost strictly decreases even with identical inputs"
+    ],
+    "answer": "AB",
+    "solution": "Splitting a nonsingleton and reoptimizing cannot increase cost. Singletons give zero. Repeated inputs can tie and Lloyd iterations can stop at suboptimal assignments.",
+    "pitfall": "Confusing local convergence with optimality"
+  },
+  {
+    "id": "M15-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Medoid update",
+    "prompt": "A cluster of four objects has dissimilarities $d_{12}=4,d_{13}=2,d_{14}=6,d_{23}=3,d_{24}=4,d_{34}=2$, symmetric with zero diagonal. Which object is the medoid?",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "1"
+    ],
+    "answer": "A",
+    "solution": "Row sums for objects 1 through 4 are 12, 11, 7 and 12. The third minimizes the total.",
+    "pitfall": "Selecting the closest pair"
+  },
+  {
+    "id": "M15-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Local optimum",
+    "prompt": "For points 0, 2, 3, 7 and two centers, consider the partition $\\{0,2\\},\\{3,7\\}$. Ties stay with the current cluster. Which hold?",
+    "options": [
+      "Every stable partition is globally optimal",
+      "Its cost is 10",
+      "This partition is stable under Lloyd updates",
+      "Isolating 7 yields lower cost"
+    ],
+    "answer": "BCD",
+    "solution": "The means are 1 and 5. Point 3 ties and stays, with all others strictly assigned. Cost is $2+8=10$. Isolating 7 leaves a triple with cost $14/3$, proving suboptimality.",
+    "pitfall": "Ignoring the tie rule"
+  },
+  {
+    "id": "M15-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Optimal partition",
+    "prompt": "For data 0, 1, 4 and 5 on the line, find the globally minimal two-means sum of squared errors.",
+    "options": [],
+    "answer": "1",
+    "solution": "A nearest-center split can be chosen contiguous. The middle cut gives means 0.5 and 4.5 and four costs 0.25. Either end cut leaves a triple with cost $26/3$, so the minimum is 1.",
+    "pitfall": "Treating a candidate partition as proof of optimality"
+  },
+  {
+    "id": "M15-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Adding a point",
+    "prompt": "A cluster contains $n>1$ points with mean $\\mu$. A point $x$ is added and the center updated. What is the increase in optimal within-cluster squared error?",
+    "options": [
+      "$\\frac1{n+1}\\Vert x-\\mu\\Vert^2$",
+      "$\\Vert x-\\mu\\Vert^2$",
+      "$n\\Vert x-\\mu\\Vert^2$",
+      "$\\frac{n}{n+1}\\Vert x-\\mu\\Vert^2$"
+    ],
+    "answer": "D",
+    "solution": "The center shifts by $(x-\\mu)/(n+1)$. The old points add $n/(n+1)^2$ times the squared distance and the new point adds $n^2/(n+1)^2$ times it. Sum the factors.",
+    "pitfall": "Holding the centroid fixed"
+  }
+]

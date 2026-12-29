@@ -1,0 +1,217 @@
+[
+  {
+    "id": "M17-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Compression",
+    "prompt": "An encoder maps each 40-feature observation to 10 real coordinates. What percentage of the coordinate count is removed?",
+    "options": [],
+    "answer": "75",
+    "solution": "Thirty of forty coordinates are removed. The fraction is $30/40=0.75$.",
+    "pitfall": "Reporting the retained percentage"
+  },
+  {
+    "id": "M17-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Motivation",
+    "prompt": "Which can be benefits of dimensionality reduction?",
+    "options": [
+      "Guaranteed perfect prediction",
+      "Lower storage per encoded sample",
+      "Visualization in two dimensions",
+      "Removal of irrelevant variation"
+    ],
+    "answer": "BCD",
+    "solution": "Fewer coordinates can reduce storage and support plotting. Discarded directions can be noise or predictive signal, so perfect prediction is not guaranteed.",
+    "pitfall": "Assuming all discarded components are irrelevant"
+  },
+  {
+    "id": "M17-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Feature extraction",
+    "prompt": "Which operation creates a new feature by combining original coordinates?",
+    "options": [
+      "Keep only column 1",
+      "Drop column 2",
+      "Replace two coordinates by their sum",
+      "Remove a duplicate row"
+    ],
+    "answer": "C",
+    "solution": "A sum uses information from two coordinates to construct a new variable. Dropping columns is selection and removing rows changes sample count.",
+    "pitfall": "Confusing feature selection and extraction"
+  },
+  {
+    "id": "M17-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Projection score",
+    "prompt": "For unit direction $(0.6,0.8)^T$ and centered input $(5,5)^T$, find the scalar projection score.",
+    "options": [],
+    "answer": "7",
+    "solution": "The dot product is $0.6(5)+0.8(5)=7$.",
+    "pitfall": "Reporting a reconstructed vector"
+  },
+  {
+    "id": "M17-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Decoder shape",
+    "prompt": "Column vectors in $\\mathbb R^{12}$ are encoded into $\\mathbb R^3$. What size is the matrix of a linear decoder acting on code columns?",
+    "options": [
+      "$3\\times3$",
+      "$3\\times12$",
+      "$12\\times12$",
+      "$12\\times3$"
+    ],
+    "answer": "D",
+    "solution": "The decoder accepts three inputs and produces twelve outputs, one per row.",
+    "pitfall": "Reversing input and output dimensions"
+  },
+  {
+    "id": "M17-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Information loss",
+    "prompt": "For a linear encoder from $\\mathbb R^8$ to $\\mathbb R^3$, which hold?",
+    "options": [
+      "Its kernel has dimension at least 5",
+      "Some distinct inputs share a code",
+      "Every finite sample contains a collision",
+      "It can be injective on all of space"
+    ],
+    "answer": "AB",
+    "solution": "Rank is at most 3, so nullity is at least 5. Inputs differing by a kernel vector coincide in code, though distinct sampled inputs can avoid such differences.",
+    "pitfall": "Extending global noninjectivity to every dataset"
+  },
+  {
+    "id": "M17-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Reconstruction",
+    "prompt": "Keep only the first two coordinates of $(2,-1,3,4)$ and reconstruct omitted coordinates as zero. Find squared reconstruction error.",
+    "options": [],
+    "answer": "25",
+    "solution": "The residual is $(0,0,3,4)$. Its squared length is $9+16=25$.",
+    "pitfall": "Using retained energy"
+  },
+  {
+    "id": "M17-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Affine reconstruction",
+    "prompt": "Mean is $(3,1)$ and retained unit direction is $(0,1)$. Which point reconstructs $(8,4)$ by centering, projecting and restoring the mean?",
+    "options": [
+      "$(3,3)$",
+      "$(0,3)$",
+      "$(3,4)$",
+      "$(8,1)$"
+    ],
+    "answer": "C",
+    "solution": "Center to $(5,3)$ and keep $(0,3)$. Adding the mean yields $(3,4)$.",
+    "pitfall": "Forgetting to restore the mean"
+  },
+  {
+    "id": "M17-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Orthonormal codes",
+    "prompt": "For $U$ with orthonormal columns and code $z=U^Tx$, which hold?",
+    "options": [
+      "$UU^T=I$ for every such $U$",
+      "$U^T(x-Uz)=0$",
+      "$\\Vert z\\Vert=\\Vert Uz\\Vert$",
+      "$Uz$ is the closest point in the column space to $x$"
+    ],
+    "answer": "BCD",
+    "solution": "The residual is orthogonal by $U^TU=I$, proving minimum distance. The same identity preserves code length on decoding. A proper subspace projector differs from identity.",
+    "pitfall": "Swapping the order of the factors"
+  },
+  {
+    "id": "M17-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Storage budget",
+    "prompt": "A matrix with 200 rows and 50 features is stored as a $200\\times k$ score matrix and $50\\times k$ loading matrix, ignoring means. What is the largest integer $k$ giving strictly fewer stored scalars?",
+    "options": [],
+    "answer": "39",
+    "solution": "Original storage is 10000. Require $250k<10000$, hence $k<40$. The largest integer is 39.",
+    "pitfall": "Ignoring loadings"
+  },
+  {
+    "id": "M17-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Geometry",
+    "prompt": "Two points are distance 13 apart. Their projections onto a subspace are distance 5 apart. How far apart are their residuals under the same orthogonal projection?",
+    "options": [
+      "18",
+      "12",
+      "8",
+      "144"
+    ],
+    "answer": "B",
+    "solution": "Decompose their difference into perpendicular projected and residual parts. The residual distance is $\\sqrt{169-25}=12$.",
+    "pitfall": "Subtracting lengths directly"
+  },
+  {
+    "id": "M17-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Coordinate change",
+    "prompt": "Let $U$ have orthonormal columns and $R$ be square orthogonal of matching size. Replacing $U$ by $UR$ preserves which quantities for every input?",
+    "options": [
+      "Reconstruction error",
+      "Each individual code coordinate",
+      "Reconstructed vector",
+      "Euclidean distances between codes"
+    ],
+    "answer": "ACD",
+    "solution": "The projector becomes $URR^TU^T=UU^T$. New codes equal $R^T$ times old codes, so distances are unchanged while axes may rotate.",
+    "pitfall": "Confusing a basis with its span"
+  },
+  {
+    "id": "M17-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Exact compression",
+    "prompt": "A set of centered data vectors spans dimension 4 in $\\mathbb R^{20}$. What is the smallest latent dimension allowing exact reconstruction of them all by a linear encoder and linear decoder?",
+    "options": [
+      "16",
+      "3",
+      "4",
+      "20"
+    ],
+    "answer": "C",
+    "solution": "The reconstruction map has rank at most the code dimension and must fix a four-dimensional span. Encoding in an orthonormal basis of that span attains 4.",
+    "pitfall": "Using ambient dimension as a lower bound"
+  },
+  {
+    "id": "M17-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Finite embeddings",
+    "prompt": "A finite set of distinct vectors in $\\mathbb R^d$, $d>1$, is mapped to scalar scores $w^Tx$. Which hold?",
+    "options": [
+      "Distinct scores guarantee exact linear decoding for every set",
+      "Some $w$ produces all distinct scores",
+      "Every nonzero $w$ works for every such set",
+      "For a Gaussian $w$ with identity covariance collisions have probability zero"
+    ],
+    "answer": "BD",
+    "solution": "Each pair collides on one proper hyperplane of directions. A finite union has zero Gaussian probability. A perpendicular direction can create a collision. A scalar linear decoder has image dimension at most one.",
+    "pitfall": "Equating distinct codes with linear reconstructibility"
+  },
+  {
+    "id": "M17-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Oblique basis",
+    "prompt": "A decoder has columns $(1,0,1)^T,(0,1,1)^T$. For input $(1,2,6)^T$, find the sum of coordinates of its least-squares code.",
+    "options": [],
+    "answer": "5",
+    "solution": "The normal equations are $2a+b=7$ and $a+2b=8$. Adding gives $3(a+b)=15$.",
+    "pitfall": "Using transpose as inverse for a nonorthogonal basis"
+  }
+]

@@ -1,0 +1,217 @@
+[
+  {
+    "id": "M6-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Sigmoid",
+    "prompt": "What probability corresponds to logit zero?",
+    "options": [
+      "1",
+      "0",
+      "0.5",
+      "Undefined"
+    ],
+    "answer": "C",
+    "solution": "The sigmoid is $1/(1+e^{-z})$. At zero the denominator is 2.",
+    "pitfall": "Confusing scores with probabilities"
+  },
+  {
+    "id": "M6-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Odds",
+    "prompt": "A logistic model predicts probability 0.8. Find the positive-class odds.",
+    "options": [],
+    "answer": "4",
+    "solution": "Odds are $0.8/(1-0.8)=4$.",
+    "pitfall": "Returning the log odds"
+  },
+  {
+    "id": "M6-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Monotonicity",
+    "prompt": "Which properties hold for $\\sigma(z)=1/(1+e^{-z})$ at finite real inputs?",
+    "options": [
+      "Strictly increasing",
+      "$\\sigma(-z)=1-\\sigma(z)$",
+      "Linear",
+      "Values strictly between 0 and 1"
+    ],
+    "answer": "ABD",
+    "solution": "The derivative $\\sigma(1-\\sigma)$ is positive but varies. Positive exponentials give the range and direct substitution gives symmetry.",
+    "pitfall": "Including limiting endpoints"
+  },
+  {
+    "id": "M6-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Boundary",
+    "prompt": "A model has logit $3x-12$. At what input is the predicted probability 0.5?",
+    "options": [],
+    "answer": "4",
+    "solution": "Set the score to zero. Solving $3x=12$ gives 4.",
+    "pitfall": "Setting the score to 0.5"
+  },
+  {
+    "id": "M6-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Threshold shift",
+    "prompt": "For logit $w^Tx+b$ with nonzero $w$, raise the probability cutoff from 0.5 to 0.8 without refitting. Which hold?",
+    "options": [
+      "The normal vector reverses",
+      "The fitted probabilities change",
+      "The positive region shrinks",
+      "The boundary translates parallel to itself"
+    ],
+    "answer": "CD",
+    "solution": "The score threshold increases from zero to $\\ln4$. No coefficient changes, so the normal and probabilities remain fixed.",
+    "pitfall": "Treating a cutoff as a model parameter"
+  },
+  {
+    "id": "M6-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Coefficient",
+    "prompt": "A predictor has coefficient $\\ln3$. Holding other inputs fixed, increasing it by one multiplies what by 3?",
+    "options": [
+      "Odds",
+      "Prediction error",
+      "Log odds",
+      "Probability"
+    ],
+    "answer": "A",
+    "solution": "The log odds rise by $\\ln3$. Exponentiating converts addition to multiplication of odds.",
+    "pitfall": "Reading an odds ratio as a risk ratio"
+  },
+  {
+    "id": "M6-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Intercept fit",
+    "prompt": "An intercept-only logistic model has 18 ones and 6 zeros. What is the unpenalized maximum likelihood intercept?",
+    "options": [
+      "$-\\ln3$",
+      "$\\ln3$",
+      "3",
+      "0.75"
+    ],
+    "answer": "B",
+    "solution": "The score equation sets probability to $18/24$. Taking the log odds gives $\\ln(18/6)=\\ln3$.",
+    "pitfall": "Returning the empirical probability"
+  },
+  {
+    "id": "M6-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Gradient",
+    "prompt": "For one observation $x=4,y=1$ with predicted probability 0.25, find the derivative of binary negative log likelihood with respect to the slope.",
+    "options": [],
+    "answer": "-3",
+    "solution": "The slope derivative is $(p-y)x$. Substitution gives $-0.75(4)=-3$.",
+    "pitfall": "Using the ascent sign"
+  },
+  {
+    "id": "M6-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Convexity",
+    "prompt": "For binary logistic negative log likelihood with finite parameters and design $X$, which hold?",
+    "options": [
+      "Full column rank gives a positive definite Hessian",
+      "A gradient of zero implies a global maximum in general",
+      "The Hessian is positive semidefinite",
+      "Convexity guarantees a finite minimizer"
+    ],
+    "answer": "AC",
+    "solution": "The Hessian is $X^TWX$ with positive diagonal weights $p_i(1-p_i)$. Separation may send the optimum to infinity. Stationary points minimize the loss.",
+    "pitfall": "Confusing curvature with existence"
+  },
+  {
+    "id": "M6-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Nonidentifiability",
+    "prompt": "Two identical predictor columns occur in unpenalized logistic regression. If a finite optimum exists, which hold?",
+    "options": [
+      "The likelihood must be zero",
+      "Training probabilities are unique across optima",
+      "Opposite shifts of the two slopes preserve logits",
+      "Optimal coefficients are nonunique"
+    ],
+    "answer": "BCD",
+    "solution": "Only the slope sum matters. Strict convexity of loss in the logit vector forces a single optimal training logit vector. Finite probabilities give positive likelihood.",
+    "pitfall": "Confusing uniqueness of scores and parameters"
+  },
+  {
+    "id": "M6-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Complete separation",
+    "prompt": "For data $(-1,0),(1,1)$ fit logit $wx$ without penalty. What happens to total negative log likelihood as $w\\to+\\infty$?",
+    "options": [
+      "Attains zero at 1",
+      "Approaches zero without attaining it at finite slope",
+      "Stays constant",
+      "Approaches infinity"
+    ],
+    "answer": "B",
+    "solution": "Both correct-label probabilities equal $\\sigma(w)$. Total loss is $2\\ln(1+e^{-w})$, positive at finite slopes and tending to zero.",
+    "pitfall": "Stopping when classification error vanishes"
+  },
+  {
+    "id": "M6-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Weighted likelihood",
+    "prompt": "An intercept-only fit gives each of 2 positives weight 6 and each of 8 negatives weight 1. Find the fitted probability.",
+    "options": [],
+    "answer": "0.6",
+    "solution": "Weighted class masses are 12 and 8. The derivative vanishes at $20p=12$, so $p=0.6$.",
+    "pitfall": "Ignoring sample weights"
+  },
+  {
+    "id": "M6-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Case sampling",
+    "prompt": "Each positive is sampled with probability 0.8 and each negative with probability 0.2, independently of features within class. If sampled posterior odds are 6, what is the population posterior probability?",
+    "options": [
+      "0.75",
+      "$6/7$",
+      "0.6",
+      "0.8"
+    ],
+    "answer": "C",
+    "solution": "Sampling multiplies the odds by 4. Population odds are $6/4=1.5$, giving probability $1.5/2.5=0.6$.",
+    "pitfall": "Correcting probabilities instead of odds"
+  },
+  {
+    "id": "M6-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Newton update",
+    "prompt": "For logit $wx$ without intercept, observations are $(1,1),(2,1),(-1,0)$. Starting at zero, find the slope after one full Newton step minimizing total log loss. Round to two decimals.",
+    "options": [],
+    "answer": "1.33",
+    "solution": "At zero all probabilities are 0.5. Gradient is $-0.5-1-0.5=-2$ and curvature is $(1+4+1)/4=1.5$. The step yields $2/1.5=4/3$.",
+    "pitfall": "Using the gradient alone"
+  },
+  {
+    "id": "M6-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Stationarity",
+    "prompt": "Logistic loss is a sum with an unpenalized intercept and penalty $\\lambda\\Vert w\\Vert^2$ on slopes, $\\lambda>0$. At a finite optimum which hold?",
+    "options": [
+      "Every probability equals its label",
+      "$\\sum p_i=\\sum y_i$",
+      "Both classes occur",
+      "$\\sum x_i(y_i-p_i)=2\\lambda w$"
+    ],
+    "answer": "BCD",
+    "solution": "Differentiate in the intercept and slopes separately. Each finite probability lies strictly inside the unit interval, so the fitted positive mass cannot equal zero or the sample size.",
+    "pitfall": "Penalizing the intercept in the score equation"
+  }
+]

@@ -1,0 +1,217 @@
+[
+  {
+    "id": "M5-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Penalty value",
+    "prompt": "For slopes 3 and $-4$ and penalty $2\\Vert b\\Vert^2$, compute the penalty.",
+    "options": [],
+    "answer": "50",
+    "solution": "The squared norm is $9+16=25$. Multiply by 2.",
+    "pitfall": "Using absolute values"
+  },
+  {
+    "id": "M5-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Regularization",
+    "prompt": "For fixed $X,y$ and positive $\\lambda$, minimize $\\Vert y-Xb\\Vert^2+\\lambda\\Vert b\\Vert^2$. Which hold?",
+    "options": [
+      "All coefficients must be nonzero",
+      "RSS must be zero",
+      "The minimizer is unique",
+      "The objective is strictly convex"
+    ],
+    "answer": "CD",
+    "solution": "The Hessian is $2(X^TX+\\lambda I)$, positive definite. Zero data can give zero coefficients and an out-of-span response cannot fit exactly.",
+    "pitfall": "Assuming uniqueness implies interpolation"
+  },
+  {
+    "id": "M5-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Objective",
+    "prompt": "Which term distinguishes ordinary ridge regression from least squares?",
+    "options": [
+      "Entropy of labels",
+      "Absolute coefficient sum",
+      "Squared coefficient norm",
+      "Number of nonzero coefficients"
+    ],
+    "answer": "C",
+    "solution": "Ridge adds a multiple of $\\sum b_j^2$. Absolute values define a different penalty.",
+    "pitfall": "Confusing ridge and lasso"
+  },
+  {
+    "id": "M5-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Scalar shrinkage",
+    "prompt": "Minimize $(w-9)^2+2w^2$. Find $w$.",
+    "options": [],
+    "answer": "3",
+    "solution": "The derivative is $2(w-9)+4w$. Its zero is 3.",
+    "pitfall": "Subtracting the penalty from the estimate"
+  },
+  {
+    "id": "M5-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Intercept",
+    "prompt": "An intercept-only model minimizes $\\sum_i(y_i-b)^2$ with an unpenalized intercept. What happens as the ridge strength on slopes rises?",
+    "options": [
+      "The fitted mean stays fixed",
+      "It becomes the median",
+      "It becomes undefined",
+      "It approaches zero"
+    ],
+    "answer": "A",
+    "solution": "There are no slopes to penalize. The objective stays unchanged, with optimum $\\bar y$.",
+    "pitfall": "Penalizing the intercept by default"
+  },
+  {
+    "id": "M5-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Feature units",
+    "prompt": "A single predictor is multiplied by 10. To retain every original prediction in the reparameterized model, divide its slope by 10. Which follow?",
+    "options": [
+      "Its squared coefficient becomes one hundredth",
+      "The penalty value stays fixed at unchanged positive strength for a nonzero slope",
+      "RSS is unchanged",
+      "Multiplying its penalty strength by 100 restores the objective"
+    ],
+    "answer": "ACD",
+    "solution": "The product of input and slope stays fixed. The slope square falls by factor 100, requiring the reciprocal adjustment in penalty strength.",
+    "pitfall": "Ignoring measurement units"
+  },
+  {
+    "id": "M5-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Orthogonal fit",
+    "prompt": "For $X^TX=4I$, $X^Ty=(6,18)^T$ and objective RSS plus $2\\Vert b\\Vert^2$, find the sum of coefficients.",
+    "options": [],
+    "answer": "4",
+    "solution": "The normal equations reduce to $6b=(6,18)^T$. The coefficients are 1 and 3.",
+    "pitfall": "Using the unregularized inverse"
+  },
+  {
+    "id": "M5-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Ridge path",
+    "prompt": "For the same data and fully penalized ridge with increasing positive strength, which must hold?",
+    "options": [
+      "Training RSS cannot decrease",
+      "Each coefficient magnitude strictly decreases",
+      "Coefficient norm cannot increase",
+      "Validation loss decreases"
+    ],
+    "answer": "AC",
+    "solution": "Compare both optima at each strength and add the inequalities. The higher strength has smaller or equal norm. Substitution gives the RSS ordering. Individual coordinates may stay zero and validation can worsen.",
+    "pitfall": "Claiming componentwise monotonicity"
+  },
+  {
+    "id": "M5-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Objective convention",
+    "prompt": "Minimizing mean squared error plus $0.2\\Vert b\\Vert^2$ on 50 samples is equivalent to minimizing RSS plus what multiple of $\\Vert b\\Vert^2$?",
+    "options": [
+      "0.2",
+      "10",
+      "0.004",
+      "250"
+    ],
+    "answer": "B",
+    "solution": "Multiply the entire objective by 50. The penalty becomes $50(0.2)=10$.",
+    "pitfall": "Scaling only one loss term"
+  },
+  {
+    "id": "M5-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Spectral gains",
+    "prompt": "For full ridge penalty $\\lambda>0$, let $H=X(X^TX+\\lambda I)^{-1}X^T$. Which hold?",
+    "options": [
+      "$H^2=H$ for every design",
+      "$H$ kills vectors orthogonal to the columns of $X$",
+      "All eigenvalues are in $[0,1)$",
+      "$H$ is symmetric"
+    ],
+    "answer": "BCD",
+    "solution": "A positive singular value $s$ gives gain $s^2/(s^2+\\lambda)$ strictly between zero and one. Other directions have zero gain. Nonzero gains change on squaring.",
+    "pitfall": "Treating ridge as an exact projector"
+  },
+  {
+    "id": "M5-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Effective dimension",
+    "prompt": "A design has nonzero singular values 1 and 3. With penalty strength 3 added to the Gram diagonal, what is the trace of the ridge fitted-value matrix?",
+    "options": [
+      "0.75",
+      "1.5",
+      "2",
+      "1"
+    ],
+    "answer": "D",
+    "solution": "The two gains are $1/(1+3)$ and $9/(9+3)$. Their sum is 1.",
+    "pitfall": "Using singular values without squaring"
+  },
+  {
+    "id": "M5-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Repeated column",
+    "prompt": "Two identical unit-norm columns have inner product 18 with the response. Minimize RSS plus $2(b_1^2+b_2^2)$. Find $b_1$.",
+    "options": [],
+    "answer": "4.5",
+    "solution": "Symmetry and uniqueness give equal coefficients $t$. Each normal equation becomes $(2+2)t=18$. Thus $t=4.5$.",
+    "pitfall": "Discarding the duplicate without rescaling the penalty"
+  },
+  {
+    "id": "M5-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Sign reversal",
+    "prompt": "The Gram matrix has rows $(2,1),(1,2)$ and $X^Ty=(1,4)^T$. For RSS plus $\\lambda\\Vert b\\Vert^2$, at what nonnegative strength does the first coefficient cross zero?",
+    "options": [
+      "1",
+      "Never",
+      "2",
+      "4"
+    ],
+    "answer": "C",
+    "solution": "Inverting the shifted matrix gives first entry $(\\lambda-2)/((2+\\lambda)^2-1)$. The denominator stays positive and the numerator changes sign at 2.",
+    "pitfall": "Assuming each slope keeps its sign"
+  },
+  {
+    "id": "M5-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Zero penalty limit",
+    "prompt": "As the fully penalized ridge strength tends to zero from above for a rank-deficient design, which hold?",
+    "options": [
+      "The coefficient limit has minimum norm among OLS solutions",
+      "Coefficients diverge necessarily",
+      "The limit retains a nonzero kernel component",
+      "Fitted values approach the OLS projection"
+    ],
+    "answer": "AD",
+    "solution": "Each positive singular direction has coefficient gain $s/(s^2+\\lambda)\\to1/s$. Kernel components stay zero. This is the minimum-norm pseudoinverse solution and yields the fitted projection.",
+    "pitfall": "Confusing a singular inverse with divergence of the solution"
+  },
+  {
+    "id": "M5-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Recover strength",
+    "prompt": "A design has nonzero squared singular values 2 and 8. For penalty $\\lambda\\Vert b\\Vert^2$ added to RSS, find the positive $\\lambda$ giving fitted-value trace 1.",
+    "options": [],
+    "answer": "4",
+    "solution": "Solve $2/(2+\\lambda)+8/(8+\\lambda)=1$. Clearing denominators gives $\\lambda^2=16$. Only 4 is admissible.",
+    "pitfall": "Keeping the negative root"
+  }
+]

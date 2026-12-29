@@ -1,0 +1,217 @@
+[
+  {
+    "id": "M10-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Hard constraints",
+    "prompt": "At a feasible canonical hard-margin solution, which must hold for all training points?",
+    "options": [
+      "$y_if(x_i)\\ge1$",
+      "Every label is classified correctly",
+      "Every point lies on a margin",
+      "Hinge loss is zero"
+    ],
+    "answer": "ABD",
+    "solution": "The constraint ensures positive signed scores of at least one. Hinge loss clips $1-y_if(x_i)$ at zero. Some points can lie farther away.",
+    "pitfall": "Equating feasibility with equality"
+  },
+  {
+    "id": "M10-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Margin distance",
+    "prompt": "In canonical hard-margin scaling, $\\Vert w\\Vert=4$. Find the distance from the separating plane to one margin plane.",
+    "options": [],
+    "answer": "0.25",
+    "solution": "The scores differ by 1, so distance is $1/\\Vert w\\Vert=1/4$.",
+    "pitfall": "Reporting the full width"
+  },
+  {
+    "id": "M10-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Score sign",
+    "prompt": "For $f(x)=2x_1-x_2-1$, classify $(1,3)$ by sign.",
+    "options": [
+      "Positive",
+      "On the boundary",
+      "Negative",
+      "Cannot decide"
+    ],
+    "answer": "C",
+    "solution": "The score is $2-3-1=-2$, below zero.",
+    "pitfall": "Forgetting the bias"
+  },
+  {
+    "id": "M10-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Slack",
+    "prompt": "Under standard soft-margin constraints with minimum feasible slack per point, which are true?",
+    "options": [
+      "Slack above 1 implies a negative signed score",
+      "Slack exactly 1 implies strict misclassification",
+      "Slack zero implies correct classification",
+      "Slack 0.4 implies misclassification"
+    ],
+    "answer": "AC",
+    "solution": "Minimal slack is $\\max(0,1-yf)$. A slack of 0.4 corresponds to signed score 0.6. At slack 1 the score is zero.",
+    "pitfall": "Treating any violation as a wrong label"
+  },
+  {
+    "id": "M10-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Width",
+    "prompt": "Canonical margin planes have scores $+1,-1$ with normal $(3,4)$. Find the full width.",
+    "options": [],
+    "answer": "0.4",
+    "solution": "The score gap is 2 and normal length is 5. Divide to obtain 0.4.",
+    "pitfall": "Using one-sided distance"
+  },
+  {
+    "id": "M10-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Hinge loss",
+    "prompt": "For label $-1$ and score $0.6$, what is the hinge loss?",
+    "options": [
+      "1.6",
+      "0.6",
+      "0.4",
+      "0"
+    ],
+    "answer": "A",
+    "solution": "The signed score is $-0.6$. Thus $\\max(0,1+0.6)=1.6$.",
+    "pitfall": "Using an unsigned score"
+  },
+  {
+    "id": "M10-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Kernel value",
+    "prompt": "For $K(x,z)=(1+x^Tz)^2$, find $K((2,-1),(1,3))$.",
+    "options": [
+      "4",
+      "0",
+      "1",
+      "16"
+    ],
+    "answer": "B",
+    "solution": "The dot product is $2-3=-1$. Adding one before squaring gives zero.",
+    "pitfall": "Squaring before adding"
+  },
+  {
+    "id": "M10-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Separating interval",
+    "prompt": "On the line, negative examples are at $-4,1$ and positives at 5 and 8. Find the canonical maximum-margin slope with free bias.",
+    "options": [],
+    "answer": "0.5",
+    "solution": "The closest opposite pair has scores $-1,1$. Hence $4w=2$, giving $w=0.5$.",
+    "pitfall": "Using class means"
+  },
+  {
+    "id": "M10-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Dual weights",
+    "prompt": "For a standard linear hard-margin SVM with free intercept and optimal dual variables, which hold?",
+    "options": [
+      "$w=\\sum_i\\alpha_i y_ix_i$",
+      "Every $\\alpha_i$ is strictly positive",
+      "$\\alpha_i\\ge0$",
+      "$\\sum_i\\alpha_i y_i=0$"
+    ],
+    "answer": "ACD",
+    "solution": "Inequality multipliers are nonnegative. Stationarity in bias and normal gives the equalities. Strictly inactive points have zero multiplier.",
+    "pitfall": "Assuming every point contributes"
+  },
+  {
+    "id": "M10-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Kernel validity",
+    "prompt": "Which functions are positive semidefinite kernels on $\\mathbb R^d$ for $d\\ge1$?",
+    "options": [
+      "$(x^Tz)^2$",
+      "$\\Vert x-z\\Vert^2$",
+      "$x^Tz$",
+      "$-x^Tz$"
+    ],
+    "answer": "AC",
+    "solution": "The first two are inner products of vectors or their outer products. The negative dot product has negative diagonal somewhere. Two distinct points give a distance matrix with eigenvalues of opposite signs.",
+    "pitfall": "Confusing a distance with a kernel"
+  },
+  {
+    "id": "M10-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Dual recovery",
+    "prompt": "A canonical linear hard-margin SVM with free bias has only two positive multipliers, both 0.5. Their positive and negative examples are $(2,2)$ and $(0,2)$ respectively. Find the bias.",
+    "options": [],
+    "answer": "-1",
+    "solution": "The normal is half their difference, $(1,0)$. The positive support score is $2+b=1$, giving $b=-1$.",
+    "pitfall": "Omitting the negative label"
+  },
+  {
+    "id": "M10-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Soft regularization",
+    "prompt": "In $\\Vert w\\Vert^2/2+C\\sum_i\\xi_i$ with $C>0$, what change preserves the same optimal model set after duplicating every training row once?",
+    "options": [
+      "No change in general",
+      "Halve $C$",
+      "Double $C$",
+      "Square $C$"
+    ],
+    "answer": "B",
+    "solution": "For any fixed classifier minimal total slack doubles. Halving its coefficient restores the entire objective.",
+    "pitfall": "Assuming averaged loss"
+  },
+  {
+    "id": "M10-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "KKT cases",
+    "prompt": "At a standard soft-margin SVM optimum with linear slack penalty $C>0$, which implications must hold?",
+    "options": [
+      "$y_if_i<1$ implies $\\alpha_i=C$",
+      "$\\alpha_i=C$ implies misclassification",
+      "$y_if_i>1$ implies $\\alpha_i=0$",
+      "$0<\\alpha_i<C$ implies $y_if_i=1$"
+    ],
+    "answer": "ACD",
+    "solution": "Complementarity gives $\\alpha_i(y_if_i-1+\\xi_i)=0$ and $(C-\\alpha_i)\\xi_i=0$. Strict violations need positive slack. A positive signed score below one still classifies correctly.",
+    "pitfall": "Equating upper-bound multipliers with errors"
+  },
+  {
+    "id": "M10-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Soft optimum",
+    "prompt": "For samples $(-1,-1),(1,1)$ and score $wx$ with no bias, minimize $w^2/2+0.2\\sum_i\\max(0,1-y_iwx_i)$. Find $w$.",
+    "options": [],
+    "answer": "0.4",
+    "solution": "For $w\\le1$ the derivative is $w-0.4$, vanishing at 0.4. Above 1 the derivative is positive. Convexity confirms the minimum.",
+    "pitfall": "Forcing zero slack"
+  },
+  {
+    "id": "M10-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Hull geometry",
+    "prompt": "Positive samples are $(0,2),(4,2)$ and negative samples are $(1,-1),(3,-1)$. What is the maximum one-sided geometric margin with free bias?",
+    "options": [
+      "$\\sqrt{10}/2$",
+      "3",
+      "2",
+      "1.5"
+    ],
+    "answer": "D",
+    "solution": "The two convex hull segments overlap horizontally and are distance 3 apart. Their midpoint line $y=0.5$ attains half that gap. No separator can exceed the hull bound.",
+    "pitfall": "Using the nearest sample pair"
+  }
+]

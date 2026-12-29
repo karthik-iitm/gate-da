@@ -1,0 +1,217 @@
+[
+  {
+    "id": "M12-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Variance",
+    "prompt": "What does prediction variance at a fixed input measure?",
+    "options": [
+      "Variation of predictions across random training sets",
+      "Variation of inputs within a single sample",
+      "Average target minus prediction",
+      "Number of parameters"
+    ],
+    "answer": "A",
+    "solution": "Hold the query fixed and repeat training. Spread around the mean prediction measures variance.",
+    "pitfall": "Varying the query instead of training data"
+  },
+  {
+    "id": "M12-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Overfitting",
+    "prompt": "Which observations are consistent with overfitting?",
+    "options": [
+      "Overfitting requires high training error",
+      "Very low training error but high test error",
+      "An overfit model must be linear",
+      "Test error rises while training error falls as complexity increases"
+    ],
+    "answer": "BD",
+    "solution": "A flexible fit can capture sample noise, improving training results but worsening unseen performance. Both linear and nonlinear families can do this.",
+    "pitfall": "Using training error alone"
+  },
+  {
+    "id": "M12-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Bias",
+    "prompt": "At a fixed input, mean prediction over training sets is 7 and the true regression function is 10. Find signed bias defined as mean prediction minus truth.",
+    "options": [],
+    "answer": "-3",
+    "solution": "Subtract the target mean from the expected prediction, $7-10=-3$.",
+    "pitfall": "Squaring a signed bias"
+  },
+  {
+    "id": "M12-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Risk sum",
+    "prompt": "At one input, bias is $-2$, prediction variance is 3 and independent test noise has variance 5. Compute expected squared prediction error.",
+    "options": [],
+    "answer": "12",
+    "solution": "Squared bias contributes 4. Add prediction variance 3 and noise 5 to get 12.",
+    "pitfall": "Adding signed bias"
+  },
+  {
+    "id": "M12-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Noise floor",
+    "prompt": "If the true conditional mean is known exactly and conditional variance is 7, what minimum expected squared error is possible for a fresh response using only that input?",
+    "options": [
+      "7",
+      "0",
+      "49",
+      "$\\sqrt7$"
+    ],
+    "answer": "A",
+    "solution": "The conditional mean removes estimation error but fresh noise still contributes its variance 7.",
+    "pitfall": "Predicting the mean instead of evaluating a random response"
+  },
+  {
+    "id": "M12-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Underfitting",
+    "prompt": "Suppose every training set produces the same predictor $g$ and $g(x)\\ne E[Y\\mid x]$. Which hold at $x$?",
+    "options": [
+      "Prediction variance is zero",
+      "The predictor need not be accurate",
+      "Squared bias is positive",
+      "Expected error must vanish"
+    ],
+    "answer": "ABC",
+    "solution": "There is no training-set variability. The fixed offset from the conditional mean gives nonzero squared bias, even without noise.",
+    "pitfall": "Equating stability with correctness"
+  },
+  {
+    "id": "M12-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Two outcomes",
+    "prompt": "Across training sets, predictions are 3 or 9 with equal probability. Find their population variance.",
+    "options": [],
+    "answer": "9",
+    "solution": "The mean is 6. Both deviations have magnitude 3 so the mean squared deviation is 9.",
+    "pitfall": "Applying a sample correction"
+  },
+  {
+    "id": "M12-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Model comparison",
+    "prompt": "Model A has bias 2 and variance 3. Model B has bias 1 and variance 7. Which has lower expected squared error at the same input under identical independent noise?",
+    "options": [
+      "Equal",
+      "B by 1",
+      "A by 4",
+      "A by 1"
+    ],
+    "answer": "D",
+    "solution": "Ignoring common noise, A costs $4+3=7$ and B costs $1+7=8$. The difference is one.",
+    "pitfall": "Choosing the smaller bias alone"
+  },
+  {
+    "id": "M12-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Independent averages",
+    "prompt": "Average four independent predictions with equal bias $b$ and equal variance $v>0$ at a fixed input. Which hold?",
+    "options": [
+      "Fresh response noise is quartered",
+      "Squared bias becomes $b^2/4$ for every $b$",
+      "Variance becomes $v/4$",
+      "Bias stays $b$"
+    ],
+    "answer": "CD",
+    "solution": "Linearity preserves the mean and independence gives $4v/16$. Averaging predictions cannot change noise in the same test response.",
+    "pitfall": "Assuming every error term averages away"
+  },
+  {
+    "id": "M12-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Sample size",
+    "prompt": "Expected squared error equals $4+36/n$ for positive integer training size $n$. What is the smallest size giving error strictly below 5?",
+    "options": [
+      "37",
+      "36",
+      "40",
+      "35"
+    ],
+    "answer": "A",
+    "solution": "The strict inequality requires $36/n<1$, so $n>36$. The first integer is 37.",
+    "pitfall": "Accepting equality"
+  },
+  {
+    "id": "M12-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Capacity",
+    "prompt": "A least-squares training procedure chooses a global minimum over nested model classes. Which statements hold?",
+    "options": [
+      "Minimum training RSS cannot rise with expansion",
+      "Squared bias necessarily vanishes",
+      "An expanded class may increase expected test error",
+      "Prediction variance necessarily rises strictly"
+    ],
+    "answer": "AC",
+    "solution": "Every old fit stays feasible. Adding noisy variables can increase test risk. Redundant features may leave predictions unchanged, and a wider linear model may still miss curvature.",
+    "pitfall": "Assuming strict monotonicity of statistical error terms"
+  },
+  {
+    "id": "M12-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Correlated ensemble",
+    "prompt": "Five predictions have variance 9 each and pairwise correlation 0.25. Find the variance of their simple average.",
+    "options": [],
+    "answer": "3.6",
+    "solution": "There are five variances and twenty ordered covariance terms. Divide $5(9)+20(2.25)=90$ by 25 to get 3.6.",
+    "pitfall": "Omitting cross terms"
+  },
+  {
+    "id": "M12-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Optimal blend",
+    "prompt": "Two unbiased predictions have variances 4 and 9 and covariance 1. For the blend $wP_1+(1-w)P_2$, which $w$ minimizes variance?",
+    "options": [
+      "$9/13$",
+      "$8/11$",
+      "$1/2$",
+      "$3/11$"
+    ],
+    "answer": "B",
+    "solution": "Expand $4w^2+9(1-w)^2+2w(1-w)$ to $11w^2-16w+9$. Its minimum is at $8/11$.",
+    "pitfall": "Using inverse variances despite correlation"
+  },
+  {
+    "id": "M12-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Optimal shrinkage",
+    "prompt": "An unbiased scalar estimator $T$ has variance 9 for a true value 4. Find $a$ minimizing the MSE of $aT$ at this value.",
+    "options": [],
+    "answer": "0.64",
+    "solution": "The risk is $9a^2+16(a-1)^2$. Differentiating gives $50a-32=0$ and the quadratic is strictly convex.",
+    "pitfall": "Restricting attention to unbiased estimators"
+  },
+  {
+    "id": "M12-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Training dependence",
+    "prompt": "At fixed input let $Y=f+\\epsilon$ with zero-mean noise and predictor $T$ possibly dependent on $\\epsilon$. Which are true?",
+    "options": [
+      "Risk includes the term $-2\\operatorname{Cov}(T,\\epsilon)$",
+      "Zero covariance suffices for the usual additive decomposition",
+      "Positive covariance increases risk with other terms fixed",
+      "Independence is necessary for zero covariance"
+    ],
+    "answer": "AB",
+    "solution": "Expanding $(T-f-\\epsilon)^2$ gives squared bias, both variances and minus twice the covariance. Dependence need not imply correlation, as with symmetric bounded noise and its square.",
+    "pitfall": "Assuming training and test residuals behave identically"
+  }
+]

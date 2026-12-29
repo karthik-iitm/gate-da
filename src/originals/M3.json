@@ -1,0 +1,217 @@
+[
+  {
+    "id": "M3-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Residuals",
+    "prompt": "Ordinary least squares fits an intercept and one predictor. Which sums must vanish for residuals $e_i$?",
+    "options": [
+      "$\\sum x_i e_i$",
+      "$\\sum e_i^2$",
+      "$\\sum y_i e_i$",
+      "$\\sum e_i$"
+    ],
+    "answer": "AD",
+    "solution": "The two normal equations give orthogonality to ones and inputs. The last sum equals residual sum of squares, positive unless the fit is exact.",
+    "pitfall": "Assuming residuals are orthogonal to observed responses"
+  },
+  {
+    "id": "M3-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Prediction",
+    "prompt": "For $\\hat y=4-1.5x$ find the prediction at $x=6$.",
+    "options": [],
+    "answer": "-5",
+    "solution": "Substitution gives $4-9=-5$.",
+    "pitfall": "Dropping the intercept"
+  },
+  {
+    "id": "M3-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Slope units",
+    "prompt": "If $x$ is measured in hours and $y$ in metres, what are the units of the fitted slope?",
+    "options": [
+      "Metres",
+      "Metres per hour",
+      "Hours per metre",
+      "Dimensionless"
+    ],
+    "answer": "B",
+    "solution": "Slope is change in fitted response divided by change in input.",
+    "pitfall": "Using response units alone"
+  },
+  {
+    "id": "M3-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Exact fit",
+    "prompt": "Which slope gives zero error with a suitable intercept on $(1,5),(3,9),(4,11)$?",
+    "options": [
+      "2",
+      "5",
+      "4",
+      "3"
+    ],
+    "answer": "A",
+    "solution": "The first two points give $(9-5)/(3-1)=2$. Intercept 3 also fits the third.",
+    "pitfall": "Dividing output directly by input"
+  },
+  {
+    "id": "M3-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Translation",
+    "prompt": "With nonconstant inputs, add 5 to all responses and refit OLS with intercept. What stays unchanged?",
+    "options": [
+      "Residuals",
+      "Slope",
+      "Intercept",
+      "Residual sum of squares"
+    ],
+    "answer": "ABD",
+    "solution": "Centered responses are unchanged. The intercept rises by 5 and each prediction rises by 5, preserving errors.",
+    "pitfall": "Shifting residuals too"
+  },
+  {
+    "id": "M3-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Mean point",
+    "prompt": "An OLS line with intercept has slope 3. The sample means are $\\bar x=4,\\bar y=7$. Find the intercept.",
+    "options": [],
+    "answer": "-5",
+    "solution": "The fitted line passes through the means. Thus $7=4(3)+b$ gives $b=-5$.",
+    "pitfall": "Reversing the means"
+  },
+  {
+    "id": "M3-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Origin constraint",
+    "prompt": "Fit $y=bx$ by least squares to $(1,4),(2,3)$. Find $b$.",
+    "options": [
+      "1.5",
+      "3.5",
+      "2",
+      "$-1$"
+    ],
+    "answer": "C",
+    "solution": "The normal equation gives $b=(4+6)/(1+4)=2$. No centering is appropriate.",
+    "pitfall": "Fitting a free intercept"
+  },
+  {
+    "id": "M3-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Correlation",
+    "prompt": "For nonconstant inputs and responses, OLS with intercept has correlation $r=-0.6$ between input and response. Which hold?",
+    "options": [
+      "Slope must be $-0.6$",
+      "Residuals explain 36 percent of total variation",
+      "$R^2=0.36$",
+      "Slope is negative"
+    ],
+    "answer": "CD",
+    "solution": "Slope is $r s_y/s_x$ and explained fraction is $r^2$. The residual fraction is 0.64.",
+    "pitfall": "Confusing standardized and raw slopes"
+  },
+  {
+    "id": "M3-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Centered sums",
+    "prompt": "For observations $x=(0,1,2)$ and $y=(1,5,5)$, find the OLS slope with intercept.",
+    "options": [],
+    "answer": "2",
+    "solution": "Centered inputs are $-1,0,1$. Their dot product with $y$ is 4 and squared norm is 2. The slope is $4/2=2$.",
+    "pitfall": "Using uncentered products"
+  },
+  {
+    "id": "M3-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Reversed fit",
+    "prompt": "OLS with intercept gives slope 2 for $y$ on $x$ and 0.32 for $x$ on $y$. Find the correlation.",
+    "options": [
+      "0.5",
+      "0.8",
+      "0.64",
+      "0.16"
+    ],
+    "answer": "B",
+    "solution": "The slopes multiply to $r^2=0.64$. Both are positive so take the positive root.",
+    "pitfall": "Expecting reciprocal slopes"
+  },
+  {
+    "id": "M3-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Residual recovery",
+    "prompt": "At $x=(0,1,3,4)$ the first two residuals (observed minus fitted) of an OLS line with intercept are $2,-1$. Find the fourth residual.",
+    "options": [],
+    "answer": "4",
+    "solution": "Let the others be $a,b$. Then $a+b=-1$ and $3a+4b=1$. Subtract three times the first equation to get $b=4$.",
+    "pitfall": "Using only the zero sum"
+  },
+  {
+    "id": "M3-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Duplication",
+    "prompt": "For nonconstant inputs, duplicate every observation once and refit OLS with intercept. Which hold?",
+    "options": [
+      "Fitted coefficients stay fixed",
+      "Each original row’s leverage halves",
+      "RSS stays fixed for every dataset",
+      "Training MSE stays fixed"
+    ],
+    "answer": "ABD",
+    "solution": "The objective doubles and the sample count doubles. The Gram matrix doubles, so each diagonal leverage halves. Nonzero RSS doubles.",
+    "pitfall": "Confusing averaged and summed loss"
+  },
+  {
+    "id": "M3-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Appending data",
+    "prompt": "An OLS fit with intercept uses four observations with $\\bar x=\\bar y=0$, $\\sum x_i^2=4$ and slope 1. Append $(2,11)$. Find the new slope.",
+    "options": [],
+    "answer": "3",
+    "solution": "The updated centered products are $4+22-22/5$ and $4+4-4/5$. Their ratio is $21.6/7.2=3$.",
+    "pitfall": "Ignoring recentering"
+  },
+  {
+    "id": "M3-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Leverage limit",
+    "prompt": "Fit OLS with intercept to fixed data with at least two distinct inputs, plus $(t,3t+1)$. As $t\\to\\infty$, what does the slope approach?",
+    "options": [
+      "1",
+      "3",
+      "The old slope",
+      "0"
+    ],
+    "answer": "B",
+    "solution": "For $n$ old rows the new centered cross-product has leading term $3nt^2/(n+1)$ and the centered input sum of squares has leading term $nt^2/(n+1)$. Their ratio tends to 3.",
+    "pitfall": "Assuming one point has negligible influence"
+  },
+  {
+    "id": "M3-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Leave-one-out",
+    "prompt": "An OLS line has residual (observed minus fitted) 2 and leverage 0.75 at a row. Deleting it leaves full rank. Which hold at that input?",
+    "options": [
+      "Deleted-fit residual is 8",
+      "Deleted-fit prediction is 6 below the full fit",
+      "Deleted squared error is 16",
+      "Full fit predicts 8 below the observation"
+    ],
+    "answer": "AB",
+    "solution": "The deletion residual is $e/(1-h)=2/0.25=8$. It grows by 6, so the prediction falls by 6. Its square is 64.",
+    "pitfall": "Multiplying by one minus leverage"
+  }
+]

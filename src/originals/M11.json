@@ -1,0 +1,217 @@
+[
+  {
+    "id": "M11-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Pure leaf",
+    "prompt": "What is the Gini impurity of a node containing just one class?",
+    "options": [
+      "Undefined",
+      "1",
+      "0",
+      "0.5"
+    ],
+    "answer": "C",
+    "solution": "The class proportions are one and zeros. Hence $1-\\sum p_i^2=0$.",
+    "pitfall": "Confusing purity and impurity"
+  },
+  {
+    "id": "M11-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Leaf probability",
+    "prompt": "A leaf contains 9 positives and 3 negatives. Find its unsmoothed positive probability.",
+    "options": [],
+    "answer": "0.75",
+    "solution": "Divide 9 by the leaf total 12 to obtain 0.75.",
+    "pitfall": "Using the root count"
+  },
+  {
+    "id": "M11-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Split rules",
+    "prompt": "Which statements describe standard axis-aligned binary decision trees?",
+    "options": [
+      "An internal node can test a single feature",
+      "A leaf can store a prediction",
+      "Every path uses every feature",
+      "A numeric feature cannot be reused"
+    ],
+    "answer": "AB",
+    "solution": "Each test routes an observation to a child. A leaf ends the path. Two thresholds on the same variable can isolate an interval without using other features.",
+    "pitfall": "Assuming each feature is available once"
+  },
+  {
+    "id": "M11-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Binary Gini",
+    "prompt": "For class counts 2 and 8, find the Gini impurity.",
+    "options": [],
+    "answer": "0.32",
+    "solution": "Compute $1-0.2^2-0.8^2=0.32$.",
+    "pitfall": "Using the misclassification rate"
+  },
+  {
+    "id": "M11-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Entropy",
+    "prompt": "What is the base-2 entropy of four equally frequent classes?",
+    "options": [
+      "1",
+      "4",
+      "0.75",
+      "2"
+    ],
+    "answer": "D",
+    "solution": "Each class contributes $-(1/4)\\log_2(1/4)=1/2$ bit. Sum four terms.",
+    "pitfall": "Using natural logs"
+  },
+  {
+    "id": "M11-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Depth",
+    "prompt": "A binary tree has maximum depth 3 measured in edges from the root. Which hold?",
+    "options": [
+      "At most 8 leaves",
+      "Exactly 8 leaves",
+      "At most 7 internal nodes",
+      "At most 3 tests per path"
+    ],
+    "answer": "ACD",
+    "solution": "Internal levels hold at most $1+2+4$ nodes. Depth three permits eight terminal positions. Earlier termination reduces leaf count.",
+    "pitfall": "Counting the root as depth one"
+  },
+  {
+    "id": "M11-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Regression trees",
+    "prompt": "Under unweighted squared error, which hold when fitting a regression tree?",
+    "options": [
+      "Splitting always decreases test error",
+      "Splitting a leaf and refitting cannot increase training RSS",
+      "Leaf means minimize training RSS for a fixed partition",
+      "Leaf medians always minimize RSS"
+    ],
+    "answer": "BC",
+    "solution": "Each leaf solves a constant squared-loss problem. Two children may reuse the parent prediction, so their optimum cannot be worse on training data. Generalization is separate.",
+    "pitfall": "Confusing absolute and squared loss"
+  },
+  {
+    "id": "M11-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Numeric split",
+    "prompt": "Inputs 1, 2, 4 and 9 have labels A, A, B and B. Which midpoint threshold produces two pure children under $x\\le t$?",
+    "options": [
+      "3",
+      "0.5",
+      "6.5",
+      "1.5"
+    ],
+    "answer": "A",
+    "solution": "Separating the last A from the first B requires $2\\le t<4$. Their midpoint is 3.",
+    "pitfall": "Splitting within a class"
+  },
+  {
+    "id": "M11-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Gini gain",
+    "prompt": "A balanced binary node of 20 samples splits into two equal children with positive counts 8 and 2. Find the decrease in weighted Gini impurity.",
+    "options": [],
+    "answer": "0.18",
+    "solution": "Parent impurity is 0.5. Each child has impurity 0.32. Their weighted average is 0.32, so gain is 0.18.",
+    "pitfall": "Summing unweighted impurities"
+  },
+  {
+    "id": "M11-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Greedy failure",
+    "prompt": "For all four equally weighted XOR input pairs, which hold for binary axis-aligned trees?",
+    "options": [
+      "Requiring strictly positive gain at every split prevents a perfect tree",
+      "Depth two can classify perfectly",
+      "Either feature has zero root information gain",
+      "A stump can achieve zero training error"
+    ],
+    "answer": "ABC",
+    "solution": "Either initial split leaves both children balanced. Conditioning on one bit makes the other perfectly informative, but a strictly positive root requirement blocks that move.",
+    "pitfall": "Equating immediate gain with eventual usefulness"
+  },
+  {
+    "id": "M11-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Split search",
+    "prompt": "A numeric predictor has 12 distinct sorted values, each occurring once. Each child must contain at least 3 samples. How many distinct admissible midpoint splits exist?",
+    "options": [
+      "9",
+      "11",
+      "7",
+      "6"
+    ],
+    "answer": "C",
+    "solution": "Left sizes range from 3 through 9 inclusive. That gives $9-3+1=7$ splits.",
+    "pitfall": "Dropping an endpoint"
+  },
+  {
+    "id": "M11-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Weighted entropy",
+    "prompt": "A node with 16 samples has four equally represented classes. A split gives one pure child of size 4 and a second child with the other three classes equally represented. Find the gain in bits to two decimals.",
+    "options": [],
+    "answer": "0.81",
+    "solution": "Parent entropy is 2. Child entropy is weighted as $0.75\\log_2 3$. The difference is approximately 0.8113 bits.",
+    "pitfall": "Subtracting the unweighted child entropy"
+  },
+  {
+    "id": "M11-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Regression gain",
+    "prompt": "A leaf splits into children with 3 and 5 observations and respective response means 2 and 10. Find the decrease in total RSS after fitting both means.",
+    "options": [],
+    "answer": "120",
+    "solution": "The parent mean is 7. The between-group sum is $3(2-7)^2+5(10-7)^2=120$. Within-child errors cancel.",
+    "pitfall": "Using an unweighted parent mean"
+  },
+  {
+    "id": "M11-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Gain identity",
+    "prompt": "For a binary label, a split sends fraction $w$ left with positive proportion $p$ and the rest right with proportion $q$, with $0<w<1$. Which hold?",
+    "options": [
+      "For fixed unequal proportions, balanced child sizes maximize gain",
+      "Gini gain equals $2w(1-w)(p-q)^2$",
+      "Gain vanishes exactly when $p=q$",
+      "Gain can be negative"
+    ],
+    "answer": "ABC",
+    "solution": "Insert $wp+(1-w)q$ into $2r(1-r)$ and subtract the two weighted child impurities. Expansion yields the square. The factor $w(1-w)$ peaks at one half.",
+    "pitfall": "Forgetting the child-size factor"
+  },
+  {
+    "id": "M11-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Pruning",
+    "prompt": "A subtree has four leaves and total training loss 12. Collapsing it gives one leaf and loss 24. For loss plus $\\alpha$ times leaf count, at what $\\alpha$ do these choices tie?",
+    "options": [
+      "4",
+      "12",
+      "3",
+      "6"
+    ],
+    "answer": "A",
+    "solution": "Compare $12+4\\alpha$ with $24+\\alpha$. The saved three penalties balance 12 loss units at 4.",
+    "pitfall": "Dividing by four leaves"
+  }
+]

@@ -1,0 +1,217 @@
+[
+  {
+    "id": "M7-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Euclidean distance",
+    "prompt": "Compute the Euclidean distance from $(2,3)$ to $(5,7)$.",
+    "options": [],
+    "answer": "5",
+    "solution": "The coordinate differences are 3 and 4. Their squared sum is 25, so distance is 5.",
+    "pitfall": "Reporting squared distance"
+  },
+  {
+    "id": "M7-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Neighbour tasks",
+    "prompt": "Which are standard ways to use neighbours for prediction?",
+    "options": [
+      "Always choose the largest target",
+      "Weight votes by inverse positive distance",
+      "Average responses for regression",
+      "Majority vote for classification"
+    ],
+    "answer": "BCD",
+    "solution": "Votes aggregate categories and averages aggregate quantitative targets. Distance weights emphasize nearby points. Selecting a maximum does not implement either ordinary rule.",
+    "pitfall": "Averaging arbitrary class codes"
+  },
+  {
+    "id": "M7-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Nearest rule",
+    "prompt": "Training inputs are 0, 4 and 10 with labels A, B and C. Which label does 1-NN give input 6?",
+    "options": [
+      "A",
+      "C",
+      "Tie",
+      "B"
+    ],
+    "answer": "D",
+    "solution": "Distances to the three inputs are 6, 2 and 4. The closest input is 4.",
+    "pitfall": "Choosing the largest coordinate"
+  },
+  {
+    "id": "M7-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Ties",
+    "prompt": "For uniform unweighted classification with a fixed odd number of selected neighbours, which hold?",
+    "options": [
+      "Two-class vote counts cannot tie",
+      "Three-class votes can tie",
+      "Training error is always zero",
+      "Distance ties are impossible"
+    ],
+    "answer": "AB",
+    "solution": "Two equal counts would sum to an even number. Three neighbours can vote once per class. Distances may coincide and a local majority can disagree with a training label.",
+    "pitfall": "Confusing vote ties and distance ties"
+  },
+  {
+    "id": "M7-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Local mean",
+    "prompt": "The nearest three responses are 3, 7 and 14 in increasing distance order. Find the uniform 3-NN regression prediction.",
+    "options": [],
+    "answer": "8",
+    "solution": "Uniform weights give $(3+7+14)/3=8$.",
+    "pitfall": "Weighting by rank"
+  },
+  {
+    "id": "M7-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "All neighbours",
+    "prompt": "A binary training set has 17 positives and 13 negatives. With uniform voting and $k=30$, what is predicted at any new input?",
+    "options": [
+      "Depends on distance",
+      "Negative",
+      "Positive",
+      "Tie"
+    ],
+    "answer": "C",
+    "solution": "All 30 samples vote regardless of query location. The majority is positive.",
+    "pitfall": "Assuming locality at every k"
+  },
+  {
+    "id": "M7-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Distance choice",
+    "prompt": "At the origin compare $A=(3,0)$ and $B=(2,2)$. Which points are nearest by Manhattan and Euclidean distance respectively?",
+    "options": [
+      "B for both",
+      "B then A",
+      "A for both",
+      "A then B"
+    ],
+    "answer": "D",
+    "solution": "Manhattan distances are 3 and 4. Squared Euclidean distances are 9 and 8. Hence the ordering reverses.",
+    "pitfall": "Comparing squared and unsquared distances"
+  },
+  {
+    "id": "M7-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Metric invariance",
+    "prompt": "Apply the same transformation to all training and query points. Which preserve all Euclidean neighbour orderings?",
+    "options": [
+      "Orthogonal rotation",
+      "Scaling only one coordinate in a plane",
+      "Translation",
+      "Uniform positive scaling"
+    ],
+    "answer": "ACD",
+    "solution": "Translation cancels and rotation preserves distances. Uniform scaling multiplies all distances equally. Unequal coordinate scaling can reverse the ranking of points on different axes.",
+    "pitfall": "Treating standardization as an isometry"
+  },
+  {
+    "id": "M7-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Inverse weighting",
+    "prompt": "Three neighbours have distances 1, 2 and 4 and responses 2, 6 and 8. Predict by normalized inverse-distance weighting.",
+    "options": [],
+    "answer": "4",
+    "solution": "Multiply weights by four to get $4,2,1$. The weighted mean is $(8+12+8)/7=4$.",
+    "pitfall": "Dividing by neighbour count"
+  },
+  {
+    "id": "M7-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Distance concentration",
+    "prompt": "Independent points are uniform on the binary cube $\\{0,1\\}^d$. Which hold for their Hamming distance $D$?",
+    "options": [
+      "$E[D]=d/2$",
+      "$\\operatorname{Var}(D)=d/4$",
+      "Its relative standard deviation remains constant",
+      "Its absolute standard deviation decreases with dimension"
+    ],
+    "answer": "AB",
+    "solution": "The mismatch indicators are independent fair bits. Thus $D$ is binomial and the standard deviation is $\\sqrt d/2$, giving relative spread $1/\\sqrt d$.",
+    "pitfall": "Confusing relative with absolute dispersion"
+  },
+  {
+    "id": "M7-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Majority error",
+    "prompt": "Three selected training labels are independent Bernoulli variables with success probability 0.8. What is the probability their majority is positive?",
+    "options": [
+      "0.896",
+      "0.512",
+      "0.8",
+      "0.96"
+    ],
+    "answer": "A",
+    "solution": "Sum the probabilities of exactly two and three successes, $3(0.8)^2(0.2)+(0.8)^3=0.896$.",
+    "pitfall": "Counting only unanimous votes"
+  },
+  {
+    "id": "M7-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Voronoi boundary",
+    "prompt": "On the line, references at 0, 4, 5 and 12 carry labels A, B, B and A. Find the length of the region classified B by 1-NN.",
+    "options": [],
+    "answer": "6.5",
+    "solution": "Class changes occur at the midpoints 2 and 8.5. The internal boundary at 4.5 does not change label. Length is $8.5-2=6.5$.",
+    "pitfall": "Counting a same-class boundary"
+  },
+  {
+    "id": "M7-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Conditional risk",
+    "prompt": "At a fixed query the true positive probability is 0.75. A 1-NN reference label is an independent draw from that same distribution. Find the probability of misclassification.",
+    "options": [],
+    "answer": "0.375",
+    "solution": "A mismatch occurs in either order, so the risk is $2(0.75)(0.25)=0.375$.",
+    "pitfall": "Reporting the Bayes error"
+  },
+  {
+    "id": "M7-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Shrinking neighbourhood",
+    "prompt": "For growing sample size $n$, which choice satisfies both $k\\to\\infty$ and $k/n\\to0$?",
+    "options": [
+      "$\\lceil n/3\\rceil$",
+      "1",
+      "$n-1$",
+      "$\\lceil\\sqrt n\\rceil$"
+    ],
+    "answer": "D",
+    "solution": "The square root diverges but its ratio to $n$ vanishes. Fixed choices fail growth and linear choices retain positive sample fractions.",
+    "pitfall": "Increasing k proportionally to n"
+  },
+  {
+    "id": "M7-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Noisy interpolation",
+    "prompt": "Responses are independent with common mean and variance 9, independent of distinct input locations. Uniform $k$-NN predicts an independent test response. Which hold?",
+    "options": [
+      "Expected test squared error is $9+9/k$",
+      "Training error for 1-NN including self estimates test error without bias",
+      "The predictor is unbiased for the common mean",
+      "Prediction variance is $9/k$"
+    ],
+    "answer": "ACD",
+    "solution": "Condition on locations. Averaging independent responses preserves the mean and divides variance by $k$. Independent test noise adds 9. Self-including 1-NN has zero training loss despite test risk 18.",
+    "pitfall": "Omitting test noise"
+  }
+]

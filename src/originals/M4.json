@@ -1,0 +1,217 @@
+[
+  {
+    "id": "M4-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Linear parameters",
+    "prompt": "Which models are linear in the unknown parameters $a,b$ for fixed positive input $x$?",
+    "options": [
+      "$a+bx^2$",
+      "$1/(a+bx)$",
+      "$ae^{bx}$",
+      "$a\\log x+b$"
+    ],
+    "answer": "AD",
+    "solution": "Known nonlinear features can multiply parameters. A parameter inside an exponent or denominator prevents linearity in the stated parameters.",
+    "pitfall": "Requiring linearity in inputs"
+  },
+  {
+    "id": "M4-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Design size",
+    "prompt": "Fit six predictors with an intercept on 80 observations. How many design columns are used?",
+    "options": [],
+    "answer": "7",
+    "solution": "Each predictor contributes one column and the constant adds one.",
+    "pitfall": "Counting rows"
+  },
+  {
+    "id": "M4-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Partial effect",
+    "prompt": "In $\\hat y=3+2x_1-4x_2$, how much does prediction change if $x_2$ increases by 2 with $x_1$ fixed?",
+    "options": [
+      "2",
+      "8",
+      "$-8$",
+      "$-4$"
+    ],
+    "answer": "C",
+    "solution": "Only the last term changes, by $-4(2)=-8$.",
+    "pitfall": "Recomputing the intercept"
+  },
+  {
+    "id": "M4-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Dummy variables",
+    "prompt": "Every observation belongs to exactly one of four represented categories. Use an intercept and all four indicators only. Which hold?",
+    "options": [
+      "The design is rank deficient",
+      "Fitted values are nonunique",
+      "Dropping one indicator restores full column rank",
+      "The design has rank 4"
+    ],
+    "answer": "ACD",
+    "solution": "The indicators have disjoint nonempty supports. They sum to the intercept column. Removing one leaves the same span and unique fitted projection.",
+    "pitfall": "Equating coefficient ambiguity with prediction ambiguity"
+  },
+  {
+    "id": "M4-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Normal equations",
+    "prompt": "For real design $X$ and target $y$, which equation characterizes least-squares minimizers?",
+    "options": [
+      "$Xb=0$",
+      "$XX^Tb=y$",
+      "$X^TXb=0$",
+      "$X^TXb=X^Ty$"
+    ],
+    "answer": "D",
+    "solution": "Differentiate the squared norm to get $2X^T(Xb-y)=0$. Convexity makes stationarity sufficient.",
+    "pitfall": "Demanding an exact fit"
+  },
+  {
+    "id": "M4-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Prediction vector",
+    "prompt": "For row $(1,2,-1,4)$ and coefficients $(3,1,5,2)^T$, compute the fitted value.",
+    "options": [],
+    "answer": "8",
+    "solution": "The dot product is $3+2-5+8=8$.",
+    "pitfall": "Omitting the constant column"
+  },
+  {
+    "id": "M4-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Nested regressions",
+    "prompt": "Add a column to a real OLS design. Which cannot increase on the same training sample?",
+    "options": [
+      "Rank",
+      "Training MSE",
+      "Minimum RSS",
+      "Test MSE"
+    ],
+    "answer": "BC",
+    "solution": "Setting the new coefficient to zero recovers the old fit. Rank can grow and unseen errors need not improve.",
+    "pitfall": "Extending training monotonicity to test data"
+  },
+  {
+    "id": "M4-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Residual dimension",
+    "prompt": "A design with 40 rows and 9 columns has two independent column relations spanning all relations. Find residual degrees of freedom.",
+    "options": [],
+    "answer": "33",
+    "solution": "Rank is $9-2=7$. The orthogonal residual space has dimension $40-7=33$.",
+    "pitfall": "Subtracting the nominal column count"
+  },
+  {
+    "id": "M4-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Orthogonal features",
+    "prompt": "No intercept is used. Two nonzero columns are perpendicular. If $x_1^Ty=12$ and $x_1^Tx_1=8$, find the first coefficient.",
+    "options": [
+      "0.667",
+      "1.5",
+      "4",
+      "12"
+    ],
+    "answer": "B",
+    "solution": "The cross term in the first normal equation vanishes. Thus $8b_1=12$.",
+    "pitfall": "Using the column norm instead of its square"
+  },
+  {
+    "id": "M4-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Aliasing",
+    "prompt": "A design has columns $u,v,u+2v$ for independent $u,v$. Which coefficient expressions are uniquely determined by fitted values?",
+    "options": [
+      "$b_2+2b_3$",
+      "$b_1+b_3$",
+      "$b_1+b_2$",
+      "$b_3$"
+    ],
+    "answer": "AB",
+    "solution": "Group by $u,v$ to get the two invariant combinations. Shifting coefficients by $(-1,-2,1)$ preserves both but changes the other expressions.",
+    "pitfall": "Selecting a particular solution as unique"
+  },
+  {
+    "id": "M4-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Omitted predictor",
+    "prompt": "A full OLS fit with intercept has slopes 2 and 3. Regressing the second predictor on the first with intercept gives slope $-0.5$. What slope results from regressing the response on the first predictor alone, with intercept?",
+    "options": [
+      "3.5",
+      "$-1$",
+      "0.5",
+      "2"
+    ],
+    "answer": "C",
+    "solution": "Project the full fit onto the first predictor after centering. The residual contributes zero and the second predictor contributes $3(-0.5)$. Add 2.",
+    "pitfall": "Ignoring the omitted predictor’s association"
+  },
+  {
+    "id": "M4-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Coupled estimates",
+    "prompt": "The Gram matrix has rows $(5,3),(3,5)$ and $X^Ty=(14,10)^T$. Find the first coefficient.",
+    "options": [],
+    "answer": "2.5",
+    "solution": "Add equations to get $b_1+b_2=3$. Subtraction gives $b_1-b_2=2$. Halving their sum gives 2.5.",
+    "pitfall": "Treating correlated columns independently"
+  },
+  {
+    "id": "M4-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Partial regression",
+    "prompt": "Let $P$ project orthogonally onto the old design space. For a new column $z$, let $r=(I-P)z$ with $r^Tr=4$ and $r^Ty=-6$. How much does minimum RSS decrease?",
+    "options": [
+      "6",
+      "9",
+      "1.5",
+      "36"
+    ],
+    "answer": "B",
+    "solution": "Only $r$ adds a new perpendicular direction. The gained squared projection length is $(r^Ty)^2/(r^Tr)=36/4=9$.",
+    "pitfall": "Returning the partial coefficient"
+  },
+  {
+    "id": "M4-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Estimability",
+    "prompt": "A design with three columns has kernel spanned by $(1,-2,1)^T$. At which new rows is prediction identical for every OLS minimizer?",
+    "options": [
+      "$(0,1,2)$",
+      "$(2,1,0)$",
+      "$(1,1,1)$",
+      "$(1,0,1)$"
+    ],
+    "answer": "ABC",
+    "solution": "Minimizers differ by kernel multiples. A row must have zero dot product with the generator. Only $(1,0,1)$ gives a nonzero value, namely 2.",
+    "pitfall": "Assuming predictions are unique at all new rows"
+  },
+  {
+    "id": "M4-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Minimum norm",
+    "prompt": "With independent $u,v$, the design is $[u\\ v\\ u+v]$ and fitted vector is $4u+5v$. Find the third coefficient in the minimum-norm solution.",
+    "options": [],
+    "answer": "3",
+    "solution": "Write coefficients as $(4-t,5-t,t)$. The squared norm has derivative $6t-18$, so $t=3$.",
+    "pitfall": "Forcing a redundant coefficient to zero"
+  }
+]

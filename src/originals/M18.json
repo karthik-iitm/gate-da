@@ -1,0 +1,217 @@
+[
+  {
+    "id": "M18-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "First component",
+    "prompt": "For centered data, the first principal direction maximizes which quantity over unit directions?",
+    "options": [
+      "Projected variance",
+      "Mean projected value",
+      "Class separation",
+      "Reconstruction loss"
+    ],
+    "answer": "A",
+    "solution": "Projected variance is the covariance Rayleigh quotient. Centering makes every projected mean zero and ordinary PCA ignores labels.",
+    "pitfall": "Using a supervised objective"
+  },
+  {
+    "id": "M18-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Covariance",
+    "prompt": "Which properties must a real empirical covariance matrix have?",
+    "options": [
+      "Symmetric",
+      "Positive semidefinite",
+      "Full rank",
+      "All entries positive"
+    ],
+    "answer": "AB",
+    "solution": "The covariance is a positive multiple of a centered Gram matrix. Opposite features give negative covariance and dependent columns can make it singular.",
+    "pitfall": "Confusing entrywise positivity and semidefiniteness"
+  },
+  {
+    "id": "M18-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Centering",
+    "prompt": "A feature has values 2, 5 and 11. Find the centered value of 11.",
+    "options": [],
+    "answer": "5",
+    "solution": "The mean is $18/3=6$. Subtract 6 from 11 to obtain 5.",
+    "pitfall": "Dividing by the standard deviation"
+  },
+  {
+    "id": "M18-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Sign ambiguity",
+    "prompt": "Reverse the sign of a principal direction and recompute its scores. Which hold?",
+    "options": [
+      "The eigenvalue changes sign",
+      "Reconstruction from that component is unchanged",
+      "Explained variance stays fixed",
+      "Scores reverse sign"
+    ],
+    "answer": "BCD",
+    "solution": "Both direction and score gain a minus sign, which cancels in their product. Variance and the eigenvalue are unchanged.",
+    "pitfall": "Comparing fitted directions without sign alignment"
+  },
+  {
+    "id": "M18-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Explained variance",
+    "prompt": "Covariance eigenvalues are 9, 4, 2 and 1. What percent of total variance do the first two components capture?",
+    "options": [],
+    "answer": "81.25",
+    "solution": "Their sum is 13 and total variance is 16. The percentage is $100(13/16)=81.25$.",
+    "pitfall": "Squaring covariance eigenvalues"
+  },
+  {
+    "id": "M18-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Diagonal covariance",
+    "prompt": "For covariance $\\operatorname{diag}(2,7,3)$, which is a valid first principal direction?",
+    "options": [
+      "$(1,0,0)$",
+      "$(0,1,0)$",
+      "$(1,1,1)/\\sqrt3$",
+      "$(0,0,1)$"
+    ],
+    "answer": "B",
+    "solution": "The largest eigenvalue is 7 and its eigenspace is the second axis. Either unit sign works.",
+    "pitfall": "Choosing the first coordinate by convention"
+  },
+  {
+    "id": "M18-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Standardization",
+    "prompt": "For nonconstant features, which statements are true?",
+    "options": [
+      "Changing one feature’s units can change covariance PCA",
+      "Standardizing each feature to unit sample variance makes sample covariance equal the original correlation matrix",
+      "Scores along orthogonal principal directions have zero sample covariance",
+      "PCA always produces independent scores"
+    ],
+    "answer": "ABC",
+    "solution": "Centering and scaling divides covariances by both standard deviations. Unscaled PCA depends on units. The principal basis diagonalizes covariance, which need not imply independence.",
+    "pitfall": "Equating zero covariance with independence"
+  },
+  {
+    "id": "M18-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Two features",
+    "prompt": "A covariance matrix has rows $(5,3),(3,5)$. Find the largest eigenvalue.",
+    "options": [],
+    "answer": "8",
+    "solution": "The sum direction has eigenvalue $5+3=8$ and the difference direction has $5-3=2$. Choose 8.",
+    "pitfall": "Reading a diagonal entry as an eigenvalue"
+  },
+  {
+    "id": "M18-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "SVD link",
+    "prompt": "A centered matrix of 11 observations has largest singular value 6. What is the largest eigenvalue of its sample covariance using divisor $n-1$?",
+    "options": [
+      "0.6",
+      "$36/11$",
+      "36",
+      "3.6"
+    ],
+    "answer": "D",
+    "solution": "The covariance is $X^TX/10$. Its leading eigenvalue is $6^2/10=3.6$.",
+    "pitfall": "Forgetting the sample divisor"
+  },
+  {
+    "id": "M18-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Discarded variance",
+    "prompt": "A centered matrix with 21 rows has sample covariance eigenvalues 10, 4, 1 and 0.5 using divisor 20. Find total squared reconstruction error retaining the first two components.",
+    "options": [],
+    "answer": "30",
+    "solution": "The discarded sample variance is 1.5. Multiply by 20 to recover the sum of squared residual lengths, giving 30.",
+    "pitfall": "Returning mean error instead of total"
+  },
+  {
+    "id": "M18-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Sample rank",
+    "prompt": "Data consist of 8 observations in 30 dimensions. What is the maximum possible number of positive covariance eigenvalues after centering?",
+    "options": [
+      "8",
+      "7",
+      "30",
+      "29"
+    ],
+    "answer": "B",
+    "solution": "Centered rows sum to zero, so rank is at most 7. Eight affinely independent observations attain this bound.",
+    "pitfall": "Forgetting centering costs one degree of freedom"
+  },
+  {
+    "id": "M18-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Tied spectrum",
+    "prompt": "The covariance eigenvalues are $6,6,1$. Which hold?",
+    "options": [
+      "Any unit vector in the leading eigenspace is a valid first direction",
+      "Every optimal first direction captures variance 6",
+      "The optimal two-dimensional principal subspace is unique",
+      "The first direction is unique up to sign"
+    ],
+    "answer": "ABC",
+    "solution": "The repeated largest root permits rotations in its plane. The gap to 1 uniquely separates that plane. The Rayleigh quotient is 6 everywhere on its unit circle.",
+    "pitfall": "Treating a unique subspace as a unique basis"
+  },
+  {
+    "id": "M18-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Constrained PCA",
+    "prompt": "For covariance $\\operatorname{diag}(9,5,1)$ restrict the first direction to unit vectors orthogonal to $(1,1,0)$. Which hold?",
+    "options": [
+      "An optimizer is $(1,-1,0)/\\sqrt2$",
+      "The second coordinate axis is feasible",
+      "The maximum variance remains 9",
+      "Maximum variance is 7"
+    ],
+    "answer": "AD",
+    "solution": "Write a feasible direction as $(a,-a,b)$ with $2a^2+b^2=1$. Its variance is $14a^2+b^2=1+12a^2$, maximized at $a^2=1/2$. The second axis violates the constraint.",
+    "pitfall": "Removing the largest coordinate without enforcing orthogonality"
+  },
+  {
+    "id": "M18-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Whitening",
+    "prompt": "A centered vector has positive definite covariance $U\\Lambda U^T$ with orthogonal $U$. Which map always produces identity covariance?",
+    "options": [
+      "$\\Lambda^{-1/2}U^Tx$",
+      "$U^Tx$",
+      "$\\Lambda^{1/2}U^Tx$",
+      "$\\Lambda^{-1}U^Tx$"
+    ],
+    "answer": "A",
+    "solution": "Rotation gives diagonal covariance $\\Lambda$. Scaling both sides by $\\Lambda^{-1/2}$ yields identity. Dividing by eigenvalues instead of their square roots overcorrects.",
+    "pitfall": "Confusing variance and standard deviation"
+  },
+  {
+    "id": "M18-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Reconstructed covariance",
+    "prompt": "A centered two-feature dataset has covariance with rows $(5,-3),(-3,5)$. Keeping only the leading component, find the off-diagonal entry of the reconstructed covariance using the same divisor.",
+    "options": [],
+    "answer": "-4",
+    "solution": "The leading eigenvalue is 8 along $u=(1,-1)^T/\\sqrt2$. The retained covariance is $8uu^T$, with off-diagonal $-8/2=-4$.",
+    "pitfall": "Using the original covariance entry"
+  }
+]

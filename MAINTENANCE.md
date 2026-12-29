@@ -53,3 +53,7 @@ Run `python3 tests/check_linear_algebra.py` with NumPy and SciPy installed to ch
 ## Single-file review export
 
 Every build regenerates `review/GATE-DA-Complete-Question-Bank-Gemini-Review.json`. Use `npm run review:json` for a manual refresh or `npm run review:watch` during editing. Update scripts/figures.json when a diagram changes. The export includes descriptions and source URLs. Upload the latest copy after edits.
+
+## Machine Learning
+
+Run `python3 tests/check_ml.py` with NumPy and SciPy installed. It checks M1–M18 for 270 distinct prompts, one MCQ, MSQ and NAT per difficulty level in each topic, and all 90 numerical answer keys. The browser grading check exercises the saved keys separately from mathematical verification.
