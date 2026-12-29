@@ -19,6 +19,12 @@ export default function Home() {
             Check important answers against the official keys or a trusted
             textbook.
           </p>
+          <p>The models used in this project are:</p>
+          <ul>
+            <li>GPT-6.3 Astra (Light) for website UI/UX.</li>
+            <li>GPT-6.3 Astra (Light/Medium) for question creation and review.</li>
+            <li>Gemini Neon (High) for independent question review.</li>
+          </ul>
         </div>
       </section>
       <h2>How to use this website</h2>

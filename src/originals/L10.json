@@ -1,0 +1,217 @@
+[
+  {
+    "id": "L10-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Row operations",
+    "prompt": "Which always preserve a real system’s solution set when applied to the augmented matrix?",
+    "options": [
+      "Swap two rows",
+      "Double a row",
+      "Replace a row by zero",
+      "Add another row to a row"
+    ],
+    "answer": "ABD",
+    "solution": "The three elementary operations have inverses. Erasing a row can discard an independent constraint.",
+    "pitfall": "Dropping a constraint"
+  },
+  {
+    "id": "L10-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Multiplier",
+    "prompt": "To clear 15 below a pivot 3 using $R_2\\gets R_2-mR_1$, find $m$.",
+    "options": [],
+    "answer": "5",
+    "solution": "Set $15-3m=0$. Division by 3 gives 5.",
+    "pitfall": "Negating the multiplier twice"
+  },
+  {
+    "id": "L10-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Pivot position",
+    "prompt": "What is the pivot column of the nonzero echelon row $(0,0,-4,2)$ using one-based indexing?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": "C",
+    "solution": "The first nonzero entry is $-4$ in the third position.",
+    "pitfall": "Looking for a unit entry"
+  },
+  {
+    "id": "L10-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Echelon structure",
+    "prompt": "Which properties are required in reduced row echelon form?",
+    "options": [
+      "Pivot columns contain no other nonzeros",
+      "Every row must contain a pivot",
+      "Leading entries are ones",
+      "All nonpivot columns vanish"
+    ],
+    "answer": "AC",
+    "solution": "Every pivot is normalized and cleared above and below. A row such as $(1,3)$ is reduced despite a nonzero free column. A zero row is allowed and has no pivot.",
+    "pitfall": "Confusing free and zero columns"
+  },
+  {
+    "id": "L10-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Updated entry",
+    "prompt": "Rows $(2,3,1)$ and $(6,5,8)$ are reduced by clearing the second row’s first entry without scaling the pivot row. Using the standard multiplier, find the new second entry of row 2.",
+    "options": [],
+    "answer": "-4",
+    "solution": "Subtract three times the pivot row. The middle entry becomes $5-3(3)=-4$.",
+    "pitfall": "Updating only the pivot column"
+  },
+  {
+    "id": "L10-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Zero pivot",
+    "prompt": "At the first step of elimination on an invertible matrix, the leading entry is zero. What always works to obtain a first pivot?",
+    "options": [
+      "Swap with a row nonzero in column 1",
+      "Scale the first row",
+      "Skip the first column",
+      "Declare singularity"
+    ],
+    "answer": "A",
+    "solution": "Invertibility excludes a zero column. A row swap brings a nonzero entry to the top.",
+    "pitfall": "Assuming a zero pivot proves singularity"
+  },
+  {
+    "id": "L10-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Partial pivoting",
+    "prompt": "In an active column the candidate entries from top to bottom are $2,-9,5,7$. Which pivot is selected by unscaled partial pivoting?",
+    "options": [
+      "5",
+      "$-9$",
+      "7",
+      "2"
+    ],
+    "answer": "B",
+    "solution": "Compare absolute values $2,9,5,7$. The largest magnitude belongs to $-9$.",
+    "pitfall": "Choosing the largest signed value"
+  },
+  {
+    "id": "L10-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Pivot product",
+    "prompt": "Two row swaps and only row additions transform a square matrix into triangular form with diagonal $2,-3,5$. Find the original determinant.",
+    "options": [],
+    "answer": "-30",
+    "solution": "Two swaps preserve the overall sign. The triangular product is $2(-3)5=-30$.",
+    "pitfall": "Ignoring swap parity"
+  },
+  {
+    "id": "L10-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Row equivalence",
+    "prompt": "Which are invariant under elementary row operations on a real matrix?",
+    "options": [
+      "Column space as a specific subspace",
+      "Rank",
+      "Row space",
+      "Nullspace"
+    ],
+    "answer": "BCD",
+    "solution": "Left multiplication by an invertible matrix preserves row span and kernel. Swapping rows of $(1,0)^T$ changes its column line.",
+    "pitfall": "Confusing dimension with the actual space"
+  },
+  {
+    "id": "L10-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Pivot columns",
+    "prompt": "If $R$ is the RREF of $A$, which claims hold?",
+    "options": [
+      "The nonzero rows of $R$ form a row basis of $A$",
+      "The original rows at the nonzero row indices of $R$ always form a row basis of $A$",
+      "The original columns at pivot indices form a column basis of $A$",
+      "The pivot columns of $R$ span the column space of $A$ in every case"
+    ],
+    "answer": "AC",
+    "solution": "Invertible left multiplication preserves column relations and row space. It may move the column space, as reducing $(0,1)^T$ illustrates. In that example the first original row is zero even though the first reduced row is nonzero.",
+    "pitfall": "Taking the column basis from the reduced matrix"
+  },
+  {
+    "id": "L10-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Elimination cost",
+    "prompt": "Dense elimination on an $8\\times8$ matrix uses one division per entry below each pivot to form multipliers. Without skipping zeros, how many such divisions occur?",
+    "options": [],
+    "answer": "28",
+    "solution": "The successive counts are $7,6,\\ldots,1$. Their sum is $8\\cdot7/2=28$.",
+    "pitfall": "Including back substitution"
+  },
+  {
+    "id": "L10-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Rank transition",
+    "prompt": "A matrix has rows $(1,1,1),(1,t,1),(1,1,t^2)$. At what real $t$ is its rank exactly 2?",
+    "options": [
+      "Both signs of 1",
+      "$-1$",
+      "1",
+      "0"
+    ],
+    "answer": "B",
+    "solution": "Subtract the first row from the others to obtain pivots $t-1,t^2-1$. Exactly one vanishes only at $-1$.",
+    "pitfall": "Counting both exceptional values equally"
+  },
+  {
+    "id": "L10-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Parameterized reduction",
+    "prompt": "Rows of an augmented system are $(1,1,1,1),(1,t,1,t),(1,1,t,t^2)$. Which hold?",
+    "options": [
+      "At $t=0$ the third unknown is zero",
+      "Inconsistent at $-1$",
+      "Two free variables at 1",
+      "Unique solution for $t\\ne1$"
+    ],
+    "answer": "CD",
+    "solution": "Subtract the first row from each lower row. This gives $(t-1)y=t-1$ and $(t-1)z=t^2-1$. At 1 both vanish, leaving two free variables. Otherwise $y=1$, $z=t+1$ and $x=-t-1$. Thus $z=1$ at zero, and the system has a unique solution even at $-1$.",
+    "pitfall": "Cancelling before checking zero pivots"
+  },
+  {
+    "id": "L10-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Trailing updates",
+    "prompt": "In dense elimination on a $6\\times6$ coefficient matrix, each trailing entry update costs one multiplication and one subtraction. Count these operations together, excluding multipliers and right sides.",
+    "options": [],
+    "answer": "110",
+    "solution": "Trailing squares have sides 5 through 1. The cost is $2(25+16+9+4+1)=110$.",
+    "pitfall": "Counting each pair as one operation"
+  },
+  {
+    "id": "L10-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Growth",
+    "prompt": "Using Gaussian elimination without row exchanges or pivot normalization, find the last pivot of$$\\begin{pmatrix}1&0&0&1\\\\-1&1&0&1\\\\-1&-1&1&1\\\\-1&-1&-1&1\\end{pmatrix}.$$",
+    "options": [
+      "6",
+      "4",
+      "16",
+      "8"
+    ],
+    "answer": "D",
+    "solution": "Add the first row to all lower rows to double their final entries. Repeat with the second and third pivot rows. The final column grows through $1,2,4,8$.",
+    "pitfall": "Using original rows after updates"
+  }
+]

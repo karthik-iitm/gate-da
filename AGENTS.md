@@ -1,1 +1,3 @@
 Only push when the user explicitly requests it. Before every push, compare README.md with src/Home.jsx and the current question bank. Update the disclaimer, counts, subject coverage, navigation, grading and storage guidance as needed in the same push. Keep technical instructions in MAINTENANCE.md.
+
+After adding, editing or deleting questions, keys, solutions, catalog entries or figures, run `npm run review:json` and verify the current review JSON before finishing. Always use the same filename in review/ and provide the refreshed link after question changes. Keep the generated file out of the site and GitHub.

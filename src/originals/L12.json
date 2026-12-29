@@ -1,0 +1,217 @@
+[
+  {
+    "id": "L12-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Duplicate rows",
+    "prompt": "What is the determinant of a square matrix with two equal rows?",
+    "options": [
+      "0",
+      "Depends on the other rows",
+      "1",
+      "$-1$"
+    ],
+    "answer": "A",
+    "solution": "Swapping the equal rows preserves the matrix and negates its determinant, forcing zero.",
+    "pitfall": "Assuming other rows can restore independence"
+  },
+  {
+    "id": "L12-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Determinant rules",
+    "prompt": "Which operations preserve the determinant of every real square matrix of order at least two?",
+    "options": [
+      "Swap two rows",
+      "Transpose",
+      "Swap two rows and then two columns",
+      "Double one row and halve a different row, then swap them"
+    ],
+    "answer": "BC",
+    "solution": "Transpose preserves the signed expansion. Row addition contributes a zero repeated-row term. Two swaps cancel their signs. The scaling factors cancel, leaving the sign change of one swap.",
+    "pitfall": "Ignoring column swaps"
+  },
+  {
+    "id": "L12-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Two by two",
+    "prompt": "Compute the determinant of the matrix with rows $(4,3),(2,5)$.",
+    "options": [],
+    "answer": "14",
+    "solution": "The signed products give $4\\cdot5-3\\cdot2=14$.",
+    "pitfall": "Adding diagonal products"
+  },
+  {
+    "id": "L12-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Uniform scaling",
+    "prompt": "If $A$ has order 3 and determinant 4, find $\\det(-2A)$.",
+    "options": [],
+    "answer": "-32",
+    "solution": "Each of three rows acquires factor $-2$, giving $(-2)^3\\cdot4=-32$.",
+    "pitfall": "Scaling just once"
+  },
+  {
+    "id": "L12-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Product rule",
+    "prompt": "If $\\det A=6$ and $\\det B=3$ for matrices of equal order, find $\\det(A^TB^{-1})$.",
+    "options": [
+      "2",
+      "18",
+      "3",
+      "$1/2$"
+    ],
+    "answer": "A",
+    "solution": "Transpose leaves 6 unchanged and inversion reciprocates 3. Multiply to get 2.",
+    "pitfall": "Inverting the wrong factor"
+  },
+  {
+    "id": "L12-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Singularity",
+    "prompt": "For square real $A$, which are equivalent to $\\det A=0$?",
+    "options": [
+      "Columns are dependent",
+      "The homogeneous system has a nonzero solution",
+      "Zero is an eigenvalue",
+      "Trace vanishes"
+    ],
+    "answer": "ABC",
+    "solution": "A nontrivial kernel gives a column relation and a zero eigenvalue. The diagonal $(1,-1)$ has zero trace but is invertible.",
+    "pitfall": "Using trace as a singularity test"
+  },
+  {
+    "id": "L12-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Vandermonde",
+    "prompt": "Find the determinant with successive rows $(1,x,x^2)$ for $x=1,3,6$.",
+    "options": [],
+    "answer": "30",
+    "solution": "Subtract row one from both others. The remaining determinant is $2\\cdot35-5\\cdot8=30$.",
+    "pitfall": "Reversing row order"
+  },
+  {
+    "id": "L12-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Adjugate",
+    "prompt": "For an invertible matrix of order 4 with determinant 3, find $\\det(\\operatorname{adj}A)$.",
+    "options": [
+      "81",
+      "9",
+      "3",
+      "27"
+    ],
+    "answer": "D",
+    "solution": "Use $\\operatorname{adj}A=3A^{-1}$. The determinant is $3^4/3=27$.",
+    "pitfall": "Forgetting inverse scaling"
+  },
+  {
+    "id": "L12-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Real Gram determinants",
+    "prompt": "For real square $A$ of order 3, which hold?",
+    "options": [
+      "If $A$ is singular the Gram determinant vanishes",
+      "$\\det(A^TA)=\\det A$ always",
+      "$\\det(A^TA)=(\\det A)^2$",
+      "$\\det(A^TA)\\ge0$"
+    ],
+    "answer": "ACD",
+    "solution": "Product and transpose rules give the square. A reflection has determinant $-1$ and Gram determinant 1.",
+    "pitfall": "Dropping the square"
+  },
+  {
+    "id": "L12-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Row cycle",
+    "prompt": "Let $A$ have order 6 and determinant 5. Move its first row to the bottom without reordering the others. Next reverse the order of all six columns and negate the last row. Find the final determinant.",
+    "options": [
+      "$-5$",
+      "5",
+      "$-30$",
+      "30"
+    ],
+    "answer": "A",
+    "solution": "The cyclic row movement costs five swaps. Column reversal costs three swaps, exchanging the outside pair, then the next pair and the middle pair. The eight swaps together preserve sign. Negating one row changes 5 to $-5$.",
+    "pitfall": "Counting six swaps"
+  },
+  {
+    "id": "L12-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Multilinearity",
+    "prompt": "Fix all but the first row of a real square matrix and let $D(u)$ be the determinant with first row $u$. Which always hold?",
+    "options": [
+      "$D(u+v)=D(u)+D(v)$",
+      "$D(u)=0$ implies $u=0$",
+      "$D(3u)=3D(u)$",
+      "$D(u+v)=D(u)D(v)$ for every pair $u,v$"
+    ],
+    "answer": "AC",
+    "solution": "Cofactor expansion gives $D(u)=\\sum_j c_j u_j$ with fixed coefficients, hence additivity and $D(3u)=3D(u)$. For a matrix of order 2 with second row $(0,1)$, we have $D(u)=u_1$. Then $D(0,1)=0$ despite a nonzero input. Taking $u=v=(1,0)$ gives 2 for the sum but 1 for the product.",
+    "pitfall": "Extending row linearity to the entire matrix"
+  },
+  {
+    "id": "L12-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Constant entries",
+    "prompt": "A matrix of order 5 has 3 on its diagonal and 1 elsewhere. Find its determinant.",
+    "options": [],
+    "answer": "112",
+    "solution": "Write $2I+J$. The constant direction has eigenvalue 7 and four perpendicular directions have eigenvalue 2. Multiply $7\\cdot16$.",
+    "pitfall": "Treating a dense matrix as triangular"
+  },
+  {
+    "id": "L12-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Rectangular identity",
+    "prompt": "For $A$ of size $3\\times5$ and $B$ of size $5\\times3$ with $\\det(I_3+AB)=7$, find $\\det(2I_5+2BA)$.",
+    "options": [
+      "56",
+      "224",
+      "32",
+      "7"
+    ],
+    "answer": "B",
+    "solution": "Eliminate either diagonal block in $\\begin{pmatrix}I&A\\\\-B&I\\end{pmatrix}$ to equate the two unit-shift determinants. Scaling five rows then gives $2^5\\cdot7=224$.",
+    "pitfall": "Using the smaller dimension for scaling"
+  },
+  {
+    "id": "L12-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Tridiagonal recurrence",
+    "prompt": "An order-8 matrix has diagonal 2, both adjacent diagonals $-1$ and all remaining entries zero. Find its determinant.",
+    "options": [],
+    "answer": "9",
+    "solution": "Expand at the last row to obtain $D_n=2D_{n-1}-D_{n-2}$ with $D_0=1,D_1=2$. Consecutive differences stay 1, giving $D_8=9$.",
+    "pitfall": "Losing the cofactor sign"
+  },
+  {
+    "id": "L12-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Cofactor rank",
+    "prompt": "A real matrix $A$ of order 5 has rank 4. Which hold?",
+    "options": [
+      "Its adjugate is nonzero",
+      "Its adjugate must be symmetric",
+      "Its adjugate is invertible",
+      "Each column of $\\operatorname{adj}(A)$ belongs to $\\ker A$"
+    ],
+    "answer": "AD",
+    "solution": "Some order-four minor is nonzero. The product with the adjugate is zero, so its nonzero column space lies in a one-dimensional kernel. Rank is exactly one. For $A$ with ones directly above the diagonal and zeros elsewhere, the only nonzero adjugate entry is at $(1,5)$.",
+    "pitfall": "Assuming singularity annihilates every cofactor"
+  }
+]

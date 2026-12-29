@@ -45,3 +45,11 @@ Run `python3 tests/check_probability_finish.py` with SciPy installed for the P16
 ## Calculus and Optimization
 
 Run `python3 tests/check_calculus.py` with SymPy installed to check the format mix across all seven topics, all 35 numerical answers and five additional symbolic results.
+
+## Linear Algebra
+
+Run `python3 tests/check_linear_algebra.py` with NumPy and SciPy installed to check L1–L15 for distinct prompts, five difficulty levels, one question of each format per level 75 numerical answer keys and 150 reviewed option keys. The option keys are regression checks. They do not independently establish mathematical correctness.
+
+## Single-file review export
+
+Every build regenerates `review/GATE-DA-Complete-Question-Bank-Gemini-Review.json`. Use `npm run review:json` for a manual refresh or `npm run review:watch` during editing. Update scripts/figures.json when a diagram changes. The export includes descriptions and source URLs. Upload the latest copy after edits.

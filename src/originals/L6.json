@@ -1,0 +1,217 @@
+[
+  {
+    "id": "L6-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Inverse",
+    "prompt": "For real orthogonal $Q$, which always equals $Q^{-1}$?",
+    "options": [
+      "$-Q$",
+      "$Q$",
+      "$Q^T$",
+      "$-Q^T$"
+    ],
+    "answer": "C",
+    "solution": "The defining equation $Q^TQ=I$ supplies the inverse. General rotations need not be symmetric.",
+    "pitfall": "Assuming every orthogonal matrix is a reflection"
+  },
+  {
+    "id": "L6-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Length",
+    "prompt": "An orthogonal matrix maps $(2,3,6)^T$ to $y$. Find $\\Vert y\\Vert_2$.",
+    "options": [],
+    "answer": "7",
+    "solution": "Since $Q^TQ=I$, the squared norm remains $4+9+36=49$. Take the positive square root.",
+    "pitfall": "Returning squared length"
+  },
+  {
+    "id": "L6-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Invariants",
+    "prompt": "What must a real orthogonal transformation preserve for all input pairs?",
+    "options": [
+      "Dot products",
+      "Angles between nonzero vectors",
+      "Individual coordinates",
+      "Distances"
+    ],
+    "answer": "ABD",
+    "solution": "The factors $Q^TQ$ cancel in dot products. Norms, distances and angles follow. Swapping coordinates changes individual entries.",
+    "pitfall": "Requiring coordinates to stay fixed"
+  },
+  {
+    "id": "L6-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Orientation",
+    "prompt": "An orthogonal matrix has negative determinant. What is its determinant?",
+    "options": [],
+    "answer": "-1",
+    "solution": "Taking determinants of $Q^TQ=I$ gives $(\\det Q)^2=1$. Select the negative root.",
+    "pitfall": "Assuming positive orientation"
+  },
+  {
+    "id": "L6-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Closure",
+    "prompt": "For same-size orthogonal $Q,R$, which must be orthogonal?",
+    "options": [
+      "$Q-R$",
+      "$Q+R$",
+      "$Q^TR$",
+      "$QR$"
+    ],
+    "answer": "CD",
+    "solution": "Transposed products cancel factor by factor and two minus signs cancel. Taking $Q=R=I$ makes the sum double lengths. For $Q=R$ the difference is zero and the sum is twice an orthogonal matrix.",
+    "pitfall": "Assuming closure under addition"
+  },
+  {
+    "id": "L6-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Completion",
+    "prompt": "Which vector completes $(3/5,4/5)$ as the second column of a planar rotation?",
+    "options": [
+      "$(-4/5,3/5)$",
+      "$(4/5,3/5)$",
+      "$(3/5,-4/5)$",
+      "$(4/5,-3/5)$"
+    ],
+    "answer": "A",
+    "solution": "Rotate the first column counterclockwise by a quarter turn. The opposite perpendicular gives determinant $-1$.",
+    "pitfall": "Ignoring orientation"
+  },
+  {
+    "id": "L6-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Complex spectrum",
+    "prompt": "Which number cannot be an eigenvalue of a real orthogonal matrix of any order?",
+    "options": [
+      "1",
+      "2",
+      "$i$",
+      "$-1$"
+    ],
+    "answer": "B",
+    "solution": "Length preservation extends to complex vectors and forces modulus one. A quarter turn realizes $i$ and signed identities realize both real signs.",
+    "pitfall": "Excluding complex eigenvalues"
+  },
+  {
+    "id": "L6-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Reflection",
+    "prompt": "For unit $u$ in $\\mathbb R^9$, find $\\operatorname{tr}(I-2uu^T)$.",
+    "options": [],
+    "answer": "7",
+    "solution": "The rank-one term has trace $u^Tu=1$. Thus the trace is $9-2=7$.",
+    "pitfall": "Counting the reflected direction as zero"
+  },
+  {
+    "id": "L6-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Column geometry",
+    "prompt": "A real square matrix has orthonormal columns. Which hold?",
+    "options": [
+      "All singular values equal 1",
+      "Its condition number in the 2-norm is 1",
+      "Rows are orthonormal",
+      "All entries are nonnegative"
+    ],
+    "answer": "ABC",
+    "solution": "The transpose is the inverse on both sides and the Gram matrix is identity. The negative identity disproves entrywise positivity.",
+    "pitfall": "Confusing orthogonality with nonnegativity"
+  },
+  {
+    "id": "L6-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Fixed directions",
+    "prompt": "For real orthogonal $Q$ of odd order with determinant $-1$, which must hold?",
+    "options": [
+      "The eigenspace for $-1$ has dimension exactly one",
+      "1 is an eigenvalue",
+      "$-1$ is an eigenvalue",
+      "$I+Q$ is singular"
+    ],
+    "answer": "CD",
+    "solution": "Nonreal eigenvalues come in conjugate pairs of unit modulus, each with product 1. The determinant forces an odd number of $-1$ eigenvalues, counting multiplicity. Thus $I+Q$ is singular. For $Q=-I_3$ the $-1$ eigenspace has dimension 3 and $+1$ is absent.",
+    "pitfall": "Assuming a fixed axis for every isometry"
+  },
+  {
+    "id": "L6-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Cayley transform",
+    "prompt": "For real skew-symmetric $S$, let $Q=(I-S)(I+S)^{-1}$. What is $\\det Q$?",
+    "options": [
+      "$-1$",
+      "1",
+      "Depends on dimension",
+      "0"
+    ],
+    "answer": "B",
+    "solution": "The numerator and denominator matrices are transposes, so determinants agree. The denominator is nonsingular since $x^T(I+S)x=x^Tx$.",
+    "pitfall": "Assuming odd dimension forces singularity of the shifted matrix"
+  },
+  {
+    "id": "L6-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Rotation trace",
+    "prompt": "An orthogonal $3\\times3$ matrix has determinant 1 and trace 2. Find $\\operatorname{tr}(Q^3)$ where $Q$ denotes this matrix.",
+    "options": [],
+    "answer": "-1",
+    "solution": "A real orthogonal matrix of order 3 and determinant 1 has a unit eigenvalue 1. The other two roots are conjugate unit numbers $e^{\\pm it}$, including the case of equal real signs. Therefore $1+2\\cos t=2$, so $\\cos t=1/2$ and $\\cos(3t)=-1$. Cubing the eigenvalues gives trace $1+2\\cos(3t)=-1$.",
+    "pitfall": "Cubing the trace"
+  },
+  {
+    "id": "L6-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Best rotation",
+    "prompt": "For planar rotations $R$ what is the maximum of $\\operatorname{tr}(R^TA)$ if $A$ has rows $(2,-4),(4,4)$?",
+    "options": [
+      "6",
+      "14",
+      "10",
+      "8"
+    ],
+    "answer": "C",
+    "solution": "The trace is $6\\cos t+8\\sin t$. Cauchy–Schwarz bounds it by 10, attained at cosine $3/5$ and sine $4/5$.",
+    "pitfall": "Maximizing sine and cosine independently"
+  },
+  {
+    "id": "L6-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Skew component",
+    "prompt": "Let $Q$ be real orthogonal of order 8 with $\\operatorname{tr}(Q^2)=3$. Compute $\\Vert Q-Q^T\\Vert_F^2$.",
+    "options": [],
+    "answer": "10",
+    "solution": "Expand $(Q^T-Q)(Q-Q^T)=2I-Q^2-(Q^2)^T$. Its trace is $16-3-3=10$. The constraint is feasible, for example with four fixed directions, one quarter turn and one rotation by $30^\\circ$.",
+    "pitfall": "Confusing the trace of a square with a squared trace"
+  },
+  {
+    "id": "L6-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Orthogonal midpoint",
+    "prompt": "For real orthogonal $Q,R$, set $M=(Q+R)/2$. Which hold?",
+    "options": [
+      "$M$ always invertible",
+      "$\\Vert M\\Vert_2\\le1$",
+      "If $M$ is singular then $Q=-R$",
+      "$M$ orthogonal implies $Q=R$"
+    ],
+    "answer": "BD",
+    "solution": "For every $x$, expanding the square gives $\\Vert Mx\\Vert^2=\\Vert x\\Vert^2-\\Vert(Q-R)x\\Vert^2/4$. Thus $M$ is a contraction and preserves all lengths only for $Q=R$. With $Q=I_2$ and $R=\\operatorname{diag}(1,-1)$ the average is singular but $Q\\ne-R$.",
+    "pitfall": "Assuming convex averages preserve isometries"
+  }
+]

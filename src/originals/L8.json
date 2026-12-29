@@ -1,0 +1,217 @@
+[
+  {
+    "id": "L8-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Evaluation",
+    "prompt": "Evaluate $2x^2+4xy+3y^2$ at $(2,-1)$.",
+    "options": [],
+    "answer": "3",
+    "solution": "Substitution gives $8-8+3=3$.",
+    "pitfall": "Losing the negative sign"
+  },
+  {
+    "id": "L8-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Mixed term",
+    "prompt": "What is the off-diagonal entry of the symmetric matrix for $x^2+6xy+y^2$?",
+    "options": [
+      "3",
+      "12",
+      "1",
+      "6"
+    ],
+    "answer": "A",
+    "solution": "Both off-diagonal entries contribute to $xy$. Their equal values sum to 6.",
+    "pitfall": "Counting the mixed term once"
+  },
+  {
+    "id": "L8-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Positive forms",
+    "prompt": "Which forms are positive definite on $\\mathbb R^2$?",
+    "options": [
+      "$(x-y)^2$",
+      "$2x^2+3y^2$",
+      "$xy$",
+      "$x^2+y^2$"
+    ],
+    "answer": "BD",
+    "solution": "Positive weighted squares vanish only at zero. The difference square vanishes on a line and the product takes both signs.",
+    "pitfall": "Confusing nonnegative with positive definite"
+  },
+  {
+    "id": "L8-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Skew part",
+    "prompt": "For real skew-symmetric $K$ and real square $A$ of the same size, which hold for every real $x$?",
+    "options": [
+      "$x^T(A+K)x=x^TAx$",
+      "$x^TAx=x^TA^Tx$",
+      "$x^T(A+K)^2x=x^TA^2x$",
+      "$Kx=0$"
+    ],
+    "answer": "AB",
+    "solution": "Transpose the scalar expression. The skew contribution equals its negative. A planar quarter turn is skew but moves every nonzero input. For $A=0$ a quarter turn satisfies $K^2=-I$, changing the squared expression at every nonzero input.",
+    "pitfall": "Confusing a zero form with the zero map"
+  },
+  {
+    "id": "L8-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Sign test",
+    "prompt": "A real symmetric matrix has eigenvalues $-2,0,4$. Classify its quadratic form.",
+    "options": [
+      "Positive semidefinite",
+      "Negative semidefinite",
+      "Indefinite",
+      "Identically zero"
+    ],
+    "answer": "C",
+    "solution": "Unit eigenvectors for the extreme eigenvalues give negative and positive values. A zero eigenvalue does not remove either sign.",
+    "pitfall": "Focusing only on singularity"
+  },
+  {
+    "id": "L8-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Unit circle",
+    "prompt": "Find the maximum of $3x^2+8y^2$ on $x^2+y^2=1$.",
+    "options": [],
+    "answer": "8",
+    "solution": "Rewrite as $3+5y^2$. Since $y^2\\le1$, equality occurs at $(0,\\pm1)$.",
+    "pitfall": "Adding both coefficients"
+  },
+  {
+    "id": "L8-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Semidefinite tests",
+    "prompt": "If real symmetric $A$ is positive semidefinite, which hold?",
+    "options": [
+      "All entries are nonnegative",
+      "$x^TAx=0$ implies $Ax=0$",
+      "All principal minors are nonnegative",
+      "Every diagonal entry is strictly positive"
+    ],
+    "answer": "BC",
+    "solution": "Coordinate restrictions remain semidefinite. In an eigenbasis zero total forces every positive component to vanish. The form $(x-y)^2$ has a negative cross coefficient. The zero matrix disproves strict positivity.",
+    "pitfall": "Confusing entry signs with spectral signs"
+  },
+  {
+    "id": "L8-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Completing squares",
+    "prompt": "Find the minimum over real $x,y$ of $x^2+2xy+3y^2-4x$.",
+    "options": [],
+    "answer": "-6",
+    "solution": "Rewrite as $(x+y-2)^2+2(y+1)^2-6$. Both squares vanish at $(3,-1)$.",
+    "pitfall": "Optimizing one variable alone"
+  },
+  {
+    "id": "L8-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Parameter test",
+    "prompt": "When is $4x^2+2axy+y^2$ positive definite?",
+    "options": [
+      "$-2<a<2$",
+      "$a>0$",
+      "$a<2$",
+      "$-2\\le a\\le2$"
+    ],
+    "answer": "A",
+    "solution": "Write $(y+ax)^2+(4-a^2)x^2$. Strict positivity requires $4-a^2>0$.",
+    "pitfall": "Including singular endpoints"
+  },
+  {
+    "id": "L8-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Congruence",
+    "prompt": "For real symmetric $A$ and real invertible $S$, what is unchanged under $A\\mapsto S^TAS$?",
+    "options": [
+      "Sign of determinant",
+      "Trace",
+      "Number of positive eigenvalues",
+      "Largest eigenvalue"
+    ],
+    "answer": "AC",
+    "solution": "The substitution $x\\mapsto Sx$ preserves dimensions of positive subspaces. Invertible factors preserve rank and determinant gains a positive square. Scaling changes trace in general. With $A=I$ and $S=2I$, each eigenvalue grows from 1 to 4.",
+    "pitfall": "Confusing congruence and similarity"
+  },
+  {
+    "id": "L8-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Spectral shift",
+    "prompt": "For symmetric $A$ with eigenvalues $-3,1,5$, what is the smallest real $t$ making $A^2+tA+2I$ positive semidefinite?",
+    "options": [
+      "$11/3$",
+      "$-27/5$",
+      "0",
+      "$-3$"
+    ],
+    "answer": "D",
+    "solution": "The three inequalities are $11-3t\\ge0,3+t\\ge0,27+5t\\ge0$. Their intersection starts at $-3$.",
+    "pitfall": "Taking the weaker lower bound"
+  },
+  {
+    "id": "L8-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Constraint",
+    "prompt": "Minimize $x^2+2y^2+2z^2$ subject to $x+y+z=6$. Give the minimum.",
+    "options": [],
+    "answer": "18",
+    "solution": "Weighted Cauchy gives $36\\le(1+1/2+1/2)(x^2+2y^2+2z^2)$. Equality at $(3,1.5,1.5)$ gives 18.",
+    "pitfall": "Choosing equal coordinates despite different costs"
+  },
+  {
+    "id": "L8-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Rank-one penalty",
+    "prompt": "Find the largest real $t$ such that $x^2+4y^2-t(x+2y)^2\\ge0$ for all real inputs.",
+    "options": [],
+    "answer": "0.5",
+    "solution": "Set $u=x,v=2y$. Then $(u+v)^2\\le2(u^2+v^2)$ with equality for equal nonzero terms. Hence $t\\le1/2$ is sharp.",
+    "pitfall": "Missing the equality direction"
+  },
+  {
+    "id": "L8-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Bounded loss",
+    "prompt": "For real symmetric positive semidefinite $A$, let $F(x)=x^TAx-2b^Tx$. Which hold?",
+    "options": [
+      "A minimum is always unique",
+      "If $b$ lies outside the image, the infimum is $-\\infty$",
+      "Every minimizer solves $Ax=b$",
+      "If $b$ lies in the image of $A$, a minimum exists"
+    ],
+    "answer": "BCD",
+    "solution": "For $Az=b$, complete the square about $z$. Kernel shifts preserve the value and gradients vanish at minima. Otherwise $b$ has a nonzero kernel component along which the linear term drives the loss down. Explicitly, if $Az=b$ then $F(x)=(x-z)^TA(x-z)-z^TAz$. Otherwise take the nonzero kernel component $u$ of $b$ and let $x=tu$. Then $F(tu)=-2t\\Vert u\\Vert^2$.",
+    "pitfall": "Forgetting flat directions"
+  },
+  {
+    "id": "L8-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Orthogonal pair",
+    "prompt": "A real symmetric $3\\times3$ matrix has eigenvalues $1,4,9$. Over orthonormal $u,v$, maximize $u^TAu+v^TAv$.",
+    "options": [
+      "10",
+      "14",
+      "13",
+      "18"
+    ],
+    "answer": "C",
+    "solution": "Complete the pair by a unit vector $w$. The sum is trace minus $w^TAw$, at most $14-1=13$, attained along the top two eigendirections.",
+    "pitfall": "Using the same eigenvector twice"
+  }
+]

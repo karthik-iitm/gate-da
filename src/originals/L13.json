@@ -1,0 +1,217 @@
+[
+  {
+    "id": "L13-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Rank bound",
+    "prompt": "What is the largest rank possible for a $4\\times7$ matrix?",
+    "options": [
+      "11",
+      "7",
+      "4",
+      "3"
+    ],
+    "answer": "C",
+    "solution": "Rank cannot exceed either dimension and $[I_4\\ 0]$ attains 4.",
+    "pitfall": "Counting all columns"
+  },
+  {
+    "id": "L13-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Rank-nullity",
+    "prompt": "A $5\\times9$ matrix has rank 4. Find its nullity.",
+    "options": [],
+    "answer": "5",
+    "solution": "The input dimension is 9. Subtract the image dimension 4 to obtain 5.",
+    "pitfall": "Subtracting from row count"
+  },
+  {
+    "id": "L13-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Basic invariants",
+    "prompt": "For real $A$, which equal its rank?",
+    "options": [
+      "Row space dimension",
+      "Rank of $A^T$",
+      "Column space dimension",
+      "Number of nonzero entries"
+    ],
+    "answer": "ABC",
+    "solution": "Elimination yields the same pivot count for independent rows and columns. Transposition exchanges these spaces. A matrix of ones has rank one regardless of its size.",
+    "pitfall": "Counting nonzeros"
+  },
+  {
+    "id": "L13-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Full rank",
+    "prompt": "A matrix maps $\\mathbb R^4$ injectively into $\\mathbb R^6$. Find its rank.",
+    "options": [
+      "4",
+      "6",
+      "0",
+      "2"
+    ],
+    "answer": "A",
+    "solution": "Injectivity makes nullity zero. Rank therefore equals the input dimension 4.",
+    "pitfall": "Assuming surjectivity"
+  },
+  {
+    "id": "L13-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Product bounds",
+    "prompt": "For conformable matrices $A,B$, which always hold?",
+    "options": [
+      "$\\operatorname{rank}(AB)\\le\\operatorname{rank} B$",
+      "$\\operatorname{rank}(AB)\\le\\operatorname{rank} A$",
+      "Ranks multiply",
+      "$\\ker(AB)\\subseteq\\ker B$"
+    ],
+    "answer": "AB",
+    "solution": "The image is $A$ applied to the image of $B$, contained in the image of $A$. A zero output of $B$ stays zero. Two order-two identities disprove multiplication. For $A=0,B=I$, the product kills the entire space but $B$ kills only zero.",
+    "pitfall": "Multiplying ranks like determinants"
+  },
+  {
+    "id": "L13-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Outer product",
+    "prompt": "Let $u\\in\\mathbb R^7$ and $v\\in\\mathbb R^9$ be nonzero column vectors. Find the nullity of $uv^T$.",
+    "options": [],
+    "answer": "8",
+    "solution": "The image is exactly the line spanned by $u$. The nine-dimensional input loses one dimension, leaving nullity 8.",
+    "pitfall": "Treating a rectangular map as square"
+  },
+  {
+    "id": "L13-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Gram kernel",
+    "prompt": "For any real matrix $A$, which hold?",
+    "options": [
+      "$\\ker(A^TA)=\\ker A$",
+      "$\\ker(AA^T)=\\ker A$ always",
+      "$\\operatorname{rank}(A^TA)=\\operatorname{rank}A$",
+      "$\\operatorname{im}(A^TA)=\\operatorname{im}(A^T)$"
+    ],
+    "answer": "ACD",
+    "solution": "Use $x^TA^TAx=\\Vert Ax\\Vert^2$ for kernel equality and hence rank. The image inclusion in the row space is then equality. Left and right kernels may have different dimensions.",
+    "pitfall": "Interchanging Gram products"
+  },
+  {
+    "id": "L13-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Composition loss",
+    "prompt": "A map $B$ has rank 8 and $\\dim(\\operatorname{im}B\\cap\\ker A)=3$. Find the rank of $AB$.",
+    "options": [],
+    "answer": "5",
+    "solution": "Restrict $A$ to the eight-dimensional image of $B$. Its kernel there has dimension 3, leaving rank 5.",
+    "pitfall": "Subtracting the entire kernel"
+  },
+  {
+    "id": "L13-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Rank sum",
+    "prompt": "Two matrices of equal size have ranks 7 and 2. What is the sharp lower bound on the rank of their sum?",
+    "options": [
+      "0",
+      "5",
+      "2",
+      "9"
+    ],
+    "answer": "B",
+    "solution": "Write $A=(A+B)-B$ to get $7\\le r(A+B)+2$. Cancel two diagonal units in a rank-seven diagonal example to attain 5.",
+    "pitfall": "Ignoring cancellation"
+  },
+  {
+    "id": "L13-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Square-zero limit",
+    "prompt": "For a real matrix of order 13 with $A^2=0$, find the maximum rank.",
+    "options": [],
+    "answer": "6",
+    "solution": "The image lies in the kernel, so $r\\le13-r$. Mapping six coordinate vectors onto six other vectors and killing the rest attains 6.",
+    "pitfall": "Rounding up an integer bound"
+  },
+  {
+    "id": "L13-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Stabilization",
+    "prompt": "A real square matrix satisfies $\\operatorname{rank}A^2=\\operatorname{rank}A$. Which follow?",
+    "options": [
+      "All positive powers of $A$ are equal",
+      "Image and kernel intersect trivially",
+      "$\\ker A^2=\\ker A$",
+      "$A$ is invertible"
+    ],
+    "answer": "BC",
+    "solution": "The map is onto its image when restricted there, hence injective there. No further image loss occurs. Nested kernels of equal dimension agree. A nontrivial projection need not be invertible. Taking $A=2I$ preserves rank but changes the powers.",
+    "pitfall": "Assuming stability implies full rank"
+  },
+  {
+    "id": "L13-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Product minimum",
+    "prompt": "Matrices of orders $8\\times6$ and $6\\times9$ have ranks 5 and 4. What is their minimum possible product rank?",
+    "options": [
+      "3",
+      "0",
+      "2",
+      "4"
+    ],
+    "answer": "A",
+    "solution": "The first map kills one dimension of the six-dimensional intermediate space. Arrange the four-dimensional image of the second to contain that kernel, leaving three dimensions.",
+    "pitfall": "Using outer dimensions in the bound"
+  },
+  {
+    "id": "L13-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Cube-zero bound",
+    "prompt": "A matrix of order 14 satisfies $A^3=0$. Find its maximum possible rank.",
+    "options": [],
+    "answer": "9",
+    "solution": "If nullity is $k$, each successive application loses at most $k$ dimensions. Hence $3k\\ge14$, so rank is at most 9. Four shift blocks of length 3 and one of length 2 attain $4(2)+1=9$. A shift block sends $e_1$ to zero and $e_j$ to $e_{j-1}$ for $j>1$. Each block here therefore vanishes on cubing and contributes one kernel dimension.",
+    "pitfall": "Using the square-zero bound"
+  },
+  {
+    "id": "L13-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Rank drop",
+    "prompt": "An invertible $n\\times n$ matrix $A$ is updated to $A+uv^T$ with $n>1$ and $v^TA^{-1}u=-1$. What is the new rank?",
+    "options": [
+      "$n-2$",
+      "$n$",
+      "$n-1$",
+      "Always zero"
+    ],
+    "answer": "C",
+    "solution": "The nonzero vector $A^{-1}u$ is killed. A rank-one change drops rank by at most one, so exactly one dimension is lost.",
+    "pitfall": "Assuming a singular update loses several dimensions"
+  },
+  {
+    "id": "L13-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Equality case",
+    "prompt": "For real matrices $A,B$ of the same size with $r(A+B)=r(A)+r(B)$, where $r$ denotes rank, which must hold?",
+    "options": [
+      "Their column spaces intersect trivially",
+      "$\\ker(A+B)=\\ker A\\cap\\ker B$",
+      "Their row spaces intersect trivially",
+      "Their column spaces are orthogonal"
+    ],
+    "answer": "ABC",
+    "solution": "The image of $A+B$ is contained in the sum of the two images. Its dimension equals the sum of their dimensions, so the intersection must be zero. Transpose to get the same result for rows. If $(A+B)x=0$, then $Ax=-Bx$ is in both images, so both are zero. The reverse kernel inclusion follows by addition. For a counterexample to orthogonality, take $A$ with columns $(1,0)^T,0$ and $B$ with columns $0,(1,1)^T$. Both have rank 1, their sum has rank 2, and the nonzero columns have dot product 1.",
+    "pitfall": "Confusing a direct sum with an orthogonal sum"
+  }
+]

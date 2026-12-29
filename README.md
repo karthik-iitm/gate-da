@@ -8,11 +8,17 @@ AI generated the entire website, including the original practice questions and w
 
 Previous-year questions and answer keys come from official GATE papers. Transcriptions, grading and explanations may contain errors. Check important answers against the official keys or a trusted textbook.
 
+The models used in this project are:
+
+- GPT-6.3 Astra (Light) for website UI/UX.
+- GPT-6.3 Astra (Light/Medium) for question creation and review.
+- Gemini Neon (High) for independent question review.
+
 ## What's available
 
-[Practice](https://karthik-iitm.github.io/gate-da/#Practice) includes **675 questions**.
+[Practice](https://karthik-iitm.github.io/gate-da/#Practice) includes **900 questions**.
 
-- **480 originals** cover Probability and Statistics (375) and Calculus and Optimization (105). Each topic has five difficulty levels.
+- **705 originals** cover Probability and Statistics (375), Linear Algebra (225) and Calculus and Optimization (105). Each topic has five difficulty levels.
 - **195 [previous-year questions](https://karthik-iitm.github.io/gate-da/#PYQs)** cover the 2024, 2025 and 2026 GATE DA papers. Filter by year or topic and open the original layout to compare a question with the paper.
 
 ## How to use the website

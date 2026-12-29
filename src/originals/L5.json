@@ -1,0 +1,217 @@
+[
+  {
+    "id": "L5-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Axis projection",
+    "prompt": "Find the squared length of the orthogonal projection of $(3,4,5)$ onto the $xy$ plane.",
+    "options": [],
+    "answer": "25",
+    "solution": "Discard the last component. The remaining squared length is $9+16=25$.",
+    "pitfall": "Computing the residual length"
+  },
+  {
+    "id": "L5-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Projection laws",
+    "prompt": "Which hold for every real orthogonal projector $P$?",
+    "options": [
+      "$P^TP=I$",
+      "$P(I-P)=0$",
+      "$P^2=P$",
+      "$P^T=P$"
+    ],
+    "answer": "BCD",
+    "solution": "In an orthonormal basis adapted to the subspace the diagonal consists of zeros and ones. A zero entry rules out universal invertibility.",
+    "pitfall": "Confusing a projector with an orthogonal matrix"
+  },
+  {
+    "id": "L5-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Line formula",
+    "prompt": "For nonzero real column $u$ with at least two entries, which matrix projects orthogonally onto its span?",
+    "options": [
+      "$u^Tu$",
+      "$uu^T$ for every $u$",
+      "$uu^T/(u^Tu)$",
+      "$I-uu^T/(u^Tu)$"
+    ],
+    "answer": "C",
+    "solution": "The projected vector is $u$ times the coefficient $u^Tx/(u^Tu)$. This works at any scale.",
+    "pitfall": "Assuming a unit direction"
+  },
+  {
+    "id": "L5-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Mean projection",
+    "prompt": "Find the first coordinate of the closest point to $(2,4,9)$ on the line through $(1,1,1)$ and zero.",
+    "options": [],
+    "answer": "5",
+    "solution": "Minimizing the sum of three squared deviations gives their mean $15/3=5$.",
+    "pitfall": "Using the sum"
+  },
+  {
+    "id": "L5-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Residual",
+    "prompt": "If $p$ is the orthogonal projection of $x$ onto a linear subspace $U$, where must $x-p$ lie?",
+    "options": [
+      "$U^\\perp$",
+      "Span of $x$",
+      "Span of $p$",
+      "$U$"
+    ],
+    "answer": "A",
+    "solution": "Any residual component along $U$ could be added to $p$ to reduce distance. Thus all such components vanish.",
+    "pitfall": "Confusing fit with residual"
+  },
+  {
+    "id": "L5-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Decomposition",
+    "prompt": "For an orthogonal projection $p=Px$ in Euclidean space, which hold?",
+    "options": [
+      "$x^Tp=p^Tp$",
+      "$p=x$ always",
+      "$\\Vert x-p\\Vert=\\Vert p\\Vert$",
+      "$P(x-p)=0$"
+    ],
+    "answer": "AD",
+    "solution": "The residual is orthogonal to $p$ and projects to zero. Pythagoras gives contraction. A vector outside the range changes. For nonzero $x$ in the range, the residual vanishes while the fit does not.",
+    "pitfall": "Assuming lengths are preserved"
+  },
+  {
+    "id": "L5-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Plane distance",
+    "prompt": "Find the squared distance of $(3,0,0)$ from $x+2y+2z=0$.",
+    "options": [],
+    "answer": "1",
+    "solution": "Divide the squared normal dot product $3^2$ by the squared normal length $1+4+4=9$.",
+    "pitfall": "Skipping normalization"
+  },
+  {
+    "id": "L5-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Complement",
+    "prompt": "Let $P$ project orthogonally onto a plane through zero in $\\mathbb R^5$. For $Q=I-P$, which hold?",
+    "options": [
+      "Trace 3",
+      "$QP=0$",
+      "Rank 3",
+      "$Q$ projects onto that plane"
+    ],
+    "answer": "ABC",
+    "solution": "The complement has dimension 3. Its projector has three unit eigenvalues and kills the original plane.",
+    "pitfall": "Reusing the original dimension"
+  },
+  {
+    "id": "L5-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Least squares",
+    "prompt": "If real $A$ has independent columns, which matrix orthogonally projects onto its column space?",
+    "options": [
+      "$(A^TA)^{-1}$",
+      "$A(A^TA)^{-1}A^T$",
+      "$AA^T$ always",
+      "$A^TA$"
+    ],
+    "answer": "B",
+    "solution": "Solving $A^T(x-Ac)=0$ gives $c=(A^TA)^{-1}A^Tx$. Multiply by $A$ to obtain the fit.",
+    "pitfall": "Returning coefficients instead of fitted values"
+  },
+  {
+    "id": "L5-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Commuting fits",
+    "prompt": "For commuting orthogonal projectors $P,Q$, which are orthogonal projectors?",
+    "options": [
+      "$P+Q$ always",
+      "$(I-P)Q$",
+      "$P+Q-PQ$",
+      "$P-Q$"
+    ],
+    "answer": "BC",
+    "solution": "Use a common orthonormal eigenbasis. Products, union and complement-products map binary pairs to binary outputs. The sum gives 2 on shared unit directions. Setting $P=0,Q=I$ gives $-I$, which is not idempotent.",
+    "pitfall": "Double counting the intersection"
+  },
+  {
+    "id": "L5-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Two lines",
+    "prompt": "Unit vectors $u,v$ make angle $60^\\circ$. What is the trace of $(uu^T)(vv^T)$?",
+    "options": [
+      "0",
+      "1",
+      "$1/2$",
+      "$1/4$"
+    ],
+    "answer": "D",
+    "solution": "Cyclic trace gives $(u^Tv)^2=\\cos^2(60^\\circ)=1/4$.",
+    "pitfall": "Taking one cosine factor"
+  },
+  {
+    "id": "L5-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Nested fits",
+    "prompt": "Orthogonal projectors $P,Q$ have ranks 7 and 3 with $\\operatorname{im}Q\\subseteq\\operatorname{im}P$. Find $\\Vert P-Q\\Vert_F^2$.",
+    "options": [],
+    "answer": "4",
+    "solution": "Nested spaces give $PQ=QP=Q$. Thus the difference is an orthogonal projector with squared Frobenius norm equal to trace $7-3=4$.",
+    "pitfall": "Treating nested spaces as perpendicular"
+  },
+  {
+    "id": "L5-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Repeated fits",
+    "prompt": "For distinct nonperpendicular lines through zero with orthogonal projectors $P,Q$ and acute angle $t$, what is $\\Vert(PQ)^k\\Vert_2$ for all positive integers $k$?",
+    "options": [
+      "$\\cos^{2k}t$",
+      "1",
+      "$\\cos^{2k-1}t$",
+      "$\\cos^kt$"
+    ],
+    "answer": "C",
+    "solution": "Choose unit directions $u,v$ with $u^Tv=\\cos t$. Since $P=uu^T$ and $Q=vv^T$, the $2k$ factors yield $2k-1$ inner products. Thus $(PQ)^k=(\\cos t)^{2k-1}uv^T$. The outer product has spectral norm 1, giving the stated power.",
+    "pitfall": "Using spectral radius as operator norm"
+  },
+  {
+    "id": "L5-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Projection differences",
+    "prompt": "For real orthogonal projectors $P,Q$ of equal size, which always hold?",
+    "options": [
+      "$(P-Q)^2=P-Q$",
+      "It is positive semidefinite",
+      "If ranks agree its trace is zero",
+      "Its eigenvalues lie in $[-1,1]$"
+    ],
+    "answer": "CD",
+    "solution": "Each unit-vector quadratic form is a difference of squared projected lengths in $[0,1]$. Symmetry gives the spectral bound and trace equals rank difference. Take $P=0,Q=I$ for negative values. The same example gives $(-I)^2=I\\ne-I$.",
+    "pitfall": "Assuming differences preserve positivity"
+  },
+  {
+    "id": "L5-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Centering",
+    "prompt": "For $H=I_6-J/6$ where $J$ is all ones, let $D=\\operatorname{diag}(1,2,3,4,5,9)$. Find $\\operatorname{tr}(HDH)$.",
+    "options": [],
+    "answer": "20",
+    "solution": "Cyclic trace and $H^2=H$ give $\\operatorname{tr}(DH)$. Each diagonal weight is $5/6$, multiplying the sum 24 to give 20. Here $H^2=H$ follows from $J^2=6J$.",
+    "pitfall": "Squaring each diagonal weight"
+  }
+]

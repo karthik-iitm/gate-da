@@ -1,0 +1,217 @@
+[
+  {
+    "id": "L2-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Zero relation",
+    "prompt": "How many vectors can a largest independent subset of $\\{(1,0),(0,1),(1,1)\\}$ contain?",
+    "options": [],
+    "answer": "2",
+    "solution": "The first two vectors form a basis and the last is their sum. Hence the maximum is 2.",
+    "pitfall": "Counting distinct directions"
+  },
+  {
+    "id": "L2-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Multiples",
+    "prompt": "Which pair is independent over the reals?",
+    "options": [
+      "$(1,2),(2,1)$",
+      "$(1,1),(2,2)$",
+      "$(0,0),(1,0)$",
+      "$(3,0),(-1,0)$"
+    ],
+    "answer": "A",
+    "solution": "The swapped pair has determinant $1-4=-3$. Each other pair has a zero vector or proportional columns.",
+    "pitfall": "Ignoring proportionality"
+  },
+  {
+    "id": "L2-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Dependence",
+    "prompt": "Which real vector families must be dependent?",
+    "options": [
+      "Two nonzero vectors in a plane",
+      "Four vectors in three dimensions",
+      "A list repeating a vector",
+      "A family containing zero"
+    ],
+    "answer": "BCD",
+    "solution": "A zero or a repetition gives an explicit nontrivial relation. Four vectors exceed dimension 3. Two coordinate axes give an independent pair.",
+    "pitfall": "Assuming nonzero suffices"
+  },
+  {
+    "id": "L2-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Subfamilies",
+    "prompt": "If $u,v,w$ are independent, which lists must be independent?",
+    "options": [
+      "$u,v,u-v$",
+      "$u+v,w$",
+      "$u+v,v+w$",
+      "$u+w,v-w,u+v$"
+    ],
+    "answer": "BC",
+    "solution": "For $a(u+v)+b(v+w)=0$, the coefficients of $u$ and $w$ give $a=b=0$. The same argument works for $a(u+v)+bw=0$. The list containing $u-v$ is dependent because it also contains $u,v$. In the other triple, $(u+w)+(v-w)=u+v$.",
+    "pitfall": "Distrusting overlapping sums"
+  },
+  {
+    "id": "L2-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Parameter",
+    "prompt": "For what $t$ are $(1,3)$ and $(2,t)$ dependent?",
+    "options": [],
+    "answer": "6",
+    "solution": "The first coordinate forces multiplier 2. The second must therefore be $2\\cdot3=6$.",
+    "pitfall": "Using the reciprocal multiplier"
+  },
+  {
+    "id": "L2-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Functions",
+    "prompt": "Which list is independent as real functions on $\\mathbb R$?",
+    "options": [
+      "$x,2x,x^2$",
+      "$1,x,x^2$",
+      "$1,x,1+x$",
+      "$1,\\sin^2 x,\\cos^2 x$"
+    ],
+    "answer": "B",
+    "solution": "Polynomial coefficients are unique. The other lists contain a sum, a multiple or the identity $\\sin^2x+\\cos^2x=1$.",
+    "pitfall": "Testing at one input"
+  },
+  {
+    "id": "L2-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Gram determinant",
+    "prompt": "Find the Gram determinant of $(1,1,0),(0,1,1)$ with the standard inner product.",
+    "options": [],
+    "answer": "3",
+    "solution": "Both squared lengths are 2 and the dot product is 1. Thus the determinant is $4-1=3$.",
+    "pitfall": "Using lengths instead of squared lengths"
+  },
+  {
+    "id": "L2-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Orthogonality",
+    "prompt": "For a real matrix $A$ with independent columns, which must hold?",
+    "options": [
+      "$AA^T$ is invertible",
+      "$Ax=0$ implies $x=0$",
+      "$Ax=b$ is solvable for every $b$",
+      "$A^TA$ is invertible"
+    ],
+    "answer": "BD",
+    "solution": "Since $x^TA^TAx=\\Vert Ax\\Vert ^2$, the Gram kernel is trivial. Solutions differ by a kernel vector. A single column in a plane shows row independence can fail. The same column misses every vector outside its span.",
+    "pitfall": "Swapping row and column conditions"
+  },
+  {
+    "id": "L2-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Added vector",
+    "prompt": "A list of six vectors has rank 4. Appending one vector gives rank 5. How many independent coefficient relations now exist?",
+    "options": [
+      "2",
+      "1",
+      "5",
+      "3"
+    ],
+    "answer": "A",
+    "solution": "The coefficient map has seven inputs and rank 5. Its kernel has dimension $7-5=2$.",
+    "pitfall": "Counting vectors before appending"
+  },
+  {
+    "id": "L2-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Minimal dependence",
+    "prompt": "A list of five real vectors is dependent but each four-element sublist is independent. Which hold?",
+    "options": [
+      "Every nontrivial relation uses every vector",
+      "Rank is 4",
+      "Each vector in the list is a linear combination of the remaining four",
+      "There are two independent relations"
+    ],
+    "answer": "ABC",
+    "solution": "Rank is at least 4 and below 5. Thus the relation space is one-dimensional. A missing coefficient contradicts independence of four, so solve for any vector.",
+    "pitfall": "Allowing a zero coefficient"
+  },
+  {
+    "id": "L2-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Cyclic sums",
+    "prompt": "For the standard basis of $\\mathbb R^8$, take $v_i=e_i+e_{i+1}$ with cyclic indices. Find the rank of these eight vectors.",
+    "options": [],
+    "answer": "7",
+    "solution": "In a zero combination, adjacent coefficients sum to zero. Alternating signs close after eight steps and leave one free coefficient. Rank is $8-1$.",
+    "pitfall": "Ignoring the closing relation"
+  },
+  {
+    "id": "L2-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Shared shift",
+    "prompt": "For independent real $u,v,w$, when are $u+tv,v+tw,w+tu$ dependent?",
+    "options": [
+      "$t=1$",
+      "$t=-1$",
+      "Never",
+      "$t=0$"
+    ],
+    "answer": "B",
+    "solution": "The coordinate determinant is $1+t^3$. It vanishes only at $-1$, where the three differences sum to zero.",
+    "pitfall": "Missing the sign of the cyclic term"
+  },
+  {
+    "id": "L2-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Translation",
+    "prompt": "Let $v_1,\\ldots,v_n$ be a real basis and $w=\\sum a_i v_i$. Which condition is necessary and sufficient for the list $(v_1-w,\\ldots,v_n-w)$ to be dependent?",
+    "options": [
+      "$\\sum a_i=1$",
+      "All $a_i$ equal",
+      "$\\sum a_i=0$",
+      "Some $a_i=0$"
+    ],
+    "answer": "A",
+    "solution": "For a relation with coefficient sum $s$, comparing coordinates gives $c_i=sa_i$. A nonzero relation needs $s\\ne0$ and hence $\\sum a_i=1$. Conversely use $c_i=a_i$. For the converse, $\\sum a_i(v_i-w)=w-w=0$ and at least one coefficient is nonzero.",
+    "pitfall": "Treating translation as a linear isomorphism"
+  },
+  {
+    "id": "L2-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Equiangular vectors",
+    "prompt": "Six unit vectors have all pairwise inner products $-1/5$. Find their span dimension.",
+    "options": [],
+    "answer": "5",
+    "solution": "The Gram matrix is $(6I-J)/5$ with $J$ all ones. It kills the constant direction and scales its five-dimensional orthogonal complement by $6/5$. Gram rank equals span dimension.",
+    "pitfall": "Counting six nonzero vectors"
+  },
+  {
+    "id": "L2-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Krylov vectors",
+    "prompt": "A real matrix $A$ has three distinct real eigenvalues and an eigenbasis. A vector $v$ has nonzero components in exactly two distinct eigenspaces. Which hold?",
+    "options": [
+      "The span of $v,Av$ is invariant under $A$",
+      "$A^2v$ must be a multiple of $v$",
+      "$Av,A^2v$ must be independent",
+      "$v,Av$ are independent"
+    ],
+    "answer": "AD",
+    "solution": "Different eigenvalues prevent $Av$ being proportional to $v$. The pair spans the two component directions, an invariant plane. If one eigenvalue is zero, applying $A$ drops that component. For eigenvalues 1 and 2, squaring scales the two components by 1 and 4, so proportionality fails.",
+    "pitfall": "Assuming every active eigenvalue is nonzero"
+  }
+]

@@ -1,0 +1,217 @@
+[
+  {
+    "id": "L11-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Triangular spectrum",
+    "prompt": "Which is an eigenvalue of $\\begin{pmatrix}2&7\\\\0&3\\end{pmatrix}$?",
+    "options": [
+      "6",
+      "7",
+      "3",
+      "5"
+    ],
+    "answer": "C",
+    "solution": "The characteristic polynomial is $(t-2)(t-3)$ from the triangular diagonal.",
+    "pitfall": "Reading an off-diagonal entry"
+  },
+  {
+    "id": "L11-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Eigenpair",
+    "prompt": "If $A(2,1)^T=(10,5)^T$, find the associated eigenvalue.",
+    "options": [],
+    "answer": "5",
+    "solution": "The output is five times the nonzero input, which is the eigenvector condition.",
+    "pitfall": "Using a single output coordinate"
+  },
+  {
+    "id": "L11-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Eigenvector rules",
+    "prompt": "If $Av=4v$ and $v\\ne0$, which hold?",
+    "options": [
+      "$A^2v=16v$",
+      "$-v$ is an eigenvector",
+      "Zero is an eigenvector",
+      "$(A-I)v=3v$"
+    ],
+    "answer": "ABD",
+    "solution": "Apply linearity and substitute $Av=4v$. Eigenvectors must be nonzero even though zero satisfies the equation.",
+    "pitfall": "Including the zero vector"
+  },
+  {
+    "id": "L11-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Trace recovery",
+    "prompt": "A matrix of order 3 has trace 12 and two eigenvalues 2 and 7 counted with multiplicity. Find the third.",
+    "options": [],
+    "answer": "3",
+    "solution": "Eigenvalues counted with multiplicity sum to trace. Subtract $2+7$ from 12.",
+    "pitfall": "Using the determinant"
+  },
+  {
+    "id": "L11-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Shift",
+    "prompt": "If $Av=-2v$ for nonzero $v$, what eigenvalue does $3A+5I$ assign to $v$?",
+    "options": [
+      "11",
+      "1",
+      "$-6$",
+      "$-1$"
+    ],
+    "answer": "D",
+    "solution": "The output is $3(-2)v+5v=-v$.",
+    "pitfall": "Shifting before scaling"
+  },
+  {
+    "id": "L11-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Distinct roots",
+    "prompt": "A real $3\\times3$ matrix has three distinct real eigenvalues. Which follow?",
+    "options": [
+      "It is diagonalizable over the reals",
+      "It is symmetric",
+      "Each eigenspace has dimension 1",
+      "The matrix must be invertible"
+    ],
+    "answer": "AC",
+    "solution": "Distinct roots give three independent directions, exhausting the space. A nonsymmetric triangular matrix with distinct diagonal entries disproves symmetry. The diagonal matrix with entries $0,1,2$ is singular despite distinct roots.",
+    "pitfall": "Assuming an eigenbasis is orthonormal"
+  },
+  {
+    "id": "L11-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Symmetric spectrum",
+    "prompt": "For a real symmetric matrix, which hold?",
+    "options": [
+      "Every pair of distinct eigenvectors is orthogonal",
+      "Distinct eigenspaces are orthogonal",
+      "All eigenvalues are real",
+      "An orthonormal eigenbasis exists"
+    ],
+    "answer": "BCD",
+    "solution": "The spectral theorem gives an orthonormal basis. Symmetry implies $(\\lambda-\\mu)u^Tv=0$. For the identity any nonzero vector qualifies, including nonorthogonal pairs.",
+    "pitfall": "Ignoring repeated eigenvalues"
+  },
+  {
+    "id": "L11-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Inverse spectrum",
+    "prompt": "An invertible matrix has spectrum exactly $\\{2,5\\}$. Which is an eigenvalue of $A+A^{-1}$?",
+    "options": [
+      "$5/2$",
+      "5",
+      "$1/2$",
+      "7"
+    ],
+    "answer": "A",
+    "solution": "An eigenvector for 2 contributes $2+1/2=5/2$. The other possible value is $5+1/5$. Indeed, if $(A+A^{-1})x=tx$ with $x\\ne0$, then $(A^2-tA+I)x=0$. Factoring the polynomial over $\\mathbb C$ shows that one of its roots must be an eigenvalue of $A$.",
+    "pitfall": "Pairing different eigenvectors"
+  },
+  {
+    "id": "L11-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Repeated root",
+    "prompt": "For $A=\\begin{pmatrix}3&1&0\\\\0&3&1\\\\0&0&3\\end{pmatrix}$ find the dimension of the eigenspace for 3.",
+    "options": [],
+    "answer": "1",
+    "solution": "The shifted equation forces the second and third coordinates to zero. Only the first is free.",
+    "pitfall": "Using algebraic multiplicity"
+  },
+  {
+    "id": "L11-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Jordan obstruction",
+    "prompt": "A real $4\\times4$ matrix has characteristic polynomial $(t-2)^4$ and $\\operatorname{rank}(A-2I)=2$. Which hold?",
+    "options": [
+      "$(A-2I)^4=0$",
+      "The matrix is diagonalizable",
+      "The eigenspace has dimension 2",
+      "$(A-2I)^2=0$ necessarily"
+    ],
+    "answer": "AC",
+    "solution": "Rank-nullity gives just two independent eigenvectors. Cayley–Hamilton gives the fourth power. A nilpotent shift of size 3 plus a zero block has rank 2 and nonzero square. Diagonalization would require four independent eigenvectors for 2. Explicitly, take $A=2I+N$, where $Ne_3=e_2$, $Ne_2=e_1$ and $Ne_1=Ne_4=0$. Then $N^2e_3=e_1$.",
+    "pitfall": "Inferring block lengths from block count alone"
+  },
+  {
+    "id": "L11-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Polynomial annihilator",
+    "prompt": "A real matrix satisfies $A^2-5A+6I=0$. Which must hold?",
+    "options": [
+      "It is singular",
+      "It is symmetric",
+      "It is diagonalizable",
+      "Both 2 and 3 must occur"
+    ],
+    "answer": "C",
+    "solution": "Its minimal polynomial divides $(t-2)(t-3)$, which has distinct real roots. A scalar $2I$ needs only one root. A triangular matrix with diagonal 2,3 and a nonzero upper entry need not be symmetric.",
+    "pitfall": "Assuming every annihilator root occurs"
+  },
+  {
+    "id": "L11-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Trace powers",
+    "prompt": "A $2\\times2$ matrix has trace 5 and determinant 3. Find $\\operatorname{tr}(A^3)$.",
+    "options": [],
+    "answer": "80",
+    "solution": "For roots $a,b$, the sum of cubes is $(a+b)^3-3ab(a+b)=125-45=80$.",
+    "pitfall": "Cubing the trace"
+  },
+  {
+    "id": "L11-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Multiplicity",
+    "prompt": "A real symmetric matrix of order 10 satisfies $A^2=I$ and $\\operatorname{tr}A=-2$. Find the multiplicity of $+1$.",
+    "options": [],
+    "answer": "4",
+    "solution": "Only signs are possible. With $k$ positive roots the trace is $k-(10-k)=-2$, so $k=4$.",
+    "pitfall": "Counting negative roots"
+  },
+  {
+    "id": "L11-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Eigenvalue collisions",
+    "prompt": "A real diagonalizable matrix has spectrum $\\{-2,2,3\\}$ with multiplicities $2,1,2$ respectively. Which hold?",
+    "options": [
+      "$A^2$ has three distinct eigenvalues",
+      "The 4-eigenspace of $A^2$ has dimension 3",
+      "$A^2$ is diagonalizable",
+      "Every eigenvector of $A^2$ is an eigenvector of $A$"
+    ],
+    "answer": "BC",
+    "solution": "Squaring the diagonal merges the two sign eigenspaces and retains the basis. A sum of nonzero vectors from opposite signs is an eigenvector only after squaring. The two resulting eigenvalues are 4 and 9.",
+    "pitfall": "Assuming polynomial maps preserve distinctness"
+  },
+  {
+    "id": "L11-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Rank-one perturbation",
+    "prompt": "For nonzero columns $u,v$ in $\\mathbb R^4$ with $v^Tu=0$, what is the geometric multiplicity of 1 for $I+uv^T$?",
+    "options": [
+      "3",
+      "4",
+      "1",
+      "2"
+    ],
+    "answer": "A",
+    "solution": "Subtract identity. The remaining rank-one map kills exactly the hyperplane $v^Tx=0$, of dimension 3. Its square vanishes but it is nonzero.",
+    "pitfall": "Equating repeated roots with independent directions"
+  }
+]

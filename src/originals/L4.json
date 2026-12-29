@@ -1,0 +1,217 @@
+[
+  {
+    "id": "L4-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Block transpose",
+    "prompt": "If $M=\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}$, which formulas for blocks of $M^T$ are always correct?",
+    "options": [
+      "Top left $A^T$",
+      "Bottom right $D$",
+      "Bottom left $B$",
+      "Top right $C^T$"
+    ],
+    "answer": "AD",
+    "solution": "Transposition exchanges the block positions and transposes each block, giving $\\begin{pmatrix}A^T&C^T\\\\ B^T&D^T\\end{pmatrix}$. Neither $B$ nor $D$ is assumed symmetric.",
+    "pitfall": "Only swapping positions"
+  },
+  {
+    "id": "L4-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Block size",
+    "prompt": "A $9\\times8$ matrix is split after row 4 and column 3. How many entries are in the lower-right block?",
+    "options": [],
+    "answer": "25",
+    "solution": "Five rows and five columns remain, giving $5\\cdot5=25$.",
+    "pitfall": "Using the split indices"
+  },
+  {
+    "id": "L4-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Stacking",
+    "prompt": "Which dimensions must match to form $[A\\ B]$?",
+    "options": [
+      "Both counts",
+      "Column counts",
+      "Row counts",
+      "Ranks"
+    ],
+    "answer": "C",
+    "solution": "Horizontal concatenation places the rows side by side. Widths may differ.",
+    "pitfall": "Confusing horizontal and vertical stacking"
+  },
+  {
+    "id": "L4-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Block diagonal",
+    "prompt": "For $M=\\operatorname{diag}(A,B)$ with square blocks, which hold?",
+    "options": [
+      "$\\det M=\\det A\\det B$",
+      "Determinants add",
+      "Ranks add",
+      "Nullities add"
+    ],
+    "answer": "ACD",
+    "solution": "Independent coordinate groups give direct sums of images and kernels. Determinant expansion separates into a product.",
+    "pitfall": "Adding determinants"
+  },
+  {
+    "id": "L4-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Block row",
+    "prompt": "What is $[A\\ B]\\binom{X}{Y}$ for conformable blocks?",
+    "options": [
+      "$XA+YB$",
+      "$AY+BX$",
+      "$AXBY$",
+      "$AX+BY$"
+    ],
+    "answer": "D",
+    "solution": "Split the inner summation at the block boundary. Its two partial sums are $AX$ and $BY$.",
+    "pitfall": "Pairing crossed blocks"
+  },
+  {
+    "id": "L4-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Block trace",
+    "prompt": "For square diagonal blocks of traces 7 and $-3$, find the full matrix trace.",
+    "options": [],
+    "answer": "4",
+    "solution": "Only entries on the two diagonal blocks contribute, giving $7-3=4$.",
+    "pitfall": "Adding off-diagonal traces"
+  },
+  {
+    "id": "L4-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Gram blocks",
+    "prompt": "Let $M=[A\\ B]$ for real matrices. Which identities always hold?",
+    "options": [
+      "$M^TM$ is always block diagonal",
+      "The upper-right block of $M^TM$ is $A^TB$",
+      "$MM^T=AA^T+BB^T$",
+      "$M^TM$ is always positive definite"
+    ],
+    "answer": "BC",
+    "solution": "Block multiplication gives the stated sum and cross term. The latter need not vanish, as $A=B=I$ shows. The quadratic form is $\\Vert Mx\\Vert^2$. For $A=B=I$, the nonzero input $(x,-x)$ with $x\\ne0$ is killed, ruling out strict positivity.",
+    "pitfall": "Suppressing cross terms"
+  },
+  {
+    "id": "L4-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Repeated blocks",
+    "prompt": "If $A$ has rank 4, find the rank of $\\begin{pmatrix}A&A\\\\A&A\\end{pmatrix}$.",
+    "options": [],
+    "answer": "4",
+    "solution": "Subtract the first block row from the second and then the first block column from the second. Only one copy remains.",
+    "pitfall": "Doubling the rank"
+  },
+  {
+    "id": "L4-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Shear inverse",
+    "prompt": "What is the upper-right block of the inverse of $\\begin{pmatrix}I&B\\\\0&I\\end{pmatrix}$?",
+    "options": [
+      "$B^T$",
+      "$-B$",
+      "$B$",
+      "$0$"
+    ],
+    "answer": "B",
+    "solution": "Multiplying two unit block shears adds their upper-right blocks. The sum must vanish.",
+    "pitfall": "Inverting the off-diagonal block"
+  },
+  {
+    "id": "L4-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Off-diagonal map",
+    "prompt": "Let $M=\\begin{pmatrix}0&A\\\\B&0\\end{pmatrix}$ with square blocks of order $n$. Which hold?",
+    "options": [
+      "Ranks of $A,B$ add to rank of $M$",
+      "$M^2=\\operatorname{diag}(AB,BA)$",
+      "Trace is zero",
+      "$M$ is always singular"
+    ],
+    "answer": "ABC",
+    "solution": "The map sends $(x,y)$ to $(Ay,Bx)$, so image dimensions add. Applying twice gives the products. Identity blocks give an invertible swap with zero trace. The zero diagonal makes the trace zero, regardless of the two off-diagonal blocks.",
+    "pitfall": "Inferring singularity from zeros on the diagonal"
+  },
+  {
+    "id": "L4-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Block elimination",
+    "prompt": "For $M=\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}$ with invertible $A$, which block replaces $D$ when eliminating $C$ by the top row?",
+    "options": [
+      "$D+CA^{-1}B$",
+      "$D-CAB$",
+      "$D-CA^{-1}B$",
+      "$D-BA^{-1}C$"
+    ],
+    "answer": "C",
+    "solution": "Subtract $CA^{-1}$ times the top row. The left block vanishes and the right loses $CA^{-1}B$.",
+    "pitfall": "Reordering factors"
+  },
+  {
+    "id": "L4-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Schur determinant",
+    "prompt": "With $I=I_2$, compute $\\det\\begin{pmatrix}2I&I\\\\4I&5I\\end{pmatrix}$.",
+    "options": [],
+    "answer": "36",
+    "solution": "Subtract twice the upper block row from the lower. The diagonal blocks become $2I,3I$ with determinants 4 and 9.",
+    "pitfall": "Using scalar block sizes"
+  },
+  {
+    "id": "L4-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Bordered inverse",
+    "prompt": "For real column $u$ with $u^Tu=5$, what is the last diagonal entry of $\\begin{pmatrix}I&u\\\\u^T&3\\end{pmatrix}^{-1}$?",
+    "options": [
+      "$1/8$",
+      "$-1/2$",
+      "$1/3$",
+      "$-2$"
+    ],
+    "answer": "B",
+    "solution": "Solve for the last inverse column $(x,t)$. The top gives $x=-ut$, so $(3-5)t=1$ and $t=-1/2$.",
+    "pitfall": "Reading the Schur complement without inversion"
+  },
+  {
+    "id": "L4-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Rank correction",
+    "prompt": "A square block matrix $M$ has invertible leading block $A$ of order 4 and Schur complement $S=D-CA^{-1}B$ of order 3 and rank 1. Which hold?",
+    "options": [
+      "Every vector in $\\mathbb R^3$ occurs as the last three entries of some kernel vector",
+      "Nullity is 2",
+      "Rank of $M$ is 5",
+      "$D$ must be singular"
+    ],
+    "answer": "BC",
+    "solution": "Elimination reduces the rank to $4+1$. For $Sy=0$ the first coordinates are $-A^{-1}By$. Taking $A=I$, $CB=I_3$ and $S=\\operatorname{diag}(1,0,0)$ makes $D=I+S$ invertible. The last three entries must lie in the two-dimensional kernel of $S$. For that example use $B$ equal to $I_3$ with a fourth zero row and $C=B^T$.",
+    "pitfall": "Equating the ranks of $D$ and $S$"
+  },
+  {
+    "id": "L4-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Symmetric coupling",
+    "prompt": "For $A=\\operatorname{diag}(2,1,4)$ and $B=\\operatorname{diag}(2,-1,0)$ find the nullity of $\\begin{pmatrix}A&B\\\\B&A\\end{pmatrix}$.",
+    "options": [],
+    "answer": "2",
+    "solution": "On $(x,x)$ and $(x,-x)$ the actions reduce to $A+B$ and $A-B$. Each has one zero entry on its diagonal. The two subspaces are complementary.",
+    "pitfall": "Checking only equal block vectors"
+  }
+]

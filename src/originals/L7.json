@@ -1,0 +1,217 @@
+[
+  {
+    "id": "L7-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Repeated action",
+    "prompt": "If $P^2=P$ and $(Px)_1=7$, find $(P^{100}x)_1$.",
+    "options": [],
+    "answer": "7",
+    "solution": "Induction reduces every positive power to $P$, preserving the given coordinate.",
+    "pitfall": "Multiplying by the exponent"
+  },
+  {
+    "id": "L7-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Examples",
+    "prompt": "Which matrices are idempotent?",
+    "options": [
+      "$-I$",
+      "$\\operatorname{diag}(1,0)$",
+      "$2I$",
+      "$I$"
+    ],
+    "answer": "BD",
+    "solution": "Squaring each diagonal entry preserves zeros and ones. Squaring $-I$ changes its sign. Squaring $2I$ gives $4I$, so it fails as well.",
+    "pitfall": "Requiring a nontrivial kernel"
+  },
+  {
+    "id": "L7-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Scalar case",
+    "prompt": "Which equation must each eigenvalue of an idempotent matrix satisfy?",
+    "options": [
+      "$x^2=1$",
+      "$x^2=0$",
+      "$x=-1$",
+      "$x^2=x$"
+    ],
+    "answer": "D",
+    "solution": "On an eigenvector the equation reduces to $\\lambda^2=\\lambda$, leaving only zero and one. Both occur for a coordinate projector.",
+    "pitfall": "Ignoring zero eigenvalues"
+  },
+  {
+    "id": "L7-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Complement",
+    "prompt": "For idempotent $P$ and $Q=I-P$, which hold?",
+    "options": [
+      "$Q^2=Q$",
+      "$PQ=QP=0$",
+      "$P^T=Q$ always",
+      "$P+Q=I$"
+    ],
+    "answer": "ABD",
+    "solution": "Expanding and replacing $P^2$ by $P$ yields the three identities. For $P=I$ the transpose differs from zero.",
+    "pitfall": "Confusing complementary and transposed maps"
+  },
+  {
+    "id": "L7-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Nullity",
+    "prompt": "A real idempotent matrix of order 12 has rank 5. Find the rank of $I-P$ where $P$ denotes this matrix.",
+    "options": [],
+    "answer": "7",
+    "solution": "The complement maps onto the kernel of $P$, fixing all its members. Rank-nullity gives $12-5=7$.",
+    "pitfall": "Assuming both ranks agree"
+  },
+  {
+    "id": "L7-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Invertibility",
+    "prompt": "Which invertible matrix can satisfy $P^2=P$?",
+    "options": [
+      "None",
+      "Only $-I$",
+      "Only $I$",
+      "Every orthogonal matrix"
+    ],
+    "answer": "C",
+    "solution": "Left multiplication by $P^{-1}$ gives $P=I$, which indeed works.",
+    "pitfall": "Cancelling without checking invertibility"
+  },
+  {
+    "id": "L7-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Minimal polynomial",
+    "prompt": "A real idempotent $P$ is neither zero nor identity. What is its minimal polynomial?",
+    "options": [
+      "$t^2$",
+      "$t$",
+      "$t-1$",
+      "$t(t-1)$"
+    ],
+    "answer": "D",
+    "solution": "The minimal polynomial divides $t(t-1)$. Either linear divisor would make $P$ zero or identity.",
+    "pitfall": "Using the characteristic degree"
+  },
+  {
+    "id": "L7-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Decomposition",
+    "prompt": "For a real idempotent $P$, which are guaranteed?",
+    "options": [
+      "Their sum is the full space",
+      "$P$ fixes every vector in its kernel",
+      "Image and kernel intersect only at zero",
+      "They are perpendicular"
+    ],
+    "answer": "AC",
+    "solution": "Write $x=Px+(I-P)x$. Image vectors are fixed, kernel vectors killed. The map $(x,y)\\mapsto(x+y,0)$ has nonperpendicular image and kernel. For $P=0$ no nonzero kernel vector is fixed.",
+    "pitfall": "Assuming symmetry"
+  },
+  {
+    "id": "L7-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Oblique family",
+    "prompt": "Find $a$ so that $P=\\begin{pmatrix}2&1\\\\a&-1\\end{pmatrix}$ satisfies $P^2=P$.",
+    "options": [],
+    "answer": "-2",
+    "solution": "The upper-left entry requires $4+a=2$. With $a=-2$ the remaining entries are $1,-2,-1$ as needed.",
+    "pitfall": "Checking necessity without sufficiency"
+  },
+  {
+    "id": "L7-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Products",
+    "prompt": "Let real idempotents $P,Q$ commute. Which must hold?",
+    "options": [
+      "$PQ$ is idempotent",
+      "Its image is the intersection of images",
+      "$P-Q$ is always idempotent",
+      "$P-Q$ has eigenvalues only among $0,1,-1$"
+    ],
+    "answer": "ABD",
+    "solution": "Split into image and kernel of $P$, each invariant under $Q$, then split each by $Q$. In this basis both are binary diagonal. Subtraction may give $-1$. For instance $P=0,Q=I$ gives a difference of $-I$.",
+    "pitfall": "Assuming differences remain binary"
+  },
+  {
+    "id": "L7-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Sum criterion",
+    "prompt": "For real idempotents $P,Q$, which condition is necessary and sufficient for $P+Q$ to be idempotent?",
+    "options": [
+      "$PQ=QP=0$",
+      "$P=Q$",
+      "$PQ=QP$",
+      "Equal ranks"
+    ],
+    "answer": "A",
+    "solution": "Expansion requires $PQ+QP=0$. Multiply separately on left and right by $P$ to get $PQ=QP$. Thus both vanish. The converse follows by expansion. Equal ranks, equality and mere commutation all fail as sufficient conditions when $P=Q=I$.",
+    "pitfall": "Stopping at commutation"
+  },
+  {
+    "id": "L7-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Oblique norm",
+    "prompt": "For $P=\\begin{pmatrix}1&4\\\\0&0\\end{pmatrix}$ find $\\Vert P\\Vert_2^2$.",
+    "options": [],
+    "answer": "17",
+    "solution": "The only nonzero row has squared length 17. Cauchy–Schwarz attains this bound on its normalized transpose.",
+    "pitfall": "Using eigenvalue magnitude for a nonsymmetric map"
+  },
+  {
+    "id": "L7-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Affine determinant",
+    "prompt": "An idempotent $P$ of order 7 has trace 4. Find $\\det(2I-P)$.",
+    "options": [],
+    "answer": "8",
+    "solution": "Image and kernel give four eigenvalues 1 and three zeros. The shifted matrix has four ones and three twos, giving 8.",
+    "pitfall": "Reversing multiplicities"
+  },
+  {
+    "id": "L7-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Commuting space",
+    "prompt": "A real idempotent of order 7 has rank 2. What is the dimension of matrices commuting with it?",
+    "options": [
+      "25",
+      "14",
+      "10",
+      "29"
+    ],
+    "answer": "D",
+    "solution": "A commuting map preserves both image and kernel and is arbitrary within each. The two free square blocks give $2^2+5^2=29$. In these coordinates the two diagonal blocks are unrestricted. Both off-diagonal blocks must vanish since the map cannot send a fixed vector to the kernel or vice versa.",
+    "pitfall": "Counting off-diagonal freedoms"
+  },
+  {
+    "id": "L7-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Equal images",
+    "prompt": "Real idempotents $P,Q$ have the same image. Which must hold?",
+    "options": [
+      "$QP=P$",
+      "$\\operatorname{rank}(P-Q)=\\operatorname{rank}P$ always",
+      "$P=Q$",
+      "$PQ=Q$"
+    ],
+    "answer": "AD",
+    "solution": "Each fixes the output of the other, so the square of their difference cancels. The maps $(x,y)\\mapsto(x,0)$ and $(x,y)\\mapsto(x+y,0)$ show different kernels are possible. If $P=Q=I$, the difference has rank zero.",
+    "pitfall": "Assuming the image uniquely specifies an oblique projection"
+  }
+]
