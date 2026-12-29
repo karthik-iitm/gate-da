@@ -1,0 +1,217 @@
+[
+  {
+    "id": "P24-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Choosing a test",
+    "prompt": "Ten independent normal observations have unknown population variance. Which standard test gives exact small-sample inference for a specified population mean?",
+    "options": [
+      "One-sample z-test using the sample variance",
+      "One-sample t-test",
+      "Paired sign test",
+      "Chi-squared test for variance"
+    ],
+    "answer": "B",
+    "solution": "Studentizing the difference from the null mean with $S/\\sqrt{10}$ gives a $t_9$ pivot. The estimated scale changes the reference distribution from the known-variance case.",
+    "pitfall": "Treating an estimated scale as known"
+  },
+  {
+    "id": "P24-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "One-sample degrees of freedom",
+    "prompt": "For a one-sample t-test based on 21 independent normal observations, find the degrees of freedom.",
+    "options": [],
+    "answer": "20",
+    "solution": "Estimating the mean leaves $21-1=20$ independent residual coordinates for estimating variance.",
+    "pitfall": "Subtracting two parameters instead of one mean constraint"
+  },
+  {
+    "id": "P24-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Matched measurements",
+    "prompt": "Each of 12 patients is measured before and after treatment. For a paired t-test with complete data, which statements hold?",
+    "options": [
+      "There are 12 paired differences.",
+      "The usual reference law has 22 degrees of freedom.",
+      "The standard error uses the sample spread of the differences.",
+      "Within-patient measurements may be correlated."
+    ],
+    "answer": "ACD",
+    "solution": "The observations for the test are 12 differences, giving 11 degrees of freedom. Their standard error is $s_D/\\sqrt{12}$. Within-patient correlation enters through the difference variance.",
+    "pitfall": "Treating repeated measurements as independent groups"
+  },
+  {
+    "id": "P24-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Signed statistic",
+    "prompt": "A sample of size 25 has mean 14 and usual sample standard deviation 5. Find the one-sample t-statistic for null mean 16.",
+    "options": [],
+    "answer": "-2",
+    "solution": "The estimated standard error is $5/5=1$. Subtracting the null value gives $14-16=-2$, so the statistic is $-2$.",
+    "pitfall": "Using the unsigned statistic for a directional calculation"
+  },
+  {
+    "id": "P24-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Critical values",
+    "prompt": "For a sample of size 10, the observed t-statistic is 2.1. At 5%, the upper-tail cutoff is 1.833 and the two-sided cutoff magnitude is 2.262. Which result holds for the respective prespecified alternatives?",
+    "options": [
+      "Both reject.",
+      "Neither rejects.",
+      "Only the two-sided test rejects.",
+      "Only the upper-tail test rejects."
+    ],
+    "answer": "D",
+    "solution": "The statistic exceeds 1.833 but its magnitude is below 2.262. The upper-tail alternative allocates all of the level to that side.",
+    "pitfall": "Using the same threshold for both alternatives"
+  },
+  {
+    "id": "P24-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Paired assumptions",
+    "prompt": "Which conditions support an exact paired t-test of zero mean difference?",
+    "options": [
+      "Independent differences across pairs",
+      "Normally distributed differences with positive variance",
+      "Equal marginal variances before and after",
+      "An independent random sample of pairs from the target population"
+    ],
+    "answer": "ABD",
+    "solution": "A random sample of independent pairs with normal differences gives the usual one-sample t law on the differences. Their component variances can differ because only the distribution of the differences enters the pivot.",
+    "pitfall": "Demanding equal marginal spreads for paired data"
+  },
+  {
+    "id": "P24-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Pooled variance",
+    "prompt": "Two independent samples of sizes 6 and 11 have sample variances 4 and 10. Assuming equal population variances, find the pooled variance.",
+    "options": [],
+    "answer": "8",
+    "solution": "Pool the residual sums of squares using degrees of freedom. The result is $[5(4)+10(10)]/(5+10)=120/15=8$.",
+    "pitfall": "Averaging the two sample variances with equal weights"
+  },
+  {
+    "id": "P24-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Welch denominator",
+    "prompt": "Independent samples have sizes 9 and 16, sample standard deviations 6 and 4 and observed mean difference 5. Which is the Welch statistic for a zero difference?",
+    "options": [
+      "$\\sqrt5$",
+      "$5/3$",
+      "$5/\\sqrt{10}$",
+      "$1$"
+    ],
+    "answer": "A",
+    "solution": "The estimated variance of the difference is $36/9+16/16=5$. Divide 5 by $\\sqrt5$ to obtain $\\sqrt5$.",
+    "pitfall": "Adding standard errors instead of sampling variances"
+  },
+  {
+    "id": "P24-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Reversing pairs",
+    "prompt": "A paired analysis uses $D_i=A_i-B_i$ with positive sample variance. What happens when every difference is reversed and the null mean remains zero?",
+    "options": [
+      "The t-statistic changes sign.",
+      "The two-sided p-value changes.",
+      "The sample standard deviation stays fixed.",
+      "The upper-tail p-value becomes the old lower-tail p-value."
+    ],
+    "answer": "ACD",
+    "solution": "Negation reverses the sample mean and leaves squared deviations unchanged. Hence the statistic is negated. Symmetry exchanges the two tails and preserves their two-sided combination.",
+    "pitfall": "Changing the direction without changing the signed statistic"
+  },
+  {
+    "id": "P24-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "From raw differences",
+    "prompt": "Five paired differences are $1,2,3,4,5$. Find the squared paired t-statistic for zero mean difference.",
+    "options": [],
+    "answer": "18",
+    "solution": "The sample mean is 3 and the squared deviations sum to 10. Thus $s_D^2=10/4=2.5$. Squaring the statistic gives $5(3^2)/2.5=18$.",
+    "pitfall": "Dividing the sum of squares by five instead of four"
+  },
+  {
+    "id": "P24-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Unequal sample sizes",
+    "prompt": "Independent normal groups have a common unknown variance. Their sizes are 4 and 12, sample variances 9 and 1, and mean difference 3. What is the squared pooled t-statistic for equality?",
+    "options": [
+      "$3$",
+      "$27/5$",
+      "$189/19$",
+      "$27$"
+    ],
+    "answer": "C",
+    "solution": "The pooled variance is $(3\\cdot9+11\\cdot1)/14=19/7$. Multiplying by $1/4+1/12=1/3$ gives variance estimate $19/21$ for the difference. Thus $t^2=9(21/19)=189/19$.",
+    "pitfall": "Weighting sample variances by the opposite group sizes"
+  },
+  {
+    "id": "P24-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Welch versus pooled",
+    "prompt": "Two independent samples have the same size $n>1$ and positive sample variances. Which statements hold when testing equality of means?",
+    "options": [
+      "The two methods give the same numerical t-statistic.",
+      "Welch degrees of freedom always equal $2n-2$.",
+      "The pooled standard error is $\\sqrt{(s_1^2+s_2^2)/n}$.",
+      "Welch degrees of freedom cannot exceed $2n-2$."
+    ],
+    "answer": "ACD",
+    "solution": "With equal sizes the pooled variance is the average of the variances, giving the same standard error as Welch. Writing $a=s_1^2,b=s_2^2$, Welch degrees of freedom are $(n-1)(a+b)^2/(a^2+b^2)$. Since $(a+b)^2\\le2(a^2+b^2)$, the upper bound holds with equality only for equal variances.",
+    "pitfall": "Assuming equal statistics force identical reference distributions"
+  },
+  {
+    "id": "P24-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Paired efficiency",
+    "prompt": "Sixteen pairs have sample standard deviations 5 and 3, sample correlation 0.8 and observed mean difference 2. Find the squared paired t-statistic for zero difference.",
+    "options": [],
+    "answer": "6.4",
+    "solution": "The sample covariance is $0.8(5)(3)=12$. The difference variance is $25+9-24=10$. Therefore $t^2=16(2^2)/10=6.4$.",
+    "pitfall": "Omitting the within-pair covariance"
+  },
+  {
+    "id": "P24-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Deleting a central observation",
+    "prompt": "A symmetric one-sample Student interval computed from ten observations is $[2,10]$. The multiplier used was $2.5$. One observation equal to 6 is removed. Recompute the signed one-sample t-statistic for null mean 8 using the nine remaining observations.",
+    "options": [
+      "$-1.25$",
+      "$-\\dfrac{\\sqrt5}{2}$",
+      "$-\\dfrac{\\sqrt5}{4}$",
+      "$-\\dfrac52$"
+    ],
+    "answer": "B",
+    "solution": "The midpoint gives $\\bar x=6$ and the original standard error is $4/2.5=1.6$. Removing a value equal to the mean leaves the mean and residual sum of squares unchanged. For size $n$ the squared standard error is that sum divided by $n(n-1)$. Hence the new squared error is $1.6^2(90/72)=3.2$. The signed statistic is $-2/\\sqrt{3.2}=-\\sqrt5/2$.",
+    "pitfall": "Keeping the standard error fixed when the residual sum of squares is unchanged"
+  },
+  {
+    "id": "P24-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Extreme observation",
+    "prompt": "A one-sample t-test for zero mean uses $n\\ge3$ observations. Keep the first $n-1$ fixed and let the last observation $M$ tend to positive infinity. Which statements hold?",
+    "options": [
+      "The sample mean diverges.",
+      "The sample standard deviation stays bounded.",
+      "The t-statistic tends to 1.",
+      "The two-sided p-value tends to a strictly positive value."
+    ],
+    "answer": "ACD",
+    "solution": "The mean grows like $M/n$. The residual sum of squares grows like $M^2-M^2/n$, so $s^2$ grows like $M^2/n$. The estimated standard error therefore grows like $M/n$ too. Their ratio tends to one, leaving positive tail area in the fixed $t_{n-1}$ distribution.",
+    "pitfall": "Ignoring the effect of an outlier on the estimated denominator"
+  }
+]

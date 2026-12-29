@@ -1,0 +1,217 @@
+[
+  {
+    "id": "P16-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Interval length",
+    "prompt": "A bus arrives uniformly between 8:00 and 8:20. What is the probability it arrives between 8:06 and 8:11?",
+    "options": [],
+    "answer": "0.25",
+    "solution": "Five of the twenty minutes qualify. Uniformity gives $5/20=0.25$.",
+    "pitfall": "Counting minute labels instead of elapsed time"
+  },
+  {
+    "id": "P16-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Density height",
+    "prompt": "If $X\\sim U(-2,6)$ is continuous, what is its density at zero?",
+    "options": [
+      "$0$",
+      "$1/6$",
+      "$1/8$",
+      "$1/9$"
+    ],
+    "answer": "C",
+    "solution": "The constant height times the width 8 must equal one. Zero is interior, so the height there is $1/8$.",
+    "pitfall": "Counting integer values"
+  },
+  {
+    "id": "P16-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Location",
+    "prompt": "For continuous $X\\sim U(3,9)$, which statements hold?",
+    "options": [
+      "$E[X]=6$",
+      "$P(X=6)=1/6$",
+      "The median is 6.",
+      "$P(X<5)=1/3$"
+    ],
+    "answer": "ACD",
+    "solution": "Symmetry gives mean and median 6. A single point has zero mass. The length below 5 is two out of six.",
+    "pitfall": "Confusing density and mass"
+  },
+  {
+    "id": "P16-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Clipped intervals",
+    "prompt": "Let $X\\sim U(-1,4)$. Find $P(-3<X<2)$.",
+    "options": [
+      "$0.4$",
+      "$0.6$",
+      "$0.8$",
+      "$1$"
+    ],
+    "answer": "B",
+    "solution": "Intersect the event with the support. Only $(-1,2)$ contributes, so the ratio is $3/5$.",
+    "pitfall": "Using the entire requested interval"
+  },
+  {
+    "id": "P16-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Variance",
+    "prompt": "A uniform continuous measurement has range width 12. Find its variance.",
+    "options": [],
+    "answer": "12",
+    "solution": "Translation preserves variance. On $(0,12)$ the mean is 6 and the second moment is $12^2/3=48$. Subtract 36 to get 12.",
+    "pitfall": "Using the discrete uniform formula"
+  },
+  {
+    "id": "P16-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Reflection",
+    "prompt": "Let $X\\sim U(1,4)$ and $Y=7-2X$. Which statements hold?",
+    "options": [
+      "$Y\\sim U(-1,5)$",
+      "$E[Y]=2$",
+      "$P(Y<0)=1/3$",
+      "$\\operatorname{Var}(Y)=3$"
+    ],
+    "answer": "ABD",
+    "solution": "The endpoints map to 5 and $-1$. Constant scaling preserves uniformity. The midpoint is 2, the negative portion has length one of six, and variance is $6^2/12=3$.",
+    "pitfall": "Overlooking reversal of the endpoints"
+  },
+  {
+    "id": "P16-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Recovering support",
+    "prompt": "A continuous uniform variable has 20th percentile 7 and 80th percentile 19. Find its lower endpoint.",
+    "options": [],
+    "answer": "3",
+    "solution": "The central 60% spans 12 units, so the full width is 20. Subtract $0.2(20)$ from 7 to obtain 3.",
+    "pitfall": "Using the percentile difference as full width"
+  },
+  {
+    "id": "P16-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Random meeting",
+    "prompt": "Two people arrive independently and uniformly over one hour. Each waits 15 minutes. What is their probability of meeting?",
+    "options": [
+      "$\\dfrac14$",
+      "$\\dfrac38$",
+      "$\\dfrac12$",
+      "$\\dfrac7{16}$"
+    ],
+    "answer": "D",
+    "solution": "In the unit square of arrival times, missing each other gives two triangles of leg $3/4$. Their total area is $9/16$, leaving $7/16$.",
+    "pitfall": "Ignoring arrivals near the ends of the hour"
+  },
+  {
+    "id": "P16-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Squaring",
+    "prompt": "For $U\\sim U(-1,1)$ and $V=U^2$, which claims hold?",
+    "options": [
+      "$V$ is uniform.",
+      "$P(V\\le1/4)=1/2$",
+      "$E[V]=1/3$",
+      "$\\sqrt V$ is uniform on $(0,1)$."
+    ],
+    "answer": "BCD",
+    "solution": "For $0<v<1$, the preimage has length $2\\sqrt v$, giving CDF $\\sqrt v$. Also $E[U^2]=\\int_0^1u^2du=1/3$. Absolute value folds the two halves into a uniform variable.",
+    "pitfall": "Assuming nonlinear maps preserve uniformity"
+  },
+  {
+    "id": "P16-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Nearest boundary",
+    "prompt": "A point is uniform in a unit square. Let $D$ be its distance to the nearest side. Find $6E[D]$.",
+    "options": [],
+    "answer": "1",
+    "solution": "For $0<t<1/2$ the remaining inner square has side $1-2t$. Integrating its area gives $E[D]=\\int_0^{1/2}(1-2t)^2dt=1/6$. Multiply by six.",
+    "pitfall": "Counting overlapping boundary strips twice"
+  },
+  {
+    "id": "P16-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Ordered observations",
+    "prompt": "Three independent uniform draws on $(0,1)$ have median $M$. What is $P(M>3/4)$?",
+    "options": [
+      "$\\dfrac5{32}$",
+      "$\\dfrac14$",
+      "$\\dfrac9{64}$",
+      "$\\dfrac1{64}$"
+    ],
+    "answer": "A",
+    "solution": "At least two draws must exceed $3/4$. Exactly two contribute $3(1/4)^2(3/4)=9/64$ and all three contribute $1/64$. The sum is $5/32$.",
+    "pitfall": "Omitting the all-three case"
+  },
+  {
+    "id": "P16-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Uniform disk",
+    "prompt": "A point is uniform by area inside a disk of radius 2. Its distance from the centre is $R$. Which claims hold?",
+    "options": [
+      "$P(R<1)=1/2$",
+      "$R^2$ is uniform on $(0,4)$.",
+      "$E[R]=4/3$",
+      "$P(R>\\sqrt3)=1/4$"
+    ],
+    "answer": "BCD",
+    "solution": "Area ratios give $F_R(r)=r^2/4$ for $0\\le r\\le2$. Thus $R^2$ has CDF $s/4$ there on its own support. The radial density is $r/2$, giving mean $\\int_0^2r^2/2\\,dr=4/3$. Substitution gives the two probabilities $1/4$ and $1/4$.",
+    "pitfall": "Sampling the radius uniformly"
+  },
+  {
+    "id": "P16-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Product region",
+    "prompt": "For independent $U,V\\sim U(0,1)$, find $P(UV<1/2)$.",
+    "options": [
+      "$\\dfrac12$",
+      "$\\dfrac{1+\\ln2}2$",
+      "$\\ln2$",
+      "$1-\\dfrac{\\ln2}2$"
+    ],
+    "answer": "B",
+    "solution": "For $u<1/2$ every $v$ qualifies. For larger $u$ the permitted height is $1/(2u)$. The area is $\\frac12+\\int_{1/2}^1\\frac{du}{2u}=(1+\\ln2)/2$.",
+    "pitfall": "Extending the hyperbola above the square"
+  },
+  {
+    "id": "P16-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Random spacings",
+    "prompt": "Two independent uniform cuts split a unit stick into three pieces. What is the probability that the shortest piece exceeds $0.2$?",
+    "options": [],
+    "answer": "0.16",
+    "solution": "For ordered cuts $x<y$, require $x>0.2$, $y>x+0.2$ and $y<0.8$. The feasible triangle has leg $0.4$. Both orderings contribute, giving $2(0.4^2/2)=0.16$.",
+    "pitfall": "Checking only the two end pieces"
+  },
+  {
+    "id": "P16-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Shared endpoints",
+    "prompt": "For independent uniform $U,V$ on $(0,1)$ write $A=\\min(U,V)$ and $B=\\max(U,V)$. Which statements hold?",
+    "options": [
+      "$A/B$ is uniform on $(0,1)$.",
+      "$A/B$ is independent of $B$.",
+      "$A$ is independent of $B$.",
+      "$E[B-A]=1/3$"
+    ],
+    "answer": "ABD",
+    "solution": "The ordered pair has density 2 on $0<a<b<1$. Given $B=b$, $A$ is uniform on $(0,b)$, so the ratio has a fixed uniform law while $A$ depends on $b$. The conditional mean gap is $b/2$. Since $B$ has density $2b$, averaging gives $\\int_0^1 b^2db=1/3$.",
+    "pitfall": "Treating the ordered values as independent"
+  }
+]

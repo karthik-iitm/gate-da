@@ -1,0 +1,217 @@
+[
+  {
+    "id": "P17-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Rate and scale",
+    "prompt": "An exponential lifetime has mean 8 hours. Find its rate per hour.",
+    "options": [],
+    "answer": "0.125",
+    "solution": "For rate $\\lambda$, the mean is $1/\\lambda$. Inverting 8 gives $0.125$ per hour.",
+    "pitfall": "Reporting the scale as the rate"
+  },
+  {
+    "id": "P17-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Survival",
+    "prompt": "An exponential waiting time has rate 3 per minute. What is the probability it exceeds two minutes?",
+    "options": [
+      "$1-e^{-6}$",
+      "$e^{-6}$",
+      "$e^{-2/3}$",
+      "$3e^{-6}$"
+    ],
+    "answer": "B",
+    "solution": "Integrate $3e^{-3t}$ from 2 to infinity. The result is $e^{-3(2)}=e^{-6}$.",
+    "pitfall": "Using the density at two minutes"
+  },
+  {
+    "id": "P17-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Basic moments",
+    "prompt": "For $T$ exponential with rate 2, which claims hold?",
+    "options": [
+      "$E[T]=1/2$",
+      "$\\operatorname{Var}(T)=1/2$",
+      "$P(T<0)=0$",
+      "$P(T=0)=0$"
+    ],
+    "answer": "ACD",
+    "solution": "The mean is $1/2$ and variance is $1/2^2=1/4$. The law is continuous and supported on nonnegative times, so both indicated probabilities vanish.",
+    "pitfall": "Equating variance with standard deviation"
+  },
+  {
+    "id": "P17-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Residual time",
+    "prompt": "A device has exponential life with mean 12 months. Given survival through month 20, find its expected total lifetime in months.",
+    "options": [],
+    "answer": "32",
+    "solution": "By memorylessness the expected additional lifetime remains 12 months. Including the 20 elapsed months gives 32.",
+    "pitfall": "Reporting only the additional lifetime"
+  },
+  {
+    "id": "P17-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Median",
+    "prompt": "Which is the median of an exponential variable with rate $\\lambda>0$?",
+    "options": [
+      "$\\lambda\\ln2$",
+      "$1/\\lambda$",
+      "$1/(2\\lambda)$",
+      "$(\\ln2)/\\lambda$"
+    ],
+    "answer": "D",
+    "solution": "The median $m$ leaves half the probability above it. Solve $e^{-\\lambda m}=1/2$ by taking logarithms to get $m=(\\ln2)/\\lambda$.",
+    "pitfall": "Halving the mean"
+  },
+  {
+    "id": "P17-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Rescaling time",
+    "prompt": "A waiting time $T$ in minutes is exponential with rate 6. Let $S=60T$ be its value in seconds. Which are correct?",
+    "options": [
+      "The rate of $S$ is 360.",
+      "$E[S]=10$",
+      "$P(S>10)=e^{-1}$",
+      "$\\operatorname{Var}(S)=100$"
+    ],
+    "answer": "BCD",
+    "solution": "The survival law becomes $P(S>s)=e^{-6s/60}$. The new rate is $0.1$ per second. Hence the mean is 10, variance 100 and survival at 10 is $e^{-1}$.",
+    "pitfall": "Scaling the rate in the same direction as the waiting time"
+  },
+  {
+    "id": "P17-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Competing clocks",
+    "prompt": "Independent exponential clocks have rates 2 and 3. What is the probability the first clock rings earlier?",
+    "options": [
+      "$2/5$",
+      "$3/5$",
+      "$1/2$",
+      "$2/3$"
+    ],
+    "answer": "A",
+    "solution": "At time $t$ the first clock contributes density $2e^{-2t}$ and the second must still be silent. Integrating $2e^{-5t}$ over positive times gives $2/5$.",
+    "pitfall": "Weighting by mean times rather than rates"
+  },
+  {
+    "id": "P17-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Series system",
+    "prompt": "Three independent components have exponential lifetimes with means 2, 4 and 4 years. The system stops at the first failure. Find its mean life in years.",
+    "options": [],
+    "answer": "1",
+    "solution": "Survival of all three multiplies their survival functions. The resulting rate is $1/2+1/4+1/4=1$, so the mean is one year.",
+    "pitfall": "Adding the three mean lifetimes"
+  },
+  {
+    "id": "P17-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Survival calibration",
+    "prompt": "An exponential lifetime satisfies $P(T>4)=0.36$. Which statements hold?",
+    "options": [
+      "$P(T>2)=0.6$",
+      "$P(T>8)=0.72$",
+      "$P(T>6\\mid T>4)=0.6$",
+      "$P(2<T\\le4)=0.24$"
+    ],
+    "answer": "ACD",
+    "solution": "The two-unit survival is $\\sqrt{0.36}=0.6$. Eight-unit survival is $0.36^2$. Memorylessness restores the two-unit survival after time 4. The interval mass is $0.6-0.36=0.24$.",
+    "pitfall": "Adding survival probabilities across consecutive intervals"
+  },
+  {
+    "id": "P17-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Censored waiting",
+    "prompt": "For an exponential variable $T$ of rate 2, what is $E[\\min(T,1)]$?",
+    "options": [
+      "$1-e^{-2}$",
+      "$\\dfrac12$",
+      "$\\dfrac{1-e^{-2}}2$",
+      "$\\dfrac{1-3e^{-2}}2$"
+    ],
+    "answer": "C",
+    "solution": "The capped variable has survival $e^{-2t}$ below 1 and zero thereafter. Integrating from 0 to 1 gives $(1-e^{-2})/2$. The cap retains mass $e^{-2}$ at 1.",
+    "pitfall": "Discarding all observations that exceed the cap"
+  },
+  {
+    "id": "P17-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Parallel system",
+    "prompt": "Two independent exponential lifetimes have rates 1 and 2 per hour. Find six times the expected time in hours until both have failed.",
+    "options": [],
+    "answer": "7",
+    "solution": "The maximum plus minimum equals the sum. The minimum has rate 3. Hence the expected maximum is $1+1/2-1/3=7/6$. Multiplication by six gives 7.",
+    "pitfall": "Using the first failure as the system lifetime"
+  },
+  {
+    "id": "P17-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Ordered lifetimes",
+    "prompt": "Let $X,Y$ be independent exponential variables with the same rate $\\lambda$. Set $M=\\min(X,Y)$ and $D=\\lvert X-Y\\rvert$. Which claims hold?",
+    "options": [
+      "$M$ has rate $2\\lambda$.",
+      "$D$ has rate $\\lambda$.",
+      "$M,D$ are independent.",
+      "$\\max(X,Y)$ has rate $\\lambda/2$."
+    ],
+    "answer": "ABC",
+    "solution": "The first failure has rate $2\\lambda$. Given its time and identity, the surviving clock has a fresh exponential wait of rate $\\lambda$, so the gap is independent of $M$. The expected maximum is $1/(2\\lambda)+1/\\lambda$, which differs from $2/\\lambda$.",
+    "pitfall": "Assuming the maximum of exponentials is exponential"
+  },
+  {
+    "id": "P17-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Unequal races",
+    "prompt": "Independent $X,Y$ are exponential with rates 2 and 3 respectively. Find $10E[X\\mid X>Y]$.",
+    "options": [],
+    "answer": "7",
+    "solution": "On $Y<X$, the density of the first time before normalization is $3e^{-5t}$. Normalizing gives rate 5 and mean $1/5$. Memorylessness adds an expected $1/2$ until $X$. Thus $10(1/5+1/2)=7$.",
+    "pitfall": "Using the unconditional mean of the winning clock"
+  },
+  {
+    "id": "P17-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Ratio and sum",
+    "prompt": "Let $X,Y$ be independent exponentials of rate 1. Given $X+Y>2$, what is $P(X>2Y\\mid X+Y>2)$?",
+    "options": [
+      "$e^{-2}$",
+      "$\\dfrac13$",
+      "$\\dfrac23$",
+      "$\\dfrac12$"
+    ],
+    "answer": "B",
+    "solution": "Set $S=X+Y$ and $R=X/S$. The Jacobian is $s$, so their joint density is $se^{-s}$ on $s>0,0<r<1$. Thus $R$ is uniform independently of $S$. The event $R>2/3$ has probability $1/3$ even after conditioning.",
+    "pitfall": "Treating the sum restriction as a restriction on the ratio"
+  },
+  {
+    "id": "P17-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "A mixture of rates",
+    "prompt": "With equal probabilities a device has exponential rate 1 or 3, fixed for life. Let $S(t)$ be its survival function. Which statements hold?",
+    "options": [
+      "$S(t)=e^{-2t}$ for all $t\\ge0$.",
+      "$E[T]=2/3$",
+      "$S(2)>S(1)^2$",
+      "Given survival to $t>0$, the slower rate has posterior probability above $1/2$."
+    ],
+    "answer": "BCD",
+    "solution": "Average the two survival functions to get $(e^{-t}+e^{-3t})/2$. The mean is $(1+1/3)/2$. The difference $S(2)-S(1)^2$ is $(e^{-1}-e^{-3})^2/4>0$, ruling out an exponential law. The slower type contributes the larger surviving mass for every positive time.",
+    "pitfall": "Averaging rates before exponentiating"
+  }
+]

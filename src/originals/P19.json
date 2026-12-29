@@ -1,0 +1,217 @@
+[
+  {
+    "id": "P19-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Degrees of freedom",
+    "prompt": "For 14 independent normal observations with unknown variance, how many degrees of freedom does the usual one-sample Student statistic for the mean have?",
+    "options": [],
+    "answer": "13",
+    "solution": "Estimating the sample mean imposes one constraint on the residuals. Their dimension is $14-1=13$.",
+    "pitfall": "Using the sample size directly"
+  },
+  {
+    "id": "P19-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Symmetric tails",
+    "prompt": "If $T\\sim t_7$ and $P(T>c)=0.04$ for $c>0$, find $P(-c<T<c)$.",
+    "options": [
+      "$0.92$",
+      "$0.96$",
+      "$0.08$",
+      "$0.98$"
+    ],
+    "answer": "A",
+    "solution": "Symmetry gives lower tail $0.04$ as well. The central probability is $1-2(0.04)=0.92$.",
+    "pitfall": "Removing one tail only"
+  },
+  {
+    "id": "P19-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Student representation",
+    "prompt": "Let $Z$ be standard normal and $V\\sim\\chi^2_5$ independently. Which variables have a $t_5$ law?",
+    "options": [
+      "$Z/\\sqrt V$",
+      "$Z/\\sqrt{V/5}$",
+      "$-Z/\\sqrt{V/5}$",
+      "$\\sqrt5 Z/\\sqrt V$"
+    ],
+    "answer": "BCD",
+    "solution": "The defining ratio divides by the square root of the chi-square per degree of freedom. Moving $\\sqrt5$ upstairs preserves it, as does reversing the symmetric numerator. The first ratio omits this factor.",
+    "pitfall": "Forgetting to normalize the denominator"
+  },
+  {
+    "id": "P19-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Quantile notation",
+    "prompt": "Write $t_{p,\\nu}$ for the lower $p$ quantile. Which is the upper critical point bounding a central 90% interval for $t_{12}$?",
+    "options": [
+      "$t_{0.90,12}$",
+      "$t_{0.05,12}$",
+      "$t_{0.95,12}$",
+      "$t_{0.975,12}$"
+    ],
+    "answer": "C",
+    "solution": "The excluded 10% splits into two 5% tails. The upper endpoint therefore has cumulative probability $0.95$.",
+    "pitfall": "Using the central coverage as a quantile"
+  },
+  {
+    "id": "P19-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Computing a pivot",
+    "prompt": "A sample of size 16 has mean 24 and sample standard deviation 8. Find the Student statistic for reference mean 27.",
+    "options": [],
+    "answer": "-1.5",
+    "solution": "The estimated standard error is $8/\\sqrt{16}=2$. The signed statistic is $(24-27)/2=-1.5$.",
+    "pitfall": "Dropping the direction of the deviation"
+  },
+  {
+    "id": "P19-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Comparing shapes",
+    "prompt": "Which claims hold for standard Student distributions?",
+    "options": [
+      "They are symmetric about zero.",
+      "All have variance one.",
+      "Their upper 97.5th percentiles exceed the standard normal counterpart for finite positive degrees of freedom.",
+      "They approach the standard normal as degrees of freedom grow."
+    ],
+    "answer": "ACD",
+    "solution": "The independent random denominator preserves symmetry and produces heavier tails. At four degrees of freedom the variance is 2. As the degrees of freedom grow the normalized denominator concentrates at one, giving the normal limit.",
+    "pitfall": "Assuming standard Student means unit variance"
+  },
+  {
+    "id": "P19-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Moment existence",
+    "prompt": "For $T\\sim t_2$, which statements are true?",
+    "options": [
+      "$E[T]=0$",
+      "$E[T^2]=2$",
+      "$E[\\lvert T\\rvert]$ is finite.",
+      "$E[T^4]$ is finite."
+    ],
+    "answer": "AC",
+    "solution": "The density decays like $\\lvert t\\rvert^{-3}$. Absolute moments of order $k$ therefore require $k<2$. The first exists and symmetry gives mean zero, while the second and fourth diverge.",
+    "pitfall": "Using symmetry to infer existence of all moments"
+  },
+  {
+    "id": "P19-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Recovering degrees of freedom",
+    "prompt": "A standard Student variable has variance 1.25. Find its degrees of freedom.",
+    "options": [],
+    "answer": "10",
+    "solution": "For $\\nu>2$ the variance is $\\nu/(\\nu-2)$. Solving $4\\nu=5(\\nu-2)$ gives $\\nu=10$.",
+    "pitfall": "Using the standard deviation in the variance formula"
+  },
+  {
+    "id": "P19-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Squaring a pivot",
+    "prompt": "Let $T\\sim t_9$ and $P(T>2)=p$. Which is $P(T^2\\le4)$?",
+    "options": [
+      "$p$",
+      "$1-p$",
+      "$2p$",
+      "$1-2p$"
+    ],
+    "answer": "D",
+    "solution": "The squared inequality keeps values from $-2$ to 2. Each excluded tail has mass $p$, so the retained mass is $1-2p$.",
+    "pitfall": "Ignoring negative values with large magnitude"
+  },
+  {
+    "id": "P19-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "A scaled denominator",
+    "prompt": "Independent standard normals $Z_0,\\ldots,Z_6$ define $R=Z_0/\\sqrt{\\sum_{i=1}^6 Z_i^2}$. Find $E[R^2]$.",
+    "options": [],
+    "answer": "0.25",
+    "solution": "The variable $\\sqrt6 R$ has a $t_6$ law with second moment $6/(6-2)=1.5$. Dividing by six gives $E[R^2]=1/4$.",
+    "pitfall": "Treating the raw sum of squares as its average"
+  },
+  {
+    "id": "P19-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Cauchy transformation",
+    "prompt": "For $T\\sim t_1$, the density is $1/[\\pi(1+t^2)]$. What is $P(1<T<\\sqrt3)$?",
+    "options": [
+      "$\\dfrac16$",
+      "$\\dfrac1{12}$",
+      "$\\dfrac14$",
+      "$\\dfrac13$"
+    ],
+    "answer": "B",
+    "solution": "The antiderivative is $\\arctan(t)/\\pi$. Evaluate at the endpoints to get $(\\pi/3-\\pi/4)/\\pi=1/12$.",
+    "pitfall": "Counting both symmetric intervals"
+  },
+  {
+    "id": "P19-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Exact normal pivot",
+    "prompt": "For independent $N(\\mu,\\sigma^2)$ observations with $n\\ge3$ and $\\sigma>0$, let $S$ be the usual sample standard deviation. Which claims hold?",
+    "options": [
+      "$\\bar X$ and $S$ are independent.",
+      "$(n-1)S^2/\\sigma^2\\sim\\chi^2_{n-1}$",
+      "$\\sqrt n(\\bar X-\\mu)/S\\sim t_n$",
+      "$\\sqrt n(\\bar X-\\mu)/\\sigma$ is standard normal."
+    ],
+    "answer": "ABD",
+    "solution": "The normal sample decomposes into an independent mean coordinate and $n-1$ orthogonal residual coordinates. Their standardized squared length is chi-squared. Replacing the fixed scale with $S$ therefore yields $t_{n-1}$, while the fixed-scale statistic stays normal.",
+    "pitfall": "Assigning all coordinates to residual variation"
+  },
+  {
+    "id": "P19-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Shared scale",
+    "prompt": "Let $Z_1,Z_2$ be independent standard normals independent of $V\\sim\\chi^2_8$. Put $T_i=Z_i/\\sqrt{V/8}$. Which claims hold?",
+    "options": [
+      "Both variables have a $t_8$ law.",
+      "They are independent.",
+      "Their covariance is zero.",
+      "$(T_1+T_2)/\\sqrt2\\sim t_8$."
+    ],
+    "answer": "ACD",
+    "solution": "Each numerator and their normalized sum are standard normal independent of $V$. Conditional means and the conditional cross moment are zero. Yet $E[T_1^2T_2^2]=E[(8/V)^2]$ exceeds $E[8/V]^2$ because the shared scale varies. This rules out independence.",
+    "pitfall": "Treating independent numerators as independent ratios"
+  },
+  {
+    "id": "P19-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Future observation",
+    "prompt": "A normal sample of 9 has mean 12 and sample standard deviation 3. An independent future observation from the same population equals 17. Let $T$ be the standard Student prediction pivot for this difference. Find $T^2$.",
+    "options": [],
+    "answer": "2.5",
+    "solution": "The future observation and sample mean contribute variances $\\sigma^2$ and $\\sigma^2/9$. The difference is independent of the sample variance, yielding a $t_8$ pivot. Its square is $(17-12)^2/[9(1+1/9)]=25/10=2.5$.",
+    "pitfall": "Using only the uncertainty of the sample mean"
+  },
+  {
+    "id": "P19-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Residual contrast",
+    "prompt": "Independent standard normals $A,B,C,D$ define $R=(A+B)/\\sqrt{(A-B)^2+2C^2+2D^2}$. Which variable has a $t_3$ distribution?",
+    "options": [
+      "$R$",
+      "$3R$",
+      "$\\sqrt3R$",
+      "$R/\\sqrt3$"
+    ],
+    "answer": "C",
+    "solution": "Set $U=(A+B)/\\sqrt2$ and $W=(A-B)/\\sqrt2$. These are independent standard normals by orthogonality. Cancelling $\\sqrt2$ gives $R=U/\\sqrt{W^2+C^2+D^2}$. Dividing the squared denominator by three produces $\\sqrt3R$.",
+    "pitfall": "Assuming a shared input always creates dependent contrasts"
+  }
+]

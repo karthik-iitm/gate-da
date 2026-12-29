@@ -1,0 +1,217 @@
+[
+  {
+    "id": "P20-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Squared normals",
+    "prompt": "If $Z_1,\\ldots,Z_5$ are independent standard normals, what is the distribution of $\\sum_i Z_i^2$?",
+    "options": [
+      "$t_5$",
+      "$\\chi^2_4$",
+      "$\\chi^2_5$",
+      "$N(0,5)$"
+    ],
+    "answer": "C",
+    "solution": "A chi-squared variable counts independent squared standard normal coordinates. All five are present and no mean was estimated, so there are five degrees of freedom.",
+    "pitfall": "Subtracting one without fitting a mean"
+  },
+  {
+    "id": "P20-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Mean and variance",
+    "prompt": "For $Q\\sim\\chi^2_7$, find $\\operatorname{Var}(Q)$.",
+    "options": [],
+    "answer": "14",
+    "solution": "Each squared standard normal has variance $3-1^2=2$. Seven independent terms give $7(2)=14$.",
+    "pitfall": "Using the mean as the variance"
+  },
+  {
+    "id": "P20-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Support",
+    "prompt": "For $Q\\sim\\chi^2_3$, which statements hold?",
+    "options": [
+      "$P(Q<0)=0$",
+      "$E[Q]=3$",
+      "$P(Q=0)>0$",
+      "$Q$ is right-skewed."
+    ],
+    "answer": "ABD",
+    "solution": "The sum of three squares is nonnegative and has mean three. All coordinates being exactly zero has probability zero. The skewness $\\sqrt{8/3}$ is positive.",
+    "pitfall": "Treating a boundary value as a point mass"
+  },
+  {
+    "id": "P20-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Independent sums",
+    "prompt": "Independent $U\\sim\\chi^2_4$ and $V\\sim\\chi^2_9$ are added. Find the degrees of freedom of the resulting chi-squared law.",
+    "options": [],
+    "answer": "13",
+    "solution": "The independent sums of four and nine squared standard normals combine into a sum of thirteen such squares.",
+    "pitfall": "Averaging the degrees of freedom"
+  },
+  {
+    "id": "P20-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Scaling",
+    "prompt": "If $X\\sim N(3,4)$ where 4 is the variance, which has a $\\chi^2_1$ distribution?",
+    "options": [
+      "$(X-3)^2/4$",
+      "$X^2/4$",
+      "$(X-3)^2/16$",
+      "$(X-3)/2$"
+    ],
+    "answer": "A",
+    "solution": "Subtract 3 and divide by standard deviation 2. Squaring the resulting standard normal gives $(X-3)^2/4$.",
+    "pitfall": "Dividing by the variance before squaring"
+  },
+  {
+    "id": "P20-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Two degrees of freedom",
+    "prompt": "For $Q\\sim\\chi^2_2$, the density on positive $q$ is $e^{-q/2}/2$. Which statements hold?",
+    "options": [
+      "$E[Q]=1/2$",
+      "$P(Q>2)=e^{-1}$",
+      "The median is $2\\ln2$.",
+      "$\\operatorname{Var}(Q)=4$"
+    ],
+    "answer": "BCD",
+    "solution": "This is exponential with rate $1/2$. Its mean is 2 and variance 4. The survival function $e^{-q/2}$ gives the stated tail and equals one half at $2\\ln2$.",
+    "pitfall": "Reading the exponential rate as its mean"
+  },
+  {
+    "id": "P20-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Sample variance",
+    "prompt": "A normal sample of size 11 comes from a population of variance 4. Its usual sample variance is 6. Find the observed value of the chi-squared pivot for variance.",
+    "options": [],
+    "answer": "15",
+    "solution": "The pivot is $(n-1)S^2/\\sigma^2$. Its observed value is $10(6)/4=15$ with ten residual degrees of freedom.",
+    "pitfall": "Squaring a quantity already given as variance"
+  },
+  {
+    "id": "P20-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Folded tail",
+    "prompt": "Let $Q\\sim\\chi^2_1$. Given that the standard normal CDF satisfies $\\Phi(2)=0.97725$, estimate $P(Q>4)$.",
+    "options": [
+      "$0.02275$",
+      "$0.0455$",
+      "$0.9545$",
+      "$0.97725$"
+    ],
+    "answer": "B",
+    "solution": "Write $Q=Z^2$. Both $Z>2$ and $Z<-2$ qualify. The sum is $2(1-0.97725)=0.0455$.",
+    "pitfall": "Using a single normal tail"
+  },
+  {
+    "id": "P20-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Weighted squares",
+    "prompt": "Independent standard normals $X,Y$ define $W=X^2+2Y^2$. Which statements hold?",
+    "options": [
+      "$E[W]=3$",
+      "$W\\sim\\chi^2_3$",
+      "$\\operatorname{Var}(W)=10$",
+      "$W\\ge0$ almost surely."
+    ],
+    "answer": "ACD",
+    "solution": "The weights give mean $1+2=3$ but variance $2+4(2)=10$. A chi-squared law with mean 3 would have variance 6. Both summands are nonnegative.",
+    "pitfall": "Replacing twice one square with two independent squares"
+  },
+  {
+    "id": "P20-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Orthogonal coordinates",
+    "prompt": "Let $X,Y$ be independent standard normals. What is the law of $(X+Y)^2/2+(X-Y)^2/2$?",
+    "options": [
+      "$2\\chi^2_2$",
+      "$\\chi^2_1$",
+      "$\\chi^2_4$",
+      "$\\chi^2_2$"
+    ],
+    "answer": "D",
+    "solution": "Expanding cancels the mixed terms and leaves $X^2+Y^2$. These are independent standard normal squares, giving two degrees of freedom.",
+    "pitfall": "Counting every written occurrence of a variable as a new coordinate"
+  },
+  {
+    "id": "P20-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Centred sums",
+    "prompt": "For 12 independent normal measurements with common variance 3 and common mean, set $Q=\\sum_i(X_i-\\bar X)^2$. Find $\\operatorname{Var}(Q)$.",
+    "options": [],
+    "answer": "198",
+    "solution": "The standardized residual sum $Q/3$ has 11 degrees of freedom and variance 22. Restoring the factor 3 multiplies variance by 9, giving $9(22)=198$.",
+    "pitfall": "Scaling a variance linearly"
+  },
+  {
+    "id": "P20-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Combining samples",
+    "prompt": "Independent normal samples of sizes 5 and 8 share variance $\\sigma^2$ but may have different means. Let $U,V$ be their respective within-sample sums of squared deviations. Which claims hold?",
+    "options": [
+      "$U/\\sigma^2\\sim\\chi^2_4$",
+      "$V/\\sigma^2\\sim\\chi^2_7$",
+      "$(U+V)/\\sigma^2\\sim\\chi^2_{12}$",
+      "$U,V$ are independent."
+    ],
+    "answer": "ABD",
+    "solution": "Each sample loses one degree of freedom to its own mean. Independence carries over to the separate residual sums, so the combined degrees of freedom are $4+7=11$.",
+    "pitfall": "Subtracting only one fitted mean across both groups"
+  },
+  {
+    "id": "P20-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Overlapping differences",
+    "prompt": "Independent standard normals $X,Y,Z$ define $Q=(X-Y)^2+(Y-Z)^2+(Z-X)^2$. Find $\\operatorname{Var}(Q)$.",
+    "options": [],
+    "answer": "36",
+    "solution": "Writing $M=(X+Y+Z)/3$, expansion gives $Q=3[(X-M)^2+(Y-M)^2+(Z-M)^2]$. The bracket has a $\\chi^2_2$ law. Thus $\\operatorname{Var}(Q)=9(4)=36$.",
+    "pitfall": "Treating the three pairwise differences as independent"
+  },
+  {
+    "id": "P20-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Ratio of squares",
+    "prompt": "For independent $U,V\\sim\\chi^2_2$ let $R=U/(U+V)$ and $S=U+V$. Which claims hold?",
+    "options": [
+      "$R$ is uniform on $(0,1)$.",
+      "$S\\sim\\chi^2_2$",
+      "$R,S$ are independent.",
+      "$E[U\\mid S]=S/2$."
+    ],
+    "answer": "ACD",
+    "solution": "The inverse map is $(rs,(1-r)s)$ with Jacobian $s$. Multiplying the two exponential densities gives joint density $se^{-s/2}/4$ on $0<r<1,s>0$. It factors into a uniform density and a $\\chi^2_4$ density. Thus $E[RS\\mid S]=S/2$.",
+    "pitfall": "Assuming ratios must depend on their denominator"
+  },
+  {
+    "id": "P20-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Projection rank",
+    "prompt": "Let $Z$ have four independent standard normal entries and let $u,v$ be fixed orthonormal vectors in $\\mathbb R^4$. What is the law of $\\lVert Z\\rVert^2-(u^\\top Z)^2-(v^\\top Z)^2$?",
+    "options": [
+      "$\\chi^2_2$",
+      "$\\chi^2_3$",
+      "$\\chi^2_4$",
+      "$2\\chi^2_1$"
+    ],
+    "answer": "A",
+    "solution": "Extend $u,v$ to an orthonormal basis. The rotated coordinates remain independent standard normals. Removing the first two squares leaves exactly the other two squares.",
+    "pitfall": "Subtracting only one degree of freedom for the entire projection"
+  }
+]

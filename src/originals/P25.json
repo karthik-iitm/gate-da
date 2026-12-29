@@ -1,0 +1,217 @@
+[
+  {
+    "id": "P25-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Expected count",
+    "prompt": "In 200 independent categorical observations, a null model assigns probability $0.15$ to category A. Find its expected count.",
+    "options": [],
+    "answer": "30",
+    "solution": "Multiply the sample size by the model probability, $200(0.15)=30$.",
+    "pitfall": "Using the observed proportion instead of the null probability"
+  },
+  {
+    "id": "P25-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Pearson statistic",
+    "prompt": "An observed count is 18 and its positive expected count is 12. What is this cell’s contribution to Pearson’s chi-squared statistic?",
+    "options": [
+      "$2$",
+      "$3$",
+      "$6$",
+      "$36$"
+    ],
+    "answer": "B",
+    "solution": "Square the difference and divide by the expectation. The contribution is $(18-12)^2/12=36/12=3$.",
+    "pitfall": "Dividing by the observed count"
+  },
+  {
+    "id": "P25-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Goodness of fit",
+    "prompt": "For a multinomial goodness-of-fit test with five categories, fully specified positive probabilities and fixed total, which statements hold?",
+    "options": [
+      "The expected counts sum to the sample size.",
+      "There are five reference degrees of freedom.",
+      "Large Pearson statistics count against the model.",
+      "Zero observed counts contribute their expected counts."
+    ],
+    "answer": "ACD",
+    "solution": "The fixed total leaves four free count deviations. Expected counts sum to the total. Squared standardized departures accumulate in the upper tail. With $O=0$, the contribution is $E^2/E=E$.",
+    "pitfall": "Dropping a category simply because its observed count is zero"
+  },
+  {
+    "id": "P25-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Independence table",
+    "prompt": "A contingency table has grand total 120. For a cell with row total 30 and column total 48, find the fitted count under independence.",
+    "options": [],
+    "answer": "12",
+    "solution": "The estimated column proportion is $48/120$. Applying it to the row gives $30(48/120)=12$.",
+    "pitfall": "Using the product of margins without dividing by the total"
+  },
+  {
+    "id": "P25-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Table dimensions",
+    "prompt": "For a $4\\times5$ table with no structural zeros, what are the usual degrees of freedom for testing independence?",
+    "options": [
+      "$20$",
+      "$19$",
+      "$12$",
+      "$9$"
+    ],
+    "answer": "C",
+    "solution": "With margins fixed, the first three rows and four columns determine the remaining entries. Thus $(4-1)(5-1)=12$ deviations are free.",
+    "pitfall": "Subtracting only the grand-total constraint"
+  },
+  {
+    "id": "P25-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Tail choice",
+    "prompt": "For Pearson’s chi-squared goodness-of-fit test with positive expected counts, which claims are true?",
+    "options": [
+      "The statistic is nonnegative.",
+      "The statistic vanishes exactly when all observed counts match expectations.",
+      "Small positive values give the strongest evidence against the model.",
+      "The usual p-value uses the upper tail."
+    ],
+    "answer": "ABD",
+    "solution": "Every term is a squared deviation divided by a positive number. Only perfect agreement makes all terms vanish. Larger discrepancies correspond to larger statistics and smaller upper-tail probabilities.",
+    "pitfall": "Applying a two-tailed rule to an already squared discrepancy"
+  },
+  {
+    "id": "P25-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Three categories",
+    "prompt": "A fully specified model predicts probabilities $0.2,0.3,0.5$. The observed counts are $25,30,45$. Find the Pearson goodness-of-fit statistic.",
+    "options": [],
+    "answer": "1.75",
+    "solution": "The expected counts are $20,30,50$. The middle contribution is zero. The remaining terms sum to $25/20+25/50=1.75$.",
+    "pitfall": "Squaring the sum of signed discrepancies"
+  },
+  {
+    "id": "P25-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Estimated probabilities",
+    "prompt": "A multinomial model has seven categories and two identifiable free parameters estimated by maximum likelihood from those same counts. Under standard regularity conditions, what are the asymptotic goodness-of-fit degrees of freedom?",
+    "options": [
+      "$4$",
+      "$5$",
+      "$6$",
+      "$7$"
+    ],
+    "answer": "A",
+    "solution": "The total removes one dimension and fitting two independent parameters removes two more. The reference degrees of freedom are $7-1-2=4$.",
+    "pitfall": "Treating fitted parameters as fixed in advance"
+  },
+  {
+    "id": "P25-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Sparse counts",
+    "prompt": "A $2\\times2$ table of independent observations has several very small fitted counts. Which statements are correct?",
+    "options": [
+      "A large grand total alone guarantees an accurate chi-squared approximation.",
+      "Fisher’s exact test can condition on the margins.",
+      "Expected counts matter for the accuracy of Pearson’s reference approximation.",
+      "A zero observed cell necessarily makes Pearson’s statistic undefined."
+    ],
+    "answer": "BC",
+    "solution": "The large-sample approximation can be poor in sparse cells even with a large total. Conditioning on both margins gives Fisher’s hypergeometric calculation. A zero observation is permitted when its expected count is positive.",
+    "pitfall": "Checking only the grand total"
+  },
+  {
+    "id": "P25-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Independence calculation",
+    "prompt": "Two rows of a table are $(30,10)$ and $(10,30)$. Find Pearson’s statistic for independence without continuity correction.",
+    "options": [],
+    "answer": "20",
+    "solution": "All four margins are 40 and the total is 80, giving expected count 20 throughout. Each contribution is $10^2/20=5$. Summing four gives 20.",
+    "pitfall": "Adding only one row of contributions"
+  },
+  {
+    "id": "P25-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Pooling categories",
+    "prompt": "A six-category goodness-of-fit model estimates one regular parameter from the grouped counts. Two categories are combined in advance and the parameter remains identifiable. What is the resulting reference degrees of freedom?",
+    "options": [
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$"
+    ],
+    "answer": "B",
+    "solution": "Combining two categories leaves five cells. Subtract one for the total and one for fitting the parameter from the pooled data, leaving three.",
+    "pitfall": "Subtracting two categories when merging a pair"
+  },
+  {
+    "id": "P25-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Scaling a table",
+    "prompt": "Every count in a contingency table with positive margins is multiplied by an integer $k>1$. Which statements describe the independence calculation?",
+    "options": [
+      "Every fitted count scales by $k$.",
+      "The Pearson statistic scales by $k^2$.",
+      "The degrees of freedom stay fixed.",
+      "The Pearson statistic scales by $k$."
+    ],
+    "answer": "ACD",
+    "solution": "The two margins scale by $k$ and the total also scales by $k$, so the fitted counts scale by $k$. Each numerator scales by $k^2$ and its denominator by $k$. The table dimensions stay fixed. Duplicated records would still require caution about independence.",
+    "pitfall": "Scaling the numerator but leaving the denominator unchanged"
+  },
+  {
+    "id": "P25-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Reconstructing a table",
+    "prompt": "Two independent groups of 60 each have 75 successes in total. The observed odds of success in the first group are three times the observed odds in the second. Find Pearson’s uncorrected chi-squared statistic for independence.",
+    "options": [],
+    "answer": "8",
+    "solution": "Let $x$ be the first success count. The second is $75-x$. Equating the observed odds gives$$x(x-15)=3(60-x)(75-x).$$The roots are 45 and 150, of which only 45 is feasible. Thus the success counts are 45 and 30. Each row has expected counts 37.5 and 22.5, with absolute deviations 7.5. Hence$$2(7.5)^2\\left(\\frac1{37.5}+\\frac1{22.5}\\right)=8.$$",
+    "pitfall": "Treating an odds ratio as a ratio of success probabilities"
+  },
+  {
+    "id": "P25-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Fitted binomial model",
+    "prompt": "For 100 independent pairs of Bernoulli trials, the counts of pairs with zero, one and two successes are $30,40,30$. Fit a common success probability by maximum likelihood under independent trials. Which statements hold?",
+    "options": [
+      "The fitted probability is $0.5$.",
+      "The expected count of one success is 40.",
+      "The Pearson statistic is 4.",
+      "The reference law has one degree of freedom."
+    ],
+    "answer": "ACD",
+    "solution": "The 200 trials contain $40+2(30)=100$ successes. At $\\hat p=1/2$ the fitted counts are $25,50,25$. The statistic is $25/25+100/50+25/25=4$. Three cells minus the total and one fitted parameter leave one degree of freedom.",
+    "pitfall": "Treating the fitted binomial probabilities as a fully specified null"
+  },
+  {
+    "id": "P25-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Loss under grouping",
+    "prompt": "Two cells in a goodness-of-fit test have fixed positive expectations $E_1,E_2$ and observations $O_1,O_2$. Merge them by adding observations and expectations without refitting. When does the combined Pearson contribution equal the original sum?",
+    "options": [
+      "Only when $O_1=O_2$",
+      "Only when both residuals vanish",
+      "Exactly when $O_1/E_1=O_2/E_2$",
+      "Always"
+    ],
+    "answer": "C",
+    "solution": "Write $r_i=O_i/E_i$. Expanding the old sum minus the merged contribution yields$$\\frac{E_1E_2}{E_1+E_2}(r_1-r_2)^2.$$The coefficient is positive, so equality requires identical ratios. Equal nonunit ratios also work even if the observations differ.",
+    "pitfall": "Comparing absolute residuals instead of relative residuals"
+  }
+]

@@ -1,0 +1,217 @@
+[
+  {
+    "id": "P18-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Standard score",
+    "prompt": "A normal measurement has mean 50 and variance 16. Find the standard score of 44.",
+    "options": [],
+    "answer": "-1.5",
+    "solution": "The standard deviation is 4. Subtract the mean and divide by 4 to get $(44-50)/4=-1.5$.",
+    "pitfall": "Dividing by the variance"
+  },
+  {
+    "id": "P18-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Symmetry",
+    "prompt": "For standard normal $Z$ with CDF $\\Phi$, which statements hold?",
+    "options": [
+      "$\\Phi(0)=1/2$",
+      "$P(Z=0)=1/2$",
+      "$\\Phi(-2)=1-\\Phi(2)$",
+      "$E[Z^2]=1$"
+    ],
+    "answer": "ACD",
+    "solution": "Symmetry gives the midpoint and reflected tail. Continuity gives zero point mass. Adding the squared mean zero to variance one gives second moment one.",
+    "pitfall": "Assigning the entire lower half to zero"
+  },
+  {
+    "id": "P18-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Reading tails",
+    "prompt": "A normal score has mean 10 and standard deviation 2. Given $\\Phi(1)=0.8413$ for the standard normal CDF, estimate $P(X>12)$.",
+    "options": [
+      "$0.8413$",
+      "$0.3174$",
+      "$0.1587$",
+      "$0.6826$"
+    ],
+    "answer": "C",
+    "solution": "The threshold is one standard deviation above the mean. Its upper tail is $1-0.8413=0.1587$.",
+    "pitfall": "Reading the lower tail"
+  },
+  {
+    "id": "P18-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Affine normal law",
+    "prompt": "If $X$ is normal with mean 3 and variance 4, which pair gives the mean and variance of $5-2X$?",
+    "options": [
+      "$(-1,16)$",
+      "$(-1,8)$",
+      "$(11,16)$",
+      "$(1,4)$"
+    ],
+    "answer": "A",
+    "solution": "The mean becomes $5-6=-1$. Multiplying the original variance by $(-2)^2$ gives 16. The transformed distribution remains normal.",
+    "pitfall": "Using a signed variance multiplier"
+  },
+  {
+    "id": "P18-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Central mass",
+    "prompt": "For standard normal $Z$, use $\\Phi(1.5)=0.9332$ to estimate $P(\\lvert Z\\rvert<1.5)$.",
+    "options": [],
+    "answer": "0.8664",
+    "solution": "Symmetry gives lower endpoint probability $0.0668$. Subtract it from $0.9332$ to obtain $0.8664$.",
+    "pitfall": "Removing only one tail"
+  },
+  {
+    "id": "P18-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Sample average",
+    "prompt": "Four independent normal measurements each have mean 8 and variance 16. Which claims about their average hold?",
+    "options": [
+      "Its variance is 16.",
+      "Its standard deviation is 2.",
+      "It is exactly normal.",
+      "Its mean is 8."
+    ],
+    "answer": "BCD",
+    "solution": "The sum is normal with mean 32 and variance 64. Dividing by four gives mean 8 and variance $64/16=4$, hence standard deviation 2.",
+    "pitfall": "Using the spread of an individual measurement"
+  },
+  {
+    "id": "P18-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Comparing observations",
+    "prompt": "Independent normal $X,Y$ have means 8 and 5 and variances 4 and 5. In terms of the standard normal CDF $\\Phi$, find $P(X>Y)$.",
+    "options": [
+      "$\\Phi(3)$",
+      "$\\Phi(1/3)$",
+      "$1-\\Phi(1)$",
+      "$\\Phi(1)$"
+    ],
+    "answer": "D",
+    "solution": "The difference is normal with mean 3 and variance 9. The cutoff zero has standard score $-1$, so the probability above it is $\\Phi(1)$.",
+    "pitfall": "Subtracting independent variances"
+  },
+  {
+    "id": "P18-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Recovering location",
+    "prompt": "A normal variable has 10th percentile 18 and 90th percentile 42. Find its median.",
+    "options": [],
+    "answer": "30",
+    "solution": "The two quantiles have equal and opposite standard scores. Their midpoint $(18+42)/2=30$ is the centre of symmetry and hence the median.",
+    "pitfall": "Treating a percentile as a percentage of the maximum"
+  },
+  {
+    "id": "P18-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Correlated sums",
+    "prompt": "Jointly normal $X,Y$ have unit variances and correlation $0.5$. Which statements hold?",
+    "options": [
+      "$\\operatorname{Var}(X+Y)=3$",
+      "$\\operatorname{Var}(X-Y)=1$",
+      "$X+Y$ and $X-Y$ are independent.",
+      "$X$ and $Y$ are independent."
+    ],
+    "answer": "ABC",
+    "solution": "The two variances are $2\\pm2(0.5)$. Covariance of sum and difference equals the difference of the individual variances, zero. Joint normality converts this to independence. The original covariance is nonzero.",
+    "pitfall": "Applying independence to the original correlated pair"
+  },
+  {
+    "id": "P18-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Optimal weighting",
+    "prompt": "Independent normal measurements of a common mean have variances 3 and 9. Find the weight $w$ minimizing the variance of $wX+(1-w)Y$.",
+    "options": [],
+    "answer": "0.75",
+    "solution": "The variance is $3w^2+9(1-w)^2$. Its derivative $24w-18$ vanishes at $3/4$, and its positive second derivative ensures a minimum.",
+    "pitfall": "Giving the noisier measurement the larger weight"
+  },
+  {
+    "id": "P18-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "A conditional tail",
+    "prompt": "For standard normal $Z$, let $p=P(Z>1)$. Find $P(Z>1\\mid Z>-1)$.",
+    "options": [
+      "$\\dfrac{p}{1-p}$",
+      "$2p$",
+      "$\\dfrac p2$",
+      "$1-2p$"
+    ],
+    "answer": "A",
+    "solution": "The numerator event implies the condition. Symmetry gives $P(Z>-1)=1-p$. Dividing the intersection probability $p$ by this mass gives the ratio.",
+    "pitfall": "Using the probability of the central interval as denominator"
+  },
+  {
+    "id": "P18-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Absolute errors",
+    "prompt": "For standard normal $Z$, set $A=\\lvert Z\\rvert$. Which statements hold?",
+    "options": [
+      "$A$ is normal.",
+      "$E[A]=\\sqrt{2/\\pi}$",
+      "$E[A^2]=1$",
+      "The sign of $Z$ is independent of $A$."
+    ],
+    "answer": "BCD",
+    "solution": "Fold the two symmetric halves. Integrating $2ze^{-z^2/2}/\\sqrt{2\\pi}$ over positive $z$ gives $\\sqrt{2/\\pi}$. Squaring removes the fold. For every magnitude interval the two signs contribute equally, proving independence. A nonconstant nonnegative variable cannot be normal.",
+    "pitfall": "Equating the mean magnitude with the magnitude of the mean"
+  },
+  {
+    "id": "P18-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Random reflection",
+    "prompt": "A standard normal $Z$ is multiplied by an independent fair sign $S$ to give $Y=SZ$. Which claims hold?",
+    "options": [
+      "$Y$ is standard normal.",
+      "$Y,Z$ have zero covariance.",
+      "$Y,Z$ are jointly normal.",
+      "$P(Y+Z=0)=1/2$"
+    ],
+    "answer": "ABD",
+    "solution": "Reflection leaves the normal law invariant. The mixed moment is $E[S]E[Z^2]=0$. The sum vanishes when $S=-1$ and otherwise equals $2Z$. This nonconstant sum has an atom at zero, ruling out joint normality.",
+    "pitfall": "Inferring joint normality from normal marginals"
+  },
+  {
+    "id": "P18-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Overlapping averages",
+    "prompt": "For independent standard normals $Z_1,Z_2,Z_3$, let $A=(Z_1+Z_2)/2$ and $B=(Z_2+Z_3)/2$. Find $8\\operatorname{Var}(A\\mid B)$.",
+    "options": [],
+    "answer": "3",
+    "solution": "Each variance is $1/2$ and the shared term gives covariance $1/4$. The residual $A-B/2$ has zero covariance with $B$ and is independent of it by joint normality. Its variance is $1/2-(1/4)^2/(1/2)=3/8$. Multiply by eight.",
+    "pitfall": "Treating overlapping averages as independent"
+  },
+  {
+    "id": "P18-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Gaussian sectors",
+    "prompt": "Independent standard normals $X,Y$ define a random point. What is $P(Y>\\sqrt3\\lvert X\\rvert)$?",
+    "options": [
+      "$\\dfrac1{12}$",
+      "$\\dfrac16$",
+      "$\\dfrac13$",
+      "$\\dfrac14$"
+    ],
+    "answer": "B",
+    "solution": "The joint density depends only on $x^2+y^2$, so the angle is uniform. The region lies between angles $\\pi/3$ and $2\\pi/3$. Its width $\\pi/3$ divided by $2\\pi$ gives $1/6$.",
+    "pitfall": "Including the reflected sector below the horizontal axis"
+  }
+]

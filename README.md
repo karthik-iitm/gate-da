@@ -39,3 +39,9 @@ Run `python3 tests/check_third_batch.py` for P7 through P9. It checks all numeri
 Run `python3 tests/check_fourth_batch.py` to check P10 through P12 using enumeration, exact fractions and Poisson probability recurrences. The checks cover all numerical entries and the single-answer multiple-choice keys.
 
 Run `python3 tests/check_fifth_batch.py` for numerical integration and probability checks on all MCQ and NAT items in P13 through P15.
+
+## Probability and Statistics checkpoint
+
+All 25 focused topic sets P1 through P25 are present, with 15 questions per topic. The 375 count excludes the legacy starter items, previous papers and planned mixed-topic practice.
+
+Run `python3 tests/check_probability_finish.py` with SciPy installed for the P16–P25 NAT and MCQ regression tests. They use numerical calculations, distribution functions and selected-option comparisons. Use `node tests/originals.mjs` to validate the content and math markup for the full bank.

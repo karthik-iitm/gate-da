@@ -1,0 +1,217 @@
+[
+  {
+    "id": "P23-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Null standardization",
+    "prompt": "A normal sample has size 36, known standard deviation 12 and observed mean 54. Find the signed z-statistic for $H_0:\\mu=50$.",
+    "options": [],
+    "answer": "2",
+    "solution": "The standard error is $12/6=2$. Subtract 50 and divide by 2 to obtain 2.",
+    "pitfall": "Dividing by the population variance"
+  },
+  {
+    "id": "P23-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Tail direction",
+    "prompt": "A researcher asks whether mean latency has fallen below 80 ms. Which rejection region fits a level 5% z-test using observed minus null mean and critical magnitude 1.645?",
+    "options": [
+      "$Z>1.645$",
+      "$\\lvert Z\\rvert>1.645$",
+      "$Z<-1.645$",
+      "$Z<1.645$"
+    ],
+    "answer": "C",
+    "solution": "The alternative is $\\mu<80$. Small sample means yield negative statistics, so the lowest 5% of the null distribution is the rejection region.",
+    "pitfall": "Choosing the direction after seeing the result"
+  },
+  {
+    "id": "P23-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Null model",
+    "prompt": "For an independent normal sample with known standard deviation $\\sigma>0$, which claims hold under the true null $\\mu=\\mu_0$?",
+    "options": [
+      "The sample mean has mean $\\mu_0$.",
+      "The z-statistic has variance one.",
+      "Its null law requires a sample size above 30.",
+      "The standard error is $\\sigma/\\sqrt n$."
+    ],
+    "answer": "ABD",
+    "solution": "The sample mean is normal with variance $\\sigma^2/n$ at every sample size. Subtracting its null mean and dividing by its standard error gives a standard normal variable.",
+    "pitfall": "Invoking a large-sample threshold for an exact normal model"
+  },
+  {
+    "id": "P23-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Two-sided significance",
+    "prompt": "An observed z-statistic is $-1.8$. Using $\\Phi(1.8)=0.9641$, estimate the two-sided p-value.",
+    "options": [],
+    "answer": "0.0718",
+    "solution": "Both tails beyond magnitude 1.8 count. Symmetry gives $2(1-0.9641)=0.0718$.",
+    "pitfall": "Reporting the lower tail alone"
+  },
+  {
+    "id": "P23-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Decision rule",
+    "prompt": "For a two-sided test with p-value $0.032$, which decision is correct?",
+    "options": [
+      "Reject at 5% but fail to reject at 1%.",
+      "Reject at both levels.",
+      "Fail to reject at both levels.",
+      "Reject at 1% only."
+    ],
+    "answer": "A",
+    "solution": "The p-value is below $0.05$ but above $0.01$. Only the less stringent 5% threshold leads to rejection.",
+    "pitfall": "Reversing the comparison between p-value and level"
+  },
+  {
+    "id": "P23-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Interpreting significance",
+    "prompt": "A correctly calibrated continuous z-test uses a fixed 5% level. Which statements are true?",
+    "options": [
+      "A p-value of 0.03 gives the probability that the null is true.",
+      "The probability of rejection under the simple null is 0.05.",
+      "Failure to reject proves equality.",
+      "A smaller significance level shrinks the usual rejection region for the same alternative."
+    ],
+    "answer": "BD",
+    "solution": "Calibration fixes the rejection probability under the null. Lowering the level moves critical values farther into the relevant tails. A p-value describes data under the null, and insufficient evidence cannot establish exact equality.",
+    "pitfall": "Assigning a posterior probability to a frequentist null"
+  },
+  {
+    "id": "P23-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "One proportion",
+    "prompt": "In 100 trials, 48 successes occur. Test $p=0.4$ using the usual one-proportion score z-statistic without continuity correction. Which is the statistic?",
+    "options": [
+      "$\\dfrac{8}{\\sqrt{24}}$",
+      "$\\dfrac{8}{\\sqrt{24.96}}$",
+      "$\\dfrac{0.08}{\\sqrt{0.24}}$",
+      "$\\dfrac{8}{24}$"
+    ],
+    "answer": "A",
+    "solution": "Under the null the count has mean 40 and variance $100(0.4)(0.6)=24$. Standardizing 48 gives $8/\\sqrt{24}$.",
+    "pitfall": "Using the observed proportion for the null standard error"
+  },
+  {
+    "id": "P23-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Independent differences",
+    "prompt": "Two independent normal samples have sizes 36 and 16, known standard deviations 6 and 4 and observed means 17 and 12. Test $\\mu_1-\\mu_2=2$. Find the square of the z-statistic.",
+    "options": [],
+    "answer": "4.5",
+    "solution": "The observed difference exceeds the null difference by $5-2=3$. The sampling variance is $36/36+16/16=2$, so $Z^2=9/2=4.5$.",
+    "pitfall": "Testing a zero difference by default"
+  },
+  {
+    "id": "P23-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Direction and p-values",
+    "prompt": "An observed z-statistic is $1.5$ with $\\Phi(1.5)=0.9332$. Which statements hold for tests specified in advance?",
+    "options": [
+      "The upper-tail p-value is $0.0668$.",
+      "The lower-tail p-value is $0.0668$.",
+      "The two-sided p-value is $0.1336$.",
+      "The upper-tail test rejects at 10%."
+    ],
+    "answer": "ACD",
+    "solution": "The lower tail is $0.9332$. Complementing gives $0.0668$ for the upper tail, below 10%. Doubling the smaller tail gives $0.1336$.",
+    "pitfall": "Using the smaller tail irrespective of the stated alternative"
+  },
+  {
+    "id": "P23-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Power at a fixed alternative",
+    "prompt": "A one-sided z-test rejects when $Z>1.645$. Under the alternative, $Z$ is normal with mean 2.645 and variance one. Given $\\Phi(1)=0.8413$, estimate the power.",
+    "options": [],
+    "answer": "0.8413",
+    "solution": "Relative to the alternative mean, the threshold is $1.645-2.645=-1$. The probability above it is $\\Phi(1)=0.8413$.",
+    "pitfall": "Evaluating the rejection probability under the null"
+  },
+  {
+    "id": "P23-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Pooled proportions",
+    "prompt": "Two independent groups have 60 successes in 100 trials and 40 in 100. Under the null of equal rates, what is the squared pooled two-proportion z-statistic?",
+    "options": [
+      "$4$",
+      "$8$",
+      "$25/3$",
+      "$16$"
+    ],
+    "answer": "B",
+    "solution": "The pooled estimate is $100/200=0.5$. The null variance of the difference is $0.25(1/100+1/100)=0.005$. Squaring the observed difference gives $0.04$, so the ratio is 8.",
+    "pitfall": "Using separate sample proportions in the pooled test"
+  },
+  {
+    "id": "P23-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Correlated estimates",
+    "prompt": "Jointly normal estimates $A,B$ have known standard errors 3 and 4 and correlation $0.5$. For testing equality of their means, which statements apply?",
+    "options": [
+      "The difference has variance 13.",
+      "The sum has variance 37.",
+      "Ignoring the correlation makes the difference test more aggressive.",
+      "Under the null $(A-B)/\\sqrt{13}$ is standard normal."
+    ],
+    "answer": "ABD",
+    "solution": "The covariance is $0.5(3)(4)=6$. The difference and sum have variances $25-12$ and $25+12$. Ignoring correlation uses 25 for the difference, increasing the denominator and making rejection harder. Standardizing by the correct spread gives the exact null law.",
+    "pitfall": "Assuming a positive covariance enlarges the variance of a difference"
+  },
+  {
+    "id": "P23-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Design for power",
+    "prompt": "A normal population has known standard deviation 10. A right-tailed level 5% test should have at least 90% power when the true mean exceeds the null by 4. Use $z_{0.95}=1.645$ and $z_{0.90}=1.282$. Find the minimum sample size.",
+    "options": [],
+    "answer": "54",
+    "solution": "The alternative shifts the statistic by $4\\sqrt n/10$. The threshold must be at least 1.282 standard deviations below this shifted mean. Thus $n\\ge[(1.645+1.282)10/4]^2=53.54580625$. Round up to 54.",
+    "pitfall": "Subtracting the two positive quantiles"
+  },
+  {
+    "id": "P23-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Two-sided power",
+    "prompt": "A test rejects for $\\lvert Z\\rvert>2$. Under a specific alternative $Z\\sim N(1,1)$. Use $\\Phi(1)=0.8413$ and $\\Phi(3)=0.99865$. What is the approximate power?",
+    "options": [
+      "$0.1587$",
+      "$0.8413$",
+      "$0.15735$",
+      "$0.16005$"
+    ],
+    "answer": "D",
+    "solution": "Under the alternative the two critical points standardize to $-3$ and 1. The rejection tails sum to $(1-0.99865)+(1-0.8413)=0.16005$.",
+    "pitfall": "Dropping the smaller rejection tail"
+  },
+  {
+    "id": "P23-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Selecting a direction",
+    "prompt": "Under a simple null $Z$ is standard normal. An analyst observes the sign and then uses the corresponding one-sided tail. Let $p$ be this selected p-value. Which claims hold?",
+    "options": [
+      "$p=1-\\Phi(\\lvert Z\\rvert)$",
+      "$P(p\\le0.05)=0.05$",
+      "$P(p\\le0.05)=0.10$",
+      "$2p$ is a valid two-sided p-value."
+    ],
+    "answer": "ACD",
+    "solution": "The selection always uses the smaller tail. A reported value at most 0.05 occurs in either of two disjoint 5% tails, giving 10%. Doubling the selected value restores the usual two-sided calculation.",
+    "pitfall": "Treating a data-dependent choice as prespecified"
+  }
+]
