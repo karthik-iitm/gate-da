@@ -58,6 +58,7 @@ const sets = import.meta.glob("./originals/*.json", {
   import: "default",
 });
 export const originals = Object.values(sets)
+  .sort((a, b) => a[0].id.localeCompare(b[0].id, "en", { numeric: true }))
   .flat()
   .map(
     ({
