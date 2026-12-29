@@ -1,7 +1,9 @@
+import { useRef } from "react";
 import { ArrowRight, Info, HardDrive } from "lucide-react";
 import { originals, previous } from "./content";
 
-export default function Home() {
+export default function Home({ onReset }) {
+  const resetDialog = useRef(null);
   return (
     <div className="welcome">
       <section className="notice">
@@ -53,6 +55,13 @@ export default function Home() {
             the paper.
           </p>
         </a>
+        <a href="#Tests">
+          <span>Mock papers <ArrowRight /></span>
+          <p>
+            Take Mock 01 (Difficult) in untimed practice mode or sit a
+            three-hour exam with a scorecard and subject breakdown.
+          </p>
+        </a>
       </div>
       <section className="guide">
         <ol>
@@ -100,12 +109,39 @@ export default function Home() {
               </p>
             </div>
           </li>
+          <li>
+            <div>
+              <h3>Take a mock exam</h3>
+              <p>
+                Open <a href="#Tests">Mock papers</a> and choose a mode.
+                Both use the same 65 questions, starting with 10 General
+                Aptitude questions followed by 55 mixed technical questions.
+                Practice lets you check each answer immediately. In exam mode,
+                the timer keeps running even if you leave. Submit or let time
+                expire to see your score out of 100, marks by subject and worked solutions.
+              </p>
+            </div>
+          </li>
         </ol>
         <p className="storage">
           <HardDrive aria-hidden="true" />
-          Progress and bookmarks stay in this browser on this device. Clearing
-          site data erases them.
+          Progress, bookmarks and mock attempts stay in this browser on this device.
         </p>
+        <button className="clearData" onClick={() => resetDialog.current.showModal()}>
+          Clear all site data
+        </button>
+        <dialog className="resetDialog" ref={resetDialog} aria-labelledby="resetTitle" aria-describedby="resetInfo">
+          <h2 id="resetTitle">Clear all GATE DA data?</h2>
+          <p id="resetInfo">
+            This permanently deletes your progress, bookmarks, mistakes, syllabus
+            checks, mock results, any active exam and theme preference from this
+            browser. You can’t undo this.
+          </p>
+          <div className="row">
+            <button onClick={() => resetDialog.current.close()}>Cancel</button>
+            <button className="eraseData" onClick={onReset}>Delete all data</button>
+          </div>
+        </dialog>
       </section>
     </div>
   );

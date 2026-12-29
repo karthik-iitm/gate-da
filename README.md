@@ -21,6 +21,8 @@ Project credits
 - **975 originals** cover Probability and Statistics (375), Linear Algebra (225), Calculus and Optimization (105) and Machine Learning (270). Each topic has five difficulty levels.
 - **195 [previous-year questions](https://karthik-iitm.github.io/gate-da/#PYQs)** cover the 2024, 2025 and 2026 GATE DA papers. Filter by year or topic and open the original layout to compare a question with the paper.
 
+[Mock papers](https://karthik-iitm.github.io/gate-da/#Tests) has one Difficult paper with 65 additional questions worth 100 marks. Practice mode offers untimed feedback and retries. Exam mode runs for three hours without pausing. Only exam attempts receive a scorecard, subject chart and answer review on submission or timeout.
+
 ## How to use the website
 
 Use the sidebar on desktop or the menu on your phone. The site uses the Emerald theme and starts in your device’s preferred light or dark mode. Use the sun or moon button at the top right to switch modes. This browser remembers your choice.
@@ -29,7 +31,8 @@ Use the sidebar on desktop or the menu on your phone. The site uses the Emerald 
 2. **Try a question.** Pick one option for MCQ, select every correct option for MSQ or enter a number for NAT. Choose **Check answer** to see the result and worked solution. Jump between questions using the numbered palette.
 3. **Review and retry.** Choose **Save** to add a question to Bookmarks. Incorrect answers stay in Mistakes even after a successful retry.
 4. **Track progress.** Resume from the Dashboard and review topic performance in Analytics. A correct retry counts as solved. First-try accuracy keeps your original result. Mark topics complete in the Syllabus as you finish them.
+5. **Take a mock.** Open Mock papers and choose Practice or Exam. The first 10 questions cover General Aptitude. The remaining 55 mix technical subjects.
 
-**Progress and bookmarks stay in this browser on this device.** Clearing site data erases them.
+**Progress and bookmarks stay in this browser on this device.** To reset everything, select **Clear all site data** at the bottom of Home and confirm. This also removes mock attempts, results and your theme preference.
 
 See the [maintenance guide](MAINTENANCE.md) for local setup, GitHub Pages deployment, question authoring and tests.

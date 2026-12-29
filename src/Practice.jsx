@@ -11,7 +11,7 @@ import {
   CloudCheck,
   RotateCcw,
 } from "lucide-react";
-import { grade, levels } from "./content";
+import { grade, levels, validNumber } from "./content";
 import katex from "katex";
 function Formula({ s }) {
   return s
@@ -81,6 +81,7 @@ export default function Practice({
   move,
   test,
   review,
+  mock,
   finish,
 }) {
   const total = bank.length,
@@ -93,7 +94,7 @@ export default function Practice({
     graded = bank.filter((q) => q[5] !== "MTA").length;
   const source = import.meta.env.BASE_URL.replace(/\/$/, "") + "/pyq/" + id;
   const done = mta || r.correct !== undefined,
-    valid = nat ? /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(value) : !!value;
+    valid = nat ? validNumber(value) : !!value;
 
   function update(patch) {
     save({ [id]: { ...r, ...patch } });
@@ -116,7 +117,7 @@ export default function Practice({
           <strong>
             Question {i + 1} <small>of {total}</small>
           </strong>
-          {!test && !review && (
+          {!mock && !test && !review && (
             <button
               aria-label="Save question"
               aria-pressed={!!r.saved}
@@ -236,6 +237,7 @@ export default function Practice({
               )}
             </>
           )}{" "}
+          {nat && value && !valid && <p>Enter a valid number. Invalid entries count as skipped.</p>}
           {done && (
             <article
               role="status"
@@ -289,7 +291,7 @@ export default function Practice({
                   className="primary"
                   onClick={() => (i + 1 < total ? go(i + 1) : finish())}
                 >
-                  {i + 1 < total ? "Next" : "Submit test"}
+                  {i + 1 < total ? "Next" : "Submit exam"}
                 </button>
               </>
             ) : review ? (
@@ -317,7 +319,7 @@ export default function Practice({
                       i + 1 < total ? go(i + 1) : show("Analytics")
                     }
                   >
-                    {i + 1 < total ? "Skip" : "Progress"}
+                    {i + 1 < total ? "Skip" : mock ? "Finish practice" : "Progress"}
                     <ChevronRight />
                   </button>
                 )}
@@ -335,7 +337,7 @@ export default function Practice({
                   {done
                     ? i + 1 < total
                       ? "Next question"
-                      : "View progress"
+                      : mock ? "Finish practice" : "View progress"
                     : "Check answer"}
                   <ArrowRight />
                 </button>
@@ -367,11 +369,11 @@ export default function Practice({
             {bank.map(([k], j) => (
               <button
                 key={k}
-                title={k}
-                aria-label={"Open " + k}
+                title={mock ? "Question " + (j + 1) : k}
+                aria-label={mock ? "Open question " + (j + 1) : "Open " + k}
                 className={
                   (test
-                    ? data[k]?.value
+                    ? (bank[j][4].length ? data[k]?.value : validNumber(data[k]?.value))
                       ? "Answered"
                       : "Unattempted"
                     : status(data[k])) + (i === j ? " current" : "")
@@ -395,7 +397,7 @@ export default function Practice({
             ))}
           </div>
         </section>
-        {!test && !review && (
+        {!mock && !test && !review && (
           <>
             <section>
               <div className="row">

@@ -81,9 +81,10 @@ export const originals = Object.values(sets)
   );
 export const questions = [...previous, ...originals];
 export const papers = { 2024: true, 2025: true, 2026: true };
+export const validNumber = value => /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(value);
 export function grade(answer, value, nat) {
   if (!nat) return answer === value;
-  if (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(value)) return false;
+  if (!validNumber(value)) return false;
   const [lo, hi = lo] = String(answer).split(" to ").map(Number);
   return Number(value) >= lo && Number(value) <= hi;
 }

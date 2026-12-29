@@ -35,7 +35,9 @@ function generate(){
     add(q,code)
   }
   if(Object.keys(pyq).length) throw Error('Unindexed PYQs')
-  const data={title:'GATE DA Complete Question Bank',total:questions.length,originals,previousYear:rows.length,
+  const mock=read('src/mock01.json')
+  for(const [index,q] of mock.questions.entries()) add({...q,number:index+1,source:mock.title,mockDifficulty:mock.difficulty},q.topicCode)
+  const data={mockQuestions:mock.questions.length,title:'GATE DA Complete Question Bank',total:questions.length,originals,previousYear:rows.length,
     conventions:'Options are A, B, C, D in array order. MSQ keys list all correct letters. NAT keys are numbers or inclusive ranges. MTA means marks to all. Math uses LaTeX. Figure descriptions are review aids. Check the linked images for visual details.',questions}
   mkdirSync('review',{recursive:true})
   const temp=target+'.'+process.pid

@@ -1,0 +1,1003 @@
+{
+  "id": "mock01",
+  "title": "Mock 01",
+  "difficulty": "Difficult",
+  "minutes": 180,
+  "questions": [
+    {
+      "id": "Mock01-Q01",
+      "topicCode": "G1",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "Neither the principal investigator nor the two assistants ___ available when the auditors arrived.",
+      "options": [
+        "were",
+        "is",
+        "was",
+        "has been"
+      ],
+      "answer": "A",
+      "solution": "With neither…nor, the verb agrees here with the nearer plural subject “assistants”. The arrival is in the past, so use “were”.",
+      "pitfall": "Matching the first noun"
+    },
+    {
+      "id": "Mock01-Q02",
+      "topicCode": "G2",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "The committee’s approval was provisional. Which statement best preserves the meaning?",
+      "options": [
+        "The decision was unanimous.",
+        "The proposal was compulsory.",
+        "The proposal was rejected.",
+        "The decision could be revised."
+      ],
+      "answer": "D",
+      "solution": "Provisional means subject to confirmation or change. It says nothing about unanimity.",
+      "pitfall": "Confusing provisional with conclusive"
+    },
+    {
+      "id": "Mock01-Q03",
+      "topicCode": "G5",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "A price rises by 25%. What percentage reduction of the new price leaves it 5% below the original?",
+      "options": [
+        "20",
+        "30",
+        "25",
+        "24"
+      ],
+      "answer": "D",
+      "solution": "Start at 100. Moving from 125 to 95 requires a reduction of $30/125=24\\%$.",
+      "pitfall": "Using the old base"
+    },
+    {
+      "id": "Mock01-Q04",
+      "topicCode": "G9",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "Only registered entrants may vote. Some volunteers voted. Which conclusion is logically necessary?",
+      "options": [
+        "No volunteer abstained.",
+        "Some volunteers are registered entrants.",
+        "Every registered entrant voted.",
+        "All volunteers registered."
+      ],
+      "answer": "B",
+      "solution": "Voting implies registration. Apply that implication to the volunteers known to have voted.",
+      "pitfall": "Reversing the implication"
+    },
+    {
+      "id": "Mock01-Q05",
+      "topicCode": "G8",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "The mean of 12 values was reported as 18. One value of 27 had been entered as 72. Find the corrected mean.",
+      "options": [
+        "14.25",
+        "14.75",
+        "21.75",
+        "15.25"
+      ],
+      "answer": "A",
+      "solution": "The reported sum is 216. Subtract the excess 45 and divide 171 by 12.",
+      "pitfall": "Correcting in the wrong direction"
+    },
+    {
+      "id": "Mock01-Q06",
+      "topicCode": "G6",
+      "marks": 2,
+      "level": 4,
+      "format": "MCQ",
+      "prompt": "How many distinct arrangements of the letters of BANANA have no adjacent A letters?",
+      "options": [
+        "12",
+        "18",
+        "24",
+        "6"
+      ],
+      "answer": "A",
+      "solution": "Arrange BNN in three ways. Choose three of the four gaps around these letters for A, giving $3\\binom43=12$.",
+      "pitfall": "Distinguishing identical letters"
+    },
+    {
+      "id": "Mock01-Q07",
+      "topicCode": "G7",
+      "marks": 2,
+      "level": 4,
+      "format": "MCQ",
+      "prompt": "A rectangular sheet has perimeter 40 cm and diagonal 16 cm. What is its area in square centimetres?",
+      "options": [
+        "72",
+        "64",
+        "144",
+        "80"
+      ],
+      "answer": "A",
+      "solution": "The side sum is 20 and sum of squares is 256. Twice their product is $400-256=144$.",
+      "pitfall": "Missing the factor of two"
+    },
+    {
+      "id": "Mock01-Q08",
+      "topicCode": "G4",
+      "marks": 2,
+      "level": 4,
+      "format": "MCQ",
+      "prompt": "A factory’s output rose by 20% while its defect rate fell from 5% to 3%. By what percentage did the number of acceptable units rise, rounded to two decimals?",
+      "options": [
+        "24.00",
+        "22.53",
+        "16.40",
+        "22.00"
+      ],
+      "answer": "B",
+      "solution": "For 1000 initial units, acceptable counts are 950 and 1164. The increase is $100(214/950)=22.53\\%$ rounded.",
+      "pitfall": "Adding percentage points directly"
+    },
+    {
+      "id": "Mock01-Q09",
+      "topicCode": "G9",
+      "marks": 2,
+      "level": 4,
+      "format": "MCQ",
+      "prompt": "Five talks P, Q, R, S, T are scheduled in a row. P precedes Q, Q immediately precedes R, and T precedes S. How many schedules are possible?",
+      "options": [
+        "6",
+        "20",
+        "12",
+        "10"
+      ],
+      "answer": "A",
+      "solution": "Treat QR as one block. Interleave the ordered chains P, QR and T, S in $\\binom42=6$ ways.",
+      "pitfall": "Counting Q and R separately"
+    },
+    {
+      "id": "Mock01-Q10",
+      "topicCode": "G5",
+      "marks": 2,
+      "level": 4,
+      "format": "MCQ",
+      "prompt": "Two pumps together fill a tank in 6 hours. The faster pump takes 5 hours less than the slower one when working alone. How long does the slower pump take alone, in hours?",
+      "options": [
+        "10",
+        "18",
+        "15",
+        "12"
+      ],
+      "answer": "C",
+      "solution": "For slower time $t>5$, $1/t+1/(t-5)=1/6$ gives $(t-15)(t-2)=0$. Only 15 is feasible.",
+      "pitfall": "Accepting a root below five"
+    },
+    {
+      "id": "Mock01-Q26",
+      "topicCode": "B3",
+      "marks": 1,
+      "level": 3,
+      "format": "NAT",
+      "prompt": "Under set semantics, relations R and S have the same schema, sizes 18 and 13, and union size 24. Find the size of $R-S$.",
+      "options": [],
+      "answer": "11",
+      "solution": "The union is the disjoint union of S and $R-S$. Subtract 13 from 24.",
+      "pitfall": "Subtracting relation sizes directly"
+    },
+    {
+      "id": "Mock01-Q17",
+      "topicCode": "L11",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "A real matrix satisfies $A^2=4I$. Which statement is guaranteed?",
+      "options": [
+        "Its trace vanishes.",
+        "It has a real eigenbasis.",
+        "Both 2 and $-2$ occur as eigenvalues.",
+        "It is symmetric."
+      ],
+      "answer": "B",
+      "solution": "The annihilating polynomial has distinct real roots. A scalar matrix $2I$ needs only one sign, and an upper triangular matrix with diagonal 2 and $-2$ and upper entry 1 is nonsymmetric yet satisfies the equation.",
+      "pitfall": "Treating possible roots as required roots"
+    },
+    {
+      "id": "Mock01-Q20",
+      "topicCode": "D1",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "What does this Python code print?`a = [[0]] * 3\na[1].append(2)\na[2] = [4]\nprint(sum(map(len, a)))`",
+      "options": [
+        "4",
+        "3",
+        "6",
+        "5"
+      ],
+      "answer": "D",
+      "solution": "The first two entries still share the mutated list of length two. The third now points to a new list of length one. The total is five.",
+      "pitfall": "Assuming repetition deep-copies nested lists"
+    },
+    {
+      "id": "Mock01-Q32",
+      "topicCode": "A4",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "Which formula is equivalent to $\\neg(p\\Rightarrow q)$?",
+      "options": [
+        "$q\\land\\neg p$",
+        "$\\neg p\\lor q$",
+        "$p\\land\\neg q$",
+        "$p\\lor\\neg q$"
+      ],
+      "answer": "C",
+      "solution": "An implication fails precisely with true premise and false conclusion.",
+      "pitfall": "Negating only the consequent"
+    },
+    {
+      "id": "Mock01-Q29",
+      "topicCode": "M13",
+      "marks": 1,
+      "level": 3,
+      "format": "MSQ",
+      "prompt": "Which steps must be fitted inside each training fold in an ordinary inductive validation pipeline?",
+      "options": [
+        "Feature selection based on sample correlations with labels",
+        "PCA learned from sample covariance",
+        "Median imputation estimated from data",
+        "A fixed Celsius-to-Kelvin conversion"
+      ],
+      "answer": "ABC",
+      "solution": "All estimated transformations can leak information from validation rows. The unit conversion has no learned parameters.",
+      "pitfall": "Exempting unsupervised transformations"
+    },
+    {
+      "id": "Mock01-Q15",
+      "topicCode": "L13",
+      "marks": 1,
+      "level": 3,
+      "format": "NAT",
+      "prompt": "A real $6\\times9$ matrix $A$ has rank 5. Find the nullity of $A^TA$.",
+      "options": [],
+      "answer": "4",
+      "solution": "The Gram kernel equals the kernel of $A$ since $x^TA^TAx=\\Vert Ax\\Vert^2$. Subtract 5 from 9.",
+      "pitfall": "Using row count"
+    },
+    {
+      "id": "Mock01-Q24",
+      "topicCode": "B5",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "A SQL column v contains 2, 2, NULL, 5, NULL. What is COUNT(DISTINCT v)?",
+      "options": [
+        "2",
+        "5",
+        "4",
+        "3"
+      ],
+      "answer": "A",
+      "solution": "COUNT of an expression excludes NULL. Distinct remaining values are 2 and 5.",
+      "pitfall": "Counting NULL as a value"
+    },
+    {
+      "id": "Mock01-Q27",
+      "topicCode": "M6",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "A logistic model gives odds 2. A one-unit increase of a predictor with slope $\\ln 3$ changes the probability to what value, all else fixed?",
+      "options": [
+        "$2/3$",
+        "$6/7$",
+        "$5/6$",
+        "$3/4$"
+      ],
+      "answer": "B",
+      "solution": "The odds triple to 6. Convert via $6/(1+6)$.",
+      "pitfall": "Tripling probability"
+    },
+    {
+      "id": "Mock01-Q13",
+      "topicCode": "P9",
+      "marks": 1,
+      "level": 3,
+      "format": "MSQ",
+      "prompt": "For finite positive variances, which statements always hold?",
+      "options": [
+        "Adding a constant changes correlation.",
+        "Zero covariance implies independence.",
+        "Correlation one implies a positive affine relation almost surely.",
+        "Independence implies zero covariance."
+      ],
+      "answer": "CD",
+      "solution": "Independence factors expectations. Equality in Cauchy–Schwarz gives proportional centered variables. A symmetric uniform variable and its square are dependent yet uncorrelated. Shifts cancel on centering.",
+      "pitfall": "Assuming uncorrelated means independent"
+    },
+    {
+      "id": "Mock01-Q33",
+      "topicCode": "A2",
+      "marks": 1,
+      "level": 3,
+      "format": "MSQ",
+      "prompt": "On a finite graph with positive costs and a reachable goal, a nonnegative consistent heuristic is zero at the goal. Which follow?",
+      "options": [
+        "The $g+h$ values along any path using its prefix costs cannot decrease.",
+        "It never exceeds finite optimal remaining cost.",
+        "It must equal the true distance everywhere.",
+        "It must be strictly positive off the goal."
+      ],
+      "answer": "AB",
+      "solution": "Sum consistency along a shortest path for admissibility. Adding accumulated cost to each consistency inequality gives monotonicity. The zero heuristic refutes both stronger claims.",
+      "pitfall": "Assuming consistency requires exact distances"
+    },
+    {
+      "id": "Mock01-Q23",
+      "topicCode": "D15",
+      "marks": 1,
+      "level": 3,
+      "format": "MSQ",
+      "prompt": "In a connected simple undirected graph, breadth-first search from $s$ assigns levels by distance. Which hold?",
+      "options": [
+        "Vertices at the same level can never be adjacent.",
+        "Each nonroot vertex has a neighbour one level earlier.",
+        "Every edge is a tree edge.",
+        "Adjacent vertices differ in level by at most one."
+      ],
+      "answer": "BD",
+      "solution": "An edge gives a path extending by one step in either direction. Every shortest path has a predecessor. A triangle has an extra edge joining equal levels.",
+      "pitfall": "Confusing the BFS tree with the graph"
+    },
+    {
+      "id": "Mock01-Q18",
+      "topicCode": "C2",
+      "marks": 1,
+      "level": 3,
+      "format": "NAT",
+      "prompt": "Evaluate $\\lim_{x\\to0}(\\exp(3x)-1-3x)/x^2$.",
+      "options": [],
+      "answer": "4.5",
+      "solution": "After cancellation the exponential series starts at $9x^2/2$. Divide by $x^2$ and take the limit.",
+      "pitfall": "Forgetting the factorial"
+    },
+    {
+      "id": "Mock01-Q22",
+      "topicCode": "D7",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "A rooted full binary tree has 31 internal nodes, each with two children. How many leaves does it have?",
+      "options": [
+        "32",
+        "30",
+        "62",
+        "16"
+      ],
+      "answer": "A",
+      "solution": "There are 62 edges and hence 63 vertices. Subtract the 31 internal nodes to get 32.",
+      "pitfall": "Assuming a perfect tree"
+    },
+    {
+      "id": "Mock01-Q11",
+      "topicCode": "P3",
+      "marks": 1,
+      "level": 3,
+      "format": "NAT",
+      "prompt": "Events A and B are independent with $P(A)=0.4$ and $P(A\\cup B)=0.7$. Find $P(B)$.",
+      "options": [],
+      "answer": "0.5",
+      "solution": "Write $0.7=0.4+0.6P(B)$ and solve for the unknown probability.",
+      "pitfall": "Adding without removing overlap"
+    },
+    {
+      "id": "Mock01-Q34",
+      "topicCode": "A3",
+      "marks": 1,
+      "level": 3,
+      "format": "NAT",
+      "prompt": "A MAX root has three MIN children with terminal utilities $(4,9),(6,3),(5,7)$ respectively. Find its minimax value.",
+      "options": [],
+      "answer": "5",
+      "solution": "The children return 4, 3 and 5. Their maximum is 5.",
+      "pitfall": "Taking the largest leaf"
+    },
+    {
+      "id": "Mock01-Q35",
+      "topicCode": "D10",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "An ordinary binary search checks the middle key once per iteration on a sorted array of 100 distinct keys. What is the worst number of iterations for a successful search?",
+      "options": [
+        "6",
+        "7",
+        "10",
+        "8"
+      ],
+      "answer": "B",
+      "solution": "Six levels can hold only 63 keys. Repeated halving leaves at most one key after six unsuccessful midpoint checks, requiring a seventh.",
+      "pitfall": "Rounding the logarithm down"
+    },
+    {
+      "id": "Mock01-Q14",
+      "topicCode": "P22",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "With known population variance, how many times as many observations are needed to reduce a two-sided normal-mean confidence interval’s width to one third at unchanged confidence?",
+      "options": [
+        "9",
+        "3",
+        "27",
+        "6"
+      ],
+      "answer": "A",
+      "solution": "Width scales as $1/\\sqrt n$. Dividing it by three requires multiplying sample size by nine.",
+      "pitfall": "Scaling sample size linearly"
+    },
+    {
+      "id": "Mock01-Q19",
+      "topicCode": "C6",
+      "marks": 1,
+      "level": 3,
+      "format": "MSQ",
+      "prompt": "If $f'(x)=(x+1)^3(x-2)^2$ on the real line, which statements hold?",
+      "options": [
+        "There is a strict minimum at $-1$.",
+        "There is a local maximum at 2.",
+        "The function has a global maximum.",
+        "The derivative vanishes at 2."
+      ],
+      "answer": "AD",
+      "solution": "The derivative changes from negative to positive at $-1$ and stays positive on either side of 2. Integrating the leading fifth power gives unbounded growth above.",
+      "pitfall": "Counting every stationary point as an extremum"
+    },
+    {
+      "id": "Mock01-Q30",
+      "topicCode": "M10",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "Two canonical margin planes are $3x+4y-7=\\pm1$. Find the full distance between them.",
+      "options": [
+        "2",
+        "0.4",
+        "5",
+        "0.2"
+      ],
+      "answer": "B",
+      "solution": "The offset difference is 2 and the normal has length 5. Divide to get 0.4.",
+      "pitfall": "Measuring just one side"
+    },
+    {
+      "id": "Mock01-Q21",
+      "topicCode": "D8",
+      "marks": 1,
+      "level": 3,
+      "format": "NAT",
+      "prompt": "A linear-probing table has 7 slots numbered 0 through 6 and hash $h(k)=k\\bmod7$. Insert 12, 19, 26, 33 into an empty table. Where does 33 land?",
+      "options": [],
+      "answer": "1",
+      "solution": "All keys hash to 5. The occupied slots in order are 5, 6, 0, 1 after wrapping.",
+      "pitfall": "Stopping at the end of the array"
+    },
+    {
+      "id": "Mock01-Q31",
+      "topicCode": "M18",
+      "marks": 1,
+      "level": 3,
+      "format": "NAT",
+      "prompt": "A centered sample of 9 vectors in 50 dimensions has sample covariance of maximum possible rank. How many zero eigenvalues does it have?",
+      "options": [],
+      "answer": "42",
+      "solution": "Centering bounds rank by 8, attainable by affinely independent samples. Thus 50 minus 8 eigenvalues are zero.",
+      "pitfall": "Using nine independent centered rows"
+    },
+    {
+      "id": "Mock01-Q12",
+      "topicCode": "P12",
+      "marks": 1,
+      "level": 3,
+      "format": "MCQ",
+      "prompt": "A Poisson variable satisfies $P(X=2)=P(X=3)>0$. What is its variance?",
+      "options": [
+        "1",
+        "6",
+        "2",
+        "3"
+      ],
+      "answer": "D",
+      "solution": "The ratio of successive probabilities is $\\lambda/3=1$. Poisson variance equals the mean 3.",
+      "pitfall": "Using the smaller count"
+    },
+    {
+      "id": "Mock01-Q25",
+      "topicCode": "B7",
+      "marks": 1,
+      "level": 3,
+      "format": "MSQ",
+      "prompt": "For $R(A,B,C,D)$ with only $A\\to B,B\\to A,C\\to D$, which are candidate keys?",
+      "options": [
+        "$BC$",
+        "$AB$",
+        "$ACD$",
+        "$AC$"
+      ],
+      "answer": "AD",
+      "solution": "C is indispensable and supplies D. Either A or B supplies the other. ACD has redundant D and AB cannot generate C.",
+      "pitfall": "Ignoring minimality"
+    },
+    {
+      "id": "Mock01-Q28",
+      "topicCode": "M11",
+      "marks": 1,
+      "level": 3,
+      "format": "NAT",
+      "prompt": "A binary node has class proportions 0.25 and 0.75. Find its Gini impurity.",
+      "options": [],
+      "answer": "0.375",
+      "solution": "Compute $1-0.25^2-0.75^2=0.375$.",
+      "pitfall": "Reporting the minority fraction"
+    },
+    {
+      "id": "Mock01-Q16",
+      "topicCode": "L6",
+      "marks": 1,
+      "level": 3,
+      "format": "MSQ",
+      "prompt": "For a real orthogonal matrix $Q$, which must hold?",
+      "options": [
+        "All eigenvalues are real.",
+        "All singular values are 1.",
+        "$Q^{-1}=Q^T$",
+        "$\\det Q\\in\\{-1,1\\}$"
+      ],
+      "answer": "BCD",
+      "solution": "The Gram matrix is identity, giving all three identities. A planar quarter turn has imaginary eigenvalues.",
+      "pitfall": "Assuming every isometry is a reflection"
+    },
+    {
+      "id": "Mock01-Q65",
+      "topicCode": "A8",
+      "marks": 2,
+      "level": 4,
+      "format": "MCQ",
+      "prompt": "A rejection sampler independently proposes complete states from the prior. Evidence occurs with probability 0.02. How many proposals are needed in expectation to obtain 50 accepted states?",
+      "options": [
+        "1000",
+        "50",
+        "2500",
+        "5000"
+      ],
+      "answer": "C",
+      "solution": "Each acceptance takes a geometric waiting time of mean $1/0.02=50$. Add the means of 50 waiting times to get 2500.",
+      "pitfall": "Treating the expected count as a guarantee"
+    },
+    {
+      "id": "Mock01-Q54",
+      "topicCode": "B10",
+      "marks": 2,
+      "level": 4,
+      "format": "NAT",
+      "prompt": "An unspanned data file contains 120000 fixed records of 100 bytes. Blocks hold 4096 bytes with no overhead. A sparse multilevel index has one 16-byte entry per block of the level below, packed as tightly as possible. How many index blocks are needed in total, including the root?",
+      "options": [],
+      "answer": "13",
+      "solution": "A data block holds 40 records, giving 3000 blocks. Index fanout is 256. The first level needs 12 blocks and the next needs one. Total 13.",
+      "pitfall": "Counting data blocks as index pages"
+    },
+    {
+      "id": "Mock01-Q44",
+      "topicCode": "L15",
+      "marks": 2,
+      "level": 4,
+      "format": "NAT",
+      "prompt": "A real matrix $A$ has singular values 8, 4 and 1 only, each once. Among rank-at-most-two matrices $B$ with spectral norm at most 5, find the minimum squared Frobenius error $\\Vert A-B\\Vert_F^2$.",
+      "options": [],
+      "answer": "10",
+      "solution": "Use the singular-value inequality $\\Vert A-B\\Vert_F^2\\ge\\sum_i(\\sigma_i(A)-\\sigma_i(B))^2$. The cap and rank give $9+1$. Matching singular vectors with values 5,4,0 attains it.",
+      "pitfall": "Dropping the cap after truncation"
+    },
+    {
+      "id": "Mock01-Q37",
+      "topicCode": "P15",
+      "marks": 2,
+      "level": 4,
+      "format": "NAT",
+      "prompt": "The joint density of $X,Y$ is $6x$ on $0<x<y<1$ and zero elsewhere. Find $E[X\\mid Y=0.6]$.",
+      "options": [],
+      "answer": "0.4",
+      "solution": "Integrating over $x$ gives $3y^2$. The conditional density is $2x/y^2$ on $(0,y)$. Its mean is $2y/3=0.4$.",
+      "pitfall": "Using the uniform midpoint"
+    },
+    {
+      "id": "Mock01-Q47",
+      "topicCode": "D3",
+      "marks": 2,
+      "level": 4,
+      "format": "NAT",
+      "prompt": "For the following Python function, how many calls including the initial call occur in f(7), without memoization?`def f(n):\n    if n < 2:\n        return n\n    return f(n-1) + f(n-2)`",
+      "options": [],
+      "answer": "41",
+      "solution": "Call counts start at 1,1 and each later count is one plus the previous two. The sequence continues 3,5,9,15,25,41.",
+      "pitfall": "Counting leaves only"
+    },
+    {
+      "id": "Mock01-Q46",
+      "topicCode": "C7",
+      "marks": 2,
+      "level": 4,
+      "format": "MSQ",
+      "prompt": "For real $a$, let $m(a)=\\min_{-1\\le x\\le2}(x^2-2ax)$. Which statements hold?",
+      "options": [
+        "$m(3)=-8$",
+        "$m$ is twice differentiable everywhere.",
+        "$m$ is differentiable everywhere.",
+        "$m$ is concave."
+      ],
+      "answer": "ACD",
+      "solution": "The minimizing input is $a$ clipped to the interval. The three pieces are $1+2a,-a^2,4-4a$. Their slopes match and never increase, but curvature jumps at the joins. At 3 the last piece gives $-8$.",
+      "pitfall": "Assuming a change of formula forces a first derivative jump"
+    },
+    {
+      "id": "Mock01-Q57",
+      "topicCode": "M8",
+      "marks": 2,
+      "level": 4,
+      "format": "NAT",
+      "prompt": "A binary Naive Bayes model has prior odds 1 to 4 for class A against B. Two observed features have likelihood ratios 3 and 2 respectively. A bug treats the first feature as present twice independently. What posterior probability for A does the buggy model report, rounded to three decimals?",
+      "options": [],
+      "answer": "0.818",
+      "solution": "Reported odds are $(1/4)3^2(2)=4.5$. Converting to probability gives $4.5/5.5=9/11$, which rounds to 0.818.",
+      "pitfall": "Duplicating the prior along with the feature"
+    },
+    {
+      "id": "Mock01-Q40",
+      "topicCode": "P17",
+      "marks": 2,
+      "level": 4,
+      "format": "MSQ",
+      "prompt": "Independent exponential clocks A and B have rates 2 and 3 per hour. Given that neither rang by hour 1, which statements hold?",
+      "options": [
+        "The extra waiting times become dependent.",
+        "A rings first with probability 0.4.",
+        "The expected extra time until both have rung is 0.5 hours.",
+        "Expected extra time to the first ring is 0.2 hours."
+      ],
+      "answer": "BD",
+      "solution": "Survival factors by clock, so both residual times remain independent exponentials. The minimum has rate 5 and A wins with probability $2/5$. The expected maximum is $1/2+1/3-1/5=19/30$.",
+      "pitfall": "Adding means without removing the minimum"
+    },
+    {
+      "id": "Mock01-Q62",
+      "topicCode": "A3",
+      "marks": 2,
+      "level": 4,
+      "format": "NAT",
+      "prompt": "Alpha-beta search visits children left to right. A MAX root has three MIN children with leaf utilities $(3,8,4),(2,9,7),(5,4,6)$ respectively. How many leaves are evaluated with no reordering?",
+      "options": [],
+      "answer": "7",
+      "solution": "The first subtree costs three leaves and sets alpha to 3. The second cuts off after 2. The final subtree stays above 3, requiring three more leaves. Total 7.",
+      "pitfall": "Counting internal nodes"
+    },
+    {
+      "id": "Mock01-Q43",
+      "topicCode": "L8",
+      "marks": 2,
+      "level": 4,
+      "format": "MCQ",
+      "prompt": "For symmetric $A$ with eigenvalues $-2,1,4$, maximize $x^TAx-y^TAy$ over orthogonal unit vectors $x,y$.",
+      "options": [
+        "4",
+        "8",
+        "5",
+        "6"
+      ],
+      "answer": "D",
+      "solution": "The first term is at most 4 and the second quadratic form at least $-2$. Unit eigenvectors at the extremes are orthogonal, attaining 6.",
+      "pitfall": "Ignoring feasibility of equality"
+    },
+    {
+      "id": "Mock01-Q52",
+      "topicCode": "B5",
+      "marks": 2,
+      "level": 4,
+      "format": "NAT",
+      "prompt": "Table R(k) contains 1,1,2,NULL and S(k) contains 1,1,1,3,NULL. How many rows does this SQL query return under standard bag semantics?`SELECT R.k, S.k FROM R LEFT JOIN S ON R.k = S.k`",
+      "options": [],
+      "answer": "8",
+      "solution": "The two rows with 1 produce six matches. The unmatched 2 and NULL from R each contribute one row. NULL equality is unknown, so it does not create a match.",
+      "pitfall": "Eliminating duplicates"
+    },
+    {
+      "id": "Mock01-Q36",
+      "topicCode": "P5",
+      "marks": 2,
+      "level": 4,
+      "format": "NAT",
+      "prompt": "A randomly chosen coin is fair with probability 0.6 and double-headed otherwise. The same coin is tossed three times and shows three heads. What is the conditional probability of a tail on the fourth toss? Round to three decimals.",
+      "options": [],
+      "answer": "0.079",
+      "solution": "The fair-coin posterior is $(0.6/8)/(0.6/8+0.4)=3/19$. Multiply by one half to obtain $3/38$, rounding to 0.079.",
+      "pitfall": "Choosing a new coin for each toss"
+    },
+    {
+      "id": "Mock01-Q50",
+      "topicCode": "D16",
+      "marks": 2,
+      "level": 4,
+      "format": "MCQ",
+      "prompt": "A directed graph has edges of weights $s\\to a:2$, $s\\to b:5$, $a\\to t:2$, $b\\to a:-4$, $b\\to t:3$ only. What is the difference between the distance returned by Dijkstra stopping when t is finalized and the actual shortest distance?",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "0"
+      ],
+      "answer": "C",
+      "solution": "Dijkstra settles a at 2 and t at 4 before b. The path through b then a costs $5-4+2=3$. The overestimate is 1.",
+      "pitfall": "Assuming no negative cycles suffices for Dijkstra"
+    },
+    {
+      "id": "Mock01-Q55",
+      "topicCode": "B15",
+      "marks": 2,
+      "level": 4,
+      "format": "MCQ",
+      "prompt": "Two disjoint store groups report mean order values of 400 and 700 over 120 and 80 orders respectively. Which summary alone always suffices to recompute the exact pooled mean for arbitrary such groups?",
+      "options": [
+        "Each group’s median and count",
+        "Each group’s mean alone",
+        "The sum of the means and total count",
+        "Each group’s total and count"
+      ],
+      "answer": "D",
+      "solution": "Sum group totals and divide by total count. Here $(48000+56000)/200=520$. Means without corresponding weights and medians cannot recover totals in general.",
+      "pitfall": "Averaging averages without group sizes"
+    },
+    {
+      "id": "Mock01-Q58",
+      "topicCode": "M14",
+      "marks": 2,
+      "level": 4,
+      "format": "NAT",
+      "prompt": "For scalar $w$, let $h=\\max(0,2w-1)$ and $z=wh+\\max(0,3-w)$. Find the derivative of $(z-1)^2/2$ with respect to $w$ at 2.",
+      "options": [],
+      "answer": "36",
+      "solution": "Both gates are active. Thus $z=2w^2-2w+3$ locally. At 2, $z=7$ and $z'=6$, giving $(7-1)6=36$.",
+      "pitfall": "Ignoring the shared parameter"
+    },
+    {
+      "id": "Mock01-Q64",
+      "topicCode": "A5",
+      "marks": 2,
+      "level": 4,
+      "format": "MSQ",
+      "prompt": "On a nonempty domain, which formulas follow from $\\exists x\\,\\forall y\\,R(x,y)$ for arbitrary binary relation R?",
+      "options": [
+        "$\\exists x\\,R(x,x)$",
+        "$\\forall y\\,\\exists x\\,R(x,y)$",
+        "$\\forall x\\,R(x,x)$",
+        "$\\forall x\\,\\exists y\\,R(x,y)$"
+      ],
+      "answer": "AB",
+      "solution": "One universal witness works for every second argument, including itself. In a two-element domain, making only one row of R true refutes both claims about every first argument.",
+      "pitfall": "Exchanging variable roles"
+    },
+    {
+      "id": "Mock01-Q60",
+      "topicCode": "M15",
+      "marks": 2,
+      "level": 4,
+      "format": "MSQ",
+      "prompt": "Consider global Euclidean k-means on four points $(0,0),(0,2),(6,0),(6,2)$ with two nonempty clusters. Which hold?",
+      "options": [
+        "Grouping by first coordinate is optimal.",
+        "Minimum squared-error cost is 4.",
+        "Every optimal center is distinct from all four data points.",
+        "Grouping by second coordinate is also optimal."
+      ],
+      "answer": "ABC",
+      "solution": "Grouping vertically gives two costs of 2. Any group mixing horizontal coordinates contains a pair at least 6 apart, hence costs at least $6^2/2=18$. The centers are $(0,1)$ and $(6,1)$.",
+      "pitfall": "Assuming every rectangular partition ties"
+    },
+    {
+      "id": "Mock01-Q38",
+      "topicCode": "P11",
+      "marks": 2,
+      "level": 4,
+      "format": "MCQ",
+      "prompt": "A fair coin is tossed 6 times. Conditional on exactly 3 heads, what is the probability that no two heads are consecutive?",
+      "options": [
+        "0.2",
+        "0.3",
+        "0.4",
+        "0.125"
+      ],
+      "answer": "A",
+      "solution": "There are $\\binom63=20$ equally likely locations. Place three heads into three of four gaps around the tails. Four choices give $4/20$.",
+      "pitfall": "Using all 64 strings as denominator"
+    },
+    {
+      "id": "Mock01-Q45",
+      "topicCode": "C5",
+      "marks": 2,
+      "level": 4,
+      "format": "NAT",
+      "prompt": "Find the coefficient of $x^4$ in the Maclaurin expansion of $\\exp(x+x^2)$. Give 24 times the coefficient.",
+      "options": [],
+      "answer": "25",
+      "solution": "Multiply the series for $\\exp(x)$ and $\\exp(x^2)$. Contributions are $1/24,1/2,1/2$. Multiplying the sum by 24 gives 25.",
+      "pitfall": "Missing the product of the quadratic terms"
+    },
+    {
+      "id": "Mock01-Q59",
+      "topicCode": "M12",
+      "marks": 2,
+      "level": 4,
+      "format": "MCQ",
+      "prompt": "Three predictors are unbiased at a fixed input with variance 4 each and pairwise covariance 1. Independent test noise has variance 2. What is the expected squared error of their equally weighted average against a fresh response?",
+      "options": [
+        "2",
+        "$10/3$",
+        "6",
+        "4"
+      ],
+      "answer": "D",
+      "solution": "Average variance is $(3\\cdot4+6\\cdot1)/9=2$. Add the independent noise variance 2 to get 4.",
+      "pitfall": "Counting only unordered covariances once"
+    },
+    {
+      "id": "Mock01-Q53",
+      "topicCode": "B8",
+      "marks": 2,
+      "level": 4,
+      "format": "MSQ",
+      "prompt": "In $R(A,B,C)$ the only given dependencies are $AB\\to C,C\\to B$. Assume atomic values. Which hold?",
+      "options": [
+        "Every attribute is prime.",
+        "$AC$ is a candidate key.",
+        "It is in BCNF.",
+        "The relation is in 3NF."
+      ],
+      "answer": "ABD",
+      "solution": "AB and AC are minimal keys. Every attribute is prime, satisfying 3NF. C does not determine A, so the dependency from C violates BCNF.",
+      "pitfall": "Confusing prime attributes with superkeys"
+    },
+    {
+      "id": "Mock01-Q39",
+      "topicCode": "P7",
+      "marks": 2,
+      "level": 4,
+      "format": "MSQ",
+      "prompt": "Given a random success probability $U$ uniform on $[0,1]$, draw two conditionally independent Bernoulli outcomes $X,Y$ with parameter $U$. Which hold?",
+      "options": [
+        "$X,Y$ are marginally independent.",
+        "$\\operatorname{Cov}(X,Y)=1/12$",
+        "$P(Y=1\\mid X=1)=2/3$",
+        "$P(X=Y)=2/3$"
+      ],
+      "answer": "BCD",
+      "solution": "Both means are $1/2$, and joint success is $E[U^2]=1/3$. Joint failure is also $1/3$. Subtract $1/4$ for covariance and divide joint success by $1/2$ for the conditional probability.",
+      "pitfall": "Confusing marginal and conditional independence"
+    },
+    {
+      "id": "Mock01-Q49",
+      "topicCode": "D12",
+      "marks": 2,
+      "level": 4,
+      "format": "NAT",
+      "prompt": "A merge-based sort splits each array evenly to singletons. On 32 distinct keys, find the maximum total key comparisons if each merge stops comparing when either side empties.",
+      "options": [],
+      "answer": "129",
+      "solution": "A merge of size $m$ costs at most $m-1$, attained by interleaving. Across five levels the counts are 16,24,28,30,31. Their sum is 129.",
+      "pitfall": "Charging one extra comparison per merge"
+    },
+    {
+      "id": "Mock01-Q42",
+      "topicCode": "L7",
+      "marks": 2,
+      "level": 4,
+      "format": "MSQ",
+      "prompt": "Real idempotent matrices $P,Q$ satisfy $PQ=0$. Which must hold without assuming symmetry?",
+      "options": [
+        "$QP=0$",
+        "$\\operatorname{im}Q\\subseteq\\ker P$",
+        "$(QP)^2=0$",
+        "$I-PQ$ is invertible"
+      ],
+      "answer": "BCD",
+      "solution": "The square contains $PQ$ and vanishes. The image inclusion is exactly $PQ=0$. Take $P=\\operatorname{diag}(1,0)$ and Q with rows $(0,0),(1,1)$ for nonzero $QP$. The final matrix is identity.",
+      "pitfall": "Reversing a zero product"
+    },
+    {
+      "id": "Mock01-Q48",
+      "topicCode": "D4",
+      "marks": 2,
+      "level": 4,
+      "format": "MSQ",
+      "prompt": "A stack receives 1,2,3,4 in order, interleaving pushes with pops. Which complete pop sequences are possible?",
+      "options": [
+        "4,2,3,1",
+        "3,1,4,2",
+        "3,2,4,1",
+        "2,4,3,1"
+      ],
+      "answer": "CD",
+      "solution": "For 2 first, push 1 and 2, pop 2, push through 4 and drain. For 3 first, pop 3 and 2 before pushing 4. After 3, 2 blocks 1. After 4, 3 blocks 2.",
+      "pitfall": "Allowing arbitrary removal from inside a stack"
+    },
+    {
+      "id": "Mock01-Q41",
+      "topicCode": "L12",
+      "marks": 2,
+      "level": 4,
+      "format": "NAT",
+      "prompt": "Let $u=(1,2,-1)^T$ and $v=(3,0,1)^T$. Compute $\\det(2I_3+uv^T)$.",
+      "options": [],
+      "answer": "16",
+      "solution": "The rank-one map has nonzero eigenvalue $v^Tu=2$ and two zeros. Shifting by 2 gives eigenvalues 4, 2, 2. Multiply them.",
+      "pitfall": "Using the norm product in place of the inner product"
+    },
+    {
+      "id": "Mock01-Q56",
+      "topicCode": "M5",
+      "marks": 2,
+      "level": 4,
+      "format": "NAT",
+      "prompt": "A design $X$ has exactly two positive singular values, 2 and 6. For ridge minimizing RSS plus $\\lambda\\Vert b\\Vert^2$, find the positive $\\lambda$ for which the trace of the fitted-value matrix equals one.",
+      "options": [],
+      "answer": "12",
+      "solution": "The gains are $4/(4+\\lambda)$ and $36/(36+\\lambda)$. Equating their sum to one yields $\\lambda^2=144$. Keep the positive root.",
+      "pitfall": "Using singular values directly"
+    },
+    {
+      "id": "Mock01-Q63",
+      "topicCode": "A7",
+      "marks": 2,
+      "level": 4,
+      "format": "NAT",
+      "prompt": "In a Bayesian network $A\\to C\\leftarrow B$, independent binary roots have probabilities 0.3 and 0.4 of being true. C is their deterministic OR. Find $P(A=1\\mid C=1)$ rounded to three decimals.",
+      "options": [],
+      "answer": "0.517",
+      "solution": "The evidence probability is $1-0.7(0.6)=0.58$. A true implies C true, so the posterior is $0.3/0.58$, rounding to 0.517.",
+      "pitfall": "Ignoring the overlap between root events"
+    },
+    {
+      "id": "Mock01-Q61",
+      "topicCode": "M9",
+      "marks": 2,
+      "level": 4,
+      "format": "MSQ",
+      "prompt": "A binary Gaussian LDA model has equal priors, common covariance with rows $(2,1),(1,2)$ and means $(0,0)^T,(3,0)^T$. Which statements hold?",
+      "options": [
+        "A normal vector is $(2,-1)^T$.",
+        "The point $(2,2)$ is assigned to the zero-mean class.",
+        "The second coordinate is irrelevant.",
+        "The boundary passes through $(1.5,0)$."
+      ],
+      "answer": "ABD",
+      "solution": "Precision times mean difference is $(2,-1)^T$. Centering at the midpoint gives score $2x_1-x_2-3$. At $(2,2)$ it is negative, so the zero-mean class wins.",
+      "pitfall": "Ignoring correlation when marginal means match"
+    },
+    {
+      "id": "Mock01-Q51",
+      "topicCode": "D14",
+      "marks": 2,
+      "level": 4,
+      "format": "MSQ",
+      "prompt": "A simple undirected graph on 10 vertices has exactly three connected components. Which edge counts are possible?",
+      "options": [
+        "15",
+        "29",
+        "28",
+        "7"
+      ],
+      "answer": "ACD",
+      "solution": "A forest needs $10-3=7$ edges. The maximum puts eight vertices in a clique and leaves two isolated, giving 28. Starting from a tree on those eight vertices, add arbitrary missing edges to reach 15.",
+      "pitfall": "Balancing component sizes to maximize edges"
+    }
+  ]
+}

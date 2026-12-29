@@ -34,7 +34,7 @@ import Practice from "./Practice";
 import "./hub.css";
 import Home from "./Home";
 
-const mockBank = [];
+import { Catalogue, Scorecard, scoreExam, mockBank, paper } from "./Mocks";
 const testsEnabled = mockBank.length > 0;
 const questionIds = new Set(Q.map((q) => q.id));
 const routes = {
@@ -86,6 +86,13 @@ function Hub() {
       stored.log = (stored.log || []).filter((entry) =>
         questionIds.has(entry.id),
       );
+      // Older attempts saved a position in the original subject-grouped order.
+      for (const attempt of [stored.mockPractice, stored.mockExam]) {
+        if (!attempt) continue;
+        const id = attempt.currentId ?? "Mock01-Q" + String(attempt.i + 1).padStart(2, "0");
+        attempt.i = Math.max(0, mockBank.findIndex(q => q[0] === id));
+        attempt.currentId = mockBank[attempt.i][0];
+      }
       set(stored);
     } catch {
       warn(true);
@@ -103,7 +110,14 @@ function Hub() {
     }
     sync();
     window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+    function onReset(event) {
+      if (event.key === key && event.newValue === null) location.reload();
+    }
+    window.addEventListener("storage", onReset);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("storage", onReset);
+    };
   }, []);
   function show(p) {
     location.hash = p;
@@ -121,8 +135,8 @@ function Hub() {
       warn(true);
     }
   }
-  const { log = [], checks = {}, tests = [] } = d;
-  const test = testsEnabled ? d.test : null;
+  const { log = [], checks = {}, mockHistory: tests = [] } = d;
+  const test = d.mockExam, drill = d.mockPractice;
   const current = Q.find((q) => q.id === d.currentId) || originals[0],
     done = Q.filter((x) => d[x.id]?.attempts),
     solved = done.filter((x) => d[x.id].solved);
@@ -181,33 +195,10 @@ function Hub() {
     ? Math.max(0, Math.ceil((test.end - (now || Date.now())) / 1000))
     : 0;
   function finish() {
-    let score = 0,
-      answers = {},
-      answered = 0;
-    for (const { id, q, format } of mockBank) {
-      const value = test[id]?.value || "",
-        correct =
-          value !== "" &&
-          (format === "NAT"
-            ? /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(value)
-              ? Number(value)
-              : null
-            : value) === q[5];
-      if (value) answered++;
-      score += correct ? q[2] : value && format === "MCQ" ? -q[2] / 3 : 0;
-      answers[id] = {
-        value,
-        correct,
-        attempts: value ? 1 : 0,
-        solved: correct,
-      };
-    }
-    save({
-      test: null,
-      tests: [{ score, answers, answered, day: day() }, ...tests],
-    });
+    save({mockExam:null,mockHistory:[scoreExam(test),...tests]});
     R(0);
-    show("Tests");
+    I(0);
+    show("Scorecard");
   }
   useEffect(() => {
     if (!test) return;
@@ -327,7 +318,16 @@ function Hub() {
   function content() {
     switch (page) {
       case "Home":
-        return <Home />;
+        return <Home onReset={() => {
+          try {
+            for (const name of ["gate.mode", "gate.appearance", key])
+              localStorage.removeItem(name);
+            location.reload();
+          } catch {
+            warn(true);
+            alert("Could not clear saved data. Check your browser’s storage settings.");
+          }
+        }} />;
       case "Dashboard":
         return (
           <>
@@ -594,95 +594,43 @@ function Hub() {
           </>
         );
       case "Tests":
-        return (
-          <>
-            <section>
-              <strong>Sectional test</strong>
-              <p>
-                {mockBank.length} questions · 30 minutes · {max} marks. Answers
-                save automatically. Wrong MCQs lose one third of their marks.
-                MSQs require the exact set. Other errors and skips score zero.
-                The timer continues while you are away.
-              </p>
-              {test ? (
-                <button className="primary" onClick={() => show("Exam")}>
-                  Resume · {clock}
-                </button>
-              ) : (
-                <button
-                  className="primary"
-                  onClick={() => {
-                    tick(Date.now());
-                    save({ test: { end: Date.now() + 1800000, i: 0 } });
-                    show("Exam");
-                  }}
-                >
-                  Start test <Timer />
-                </button>
-              )}
-            </section>
-            <section>
-              <strong>Test history</strong>
-              {!tests.length && (
-                <p>
-                  No submissions yet. Full-length simulations are planned for
-                  Phase 5.
-                </p>
-              )}
-              {tests.map((x, j) => (
-                <button
-                  key={j}
-                  className="subject"
-                  onClick={() => {
-                    R(j);
-                    I(0);
-                    show("Review");
-                  }}
-                >
-                  {x.day} · {x.answered} answered{" "}
-                  <b>
-                    {x.score.toFixed(2)} / {max}
-                  </b>{" "}
-                  Review <ChevronRight />
-                </button>
-              ))}
-            </section>
-          </>
-        );
+        return <Catalogue drill={drill} test={test} tests={tests}
+          open={j=>{R(j);I(0);show("Scorecard")}}
+          start={timed=>{
+            if(timed && !test){
+              const start=Date.now();
+              tick(start);
+              save({mockExam:{i:0,end:start+paper.minutes*60000}});
+            } else if(!timed && !drill) save({mockPractice:{i:0}});
+            show(timed?"Exam":"MockPractice");
+          }}/>;
+      case "Scorecard":
+      case "MockPractice":
       case "Review":
       case "Exam": {
-        const timed = page === "Exam",
-          x = timed ? test : tests[result];
-        if (!x)
-          return <button onClick={() => show("Tests")}>Return to tests</button>;
-        const submit = () => {
-          if (confirm("Submit this test and see your score?")) finish();
-        };
-        return (
-          <>
-            <div className="row bar">
-              <strong>
-                {timed
-                  ? clock + " remaining"
-                  : x.score.toFixed(2) + " / " + max}
-              </strong>
-              <button onClick={() => (timed ? submit() : show("Tests"))}>
-                {timed ? "Submit test" : "All results"}
-              </button>
-            </div>
-            <Practice
-              test={timed}
-              review={!timed}
-              bank={mockBank.map((q) => q.q)}
-              data={timed ? test : x.answers}
-              i={timed ? test.i : idx}
-              move={(i) => (timed ? save({ test: { ...test, i } }) : I(i))}
-              save={(patch) => save({ test: { ...test, ...patch } })}
-              finish={submit}
-              show={show}
-            />
-          </>
-        );
+        const timed=page==="Exam", review=page==="Review";
+        const x=timed?test:page==="MockPractice"?drill:tests[result];
+        if(!x || (test && !timed)) return <button onClick={()=>show("Tests")}>Return to mock papers</button>;
+        if(page==="Scorecard") return <Scorecard x={x} show={p=>{I(0);show(p)}}/>;
+        function persist(patch){
+          if(timed && Date.now()>=test.end) return finish();
+          save({[timed?"mockExam":"mockPractice"]:{...x,...patch}});
+        }
+        function submit(){
+          if(confirm("Submit this exam and see your score? You cannot change answers after submitting.")) finish();
+        }
+        return <>
+          <div className="row bar mockBar">
+            <strong>{timed?clock+" remaining":review?"Answer review":"Untimed practice"}</strong>
+            <button onClick={()=> timed?submit():show(review?"Scorecard":"Tests")}>
+              {timed?"Submit exam":review?"Scorecard":"Mock papers"}
+            </button>
+          </div>
+          <Practice mock test={timed} review={review} bank={mockBank}
+            data={review?x.answers:x} i={review?idx:x.i}
+            move={i=>review?I(i):persist({i,currentId:mockBank[i][0]})} save={persist} finish={submit}
+            show={()=>show(review?"Scorecard":"Tests")}/>
+        </>;
       }
       default:
         return (
@@ -740,8 +688,7 @@ function Hub() {
         );
     }
   }
-  const max = mockBank.reduce((a, x) => a + x.q[2], 0),
-    clock = Math.floor(timer / 60) + ":" + String(timer % 60).padStart(2, "0");
+  const clock = [Math.floor(timer/3600), Math.floor(timer/60)%60, timer%60].map(n=>String(n).padStart(2,"0")).join(":");
   const active = page.split("-")[0],
     title =
       {
@@ -750,9 +697,11 @@ function Hub() {
           : name(current) + " · " + current.id,
         Revision: "Mistake notebook",
         PYQs: "Previous year questions",
-        Exam: "Sectional test",
+        Exam: paper.title+" · Exam",
+        MockPractice: paper.title+" · Practice",
+        Scorecard: "Exam scorecard",
         Review: "Test review",
-        Tests: "Mock tests",
+        Tests: "Mock papers",
         Home: "GATE DA practice guide",
         Dashboard: "Study dashboard",
       }[active] || active;
@@ -779,7 +728,7 @@ function Hub() {
                   ? current.year
                     ? "PYQs"
                     : "Practice"
-                  : ["Exam", "Review"].includes(active)
+                  : ["Exam", "Review","Scorecard","MockPractice"].includes(active)
                     ? "Tests"
                     : active) === n
                   ? "chosen"
@@ -789,7 +738,7 @@ function Hub() {
               onClick={() => toggle(false)}
             >
               <Icon />
-              {n === "Tests" ? "Mock tests" : n === "Revision" ? "Mistakes" : n}
+              {n === "Tests" ? "Mock papers" : n === "Revision" ? "Mistakes" : n}
             </a>
           ))}
         </div>
@@ -806,7 +755,7 @@ function Hub() {
         {test && page !== "Exam" && (
           <button className="bar" onClick={() => show("Exam")}>
             <Clock />
-            Resume test · {clock}
+            Resume exam · {clock}
           </button>
         )}
         {content()}
