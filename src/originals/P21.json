@@ -4,10 +4,10 @@
     "level": 1,
     "marks": 1,
     "skill": "Standard error",
-    "prompt": "Independent identically distributed measurements have standard deviation 12. Find the standard deviation of their mean for a sample of 36.",
+    "prompt": "Independent identically distributed measurements have standard deviation $12$. Find the standard deviation of their mean for a sample of $36$.",
     "options": [],
     "answer": "2",
-    "solution": "The sum has variance $36(12^2)$. Dividing by $36^2$ for the mean gives variance 4 and standard deviation 2.",
+    "solution": "The sum has variance $36(12^2)$. Dividing by $36^2$ for the mean gives variance $4$ and standard deviation $2$.",
     "pitfall": "Dividing the standard deviation by the sample size"
   },
   {
@@ -31,7 +31,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Approximation conditions",
-    "prompt": "Which assumptions are sufficient together in the classical i.i.d. CLT, without demanding a particular population shape? Select all assumptions used in that version.",
+    "prompt": "Consider the classical central limit theorem for standardized sample means (the Lindeberg–Lévy theorem). Which of the following are hypotheses of this version of the theorem?",
     "options": [
       "Independent observations",
       "Identical distributions",
@@ -47,7 +47,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Sum versus mean",
-    "prompt": "Each of 100 independent costs has mean 5 and standard deviation 2. Which normal approximation matches their sum? Parameters denote mean and variance.",
+    "prompt": "Each of $100$ i.i.d. costs has mean $5$ and standard deviation $2$. Which normal approximation matches their sum? Parameters denote mean and variance.",
     "options": [
       "$N(5,0.04)$",
       "$N(500,20)$",
@@ -63,7 +63,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Standardized deviation",
-    "prompt": "A sample of 64 independent readings has population mean 20 and standard deviation 8. Find the standardized value of a sample mean of 21.5.",
+    "prompt": "A sample of $64$ independent readings has population mean $20$ and standard deviation $8$. Find the standardized value of a sample mean of $21.5$.",
     "options": [],
     "answer": "1.5",
     "solution": "The standard error is $8/\\sqrt{64}=1$. The observed mean is $1.5$ above the centre, giving $z=1.5$.",
@@ -74,7 +74,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Changing sample size",
-    "prompt": "An i.i.d. sample size rises from 25 to 100 with the same finite-variance population. Which claims hold?",
+    "prompt": "An i.i.d. sample size rises from $25$ to $100$ with the same finite-variance population. Which statements are true?",
     "options": [
       "The mean’s standard error halves.",
       "The mean’s variance falls to one quarter.",
@@ -90,10 +90,10 @@
     "level": 3,
     "marks": 2,
     "skill": "Tail approximation",
-    "prompt": "For 100 i.i.d. continuous lifetimes with mean 10 and variance 25, estimate $P(\\bar X>11)$ by the CLT. Use $\\Phi(2)=0.97725$.",
+    "prompt": "For $100$ i.i.d. continuous lifetimes with mean $10$ and variance $25$, estimate $P(\\bar X>11)$ by the CLT. Use $\\Phi(2)=0.97725$.",
     "options": [],
     "answer": "0.02275",
-    "solution": "The standard error is $5/10=0.5$, so 11 is two standard errors above 10. The normal upper tail is $1-0.97725=0.02275$.",
+    "solution": "The standard error is $5/10=0.5$, so $11$ is two standard errors above $10$. The normal upper tail is $1-0.97725=0.02275$.",
     "pitfall": "Reporting the lower tail"
   },
   {
@@ -109,7 +109,7 @@
       "$1-\\Phi(1.9)$"
     ],
     "answer": "D",
-    "solution": "The approximating mean and standard deviation are 50 and 5. Including 60 moves the boundary down to 59.5. The standardized threshold is $9.5/5=1.9$, and the upper tail is required.",
+    "solution": "The approximating mean and standard deviation are $50$ and $5$. Including $60$ moves the boundary down to $59.5$. The standardized threshold is $9.5/5=1.9$, and the upper tail is required.",
     "pitfall": "Shifting the inclusive cutoff upward"
   },
   {
@@ -120,7 +120,7 @@
     "prompt": "For i.i.d. data with finite positive variance, which statements are true?",
     "options": [
       "Normal data give a normal sample mean at every size.",
-      "A sample of 30 always gives exact normality.",
+      "A sample of $30$ always gives exact normality.",
       "A Bernoulli sample mean has discrete support at every finite size.",
       "The standardized sample mean converges in distribution to a standard normal."
     ],
@@ -133,7 +133,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Two independent averages",
-    "prompt": "An average of 64 independent observations has individual variance 16. A second independent average uses 36 observations of individual variance 9. Both populations have the same mean. Find the variance of the difference of the averages, assuming independence within both samples.",
+    "prompt": "An average of $64$ independent observations has individual variance $16$. A second independent average uses $36$ observations of individual variance $9$. Both populations have the same mean. Find the variance of the difference of the averages, assuming independence within both samples.",
     "options": [],
     "answer": "0.5",
     "solution": "The two sampling variances are $16/64=1/4$ and $9/36=1/4$. Independence makes the covariance term zero, so the difference has variance $1/2$.",
@@ -144,7 +144,7 @@
     "level": 4,
     "marks": 2,
     "skill": "A common disturbance",
-    "prompt": "Measurements satisfy $X_i=U+\\epsilon_i$. The errors are i.i.d. with mean zero and variance 4, independent of $U$ with variance 1. What does $\\operatorname{Var}(\\bar X_n)$ approach?",
+    "prompt": "Measurements follow $X_i=U+\\epsilon_i$, where the same random variable $U$ with variance $1$ is shared by all measurements. The errors are i.i.d. with mean zero and variance $4$, and are independent of $U$. As $n\\to\\infty$, what is the limit of $\\operatorname{Var}(\\bar X_n)$?",
     "options": [
       "$0$",
       "$1$",
@@ -152,7 +152,7 @@
       "$5$"
     ],
     "answer": "B",
-    "solution": "The average is $U+\\bar\\epsilon_n$. Its variance is $1+4/n$, tending to 1 because the same disturbance appears in every observation.",
+    "solution": "The average is $U+\\bar\\epsilon_n$. Its variance is $1+4/n$, tending to $1$ because the same disturbance appears in every observation.",
     "pitfall": "Treating the repeated disturbance as independent noise"
   },
   {
@@ -160,7 +160,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Estimating the scale",
-    "prompt": "Let $X_i$ be i.i.d. with finite positive variance, $S_n$ their sample standard deviation and $\\mu$ their mean parameter. Which statements hold as $n$ grows?",
+    "prompt": "Let $X_1,\\ldots,X_n$ be i.i.d. with mean $\\mu$ and finite variance $\\sigma^2>0$. Let $S_n$ be the sample standard deviation with divisor $n-1$. Define the studentized statistic to be zero on samples with $S_n=0$. Which statements hold as $n$ grows?",
     "options": [
       "$S_n$ converges in probability to $\\sigma$.",
       "$\\sqrt n(\\bar X_n-\\mu)/S_n$ has a standard normal limit.",
@@ -168,7 +168,7 @@
       "$\\bar X_n$ converges in probability to $\\mu$."
     ],
     "answer": "ABD",
-    "solution": "The law of large numbers applies to both observations and their squares, giving consistent mean and variance. Slutsky’s theorem then permits replacing $\\sigma$ in the CLT statistic by $S_n$ where positive. For discrete data the finite-sample statistic can be discrete or undefined, excluding a universal exact Student law.",
+    "solution": "The law of large numbers applies to both $X_i$ and $X_i^2$, so $S_n$ converges in probability to $\\sigma>0$. The probability of a zero sample standard deviation therefore tends to zero. Slutsky’s theorem allows $S_n$ to replace $\\sigma$ in the central limit theorem. For Bernoulli samples the finite-sample statistic has only finitely many possible values, ruling out an exact continuous Student law.",
     "pitfall": "Confusing a limiting result with an exact finite-sample distribution"
   },
   {
@@ -192,10 +192,10 @@
     "level": 5,
     "marks": 2,
     "skill": "Linearization",
-    "prompt": "Positive i.i.d. observations have mean 4 and variance 16. Find the variance of the limiting normal distribution of $\\sqrt n(\\sqrt{\\bar X_n}-2)$.",
+    "prompt": "Positive i.i.d. observations have mean $4$ and variance $16$. Find the variance of the limiting normal distribution of $\\sqrt n(\\sqrt{\\bar X_n}-2)$.",
     "options": [],
     "answer": "1",
-    "solution": "Rationalize to obtain $\\sqrt n(\\bar X_n-4)/(\\sqrt{\\bar X_n}+2)$. The numerator has limiting variance 16 by the CLT. The denominator tends in probability to 4, so the limiting variance is $16/4^2=1$.",
+    "solution": "Rationalize to obtain $\\sqrt n(\\bar X_n-4)/(\\sqrt{\\bar X_n}+2)$. The numerator has limiting variance $16$ by the CLT. The denominator tends in probability to $4$, so the limiting variance is $16/4^2=1$.",
     "pitfall": "Dividing the variance by the limiting scale only once"
   },
   {
@@ -203,7 +203,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Vanishing first derivative",
-    "prompt": "For i.i.d. observations with mean zero and variance one, put $T_n=n\\bar X_n^2$. Which claims hold?",
+    "prompt": "For i.i.d. observations with mean zero and variance one, put $T_n=n\\bar X_n^2$. Which statements are true?",
     "options": [
       "$T_n$ converges in distribution to $\\chi^2_1$.",
       "$T_n$ converges in probability to zero.",

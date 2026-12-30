@@ -20,10 +20,10 @@
     "level": 1,
     "marks": 1,
     "skill": "Design size",
-    "prompt": "Fit six predictors with an intercept on 80 observations. How many design columns are used?",
+    "prompt": "An ordinary linear regression uses $80$ observations and six numerical predictors, each entering once. The model includes an intercept and no interaction terms. How many columns are in its design matrix?",
     "options": [],
     "answer": "7",
-    "solution": "Each predictor contributes one column and the constant adds one.",
+    "solution": "Each predictor contributes one column and the constant adds one. The design has $80$ rows and $6+1=7$ columns. The response is stored separately.",
     "pitfall": "Counting rows"
   },
   {
@@ -31,10 +31,10 @@
     "level": 1,
     "marks": 1,
     "skill": "Partial effect",
-    "prompt": "In $\\hat y=3+2x_1-4x_2$, how much does prediction change if $x_2$ increases by 2 with $x_1$ fixed?",
+    "prompt": "A model predicts $\\hat y=3+2x_1-4x_2$. If $x_2$ increases by $2$ while $x_1$ stays fixed, what is the new prediction minus the original prediction?",
     "options": [
-      "2",
-      "8",
+      "$2$",
+      "$8$",
       "$-8$",
       "$-4$"
     ],
@@ -47,12 +47,12 @@
     "level": 2,
     "marks": 1,
     "skill": "Dummy variables",
-    "prompt": "Every observation belongs to exactly one of four represented categories. Use an intercept and all four indicators only. Which hold?",
+    "prompt": "Every observation belongs to exactly one of four categories, and all four categories occur in the data. A least-squares model uses an intercept and all four category indicators as its only predictors. Which statements are true?",
     "options": [
-      "The design is rank deficient",
-      "Fitted values are nonunique",
-      "Dropping one indicator restores full column rank",
-      "The design has rank 4"
+      "The design is rank deficient.",
+      "Fitted values are nonunique.",
+      "Dropping one indicator restores full column rank.",
+      "The design has rank $4$."
     ],
     "answer": "ACD",
     "solution": "The indicators have disjoint nonempty supports. They sum to the intercept column. Removing one leaves the same span and unique fitted projection.",
@@ -63,15 +63,15 @@
     "level": 2,
     "marks": 1,
     "skill": "Normal equations",
-    "prompt": "For real design $X$ and target $y$, which equation characterizes least-squares minimizers?",
+    "prompt": "Let $X$ be a real $n\\times p$ design matrix, $y\\in\\mathbb R^n$ a target vector and $b\\in\\mathbb R^p$ the coefficient vector. Which equation characterizes all least-squares minimizers, even if $X$ is rank deficient?",
     "options": [
       "$Xb=0$",
-      "$XX^Tb=y$",
+      "$Xb=y$",
       "$X^TXb=0$",
       "$X^TXb=X^Ty$"
     ],
     "answer": "D",
-    "solution": "Differentiate the squared norm to get $2X^T(Xb-y)=0$. Convexity makes stationarity sufficient.",
+    "solution": "Differentiate the squared norm to get $2X^T(Xb-y)=0$. Convexity makes stationarity sufficient. An exact fit may be impossible. Orthogonality of the residual to every column is sufficient even then.",
     "pitfall": "Demanding an exact fit"
   },
   {
@@ -82,7 +82,7 @@
     "prompt": "For row $(1,2,-1,4)$ and coefficients $(3,1,5,2)^T$, compute the fitted value.",
     "options": [],
     "answer": "8",
-    "solution": "The dot product is $3+2-5+8=8$.",
+    "solution": "Each entry of the design row multiplies its corresponding coefficient. The fitted value is $1(3)+2(1)+(-1)(5)+4(2)=8$.",
     "pitfall": "Omitting the constant column"
   },
   {
@@ -90,12 +90,12 @@
     "level": 3,
     "marks": 2,
     "skill": "Nested regressions",
-    "prompt": "Add a column to a real OLS design. Which cannot increase on the same training sample?",
+    "prompt": "A model is fitted by ordinary least squares. A new predictor is added and the model is refitted using exactly the same observations. Which quantities are guaranteed not to increase?",
     "options": [
       "Rank",
       "Training MSE",
       "Minimum RSS",
-      "Test MSE"
+      "MSE on a fixed held-out test set"
     ],
     "answer": "BC",
     "solution": "Setting the new coefficient to zero recovers the old fit. Rank can grow and unseen errors need not improve.",
@@ -106,7 +106,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Residual dimension",
-    "prompt": "A design with 40 rows and 9 columns has two independent column relations spanning all relations. Find residual degrees of freedom.",
+    "prompt": "A linear regression has a design matrix with $40$ rows and $9$ columns. Its columns satisfy exactly two linearly independent relations. How many residual degrees of freedom does the model have?",
     "options": [],
     "answer": "33",
     "solution": "Rank is $9-2=7$. The orthogonal residual space has dimension $40-7=33$.",
@@ -117,15 +117,15 @@
     "level": 3,
     "marks": 2,
     "skill": "Orthogonal features",
-    "prompt": "No intercept is used. Two nonzero columns are perpendicular. If $x_1^Ty=12$ and $x_1^Tx_1=8$, find the first coefficient.",
+    "prompt": "A least-squares regression uses two nonzero, orthogonal predictor columns $x_1,x_2$ and no intercept. If $x_1^Ty=12$ and $x_1^Tx_1=8$, what is the fitted coefficient of $x_1$?",
     "options": [
-      "0.667",
-      "1.5",
-      "4",
-      "12"
+      "$0.667$",
+      "$1.5$",
+      "$4$",
+      "$12$"
     ],
     "answer": "B",
-    "solution": "The cross term in the first normal equation vanishes. Thus $8b_1=12$.",
+    "solution": "Orthogonality gives $x_1^\\top x_2=0$, so the first normal equation simplifies to $(x_1^\\top x_1)b_1=x_1^\\top y$. Thus $b_1=12/8=1.5$.",
     "pitfall": "Using the column norm instead of its square"
   },
   {
@@ -133,7 +133,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Aliasing",
-    "prompt": "A design has columns $u,v,u+2v$ for independent $u,v$. Which coefficient expressions are uniquely determined by fitted values?",
+    "prompt": "The design matrix has columns $u,v,u+2v$, where $u$ and $v$ are linearly independent. Denote the corresponding coefficients by $b_1,b_2,b_3$. Which expressions are uniquely determined by the vector of fitted values?",
     "options": [
       "$b_2+2b_3$",
       "$b_1+b_3$",
@@ -149,15 +149,15 @@
     "level": 4,
     "marks": 2,
     "skill": "Omitted predictor",
-    "prompt": "A full OLS fit with intercept has slopes 2 and 3. Regressing the second predictor on the first with intercept gives slope $-0.5$. What slope results from regressing the response on the first predictor alone, with intercept?",
+    "prompt": "A full OLS fit with intercept has slopes $2$ and $3$. Regressing the second predictor on the first with intercept gives slope $-0.5$. What slope results from regressing the response on the first predictor alone, with intercept?",
     "options": [
-      "3.5",
+      "$3.5$",
       "$-1$",
-      "0.5",
-      "2"
+      "$0.5$",
+      "$2$"
     ],
     "answer": "C",
-    "solution": "Project the full fit onto the first predictor after centering. The residual contributes zero and the second predictor contributes $3(-0.5)$. Add 2.",
+    "solution": "Project the full fit onto the first predictor after centering. The residual contributes zero and the second predictor contributes $3(-0.5)$. Add $2$.",
     "pitfall": "Ignoring the omitted predictor’s association"
   },
   {
@@ -165,10 +165,10 @@
     "level": 4,
     "marks": 2,
     "skill": "Coupled estimates",
-    "prompt": "The Gram matrix has rows $(5,3),(3,5)$ and $X^Ty=(14,10)^T$. Find the first coefficient.",
+    "prompt": "A least-squares model has two coefficients. The rows of $X^TX$ are $(5,3)$ and $(3,5)$, and $X^Ty=(14,10)^T$. Find the first fitted coefficient.",
     "options": [],
     "answer": "2.5",
-    "solution": "Add equations to get $b_1+b_2=3$. Subtraction gives $b_1-b_2=2$. Halving their sum gives 2.5.",
+    "solution": "Add equations to get $b_1+b_2=3$. Subtraction gives $b_1-b_2=2$. Halving their sum gives $2.5$.",
     "pitfall": "Treating correlated columns independently"
   },
   {
@@ -178,10 +178,10 @@
     "skill": "Partial regression",
     "prompt": "Let $P$ project orthogonally onto the old design space. For a new column $z$, let $r=(I-P)z$ with $r^Tr=4$ and $r^Ty=-6$. How much does minimum RSS decrease?",
     "options": [
-      "6",
-      "9",
-      "1.5",
-      "36"
+      "$6$",
+      "$9$",
+      "$1.5$",
+      "$36$"
     ],
     "answer": "B",
     "solution": "Only $r$ adds a new perpendicular direction. The gained squared projection length is $(r^Ty)^2/(r^Tr)=36/4=9$.",
@@ -200,7 +200,7 @@
       "$(1,0,1)$"
     ],
     "answer": "ABC",
-    "solution": "Minimizers differ by kernel multiples. A row must have zero dot product with the generator. Only $(1,0,1)$ gives a nonzero value, namely 2.",
+    "solution": "Minimizers differ by kernel multiples. A row must have zero dot product with the generator. Only $(1,0,1)$ gives a nonzero value, namely $2$.",
     "pitfall": "Assuming predictions are unique at all new rows"
   },
   {

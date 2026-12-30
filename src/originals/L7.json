@@ -7,7 +7,7 @@
     "prompt": "If $P^2=P$ and $(Px)_1=7$, find $(P^{100}x)_1$.",
     "options": [],
     "answer": "7",
-    "solution": "Induction reduces every positive power to $P$, preserving the given coordinate.",
+    "solution": "Since $P^2=P$, multiplying by $P$ again leaves $P$ unchanged. By induction $P^k=P$ for every positive integer $k$. Thus $(P^{100}x)_1=(Px)_1=7$.",
     "pitfall": "Multiplying by the exponent"
   },
   {
@@ -15,7 +15,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Examples",
-    "prompt": "Which matrices are idempotent?",
+    "prompt": "Let $I$ denote the $2\\times2$ identity matrix. Which of the following real matrices are idempotent?",
     "options": [
       "$-I$",
       "$\\operatorname{diag}(1,0)$",
@@ -47,11 +47,11 @@
     "level": 2,
     "marks": 1,
     "skill": "Complement",
-    "prompt": "For idempotent $P$ and $Q=I-P$, which hold?",
+    "prompt": "For idempotent $P$ and $Q=I-P$, which statements are true?",
     "options": [
       "$Q^2=Q$",
       "$PQ=QP=0$",
-      "$P^T=Q$ always",
+      "$P^T=Q$",
       "$P+Q=I$"
     ],
     "answer": "ABD",
@@ -63,7 +63,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Nullity",
-    "prompt": "A real idempotent matrix of order 12 has rank 5. Find the rank of $I-P$ where $P$ denotes this matrix.",
+    "prompt": "A real idempotent matrix of order $12$ has rank $5$. Find the rank of $I-P$ where $P$ denotes this matrix.",
     "options": [],
     "answer": "7",
     "solution": "The complement maps onto the kernel of $P$, fixing all its members. Rank-nullity gives $12-5=7$.",
@@ -106,12 +106,12 @@
     "level": 3,
     "marks": 2,
     "skill": "Decomposition",
-    "prompt": "For a real idempotent $P$, which are guaranteed?",
+    "prompt": "Let $P$ be a real $n\\times n$ matrix satisfying $P^2=P$. Which statements must hold for its image and kernel?",
     "options": [
-      "Their sum is the full space",
-      "$P$ fixes every vector in its kernel",
-      "Image and kernel intersect only at zero",
-      "They are perpendicular"
+      "$\\operatorname{im}P+\\ker P=\\mathbb R^n$",
+      "$P$ fixes every vector in its kernel.",
+      "Image and kernel intersect only at zero.",
+      "The image and kernel are perpendicular."
     ],
     "answer": "AC",
     "solution": "Write $x=Px+(I-P)x$. Image vectors are fixed, kernel vectors killed. The map $(x,y)\\mapsto(x+y,0)$ has nonperpendicular image and kernel. For $P=0$ no nonzero kernel vector is fixed.",
@@ -133,12 +133,12 @@
     "level": 4,
     "marks": 2,
     "skill": "Products",
-    "prompt": "Let real idempotents $P,Q$ commute. Which must hold?",
+    "prompt": "Let $P$ and $Q$ be commuting real idempotent matrices of the same size. Which statements must be true?",
     "options": [
-      "$PQ$ is idempotent",
-      "Its image is the intersection of images",
-      "$P-Q$ is always idempotent",
-      "$P-Q$ has eigenvalues only among $0,1,-1$"
+      "$PQ$ is idempotent.",
+      "The image of $PQ$ equals the intersection of the images of $P$ and $Q$.",
+      "$P-Q$ is always idempotent.",
+      "$P-Q$ has eigenvalues only among $0,1,-1$."
     ],
     "answer": "ABD",
     "solution": "Split into image and kernel of $P$, each invariant under $Q$, then split each by $Q$. In this basis both are binary diagonal. Subtraction may give $-1$. For instance $P=0,Q=I$ gives a difference of $-I$.",
@@ -149,7 +149,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Sum criterion",
-    "prompt": "For real idempotents $P,Q$, which condition is necessary and sufficient for $P+Q$ to be idempotent?",
+    "prompt": "Let $P$ and $Q$ be real idempotent matrices of the same size. Which condition is necessary and sufficient for $P+Q$ to be idempotent?",
     "options": [
       "$PQ=QP=0$",
       "$P=Q$",
@@ -165,10 +165,10 @@
     "level": 4,
     "marks": 2,
     "skill": "Oblique norm",
-    "prompt": "For $P=\\begin{pmatrix}1&4\\\\0&0\\end{pmatrix}$ find $\\Vert P\\Vert_2^2$.",
+    "prompt": "Let $P=\\begin{pmatrix}1&4\\\\0&0\\end{pmatrix}$. Find the square of its induced Euclidean operator norm, $\\Vert P\\Vert_2^2$.",
     "options": [],
     "answer": "17",
-    "solution": "The only nonzero row has squared length 17. Cauchy–Schwarz attains this bound on its normalized transpose.",
+    "solution": "The only nonzero row has squared length $17$. Cauchy–Schwarz attains this bound on its normalized transpose.",
     "pitfall": "Using eigenvalue magnitude for a nonsymmetric map"
   },
   {
@@ -176,10 +176,10 @@
     "level": 5,
     "marks": 2,
     "skill": "Affine determinant",
-    "prompt": "An idempotent $P$ of order 7 has trace 4. Find $\\det(2I-P)$.",
+    "prompt": "An idempotent $P$ of order $7$ has trace $4$. Find $\\det(2I-P)$.",
     "options": [],
     "answer": "8",
-    "solution": "Image and kernel give four eigenvalues 1 and three zeros. The shifted matrix has four ones and three twos, giving 8.",
+    "solution": "Image and kernel give four eigenvalues $1$ and three zeros. The shifted matrix has four ones and three twos, giving $8$.",
     "pitfall": "Reversing multiplicities"
   },
   {
@@ -187,12 +187,12 @@
     "level": 5,
     "marks": 2,
     "skill": "Commuting space",
-    "prompt": "A real idempotent of order 7 has rank 2. What is the dimension of matrices commuting with it?",
+    "prompt": "Let $P$ be a real idempotent matrix of order $7$ and rank $2$. What is the dimension of the vector space of real matrices $X$ satisfying $XP=PX$?",
     "options": [
-      "25",
-      "14",
-      "10",
-      "29"
+      "$25$",
+      "$14$",
+      "$10$",
+      "$29$"
     ],
     "answer": "D",
     "solution": "A commuting map preserves both image and kernel and is arbitrary within each. The two free square blocks give $2^2+5^2=29$. In these coordinates the two diagonal blocks are unrestricted. Both off-diagonal blocks must vanish since the map cannot send a fixed vector to the kernel or vice versa.",
@@ -203,10 +203,10 @@
     "level": 5,
     "marks": 2,
     "skill": "Equal images",
-    "prompt": "Real idempotents $P,Q$ have the same image. Which must hold?",
+    "prompt": "Real idempotents $P,Q$ have the same image. Which statements must be true?",
     "options": [
       "$QP=P$",
-      "$\\operatorname{rank}(P-Q)=\\operatorname{rank}P$ always",
+      "$\\operatorname{rank}(P-Q)=\\operatorname{rank}P$",
       "$P=Q$",
       "$PQ=Q$"
     ],

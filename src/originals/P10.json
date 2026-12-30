@@ -23,7 +23,7 @@
     "prompt": "A bus ticket number is selected uniformly from $41,42,\\ldots,60$. Find the expected number.",
     "options": [],
     "answer": "50.5",
-    "solution": "Pair the smallest with the largest, then the second smallest with the second largest, and so on. Each pair sums to 101, giving mean $101/2=50.5$.",
+    "solution": "Pair the smallest with the largest, then the second smallest with the second largest, and so on. Each pair sums to $101$, giving mean $101/2=50.5$.",
     "pitfall": "Rounding the mean to an integer on the support"
   },
   {
@@ -31,7 +31,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Uniform mass",
-    "prompt": "A discrete variable is uniform on $\\{1,2,4,8\\}$. Which statements hold?",
+    "prompt": "A discrete random variable $X$ is uniformly distributed on $\\{1,2,4,8\\}$. Which statements are true?",
     "options": [
       "Each value has mass $\\frac14$.",
       "The mean is $\\frac92$.",
@@ -39,7 +39,7 @@
       "The support must have equal spacing."
     ],
     "answer": "AC",
-    "solution": "The four masses are equal, and two values exceed 2. Their overall mean is $(1+2+4+8)/4=15/4$. The gaps are 1, 2 and 4, so equal probabilities permit unequal spacing.",
+    "solution": "The four masses are equal, and two values exceed $2$. Their overall mean is $(1+2+4+8)/4=15/4$. The gaps are $1$, $2$ and $4$, so equal probabilities permit unequal spacing.",
     "pitfall": "Taking the midpoint of an irregular support"
   },
   {
@@ -47,10 +47,10 @@
     "level": 2,
     "marks": 1,
     "skill": "Interval probability",
-    "prompt": "A random integer $X$ is uniform from 0 through 19. Find $P(3<X\\le 11)$.",
+    "prompt": "A random integer $X$ is uniform from $0$ through $19$. Find $P(3<X\\le 11)$.",
     "options": [],
     "answer": "0.4",
-    "solution": "The event contains the integers 4 through 11, giving eight outcomes out of twenty. Its probability is $8/20=0.4$.",
+    "solution": "The event contains the integers $4$ through $11$, giving eight outcomes out of twenty. Its probability is $8/20=0.4$.",
     "pitfall": "Including the strict lower endpoint"
   },
   {
@@ -66,7 +66,7 @@
       "$\\operatorname{Var}(Y)=4\\operatorname{Var}(X)$"
     ],
     "answer": "BCD",
-    "solution": "Each original value produces a different output, so each output has mass $1/4$, including 7. The mean is $7-2(1.5)=4$. The variance multiplier is $(-2)^2=4$.",
+    "solution": "Each original value produces a different output, so each output has mass $1/4$, including $7$. The mean is $7-2(1.5)=4$. The variance multiplier is $(-2)^2=4$.",
     "pitfall": "Treating a decreasing one-to-one map as a loss of uniformity"
   },
   {
@@ -74,7 +74,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Variance on a grid",
-    "prompt": "An integer $X$ is uniform from 1 through 7. What is its variance?",
+    "prompt": "An integer $X$ is uniform from $1$ through $7$. What is its variance?",
     "options": [
       "$2$",
       "$3$",
@@ -82,7 +82,7 @@
       "$4$"
     ],
     "answer": "D",
-    "solution": "The mean is 4. Symmetric deviations give variance $\\frac27(1^2+2^2+3^2)=4$.",
+    "solution": "The mean is $4$. Symmetric deviations give variance $\\frac27(1^2+2^2+3^2)=4$.",
     "pitfall": "Using the continuous uniform variance formula"
   },
   {
@@ -90,7 +90,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Unknown endpoints",
-    "prompt": "An integer $X$ is uniform on consecutive integers from $a$ through $b$. Its mean is 9 and its variance is 10. Find $ab$.",
+    "prompt": "An integer $X$ is uniform on consecutive integers from $a$ through $b$. Its mean is $9$ and its variance is $10$. Find $ab$.",
     "options": [],
     "answer": "56",
     "solution": "For $n=b-a+1$ consecutive integers, variance is $(n^2-1)/12$. Thus $n^2=121$, so $b-a=10$. The mean gives $a+b=18$. Solving gives $a=4,b=14$, hence $ab=56$.",
@@ -101,7 +101,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Residue classes",
-    "prompt": "An integer $X$ is uniform on $\\{0,\\ldots,16\\}$. Let $R$ be its remainder on division by 5. What is $E[R]$?",
+    "prompt": "An integer $X$ is uniform on $\\{0,\\ldots,16\\}$. Let $R$ be its remainder on division by $5$. What is $E[R]$?",
     "options": [
       "$\\dfrac{31}{17}$",
       "$\\dfrac{32}{17}$",
@@ -109,7 +109,7 @@
       "$\\dfrac{34}{15}$"
     ],
     "answer": "A",
-    "solution": "The first 15 values form three complete blocks, contributing $3(0+1+2+3+4)=30$. The final two residues are 0 and 1. Divide the total 31 by 17.",
+    "solution": "The first $15$ values form three complete blocks, contributing $3(0+1+2+3+4)=30$. The final two residues are $0$ and $1$. Divide the total $31$ by $17$.",
     "pitfall": "Assuming the remainder is uniform when the final block is incomplete"
   },
   {
@@ -122,10 +122,10 @@
       "$X+Y$",
       "$X$ given $X+Y=5$",
       "$\\max(X,Y)$",
-      "The remainder of $X+Y$ on division by 4."
+      "The remainder of $X+Y$ on division by $4$."
     ],
     "answer": "BD",
-    "solution": "The four pairs summing to five give each first coordinate once. For every fixed $X$, the four possible $Y$ values give all four residues once. In contrast, sums 2 and 3 occur in one and two pairs, while maxima 1 and 2 occur in one and three pairs.",
+    "solution": "The four pairs summing to five give each first coordinate once. For every fixed $X$, the four possible $Y$ values give all four residues once. In contrast, sums $2$ and $3$ occur in one and two pairs, while maxima $1$ and $2$ occur in one and three pairs.",
     "pitfall": "Assuming sums preserve equal probabilities"
   },
   {
@@ -133,7 +133,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Sampling a maximum",
-    "prompt": "Three independent uniform integers are drawn from 1 through 4. If $M$ is their maximum, find $16E[M]$.",
+    "prompt": "Three independent uniform integers are drawn from $1$ through $4$. If $M$ is their maximum, find $16E[M]$.",
     "options": [],
     "answer": "55",
     "solution": "For $k=1,2,3,4$ there are $k^3-(k-1)^3$ triples with maximum $k$. The counts are $1,7,19,37$. Their weighted sum is $1+14+57+148=220$, so $16E[M]=16(220/64)=55$.",
@@ -152,7 +152,7 @@
       "$E[f(X)]=2$ and $\\operatorname{Var}(f(X))=\\frac23$."
     ],
     "answer": "AD",
-    "solution": "The mass of each output is its preimage count divided by 12. Mean 2 forces the two endpoint masses to agree, which also holds for counts $3,6,3$. With mean 2 the variance equals the sum of those endpoint masses. Setting it to $2/3$ makes both $1/3$, leaving $1/3$ at the centre.",
+    "solution": "The mass of each output is its preimage count divided by $12$. Mean $2$ forces the two endpoint masses to agree, which also holds for counts $3,6,3$. With mean $2$ the variance equals the sum of those endpoint masses. Setting it to $2/3$ makes both $1/3$, leaving $1/3$ at the centre.",
     "pitfall": "Assuming symmetry forces equal weights"
   },
   {
@@ -168,7 +168,7 @@
       "$\\dfrac72$"
     ],
     "answer": "C",
-    "solution": "There are 56 ordered pairs with unequal entries. For distance $d$ there are $2(8-d)$ such pairs. Thus the conditional mean is$$\\frac{2}{56}\\sum_{d=1}^7 d(8-d)=\\frac{2(8\\cdot28-140)}{56}=3.$$",
+    "solution": "There are $56$ ordered pairs with unequal entries. For distance $d$ there are $2(8-d)$ such pairs. Thus the conditional mean is$$\\frac{2}{56}\\sum_{d=1}^7 d(8-d)=\\frac{2(8\\cdot28-140)}{56}=3.$$",
     "pitfall": "Including the eight ties in the denominator"
   },
   {
@@ -176,7 +176,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Conditional range",
-    "prompt": "Three independent draws from $\\{1,\\ldots,6\\}$ are uniform. Given that their range is exactly 3, what is the probability that all three values are different?",
+    "prompt": "Three independent draws from $\\{1,\\ldots,6\\}$ are uniform. Given that their range is exactly $3$, what is the probability that all three values are different?",
     "options": [
       "$\\dfrac12$",
       "$\\dfrac35$",
@@ -184,7 +184,7 @@
       "$\\dfrac34$"
     ],
     "answer": "C",
-    "solution": "Fix the minimum $m$ in $\\{1,2,3\\}$. Both $m$ and $m+3$ must occur. If all values differ there are two choices of interior value and $3!$ orders, giving 12 triples. Otherwise one endpoint repeats, giving $2\\cdot3=6$ triples. Each minimum gives the same ratio $12/18=2/3$.",
+    "solution": "Fix the minimum $m$ in $\\{1,2,3\\}$. Both $m$ and $m+3$ must occur. If all values differ there are two choices of interior value and $3!$ orders, giving $12$ triples. Otherwise one endpoint repeats, giving $2\\cdot3=6$ triples. Each minimum gives the same ratio $12/18=2/3$.",
     "pitfall": "Counting only triples that have an interior value"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "An integer $X$ is uniform on $\\{1,\\ldots,10\\}$. Select one of the seven length-four consecutive windows in this set independently and uniformly. Given that the window contains $X$, let $v$ be the conditional variance of $X$. Find $4v$.",
     "options": [],
     "answer": "21",
-    "solution": "Every window contains four eligible integers, so its start $S$ remains uniform on 1 through 7 after conditioning. Given any start, the offset $D=X-S$ is uniform on 0 through 3. This common conditional law makes $D$ independent of $S$ under the conditioning. Consequently$$v=\\frac{7^2-1}{12}+\\frac{4^2-1}{12}=\\frac{21}{4}.$$",
+    "solution": "Every window contains four eligible integers, so its start $S$ remains uniform on $1$ through $7$ after conditioning. Given any start, the offset $D=X-S$ is uniform on $0$ through $3$. This common conditional law makes $D$ independent of $S$ under the conditioning. Consequently$$v=\\frac{7^2-1}{12}+\\frac{4^2-1}{12}=\\frac{21}{4}.$$",
     "pitfall": "Assuming the ten integers remain equally likely after selection"
   },
   {
@@ -211,7 +211,7 @@
       "$\\dfrac{15}2$"
     ],
     "answer": "BCD",
-    "solution": "Both second moments are $15/2$. From $E[(X-Y)^2]\\ge0$ we get $E[XY]\\le15/2$. Also $E[(X+Y)^2]\\ge(E[X+Y])^2=25$, giving $E[XY]\\ge5$. Choosing $Y=5-X$, independent $Y$, or $Y=X$ gives 5, $25/4$, or $15/2$ respectively.",
+    "solution": "Both second moments are $15/2$. From $E[(X-Y)^2]\\ge0$ we get $E[XY]\\le15/2$. Also $E[(X+Y)^2]\\ge(E[X+Y])^2=25$, giving $E[XY]\\ge5$. Choosing $Y=5-X$, independent $Y$, or $Y=X$ gives $5$, $25/4$, or $15/2$ respectively.",
     "pitfall": "Assuming the two uniform marginals specify a unique joint distribution"
   }
 ]

@@ -7,7 +7,7 @@
     "prompt": "If $x+y=8$ and $x-y=2$, find $x$.",
     "options": [],
     "answer": "5",
-    "solution": "Add to get $2x=10$, hence $x=5$.",
+    "solution": "Add the two equations to eliminate $y$. This gives $2x=10$, hence $x=5$.",
     "pitfall": "Returning the difference"
   },
   {
@@ -15,11 +15,11 @@
     "level": 1,
     "marks": 1,
     "skill": "Homogeneous system",
-    "prompt": "Which is always a solution of $Ax=0$?",
+    "prompt": "For an arbitrary real square matrix $A$, which choice is guaranteed to solve $Ax=0$?",
     "options": [
-      "Zero vector",
-      "All ones",
-      "Every input",
+      "The zero vector",
+      "The vector with every entry equal to $1$",
+      "Every vector of the appropriate dimension",
       "Every column of $A$"
     ],
     "answer": "A",
@@ -58,7 +58,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Differences",
-    "prompt": "If $Ax=Ay=b$, which vectors must solve $Az=b$?",
+    "prompt": "Let $x$ and $y$ be solutions of the same real linear system $Az=b$. Which vectors must also solve the system for every such choice of $A,b,x,y$?",
     "options": [
       "$x+y$",
       "$x-y$",
@@ -74,12 +74,12 @@
     "level": 2,
     "marks": 1,
     "skill": "Uniqueness",
-    "prompt": "A consistent system has six unknowns and coefficient rank 4. What is the solution dimension?",
+    "prompt": "A consistent system has six unknowns and coefficient rank $4$. What is the solution dimension?",
     "options": [
-      "2",
-      "0",
-      "4",
-      "6"
+      "$2$",
+      "$0$",
+      "$4$",
+      "$6$"
     ],
     "answer": "A",
     "solution": "There are $6-4=2$ free variables. A particular solution translates the kernel.",
@@ -101,12 +101,12 @@
     "level": 3,
     "marks": 2,
     "skill": "Rank test",
-    "prompt": "An augmented real matrix has rank 5 and its coefficient part rank 4. What follows?",
+    "prompt": "The augmented matrix of a real linear system has rank $5$, while the coefficient matrix has rank $4$. What can you conclude?",
     "options": [
-      "One free variable",
-      "Infinitely many solutions",
-      "Unique solution",
-      "No solution"
+      "The system is consistent and has one free variable.",
+      "The system has infinitely many solutions.",
+      "The system has a unique solution.",
+      "The system has no solution."
     ],
     "answer": "D",
     "solution": "The added column increases rank, so it lies outside the coefficient column space. No input maps to it.",
@@ -117,12 +117,12 @@
     "level": 3,
     "marks": 2,
     "skill": "Surjectivity",
-    "prompt": "A real $4\\times7$ coefficient matrix has rank 4. Which hold?",
+    "prompt": "Consider $Ax=b$, where $A$ is a real $4\\times7$ matrix of rank $4$ and $b\\in\\mathbb R^4$. Which statements are true?",
     "options": [
-      "Every right side is attainable",
-      "$A^TA$ is invertible",
-      "A unique solution is possible",
-      "Each solution set has dimension 3"
+      "The system is consistent for every $b$.",
+      "$A^TA$ is invertible.",
+      "For some $b$, the system has a unique solution.",
+      "For every $b$, the solution set has dimension $3$."
     ],
     "answer": "AD",
     "solution": "Full row rank spans the codomain. Kernel dimension is $7-4=3$. Row independence makes transpose columns independent. The three-dimensional kernel of $A$ is also killed by $A^TA$.",
@@ -141,7 +141,7 @@
       "Never"
     ],
     "answer": "A",
-    "solution": "The determinant vanishes at both signs. At 1 the equations coincide. At $-1$ adding gives $0=2$.",
+    "solution": "The determinant vanishes at both signs. At $1$ the equations coincide. At $-1$ adding gives $0=2$.",
     "pitfall": "Testing determinant alone"
   },
   {
@@ -149,15 +149,15 @@
     "level": 4,
     "marks": 2,
     "skill": "Left kernel",
-    "prompt": "Suppose a real $5\\times4$ matrix has rank 3. Which hold?",
+    "prompt": "Let $A$ be a real $5\\times4$ matrix of rank $3$. As $b$ varies over $\\mathbb R^5$, which statements about $Ax=b$ are true?",
     "options": [
-      "Consistency is equivalent to $b\\perp\\ker A^T$",
-      "Every consistent system has a line of solutions",
-      "Consistency imposes two independent linear constraints on $b$",
-      "Each $b$ is attainable"
+      "Consistency is equivalent to $b\\perp\\ker A^T$.",
+      "Every consistent system has a line of solutions.",
+      "Consistency imposes two independent linear constraints on $b$.",
+      "The system is consistent for every $b$."
     ],
     "answer": "ABC",
-    "solution": "The image has codimension 2 and is orthogonal to the left kernel. The right kernel has dimension $4-3=1$.",
+    "solution": "The image has codimension $2$ and is orthogonal to the left kernel. The right kernel has dimension $4-3=1$.",
     "pitfall": "Swapping the kernels"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "Among real solutions of $x+2y+2z=9$, find the minimum squared norm.",
     "options": [],
     "answer": "9",
-    "solution": "The normal has squared length 9. Cauchy gives $81\\le9\\Vert(x,y,z)\\Vert^2$. Equality holds at $(1,2,2)$.",
+    "solution": "The normal has squared length $9$. Cauchy gives $81\\le9\\Vert(x,y,z)\\Vert^2$. Equality holds at $(1,2,2)$.",
     "pitfall": "Using the norm instead of its square"
   },
   {
@@ -176,15 +176,15 @@
     "level": 5,
     "marks": 2,
     "skill": "Simultaneous systems",
-    "prompt": "Let $A\\in\\mathbb R^{6\\times8}$ have rank 5. Suppose $AX=B$ is consistent, with $B\\in\\mathbb R^{6\\times3}$. Which statements must hold?",
+    "prompt": "Let $A\\in\\mathbb R^{6\\times8}$ have rank $5$. Suppose $AX=B$ is consistent, with $B\\in\\mathbb R^{6\\times3}$. Which statements must hold?",
     "options": [
-      "The solution set has dimension 9",
-      "Every solution has rank 3",
-      "Each column can be adjusted independently by a kernel vector",
-      "Any two solutions differ by a matrix of rank at most one"
+      "The solution set has dimension $9$.",
+      "Every solution has rank $3$.",
+      "Each column can be adjusted independently by a kernel vector.",
+      "Any two solutions differ by a matrix of rank at most one."
     ],
     "answer": "AC",
-    "solution": "Fix a solution $X_0$. All solutions are $X_0+N$ where each column of $N$ independently belongs to the three-dimensional kernel of $A$. This gives affine dimension 9. Choosing a kernel basis as the columns gives a difference of rank 3. For $B=0$ the zero solution disproves the claim about every solution.",
+    "solution": "Fix a solution $X_0$. All solutions are $X_0+N$ where each column of $N$ independently belongs to the three-dimensional kernel of $A$. This gives affine dimension $9$. Choosing a kernel basis as the columns gives a difference of rank $3$. For $B=0$ the zero solution disproves the claim about every solution.",
     "pitfall": "Counting freedom only once"
   },
   {
@@ -194,13 +194,13 @@
     "skill": "Exceptional parameter",
     "prompt": "For $t\\ne1$, let $(x(t),y(t))$ solve $x+y=1$ and $(t-1)y=t^2-1$. At $t=1$, which values of $x$ occur among solutions of the same system that are also limits of solutions as $t\\to1$?",
     "options": [
-      "Only 0",
+      "Only $0$",
       "No solution",
       "Any real number",
       "Only $-1$"
     ],
     "answer": "D",
-    "solution": "For $t\\ne1$ we obtain $y=t+1$ and $x=-t$. Hence the unique limiting pair is $(-1,2)$, and it does satisfy the system at 1. Although the second equation becomes $0=0$ at 1, the other solutions there cannot arise as limits.",
+    "solution": "For $t\\ne1$ we obtain $y=t+1$ and $x=-t$. Hence the unique limiting pair is $(-1,2)$, and it does satisfy the system at $1$. Although the second equation becomes $0=0$ at $1$, the other solutions there cannot arise as limits.",
     "pitfall": "Confusing all solutions at a singular parameter with limits of nearby solutions"
   },
   {
@@ -211,7 +211,7 @@
     "prompt": "Real unknowns $x_1,\\ldots,x_6$ satisfy $2x_i+\\sum_{j\\ne i}x_j=i$ for each $i$. Find $x_6$.",
     "options": [],
     "answer": "3",
-    "solution": "Put $s=\\sum x_i$. Then $x_i+s=i$. Summing gives $7s=21$ and $x_6=6-3=3$.",
+    "solution": "Write $s=\\sum_{j=1}^6 x_j$. Replacing the sum over the other variables by $s-x_i$ gives $x_i+s=i$. Summing all six equations yields $s+6s=21$, so $s=3$ and $x_6=6-3=3$.",
     "pitfall": "Counting the diagonal twice"
   }
 ]

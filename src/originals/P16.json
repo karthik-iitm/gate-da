@@ -4,10 +4,10 @@
     "level": 1,
     "marks": 1,
     "skill": "Interval length",
-    "prompt": "A bus arrives uniformly between 8:00 and 8:20. What is the probability it arrives between 8:06 and 8:11?",
+    "prompt": "A bus arrives uniformly between $8{:}00$ and $8{:}20$. What is the probability it arrives between $8{:}06$ and $8{:}11$?",
     "options": [],
     "answer": "0.25",
-    "solution": "Five of the twenty minutes qualify. Uniformity gives $5/20=0.25$.",
+    "solution": "Five of the twenty minutes qualify. Uniformity gives $5/20=0.25$. For a continuous uniform arrival time, including or excluding the two endpoints leaves the probability unchanged.",
     "pitfall": "Counting minute labels instead of elapsed time"
   },
   {
@@ -15,7 +15,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Density height",
-    "prompt": "If $X\\sim U(-2,6)$ is continuous, what is its density at zero?",
+    "prompt": "A continuous random variable $X$ is uniformly distributed on $(-2,6)$. What is the value of its constant density at zero?",
     "options": [
       "$0$",
       "$1/6$",
@@ -23,7 +23,7 @@
       "$1/9$"
     ],
     "answer": "C",
-    "solution": "The constant height times the width 8 must equal one. Zero is interior, so the height there is $1/8$.",
+    "solution": "The constant height times the width $8$ must equal one. Zero is interior, so the height there is $1/8$.",
     "pitfall": "Counting integer values"
   },
   {
@@ -35,11 +35,11 @@
     "options": [
       "$E[X]=6$",
       "$P(X=6)=1/6$",
-      "The median is 6.",
+      "The median is $6$.",
       "$P(X<5)=1/3$"
     ],
     "answer": "ACD",
-    "solution": "Symmetry gives mean and median 6. A single point has zero mass. The length below 5 is two out of six.",
+    "solution": "Symmetry gives mean and median $6$. A single point has zero mass. The length below $5$ is two out of six.",
     "pitfall": "Confusing density and mass"
   },
   {
@@ -47,7 +47,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Clipped intervals",
-    "prompt": "Let $X\\sim U(-1,4)$. Find $P(-3<X<2)$.",
+    "prompt": "A continuous random variable $X$ is uniformly distributed on $(-1,4)$. Find $P(-3<X<2)$.",
     "options": [
       "$0.4$",
       "$0.6$",
@@ -63,10 +63,10 @@
     "level": 2,
     "marks": 1,
     "skill": "Variance",
-    "prompt": "A uniform continuous measurement has range width 12. Find its variance.",
+    "prompt": "A continuous measurement is uniformly distributed over an interval of length $12$. Find its variance.",
     "options": [],
     "answer": "12",
-    "solution": "Translation preserves variance. On $(0,12)$ the mean is 6 and the second moment is $12^2/3=48$. Subtract 36 to get 12.",
+    "solution": "Translation preserves variance. On $(0,12)$ the mean is $6$ and the second moment is $12^2/3=48$. Subtract $36$ to get $12$.",
     "pitfall": "Using the discrete uniform formula"
   },
   {
@@ -82,7 +82,7 @@
       "$\\operatorname{Var}(Y)=3$"
     ],
     "answer": "ABD",
-    "solution": "The endpoints map to 5 and $-1$. Constant scaling preserves uniformity. The midpoint is 2, the negative portion has length one of six, and variance is $6^2/12=3$.",
+    "solution": "The endpoints map to $5$ and $-1$. Constant scaling preserves uniformity. The midpoint is $2$, the negative portion has length one of six, and variance is $6^2/12=3$.",
     "pitfall": "Overlooking reversal of the endpoints"
   },
   {
@@ -90,10 +90,10 @@
     "level": 3,
     "marks": 2,
     "skill": "Recovering support",
-    "prompt": "A continuous uniform variable has 20th percentile 7 and 80th percentile 19. Find its lower endpoint.",
+    "prompt": "A continuous uniform variable has $20$th percentile $7$ and $80$th percentile $19$. Find its lower endpoint.",
     "options": [],
     "answer": "3",
-    "solution": "The central 60% spans 12 units, so the full width is 20. Subtract $0.2(20)$ from 7 to obtain 3.",
+    "solution": "The central $60\\%$ spans $12$ units, so the full width is $20$. Subtract $0.2(20)$ from $7$ to obtain $3$.",
     "pitfall": "Using the percentile difference as full width"
   },
   {
@@ -101,7 +101,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Random meeting",
-    "prompt": "Two people arrive independently and uniformly over one hour. Each waits 15 minutes. What is their probability of meeting?",
+    "prompt": "Two people arrive independently and uniformly over one hour. Each waits $15$ minutes. What is their probability of meeting?",
     "options": [
       "$\\dfrac14$",
       "$\\dfrac38$",
@@ -160,7 +160,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Uniform disk",
-    "prompt": "A point is uniform by area inside a disk of radius 2. Its distance from the centre is $R$. Which claims hold?",
+    "prompt": "A point is uniform by area inside a disk of radius $2$. Its distance from the centre is $R$. Which statements are true?",
     "options": [
       "$P(R<1)=1/2$",
       "$R^2$ is uniform on $(0,4)$.",
@@ -211,7 +211,7 @@
       "$E[B-A]=1/3$"
     ],
     "answer": "ABD",
-    "solution": "The ordered pair has density 2 on $0<a<b<1$. Given $B=b$, $A$ is uniform on $(0,b)$, so the ratio has a fixed uniform law while $A$ depends on $b$. The conditional mean gap is $b/2$. Since $B$ has density $2b$, averaging gives $\\int_0^1 b^2db=1/3$.",
+    "solution": "The ordered pair has density $2$ on $0<a<b<1$. Given $B=b$, $A$ is uniform on $(0,b)$, so the ratio has a fixed uniform law while $A$ depends on $b$. The conditional mean gap is $b/2$. Since $B$ has density $2b$, averaging gives $\\int_0^1 b^2db=1/3$.",
     "pitfall": "Treating the ordered values as independent"
   }
 ]

@@ -15,7 +15,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Density versus probability",
-    "prompt": "A variable $X$ has density 4 on $(0,1/4)$ and zero elsewhere. Which statements are true?",
+    "prompt": "A variable $X$ has density $4$ on $(0,1/4)$ and zero elsewhere. Which statements are true?",
     "options": [
       "The density is invalid because it exceeds one.",
       "$P(X=0.1)=0$",
@@ -47,7 +47,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Integrating over an interval",
-    "prompt": "Let $f(x)=3x^2$ on $(0,1)$ and zero elsewhere. What is $P(1/2<X<1)$?",
+    "prompt": "A random variable $X$ has density $f(x)=3x^2$ on $(0,1)$ and zero elsewhere. What is $P(1/2<X<1)$?",
     "options": [
       "$\\dfrac78$",
       "$\\dfrac34$",
@@ -66,7 +66,7 @@
     "prompt": "A density equals $c$ on $(0,1)$ and $2c$ on $(1,3)$ and is zero elsewhere. Find $P(X>2)$.",
     "options": [],
     "answer": "0.4",
-    "solution": "The two rectangles have areas $c$ and $4c$, so $c=1/5$. Above 2 the remaining width is one and the height is $2/5$, giving probability $0.4$.",
+    "solution": "The two rectangles have areas $c$ and $4c$, so $c=1/5$. Above $2$ the remaining width is one and the height is $2/5$, giving probability $0.4$.",
     "pitfall": "Ignoring interval widths when normalizing"
   },
   {
@@ -90,7 +90,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Triangular support",
-    "prompt": "The joint density of $(X,Y)$ is 2 for $0<y<x<1$ and zero elsewhere. Which is the marginal density of $Y$ for $0<y<1$?",
+    "prompt": "The joint density of $(X,Y)$ is $2$ for $0<y<x<1$ and zero elsewhere. Which is the marginal density of $Y$ for $0<y<1$?",
     "options": [
       "$2y$",
       "$1$",
@@ -98,7 +98,7 @@
       "$2(1-y)$"
     ],
     "answer": "D",
-    "solution": "Fix $y$. The admissible $x$ values run from $y$ to 1, giving $f_Y(y)=\\int_y^1 2\\,dx=2(1-y)$. This integrates to one.",
+    "solution": "Fix $y$. The admissible $x$ values run from $y$ to $1$, giving $f_Y(y)=\\int_y^1 2\\,dx=2(1-y)$. This integrates to one.",
     "pitfall": "Integrating over the vertical slice for fixed $x$"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "A point is distributed with constant density over $0<x<1,\\ 0<y<x^2$. Find $E[X]$.",
     "options": [],
     "answer": "0.75",
-    "solution": "The region has area $\\int_0^1 x^2\\,dx=1/3$, so the joint density is 3. Each vertical slice has length $x^2$. Thus $f_X(x)=3x^2$ and $E[X]=\\int_0^1 3x^3\\,dx=3/4$.",
+    "solution": "The region has area $\\int_0^1 x^2\\,dx=1/3$, so the joint density is $3$. Each vertical slice has length $x^2$. Thus $f_X(x)=3x^2$ and $E[X]=\\int_0^1 3x^3\\,dx=3/4$.",
     "pitfall": "Assuming a constant joint density implies a uniform marginal"
   },
   {
@@ -168,7 +168,7 @@
       "For $a=1/2$, $E[X]=1/3$."
     ],
     "answer": "ACD",
-    "solution": "The integral from zero converges to $1/(1-a)$ for $a<1$. It diverges logarithmically at 1 and as a power for larger $a$. Thus $c=1-a$. At $a=1/2$ the density diverges near zero but the mean is $\\frac12\\int_0^1\\sqrt x\\,dx=1/3$.",
+    "solution": "The integral from zero converges to $1/(1-a)$ for $a<1$. It diverges logarithmically at $1$ and as a power for larger $a$. Thus $c=1-a$. At $a=1/2$ the density diverges near zero but the mean is $\\frac12\\int_0^1\\sqrt x\\,dx=1/3$.",
     "pitfall": "Confusing an infinite limiting height with infinite area"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "Independent $X,Y$ each have density $2x$ on $(0,1)$ and zero elsewhere. For the continuous density of $S=X+Y$, find $12f_S(3/2)$.",
     "options": [],
     "answer": "13",
-    "solution": "Both $x$ and $3/2-x$ must lie in $(0,1)$, restricting $x$ to $(1/2,1)$. Convolution gives$$\\begin{aligned}f_S(3/2)&=\\int_{1/2}^1 4x(3/2-x)\\,dx\\\\&=\\left[3x^2-\\tfrac43x^3\\right]_{1/2}^1\\\\&=13/12.\\end{aligned}$$Multiplying by 12 gives 13.",
+    "solution": "Both $x$ and $3/2-x$ must lie in $(0,1)$, restricting $x$ to $(1/2,1)$. Convolution gives$$\\begin{aligned}f_S(3/2)&=\\int_{1/2}^1 4x(3/2-x)\\,dx\\\\&=\\left[3x^2-\\tfrac43x^3\\right]_{1/2}^1\\\\&=13/12.\\end{aligned}$$Multiplying by $12$ gives $13$.",
     "pitfall": "Integrating over the entire support of the first variable"
   },
   {
@@ -211,7 +211,7 @@
       "$\\dfrac14$"
     ],
     "answer": "A",
-    "solution": "The product ranges from $-1$ to 1, so nonnegativity requires $\\lvert a\\rvert\\le1$. Its integral vanishes over the square, making every such choice normalized. On the lower-left quarter, $\\int_0^{1/2}(2x-1)\\,dx=-1/4$. The probability is $1/4+a/16$, maximized at $a=1$.",
+    "solution": "The product ranges from $-1$ to $1$, so nonnegativity requires $\\lvert a\\rvert\\le1$. Its integral vanishes over the square, making every such choice normalized. On the lower-left quarter, $\\int_0^{1/2}(2x-1)\\,dx=-1/4$. The probability is $1/4+a/16$, maximized at $a=1$.",
     "pitfall": "Multiplying the uniform marginal probabilities without establishing independence"
   }
 ]

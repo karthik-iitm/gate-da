@@ -139,6 +139,7 @@ function Hub() {
   const test = d.mockExam, drill = d.mockPractice;
   const current = Q.find((q) => q.id === d.currentId) || originals[0],
     done = Q.filter((x) => d[x.id]?.attempts),
+    unassisted = done.filter((x) => !d[x.id].hinted),
     solved = done.filter((x) => d[x.id].solved);
   const wrong = done.filter(
     (x) => !d[x.id].first || d[x.id].missed || d[x.id].correct === false,
@@ -151,7 +152,7 @@ function Hub() {
         [
           Target,
           "First-try accuracy",
-          percent(done.filter((x) => d[x.id].first).length, done.length),
+          percent(unassisted.filter((x) => d[x.id].first).length, unassisted.length),
         ],
         [BookMarked, "Topics completed", checkCount + " / " + T.length],
       ].map(([Icon, title, n]) => (
@@ -561,18 +562,18 @@ function Hub() {
             <section>
               <strong>Topic performance</strong>
               <p>
-                Practice only · Lowest first-try accuracy first. Select a topic
-                to practise it.
+                First-try accuracy excludes questions where you opened a hint before your first check. All attempts still count towards progress.
               </p>
               {[...new Set(Q.filter((x) => x.level).map((x) => x.t))]
                 .map((t) => {
                   let g = Q.filter((x) => x.t === t && x.level),
                     a = g.filter((x) => d[x.id]?.attempts),
-                    c = a.filter((x) => d[x.id].first).length;
-                  return { g, a, c, rate: a.length ? c / a.length : 2 };
+                    eligible = a.filter((x) => !d[x.id].hinted),
+                    c = eligible.filter((x) => d[x.id].first).length;
+                  return { g, a, c, n: eligible.length, rate: eligible.length ? c / eligible.length : 2 };
                 })
                 .sort((x, y) => x.rate - y.rate)
-                .map(({ g, a, c }) => (
+                .map(({ g, a, c, n }) => (
                   <button
                     className="subject"
                     key={g[0].id}
@@ -582,7 +583,7 @@ function Hub() {
                     <small>
                       {a.length}/{g.length} attempted
                     </small>
-                    <b>{percent(c, a.length)}</b>
+                    <b>{percent(c, n)}</b>
                     <ChevronRight />
                   </button>
                 ))}

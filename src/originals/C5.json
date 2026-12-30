@@ -7,7 +7,7 @@
     "prompt": "Find the constant term in the Maclaurin series of $3e^x+2\\cos x$.",
     "options": [],
     "answer": "5",
-    "solution": "The constant term is the function value at zero. Both exponential and cosine equal one, so the result is 5.",
+    "solution": "The constant term is the function value at zero. Both exponential and cosine equal one, so the result is $5$.",
     "pitfall": "Using the first derivative"
   },
   {
@@ -15,15 +15,15 @@
     "level": 1,
     "marks": 1,
     "skill": "Factorials",
-    "prompt": "If $f^{(3)}(0)=18$, what is the coefficient of $x^3$ in the Taylor polynomial at zero?",
+    "prompt": "Suppose $f^{(3)}(0)=18$. What is the coefficient of $x^3$ in the third-order Taylor polynomial of $f$ about zero?",
     "options": [
-      "18",
-      "9",
-      "6",
-      "3"
+      "$18$",
+      "$9$",
+      "$6$",
+      "$3$"
     ],
     "answer": "D",
-    "solution": "The cubic coefficient is $f^{(3)}(0)/3!=18/6=3$.",
+    "solution": "The cubic coefficient is $f^{(3)}(0)/3!=18/6=3$. Differentiating a cubic term three times multiplies its coefficient by six, which explains the factorial.",
     "pitfall": "Forgetting the factorial divisor"
   },
   {
@@ -47,10 +47,10 @@
     "level": 2,
     "marks": 1,
     "skill": "Linear approximation",
-    "prompt": "Use the first-order Taylor polynomial of $\\sqrt x$ about 4 to estimate $\\sqrt{4.2}$.",
+    "prompt": "Use the first-order Taylor polynomial of $\\sqrt x$ about $4$ to estimate $\\sqrt{4.2}$.",
     "options": [],
     "answer": "2.05",
-    "solution": "The value at 4 is 2 and the derivative there is $1/4$. Adding $0.2/4$ gives 2.05.",
+    "solution": "The value at $4$ is $2$ and the derivative there is $1/4$. Adding $0.2/4$ gives $2.05$.",
     "pitfall": "Using the input instead of its displacement"
   },
   {
@@ -58,15 +58,15 @@
     "level": 2,
     "marks": 1,
     "skill": "Quadratic term",
-    "prompt": "What is the coefficient of $x^2$ in $\\ln(1+3x)$ at zero?",
+    "prompt": "What is the coefficient of $x^2$ in the Maclaurin series of $\\ln(1+3x)$?",
     "options": [
       "$-3/2$",
       "$-9/2$",
       "$9/2$",
-      "3"
+      "$3$"
     ],
     "answer": "B",
-    "solution": "Substitute $u=3x$ into $u-u^2/2+O(u^3)$. The quadratic term is $-9x^2/2$.",
+    "solution": "Substitute $u=3x$ into $u-u^2/2+O(u^3)$. The quadratic term is $-9x^2/2$. Higher powers of $u$ contribute only degrees three and above, so the requested coefficient is $-9/2$.",
     "pitfall": "Scaling the quadratic term only once"
   },
   {
@@ -74,7 +74,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Expansion centre",
-    "prompt": "Let $P$ be the second-order Taylor polynomial of $e^x$ at 1. Which hold?",
+    "prompt": "Let $P$ be the second-order Taylor polynomial of $e^x$ at $1$. Which of the following statements are true?",
     "options": [
       "$P(1)=e$",
       "$P'(1)=e$",
@@ -82,7 +82,7 @@
       "$P(0)=1$"
     ],
     "answer": "ABC",
-    "solution": "The polynomial is $e[1+(x-1)+(x-1)^2/2]$. Its first two derivatives match at 1. At zero it gives $e/2$, different from 1.",
+    "solution": "The polynomial is $e[1+(x-1)+(x-1)^2/2]$. Its first two derivatives match at $1$. At zero it gives $e/2$, different from $1$.",
     "pitfall": "Expecting exact values away from the centre"
   },
   {
@@ -90,7 +90,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Coefficient extraction",
-    "prompt": "Find the coefficient of $x^6$ in $e^{2x^2}$.",
+    "prompt": "Find the coefficient of $x^6$ in the Maclaurin expansion of $e^{2x^2}$.",
     "options": [
       "$4/3$",
       "$8$",
@@ -98,7 +98,7 @@
       "$2/3$"
     ],
     "answer": "A",
-    "solution": "The exponent $2k=6$ requires $k=3$. The term $(2x^2)^3/3!$ contributes coefficient $8/6=4/3$.",
+    "solution": "The term with index $k$ in the series for $e^u$ is $u^k/k!$. Substituting $u=2x^2$ gives a power of $x^{2k}$. Only $k=3$ contributes to $x^6$, with coefficient $2^3/3!=4/3$.",
     "pitfall": "Using the sixth exponential term"
   },
   {
@@ -122,10 +122,10 @@
       "The coefficient of $x^n$ is $2^n$.",
       "It converges at $x=-1/2$.",
       "Its radius is $1/2$.",
-      "Its sum at $x=1/4$ is 2."
+      "Its sum at $x=1/4$ is $2$."
     ],
     "answer": "ACD",
-    "solution": "The ratio is $2x$, requiring $\\lvert2x\\rvert<1$. At the negative endpoint the terms alternate without tending to zero. At $1/4$ the ratio is one half and the sum is 2.",
+    "solution": "The ratio is $2x$, requiring $\\lvert2x\\rvert<1$. At the negative endpoint the terms alternate without tending to zero. At $1/4$ the ratio is one half and the sum is $2$.",
     "pitfall": "Including a boundary point without testing its terms"
   },
   {
@@ -144,12 +144,12 @@
     "level": 4,
     "marks": 2,
     "skill": "Remainder bound",
-    "prompt": "On $[0,0.2]$, $\\lvert f^{(3)}(x)\\rvert\\le6$. What is the sharp universal upper bound for absolute error at 0.2 using the quadratic Maclaurin polynomial?",
+    "prompt": "Let $f$ be three times continuously differentiable on $[0,0.2]$, with $\\lvert f^{(3)}(x)\\rvert\\le6$ throughout this interval. If $P_2$ is its quadratic Maclaurin polynomial, what is the smallest upper bound on $\\lvert f(0.2)-P_2(0.2)\\rvert$ valid for every such $f$?",
     "options": [
-      "0.048",
-      "0.04",
-      "0.008",
-      "0.004"
+      "$0.048$",
+      "$0.04$",
+      "$0.008$",
+      "$0.004$"
     ],
     "answer": "C",
     "solution": "Taylor’s remainder is bounded by $6(0.2)^3/3!=0.008$. The function $x^3$ attains equality, proving sharpness.",
@@ -160,7 +160,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Local information",
-    "prompt": "Suppose $f(x)=2-3x^2+O(x^4)$ near zero and $f(0)=2$. Which must hold?",
+    "prompt": "Suppose $f(x)=2-3x^2+O(x^4)$ near zero and $f(0)=2$. Which statements must be true?",
     "options": [
       "$f'(0)=0$",
       "Zero is a strict local maximum.",
@@ -187,7 +187,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Nested expansion",
-    "prompt": "What is the coefficient of $x^4$ in $\\ln(\\cos x)$ near zero?",
+    "prompt": "What is the coefficient of $x^4$ in the Maclaurin series of $\\ln(\\cos x)$?",
     "options": [
       "$1/24$",
       "$-1/12$",

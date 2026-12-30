@@ -7,7 +7,7 @@
     "prompt": "Find the largest singular value of $\\operatorname{diag}(-7,3,2)$.",
     "options": [],
     "answer": "7",
-    "solution": "The Gram diagonal is $49,9,4$. Take nonnegative square roots and choose 7.",
+    "solution": "The Gram diagonal is $49,9,4$. Take nonnegative square roots and choose $7$.",
     "pitfall": "Selecting the largest signed entry"
   },
   {
@@ -15,12 +15,12 @@
     "level": 1,
     "marks": 1,
     "skill": "Full SVD",
-    "prompt": "For real $A=U\\Sigma V^T$ of size $5\\times3$ in full SVD, which hold?",
+    "prompt": "Let $A=U\\Sigma V^T$ be a full singular value decomposition of a real $5\\times3$ matrix $A$. Which statements about the dimensions are true?",
     "options": [
-      "$V$ is $3\\times3$",
-      "$\\Sigma$ is $5\\times3$",
-      "$U$ is $5\\times5$",
-      "$U$ is $5\\times3$"
+      "$V$ is $3\\times3$.",
+      "$\\Sigma$ is $5\\times3$.",
+      "$U$ is $5\\times5$.",
+      "$U$ is $5\\times3$."
     ],
     "answer": "ABC",
     "solution": "Full factors supply orthonormal bases in both spaces. The middle rectangular matrix maps three coordinates to five.",
@@ -33,10 +33,10 @@
     "skill": "Sign convention",
     "prompt": "Which list can be singular values in descending order?",
     "options": [
-      "5, 2, 0",
-      "3, -2, -4",
-      "0, 2, 5",
-      "5, 2, -1"
+      "$5, 2, 0$",
+      "$3, -2, -4$",
+      "$0, 2, 5$",
+      "$5, 2, -1$"
     ],
     "answer": "A",
     "solution": "Singular values are nonnegative square roots of Gram eigenvalues. Only one list is nonnegative and nonincreasing.",
@@ -47,10 +47,10 @@
     "level": 2,
     "marks": 1,
     "skill": "Frobenius norm",
-    "prompt": "A matrix has exactly two positive singular values 6 and 8. Find its Frobenius norm.",
+    "prompt": "A matrix has exactly two positive singular values $6$ and $8$. Find its Frobenius norm.",
     "options": [],
     "answer": "10",
-    "solution": "The squared norm is the sum of squared singular values, $36+64=100$. Take the square root.",
+    "solution": "The squared Frobenius norm is the sum of the squared singular values. Hence $\\lVert A\\rVert_F=\\sqrt{6^2+8^2}=\\sqrt{100}=10$.",
     "pitfall": "Adding singular values"
   },
   {
@@ -58,15 +58,15 @@
     "level": 2,
     "marks": 1,
     "skill": "Rank clues",
-    "prompt": "A real $6\\times4$ matrix $A$ has singular values $5,3,0,0$. Which hold?",
+    "prompt": "A real $6\\times4$ matrix $A$ has singular values $5,3,0,0$. Which of the following statements are true?",
     "options": [
-      "Left nullity is 4",
-      "Rank is 2",
-      "Its columns are independent",
-      "The nullity of $A^TA$ is 4"
+      "The left null space of $A$ has dimension $4$.",
+      "The rank of $A$ is $2$.",
+      "Its columns are independent.",
+      "The nullity of $A^TA$ is $4$."
     ],
     "answer": "AB",
-    "solution": "Two singular directions survive. Subtract rank from 4 and 6 to get the right and left kernel dimensions respectively. The Gram matrix acts on four inputs and has the same two-dimensional kernel as $A$.",
+    "solution": "Two singular directions survive. Subtract rank from $4$ and $6$ to get the right and left kernel dimensions respectively. The Gram matrix acts on four inputs and has the same two-dimensional kernel as $A$.",
     "pitfall": "Counting only listed zeros for the left kernel"
   },
   {
@@ -92,13 +92,13 @@
     "skill": "Spectral error",
     "prompt": "A matrix has singular values $9,6,4,1$. What is the smallest spectral norm error among rank-at-most-two approximations?",
     "options": [
-      "5",
-      "4",
+      "$5$",
+      "$4$",
       "$\\sqrt{17}$",
-      "1"
+      "$1$"
     ],
     "answer": "B",
-    "solution": "Truncation leaves largest omitted value 4. Any rank-two map kills a unit direction among the first three right vectors, on which the original norm is at least 4.",
+    "solution": "Truncation leaves largest omitted value $4$. Any rank-two map kills a unit direction among the first three right vectors, on which the original norm is at least $4$.",
     "pitfall": "Using Frobenius error"
   },
   {
@@ -110,11 +110,11 @@
     "options": [
       "Transposition",
       "Left multiplication by an orthogonal matrix",
-      "Multiplication by 2 for every $A$",
+      "Multiplication by $2$ for every $A$",
       "Negation"
     ],
     "answer": "ABD",
-    "solution": "Orthogonal factors change bases, and transposition exchanges left and right bases. Negation is an orthogonal sign change. Doubling scales all singular values by 2.",
+    "solution": "Orthogonal factors change bases, and transposition exchanges left and right bases. Negation is an orthogonal sign change. Doubling scales all singular values by $2$.",
     "pitfall": "Treating arbitrary scaling as a rotation"
   },
   {
@@ -133,10 +133,10 @@
     "level": 4,
     "marks": 2,
     "skill": "Energy threshold",
-    "prompt": "Singular values are $8,4,3,1$. What is the smallest truncation rank retaining at least 90 percent of squared Frobenius norm?",
+    "prompt": "Singular values are $8,4,3,1$. What is the smallest truncation rank retaining at least $90$ percent of squared Frobenius norm?",
     "options": [],
     "answer": "3",
-    "solution": "Total energy is 90, so the threshold is 81. Two components give 80 while three give 89. Hence three are needed.",
+    "solution": "Total energy is $90$, so the threshold is $81$. Two components give $80$ while three give $89$. Hence three are needed.",
     "pitfall": "Rounding the energy fraction upward"
   },
   {
@@ -144,15 +144,15 @@
     "level": 4,
     "marks": 2,
     "skill": "Tied values",
-    "prompt": "A real $3\\times3$ matrix has singular values $5,5,1$. Which hold?",
+    "prompt": "A real $3\\times3$ matrix has singular values $5,5,1$. Which of the following statements are true?",
     "options": [
-      "The leading two-dimensional right singular subspace is unique",
-      "Best rank-one approximation in Frobenius norm is nonunique",
-      "Every right singular vector is unique up to sign",
-      "Best rank-two Frobenius error is 0"
+      "The leading two-dimensional right singular subspace is unique.",
+      "The best rank-one approximation in the Frobenius norm is not unique.",
+      "Every right singular vector is unique up to sign.",
+      "The minimum Frobenius norm error for a rank-two approximation is zero."
     ],
     "answer": "AB",
-    "solution": "Rotate paired bases within the tied block to obtain different leading terms. The entire block is the fixed Gram eigenspace for 25. Removing the last term leaves error 1. The third singular value is positive, so rank two cannot reconstruct the matrix exactly. In particular the squared rank-one error is $5^2+1^2=26$ whichever leading direction is retained.",
+    "solution": "Rotate paired bases within the tied block to obtain different leading terms. The entire block is the fixed Gram eigenspace for $25$. Removing the last term leaves error $1$. The third singular value is positive, so rank two cannot reconstruct the matrix exactly. In particular the squared rank-one error is $5^2+1^2=26$ whichever leading direction is retained.",
     "pitfall": "Confusing uniqueness of a subspace with uniqueness of its basis"
   },
   {
@@ -162,13 +162,13 @@
     "skill": "Inverse sensitivity",
     "prompt": "A real matrix with full column rank has singular values $12,3,0.5$. What is the spectral norm of its pseudoinverse?",
     "options": [
-      "2",
-      "12",
+      "$2$",
+      "$12$",
       "$1/12$",
-      "24"
+      "$24$"
     ],
     "answer": "A",
-    "solution": "Positive singular values are reciprocated. The largest reciprocal is $1/0.5=2$, whereas 24 is the condition number.",
+    "solution": "Positive singular values are reciprocated. The largest reciprocal is $1/0.5=2$, whereas $24$ is the condition number.",
     "pitfall": "Confusing sensitivity with condition number"
   },
   {
@@ -176,10 +176,10 @@
     "level": 5,
     "marks": 2,
     "skill": "Polar factor",
-    "prompt": "A real $m\\times n$ matrix with $m>n$ $A$ has full column rank and compact SVD $U\\Sigma V^T$. Put $Q=UV^T$. Which hold?",
+    "prompt": "A real $m\\times n$ matrix $A$ with $m>n$ has full column rank and compact SVD $U\\Sigma V^T$. Put $Q=UV^T$. Which of the following statements are true?",
     "options": [
       "$QQ^T=I$ for every tall matrix",
-      "$Q^TA$ is symmetric positive definite",
+      "$Q^TA$ is symmetric positive definite.",
       "$Q^TQ=I$",
       "$Q=A(A^TA)^{-1/2}$"
     ],
@@ -192,10 +192,10 @@
     "level": 5,
     "marks": 2,
     "skill": "Constrained approximation",
-    "prompt": "Singular values of $A$ are $7,5,2$. Among real matrices $B$ of rank at most 1 and spectral norm at most 4, minimize $\\Vert A-B\\Vert_F^2$.",
+    "prompt": "The singular values of a real matrix $A$ are $7,5,2$. Among real matrices $B$ of rank at most $1$ and spectral norm at most $4$, minimize $\\Vert A-B\\Vert_F^2$.",
     "options": [],
     "answer": "38",
-    "solution": "Write $B=suv^T$ for unit vectors and $0\\le s\\le4$. The cross term uses $u^TAv\\le7$, attained by leading singular vectors. Minimize $(7-s)^2+25+4$ at $s=4$ to get 38.",
+    "solution": "Write $B=suv^T$ for unit vectors and $0\\le s\\le4$. The cross term uses $u^TAv\\le7$, attained by leading singular vectors. Minimize $(7-s)^2+25+4$ at $s=4$ to get $38$.",
     "pitfall": "Ignoring the cap on the retained value"
   },
   {
@@ -203,15 +203,15 @@
     "level": 5,
     "marks": 2,
     "skill": "Pseudoinverse filter",
-    "prompt": "A real matrix has positive singular values 1 and 4 only. What is the spectral norm of $(A^TA+4I)^{-1}A^T$?",
+    "prompt": "The only positive singular values of a real matrix $A$ are $1$ and $4$. What is the spectral norm of $(A^TA+4I)^{-1}A^T$?",
     "options": [
       "$4/5$",
       "$1/4$",
-      "1",
+      "$1$",
       "$1/5$"
     ],
     "answer": "D",
-    "solution": "In singular coordinates each gain is $s/(s^2+4)$. Both 1 and 4 give $1/5$ and zero directions give zero. Take the largest gain.",
+    "solution": "In singular coordinates each gain is $s/(s^2+4)$. Both $1$ and $4$ give $1/5$ and zero directions give zero. Take the largest gain.",
     "pitfall": "Using the unregularized reciprocal"
   }
 ]

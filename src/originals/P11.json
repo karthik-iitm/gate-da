@@ -12,7 +12,7 @@
       "$P(B>0)=0.35$"
     ],
     "answer": "ABD",
-    "solution": "Only 0 and 1 are possible. The success mass is $0.35$ and the remaining mass is $0.65$. Since $B^2=B$, both expectations equal $0.35$.",
+    "solution": "Only $0$ and $1$ are possible. The success mass is $0.35$ and the remaining mass is $0.65$. Since $B^2=B$, both expectations equal $0.35$.",
     "pitfall": "Squaring the mean to obtain the second moment"
   },
   {
@@ -20,7 +20,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Counting trials",
-    "prompt": "Each of 12 independent requests is cached with probability $0.25$. What is the expected number of cached requests?",
+    "prompt": "Each of $12$ independent requests is cached with probability $0.25$. What is the expected number of cached requests?",
     "options": [
       "$0.25$",
       "$2.25$",
@@ -63,7 +63,7 @@
       "Heads in four independent fair tosses.",
       "Red cards in four draws without replacement from two red and two black cards.",
       "Ones in four identical copies of a single fair bit.",
-      "Red cards in four independent draws with replacement from that same deck."
+      "The number of red cards in four independent draws with replacement from a deck of two red and two black cards."
     ],
     "answer": "AD",
     "solution": "The first and last experiments each give four independent trials with constant success probability one half. Without replacement exactly two cards are red. Identical copies give only zero or four ones.",
@@ -109,7 +109,7 @@
     "prompt": "Let $X\\sim\\operatorname{Bin}(8,p)$ with $0<p<1$. If $P(X=3)=P(X=4)$, find $9p$.",
     "options": [],
     "answer": "4",
-    "solution": "Divide the mass at 4 by the mass at 3. The common factors cancel, leaving $\\frac54\\frac{p}{1-p}=1$. Thus $5p=4(1-p)$, giving $9p=4$.",
+    "solution": "Divide the mass at $4$ by the mass at $3$. The common factors cancel, leaving $\\frac54\\frac{p}{1-p}=1$. Thus $5p=4(1-p)$, giving $9p=4$.",
     "pitfall": "Using the ratio of consecutive powers without the binomial coefficients"
   },
   {

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 266" role="img" aria-labelledby="title desc">
+  <title id="title">A* search graph</title>
+  <desc id="desc">S to A costs 4, S to E 1, A to B 2, B to C 2, E to C 2, C to D 3, D to G 3. Heuristics for A, B, C, D, E, G are 2, 2, 6, 2, 6, 0 respectively.</desc>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path fill="#20362f" d="M0 0L8 4 0 8 2 4Z"/></marker>
+    <circle id="node" r="23" fill="#f1faf6" stroke="#006b57" stroke-width="2"/>
+  </defs>
+  <rect width="660" height="266" fill="white"/>
+  <g stroke="#20362f" stroke-width="2" marker-end="url(#arr)">
+    <path d="M57 174L130 92"/><path d="M65 192H125"/><path d="M175 74H245"/><path d="M295 74H365"/>
+    <path d="M172 181L368 85"/><path d="M408 90L493 175"/><path d="M535 192H595"/>
+  </g>
+  <g text-anchor="middle" font-family="serif" font-size="23" fill="#172b27">
+    <text x="76" y="123">4</text><text x="95" y="183">1</text><text x="210" y="65">2</text><text x="330" y="65">2</text>
+    <text x="280" y="155">2</text><text x="471" y="123">3</text><text x="565" y="183">3</text>
+    <g transform="translate(40 192)"><use href="#node"/><text y="8">S</text></g>
+    <g transform="translate(150 74)"><use href="#node"/><text y="8">A</text><text y="-41">h = 2</text></g>
+    <g transform="translate(270 74)"><use href="#node"/><text y="8">B</text><text y="-41">h = 2</text></g>
+    <g transform="translate(390 74)"><use href="#node"/><text y="8">C</text><text y="-41">h = 6</text></g>
+    <g transform="translate(150 192)"><use href="#node"/><text y="8">E</text><text y="56">h = 6</text></g>
+    <g transform="translate(510 192)"><use href="#node"/><text y="8">D</text><text y="56">h = 2</text></g>
+    <g transform="translate(620 192)"><use href="#node"/><text y="8">G</text><text y="56">h = 0</text></g>
+  </g>
+</svg>

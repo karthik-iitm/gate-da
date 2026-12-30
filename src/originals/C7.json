@@ -4,7 +4,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Endpoint minimum",
-    "prompt": "Where is $(x-5)^2$ minimized on $[0,3]$?",
+    "prompt": "At which value of $x$ does $f(x)=(x-5)^2$ attain its minimum on the closed interval $[0,3]$?",
     "options": [
       "$0$",
       "$3$",
@@ -12,7 +12,7 @@
       "$2$"
     ],
     "answer": "B",
-    "solution": "The square measures squared distance from 5. The closest feasible point is the right endpoint, 3.",
+    "solution": "The square measures squared distance from $5$. The closest feasible point is the right endpoint, $3$.",
     "pitfall": "Ignoring the interval"
   },
   {
@@ -47,10 +47,10 @@
     "level": 2,
     "marks": 1,
     "skill": "Fixed perimeter",
-    "prompt": "A rectangle has perimeter 28. Find its largest possible area.",
+    "prompt": "A rectangle has a perimeter of $28$ units. What is its largest possible area, in square units?",
     "options": [],
     "answer": "49",
-    "solution": "With sides $x$ and $14-x$, the area is $49-(x-7)^2$. Equality occurs for a square of side 7.",
+    "solution": "With sides $x$ and $14-x$, the area is $49-(x-7)^2$. Equality occurs for a square of side $7$.",
     "pitfall": "Using the perimeter as the sum of two sides"
   },
   {
@@ -82,7 +82,7 @@
       "$3$"
     ],
     "answer": "AD",
-    "solution": "The quantity $x^2-4$ ranges from $-4$ to 5. Its largest magnitude is 5, attained at both endpoints.",
+    "solution": "The quantity $x^2-4$ ranges from $-4$ to $5$. Its largest magnitude is $5$, attained at both endpoints.",
     "pitfall": "Checking only stationary points"
   },
   {
@@ -108,13 +108,13 @@
     "skill": "Open boundary",
     "prompt": "For $f(x)=x^2-4x$ on $(0,3]$, which claims hold?",
     "options": [
-      "The minimum is $-4$",
-      "The maximum is $-3$",
-      "The supremum is $0$",
-      "There is no maximizer"
+      "The minimum is $-4$.",
+      "The maximum is $-3$.",
+      "The supremum is $0$.",
+      "There is no maximizer."
     ],
     "answer": "ACD",
-    "solution": "Writing $f=(x-2)^2-4$ gives the minimum at 2. All values are negative but approach zero as $x$ approaches zero from above. Thus the least upper bound is approached without attainment.",
+    "solution": "Writing $f=(x-2)^2-4$ gives the minimum at $2$. All values are negative but approach zero as $x$ approaches zero from above. Thus the least upper bound is approached without attainment.",
     "pitfall": "Checking only the included endpoint"
   },
   {
@@ -136,7 +136,7 @@
     "prompt": "Find the minimum over real $x$ of $\\max\\{(x-1)^2,4(x-7)^2\\}$.",
     "options": [],
     "answer": "16",
-    "solution": "Moving into $[1,7]$ improves both costs from outside. Inside, the first rises and the second falls, so balance their square roots: $x-1=2(7-x)$. At $x=5$ both costs are 16.",
+    "solution": "Moving into $[1,7]$ improves both costs from outside. Inside, the first rises and the second falls, so balance their square roots: $x-1=2(7-x)$. At $x=5$ both costs are $16$.",
     "pitfall": "Equating distances without the weight"
   },
   {
@@ -162,13 +162,13 @@
     "skill": "Absolute loss",
     "prompt": "Let $L(x)=\\lvert x\\rvert+2\\lvert x-3\\rvert+3\\lvert x-5\\rvert$. Which statements hold?",
     "options": [
-      "The minimizer is unique",
-      "The minimum is 9",
-      "$3$ minimizes $L$",
-      "Every $x\\in[3,5]$ minimizes $L$"
+      "The minimizer is unique.",
+      "The minimum is $9$.",
+      "$3$ minimizes $L$.",
+      "Every $x\\in[3,5]$ minimizes $L$."
     ],
     "answer": "BCD",
-    "solution": "The successive slopes across the knots 0, 3 and 5 are $-6,-4,0,6$. Thus the entire flat interval minimizes the loss, with $L(3)=3+6=9$.",
+    "solution": "The successive slopes across the knots $0$, $3$ and $5$ are $-6,-4,0,6$. Thus the entire flat interval minimizes the loss, with $L(3)=3+6=9$.",
     "pitfall": "Assuming convexity implies uniqueness"
   },
   {
@@ -195,7 +195,7 @@
       "$1$"
     ],
     "answer": "C",
-    "solution": "Values below 0 or above 1 cannot improve on clipping $a$ to $[0,1]$, since $x^2-ax=x(x-a)$. On this interval the largest positive error is $1-a$ and the deepest negative error has magnitude $a^2/4$ at $x=a/2$. Balance these decreasing and increasing quantities to obtain $a=2(\\sqrt2-1)$.",
+    "solution": "Values below $0$ or above $1$ cannot improve on clipping $a$ to $[0,1]$, since $x^2-ax=x(x-a)$. On this interval the largest positive error is $1-a$ and the deepest negative error has magnitude $a^2/4$ at $x=a/2$. Balance these decreasing and increasing quantities to obtain $a=2(\\sqrt2-1)$.",
     "pitfall": "Balancing only the endpoint errors"
   },
   {
@@ -205,13 +205,13 @@
     "skill": "Optimal value function",
     "prompt": "Define $V(a)=\\min_{0\\le x\\le1}(x^2-2ax)$ for real $a$. Which statements hold?",
     "options": [
-      "$V$ is concave",
-      "$V$ is differentiable everywhere",
-      "$V$ has a second derivative at 1",
-      "$V$ is strictly decreasing on $(0,\\infty)$"
+      "$V$ is concave.",
+      "$V$ is differentiable everywhere.",
+      "$V$ has a second derivative at $1$.",
+      "$V$ is strictly decreasing on $(0,\\infty)$."
     ],
     "answer": "ABD",
-    "solution": "The minimizer is $a$ clipped to $[0,1]$. For $a\\le0$, $0<a<1$ and $a\\ge1$, the respective values are $0,-a^2,1-2a$. Slopes match at both joins, are nonincreasing and are negative for positive inputs. At 1 the second derivative changes from $-2$ to 0.",
+    "solution": "The minimizer is $a$ clipped to $[0,1]$. For $a\\le0$, $0<a<1$ and $a\\ge1$, the respective values are $0,-a^2,1-2a$. Slopes match at both joins, are nonincreasing and are negative for positive inputs. At $1$ the second derivative changes from $-2$ to $0$.",
     "pitfall": "Assuming a change in optimizer formula forces a kink in the value"
   }
 ]

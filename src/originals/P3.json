@@ -90,7 +90,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Sampling without replacement",
-    "prompt": "Two distinct numbers are drawn in order without replacement from $\\{1,2,3,4,5,6\\}$, uniformly. Let A mean the first number is even and B mean the second is divisible by three. Which statement is correct?",
+    "prompt": "Two numbers are drawn in order, uniformly without replacement, from $\\{1,2,3,4,5,6\\}$. Let $A$ be the event that the first number is even and $B$ the event that the second is divisible by three. Which statement about $A$ and $B$ is correct?",
     "options": [
       "They are dependent and $P(A\\cap B)=\\dfrac{1}{6}$.",
       "They are independent and $P(A\\cap B)=\\dfrac{1}{5}$.",
@@ -133,7 +133,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Overlapping trials",
-    "prompt": "A fair coin is tossed independently three times. Let A mean the first two tosses differ and B mean exactly two of the three tosses are heads. What is $P(A\\mid B)-P(A)$?",
+    "prompt": "A fair coin is tossed independently three times. Let $A$ be the event that the first two tosses differ and $B$ the event that exactly two tosses are heads. What is $P(A\\mid B)-P(A)$?",
     "options": [
       "$\\dfrac{1}{3}$",
       "$-\\dfrac{1}{6}$",
@@ -160,7 +160,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Independence under unions",
-    "prompt": "Suppose A is independent of B and independent of C, and B and C are disjoint. All three events have positive probability. Which events must be independent of A?",
+    "prompt": "Three events $A,B,C$ have positive probabilities. Event $A$ is independent of $B$ and independent of $C$, while $B$ and $C$ are disjoint. Which events must be independent of $A$?",
     "options": [
       "$(B\\cup C)^c$",
       "$B\\cap C$",
@@ -176,7 +176,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Latent dependence",
-    "prompt": "A coin is chosen once, equally likely to have head probability $1/4$ or $3/4$. Conditional on that choice, all tosses are independent. Let A mean the first two tosses agree and B mean the last two agree in a sequence of three tosses. What is $P(A\\cap B)-P(A)P(B)$?",
+    "prompt": "A coin is chosen uniformly from two coins with head probabilities $1/4$ and $3/4$. The same coin is tossed three times, independently given the choice. Let $A$ be the event that the first two tosses agree and $B$ the event that the last two agree. Find $P(A\\cap B)-P(A)P(B)$.",
     "options": [
       "$0$",
       "$\\dfrac{3}{64}$",
@@ -211,7 +211,7 @@
       "All four events are mutually independent."
     ],
     "answer": "AC",
-    "solution": "The eight even-parity strings each have probability $1/8$. Any three bits determine the fourth uniquely, so each triple is uniform. The all-ones string has probability $1/8$, exceeding $1/16$. Given the last two bits are ones, only 0011 and 1111 remain, equally likely. Even parity makes the two equality events identical, each with probability $1/2$, so their intersection has probability $1/2$ instead of $1/4$.",
+    "solution": "The eight even-parity strings each have probability $1/8$. Any three bits determine the fourth uniquely, so each triple is uniform. The all-ones string has probability $1/8$, exceeding $1/16$. Given the last two bits are ones, only $0011$ and $1111$ remain, equally likely. Even parity makes the two equality events identical, each with probability $1/2$, so their intersection has probability $1/2$ instead of $1/4$.",
     "pitfall": "Assuming independence of every triple determines the full joint distribution"
   }
 ]

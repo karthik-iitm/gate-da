@@ -4,10 +4,10 @@
     "level": 1,
     "marks": 1,
     "skill": "Accuracy",
-    "prompt": "Of 120 predictions, 18 are wrong. Give accuracy as a percentage.",
+    "prompt": "Of $120$ predictions, $18$ are wrong. Give accuracy as a percentage.",
     "options": [],
     "answer": "85",
-    "solution": "There are 102 correct. Compute $100(102/120)=85$.",
+    "solution": "There are $102$ correct. Compute $100(102/120)=85$.",
     "pitfall": "Reporting error percentage"
   },
   {
@@ -15,7 +15,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Recall",
-    "prompt": "Which fraction defines positive-class recall when denominators are nonzero?",
+    "prompt": "A screening system reports true positives (TP), false positives (FP), true negatives (TN) and false negatives (FN). Which fraction defines positive-class recall when denominators are nonzero?",
     "options": [
       "$TP/(TP+FN)$",
       "$TP/(TP+FP)$",
@@ -39,7 +39,7 @@
       "$(1,1)$"
     ],
     "answer": "BD",
-    "solution": "Substitution gives scores 1 and 2 for the selected points and 0 for both others. Equality qualifies.",
+    "solution": "Substitution gives scores $1$ and $2$ for the selected points and $0$ for both others. Equality qualifies.",
     "pitfall": "Excluding the boundary"
   },
   {
@@ -63,10 +63,10 @@
     "level": 2,
     "marks": 1,
     "skill": "Precision",
-    "prompt": "A screening tool flags 80 people including 12 false alarms. Give precision as a percentage.",
+    "prompt": "A binary screening tool flags $80$ people as positive. Of these, $12$ are false positives. What is the precision, expressed as a percentage?",
     "options": [],
     "answer": "85",
-    "solution": "There are $80-12=68$ true positives. Their fraction among flags is $68/80=0.85$.",
+    "solution": "The number of true positives is $80-12=68$. Precision is the fraction of positive predictions that are correct, so it equals $68/80=0.85$, or $85\\%$.",
     "pitfall": "Using all screened people"
   },
   {
@@ -74,15 +74,15 @@
     "level": 2,
     "marks": 1,
     "skill": "Class imbalance",
-    "prompt": "Exactly 2% of cases are positive. An always-negative classifier has what balanced accuracy?",
+    "prompt": "Exactly $2\\%$ of cases are positive. An always-negative classifier has what balanced accuracy?",
     "options": [
-      "0",
-      "0.5",
-      "0.98",
-      "0.02"
+      "$0$",
+      "$0.5$",
+      "$0.98$",
+      "$0.02$"
     ],
     "answer": "B",
-    "solution": "Sensitivity is zero and specificity is one. Their arithmetic mean is 0.5.",
+    "solution": "Sensitivity is zero and specificity is one. Their arithmetic mean is $0.5$.",
     "pitfall": "Using overall accuracy"
   },
   {
@@ -90,10 +90,10 @@
     "level": 3,
     "marks": 2,
     "skill": "F score",
-    "prompt": "A classifier gives 36 true positives, 12 false positives and 6 false negatives. Find its F1 score.",
+    "prompt": "A classifier gives $36$ true positives, $12$ false positives and $6$ false negatives. Find its $F_1$ score.",
     "options": [],
     "answer": "0.8",
-    "solution": "Use $2TP/(2TP+FP+FN)=72/90=0.8$. True negatives do not enter.",
+    "solution": "The $F_1$ score combines precision and recall. In terms of counts, $F_1=\\frac{2\\mathrm{TP}}{2\\mathrm{TP}+\\mathrm{FP}+\\mathrm{FN}}$. Substitution gives $72/(72+12+6)=0.8$.",
     "pitfall": "Averaging precision and recall arithmetically"
   },
   {
@@ -117,7 +117,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Separability",
-    "prompt": "On the real line, points $-2,2$ are positive and 0 is negative. Which feature permits perfect separation by thresholding it once?",
+    "prompt": "On the real line, points $-2,2$ are positive and $0$ is negative. Which feature permits perfect separation by thresholding it once?",
     "options": [
       "$x$",
       "$x^2$",
@@ -125,7 +125,7 @@
       "$-x$"
     ],
     "answer": "B",
-    "solution": "The square maps both positives to 4 and the negative to 0. Each affine choice keeps the negative between the positives.",
+    "solution": "The square maps both positives to $4$ and the negative to $0$. Each affine choice keeps the negative between the positives.",
     "pitfall": "Assuming a translation changes ordering"
   },
   {
@@ -133,12 +133,12 @@
     "level": 4,
     "marks": 2,
     "skill": "Convex hulls",
-    "prompt": "Two nonempty finite classes in Euclidean space have intersecting convex hulls but no identical observations. Which follow?",
+    "prompt": "Two nonempty finite classes in Euclidean space have intersecting convex hulls but no identical observations. Which conclusions follow?",
     "options": [
-      "A point has a convex representation from each class",
-      "No strict affine separator exists",
-      "Every training label is ambiguous",
-      "No nonlinear classifier can separate them"
+      "A point has a convex representation from each class.",
+      "No strict affine separator exists.",
+      "Every training label is ambiguous.",
+      "No nonlinear classifier can separate them."
     ],
     "answer": "AB",
     "solution": "An affine score preserves convex combinations, so a common hull point cannot have opposite strict signs. Distinct sample locations can still be labelled by memorization.",
@@ -149,7 +149,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Pair counting",
-    "prompt": "Positive scores are 2 and 4. Negative scores are 1 and 4. Compute empirical ROC AUC with half credit for ties.",
+    "prompt": "A model assigns scores of $2$ and $4$ to the two positive examples, and $1$ and $4$ to the two negative examples. Higher scores indicate stronger evidence for the positive class. Compute the area under the empirical ROC curve, awarding half credit for ties.",
     "options": [],
     "answer": "0.625",
     "solution": "Of four cross-class pairs, two are wins, one ties and one loses. Thus $(2+0.5)/4=0.625$.",
@@ -160,12 +160,12 @@
     "level": 4,
     "marks": 2,
     "skill": "Cost threshold",
-    "prompt": "False negatives cost 9 and false positives cost 1. Correct decisions cost zero. At what posterior probability of the positive class are the actions tied?",
+    "prompt": "False negatives cost $9$ and false positives cost $1$. Correct decisions cost zero. At what posterior probability of the positive class are the actions tied?",
     "options": [
-      "0.9",
-      "0.1",
-      "0.01",
-      "0.5"
+      "$0.9$",
+      "$0.1$",
+      "$0.01$",
+      "$0.5$"
     ],
     "answer": "B",
     "solution": "Predicting positive costs $1-p$ in expectation and negative costs $9p$. Equating gives $10p=1$.",
@@ -176,26 +176,26 @@
     "level": 5,
     "marks": 2,
     "skill": "Macro averaging",
-    "prompt": "Two equally weighted classes have respective precision and recall pairs $(1,0.5)$ and $(0.5,1)$. What is the arithmetic mean of their per-class F1 scores?",
+    "prompt": "A binary classifier has per-class (precision, recall) pairs $(1,0.5)$ and $(0.5,1)$. Find its macro $F_1$ score, giving equal weight to each class regardless of its frequency.",
     "options": [
       "$2/3$",
-      "1",
+      "$1$",
       "$3/4$",
       "$1/2$"
     ],
     "answer": "A",
-    "solution": "Each harmonic mean is $2(1)(0.5)/1.5=2/3$. Averaging those scores leaves $2/3$.",
-    "pitfall": "Computing F1 after averaging rates"
+    "solution": "Each harmonic mean is $2(1)(0.5)/1.5=2/3$. Averaging those scores leaves $2/3$. Averaging precision and recall first would give $0.75$ for both, which is a different calculation.",
+    "pitfall": "Computing $F_1$ after averaging rates"
   },
   {
     "id": "M2-14",
     "level": 5,
     "marks": 2,
     "skill": "Prior shift",
-    "prompt": "A detector has sensitivity 0.9 and specificity 0.95. What prevalence, in percent, makes 2 out of every 3 alerts true positives in the population?",
+    "prompt": "A detector has sensitivity $0.9$ and specificity $0.95$. What prevalence, in percent, makes $2$ out of every $3$ alerts true positives in the population?",
     "options": [],
     "answer": "10",
-    "solution": "For prevalence $p$, the true and false alert masses are $0.9p$ and $0.05(1-p)$. The required ratio is 2 to 1. Solving $0.9p=0.1(1-p)$ gives $p=0.1$, or 10 percent.",
+    "solution": "For prevalence $p$, the true and false alert masses are $0.9p$ and $0.05(1-p)$. The required ratio is $2$ to $1$. Solving $0.9p=0.1(1-p)$ gives $p=0.1$, or $10$ percent.",
     "pitfall": "Mistaking sensitivity for precision"
   },
   {
@@ -211,7 +211,7 @@
       "$xy$"
     ],
     "answer": "BD",
-    "solution": "The score $x+y-2xy$ equals the absolute difference on these inputs. Threshold either at 0.5. Both other additions are affine on binary inputs, and the original hulls meet at the midpoint.",
+    "solution": "The score $x+y-2xy$ equals the absolute difference on these inputs. Threshold either at $0.5$. Both other additions are affine on binary inputs, and the original hulls meet at the midpoint.",
     "pitfall": "Ignoring the binary domain"
   }
 ]

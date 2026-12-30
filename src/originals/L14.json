@@ -4,10 +4,10 @@
     "level": 1,
     "marks": 1,
     "skill": "Unit lower factor",
-    "prompt": "What is the determinant of an order-7 unit lower triangular matrix?",
+    "prompt": "What is the determinant of an order-$7$ unit lower triangular matrix?",
     "options": [],
     "answer": "1",
-    "solution": "The triangular determinant is the product of seven unit diagonal entries, hence 1.",
+    "solution": "The triangular determinant is the product of seven unit diagonal entries, hence $1$.",
     "pitfall": "Summing diagonal entries"
   },
   {
@@ -17,10 +17,10 @@
     "skill": "Triangular structure",
     "prompt": "Which hold for an invertible lower triangular matrix $L$?",
     "options": [
-      "Its determinant is the diagonal product",
-      "The inverse is lower triangular",
-      "All diagonal entries are nonzero",
-      "The inverse is upper triangular in every case"
+      "Its determinant is the diagonal product.",
+      "The inverse is lower triangular.",
+      "All diagonal entries are nonzero.",
+      "The inverse is upper triangular in every case."
     ],
     "answer": "ABC",
     "solution": "A triangular determinant is the diagonal product. Forward solves on coordinate columns give zeros above the diagonal. A nontrivial lower shear retains a lower entry after inversion.",
@@ -31,7 +31,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Factor order",
-    "prompt": "For nonsingular $A=LU$, what is the standard first step in solving $Ax=b$ with the factors?",
+    "prompt": "Suppose an invertible matrix $A$ has been factored as $A=LU$, with $L$ lower triangular and $U$ upper triangular. Which step comes first when using these factors to solve $Ax=b$ by triangular substitution?",
     "options": [
       "Solve $Uy=b$",
       "Invert $A$ explicitly",
@@ -47,9 +47,9 @@
     "level": 2,
     "marks": 1,
     "skill": "Permutation",
-    "prompt": "For nonsingular $PA=LU$ with permutation $P$ and unit lower $L$, which hold?",
+    "prompt": "Let $PA=LU$ be a factorization of an invertible matrix $A$, where $P$ is a permutation matrix, $L$ is unit lower triangular and $U$ is upper triangular. Which statements must be true?",
     "options": [
-      "$Ax=b$ reduces to $LUx=Pb$",
+      "$Ax=b$ reduces to $LUx=Pb$.",
       "$\\det A=\\det P\\det U$",
       "$A=PLU$ for every permutation",
       "$P^2=I$ for every permutation"
@@ -63,12 +63,12 @@
     "level": 2,
     "marks": 1,
     "skill": "Trailing pivot",
-    "prompt": "For a matrix with rows $(2,3),(4,9)$, what is the last upper pivot with no swaps and unit lower factor?",
+    "prompt": "A matrix $A$ has rows $(2,3)$ and $(4,9)$. In the factorization $A=LU$ without row swaps, $L$ is unit lower triangular and $U$ is upper triangular. Find $U_{22}$.",
     "options": [
-      "9",
-      "6",
-      "3",
-      "2"
+      "$9$",
+      "$6$",
+      "$3$",
+      "$2$"
     ],
     "answer": "C",
     "solution": "Subtract twice the first row from the second. The last entry becomes $9-6=3$.",
@@ -79,10 +79,10 @@
     "level": 2,
     "marks": 1,
     "skill": "First multiplier",
-    "prompt": "For $A=\\begin{pmatrix}4&3\\\\10&9\\end{pmatrix}=LU$ with unit lower $L$, find $L_{21}$.",
+    "prompt": "Let $A=\\begin{pmatrix}4&3\\\\10&9\\end{pmatrix}$. In its factorization $A=LU$ without row swaps, $L$ is unit lower triangular and $U$ is upper triangular. Find $L_{21}$.",
     "options": [],
     "answer": "2.5",
-    "solution": "Matching column one gives $U_{11}=4$ and $4L_{21}=10$. Thus $L_{21}=2.5$.",
+    "solution": "Matching column one gives $U_{11}=4$ and $4L_{21}=10$. Thus $L_{21}=2.5$. The first row of a unit lower triangular matrix starts with $1$ and has zeros elsewhere, so the first pivot of $U$ is unchanged.",
     "pitfall": "Storing the negative elimination multiplier"
   },
   {
@@ -98,7 +98,7 @@
       "$\\begin{pmatrix}1&1\\\\1&0\\end{pmatrix}$"
     ],
     "answer": "B",
-    "solution": "The zero leading pivot cannot eliminate the 1 below it. Every other candidate has a nonzero first pivot and nonzero determinant.",
+    "solution": "The zero leading pivot cannot eliminate the $1$ below it. Every other candidate has a nonzero first pivot and nonzero determinant.",
     "pitfall": "Rejecting negative pivots"
   },
   {
@@ -108,10 +108,10 @@
     "skill": "Repeated solves",
     "prompt": "For a fixed dense nonsingular matrix of order $n$ with an available pivoted LU factorization, which hold under standard algorithms?",
     "options": [
-      "Each additional vector solve costs $O(n^2)$",
-      "The same row permutation applies to each right side",
-      "An explicit inverse is required",
-      "Factors can be reused for new right sides"
+      "Solving for each additional right-hand side takes $O(n^2)$ operations.",
+      "The same row permutation applies to each right side.",
+      "An explicit inverse is required.",
+      "Factors can be reused for new right sides."
     ],
     "answer": "ABD",
     "solution": "The permutation and factors depend on the coefficient matrix. Two triangular substitutions process at most a quadratic number of entries per vector, requiring no inverse.",
@@ -125,7 +125,7 @@
     "prompt": "Solve $Ly=(2,7,5)^T$ for $L$ with rows $(1,0,0),(3,1,0),(-1,4,1)$. Find $y_3$.",
     "options": [],
     "answer": "3",
-    "solution": "The first entries are 2 and $7-6=1$. Then $-2+4+y_3=5$, so $y_3=3$.",
+    "solution": "The first entries are $2$ and $7-6=1$. Then $-2+4+y_3=5$, so $y_3=3$.",
     "pitfall": "Using the original second right-hand entry"
   },
   {
@@ -133,15 +133,15 @@
     "level": 4,
     "marks": 2,
     "skill": "Multiplier update",
-    "prompt": "A matrix has rows $(2,1,0),(4,5,1),(6,9,7)$. In unit-lower LU without swaps, find $L_{32}$.",
+    "prompt": "A matrix $A$ has rows $(2,1,0)$, $(4,5,1)$ and $(6,9,7)$. Factor $A=LU$ without row swaps, taking $L$ unit lower triangular and $U$ upper triangular. Find $L_{32}$.",
     "options": [
-      "3",
-      "6",
+      "$3$",
+      "$6$",
       "$9/5$",
-      "2"
+      "$2$"
     ],
     "answer": "D",
-    "solution": "Eliminate column one with multipliers 2 and 3. The second-column entries become 3 and 6, giving $L_{32}=6/3=2$.",
+    "solution": "Eliminate column one with multipliers $2$ and $3$. The second-column entries become $3$ and $6$, giving $L_{32}=6/3=2$.",
     "pitfall": "Dividing unreduced entries"
   },
   {
@@ -149,10 +149,10 @@
     "level": 4,
     "marks": 2,
     "skill": "Leading minors",
-    "prompt": "A nonsingular order-4 matrix has successive leading principal determinants $2,-6,24,120$. Find the sum of the upper diagonal entries in unit-lower LU without swaps.",
+    "prompt": "A nonsingular matrix of order $4$ has successive leading principal determinants $2,-6,24,120$. In its factorization $A=LU$ without row swaps, $L$ is unit lower triangular and $U$ is upper triangular. Find the sum of the diagonal entries of $U$.",
     "options": [],
     "answer": "0",
-    "solution": "Successive determinant ratios give $2,-3,-4,5$. Their sum is zero.",
+    "solution": "Successive determinant ratios give $2,-3,-4,5$. Their sum is zero. These ratios are the pivots because each leading determinant is the product of the corresponding leading entries on the diagonal of $U$.",
     "pitfall": "Summing minors directly"
   },
   {
@@ -160,12 +160,12 @@
     "level": 4,
     "marks": 2,
     "skill": "Existence",
-    "prompt": "For real nonsingular $A$ of order $n$, which hold for unit-lower LU without permutations?",
+    "prompt": "Let $A$ be an invertible real matrix of order $n$. Which statements about a factorization $A=LU$ without row swaps are true when $L$ is unit lower triangular and $U$ is upper triangular?",
     "options": [
-      "Nonsingularity alone suffices",
-      "If it exists it is unique",
-      "Nonzero leading principal minors guarantee existence",
-      "Existence implies all leading principal minors are nonzero"
+      "Nonsingularity alone suffices.",
+      "If the factorization exists, it is unique.",
+      "Nonzero leading principal minors guarantee existence.",
+      "Existence implies all leading principal minors are nonzero."
     ],
     "answer": "BCD",
     "solution": "Nonzero leading minors give nonzero successive pivot ratios. Conversely each leading determinant multiplies nonzero pivots. Comparing two factorizations yields a unit lower matrix that is upper, hence identity. A coordinate swap obstructs existence.",
@@ -176,15 +176,15 @@
     "level": 5,
     "marks": 2,
     "skill": "Positive pivots",
-    "prompt": "A real symmetric positive definite matrix has unit-lower LU without pivoting. Put $D=\\operatorname{diag}(U_{11},\\ldots,U_{nn})$. Which follow?",
+    "prompt": "A real symmetric positive definite matrix $A$ of order $n$ has a factorization $A=LU$, where $L$ is unit lower triangular and $U$ is upper triangular. Let $D=\\operatorname{diag}(U_{11},\\ldots,U_{nn})$. Which statements must be true?",
     "options": [
-      "The diagonal entries of $D$ are the eigenvalues of $A$ with multiplicity",
+      "The diagonal entries of $D$ are the eigenvalues of $A$ with multiplicity.",
       "$U=DL^T$",
-      "$LD^{1/2}$ is a lower Cholesky factor",
-      "$U=L^T$ always"
+      "$LD^{1/2}$ is a lower Cholesky factor.",
+      "$U=L^T$"
     ],
     "answer": "BC",
-    "solution": "Each pivot is a ratio of consecutive positive leading minors, starting with denominator 1. Set $R=D^{-1}U$, which is unit upper triangular. Symmetry gives $LDR=R^TDL^T$. Uniqueness of the unit-lower LU decomposition gives $L=R^T$. Thus $U=DL^T$ and $A=(LD^{1/2})(LD^{1/2})^T$. For rows $(2,1),(1,2)$ the pivots are $2,3/2$, while the eigenvalues are 3 and 1. This also disproves $U=L^T$ in general.",
+    "solution": "Each pivot is a ratio of consecutive positive leading minors, starting with denominator $1$. Set $R=D^{-1}U$, which is unit upper triangular. Symmetry gives $LDR=R^TDL^T$. Uniqueness of the unit-lower LU decomposition gives $L=R^T$. Thus $U=DL^T$ and $A=(LD^{1/2})(LD^{1/2})^T$. For rows $(2,1),(1,2)$ the pivots are $2,3/2$, while the eigenvalues are $3$ and $1$. This also disproves $U=L^T$ in general.",
     "pitfall": "Omitting the diagonal scaling"
   },
   {
@@ -192,7 +192,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Structured factors",
-    "prompt": "A tridiagonal matrix has diagonal 3 and adjacent diagonals 1. If $d_k$ is the $k$th upper pivot in unit-lower LU without swaps, what is $d_4$?",
+    "prompt": "A tridiagonal matrix of order at least $4$ has all diagonal entries equal to $3$ and all entries immediately above and below the diagonal equal to $1$. In its LU factorization without row swaps, $L$ is unit lower triangular. What is the fourth pivot $d_4=U_{44}$?",
     "options": [
       "$34/13$",
       "$55/21$",
@@ -200,7 +200,7 @@
       "$21/8$"
     ],
     "answer": "B",
-    "solution": "The lower multiplier is $1/d_{k-1}$, so $d_k=3-1/d_{k-1}$. Starting at 3 gives $8/3,21/8,55/21$.",
+    "solution": "The lower multiplier is $1/d_{k-1}$, so $d_k=3-1/d_{k-1}$. Starting at $3$ gives $8/3,21/8,55/21$.",
     "pitfall": "Using the original diagonal as every denominator"
   },
   {
@@ -208,7 +208,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Pivot bookkeeping",
-    "prompt": "Partial pivoting starts on rows $(4,1,0),(2,1,1),(1,3,2)$. For $PA=LU$ with unit lower $L$, find $4L_{21}$ after all swaps.",
+    "prompt": "The rows of $A$ are $(4,1,0)$, $(2,1,1)$ and $(1,3,2)$. Use partial pivoting to form $PA=LU$ with $L$ unit lower triangular and $U$ upper triangular. Find $4L_{21}$ in the final factorization.",
     "options": [],
     "answer": "1",
     "solution": "The first multipliers are $1/2,1/4$. Updated column two has candidates $1/2,11/4$, forcing a swap. Swap the stored multipliers too, giving $4L_{21}=1$.",

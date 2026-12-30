@@ -31,7 +31,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Repetition",
-    "prompt": "A two-character tag uses only the letters A, B and C. Which statements are true?",
+    "prompt": "A two-character tag uses only the letters A, B and C. The order matters and letters may repeat unless a statement explicitly forbids it. Which statements are true?",
     "options": [
       "Allowing repetition gives nine tags.",
       "Forbidding repetition gives three tags.",
@@ -66,7 +66,7 @@
     "prompt": "How many four-digit even integers use only the digits $0,1,2,3,4$ with no digit repeated?",
     "options": [],
     "answer": "60",
-    "solution": "Ending in zero gives $4\\cdot3\\cdot2=24$ integers. Ending in 2 or 4 gives two choices for the units digit, three nonzero choices for the first digit and $3\\cdot2$ choices for the middle pair. The total is $24+36=60$.",
+    "solution": "Ending in zero gives $4\\cdot3\\cdot2=24$ integers. Ending in $2$ or $4$ gives two choices for the units digit, three nonzero choices for the first digit and $3\\cdot2$ choices for the middle pair. The total is $24+36=60$.",
     "pitfall": "Allowing zero as the first digit"
   },
   {
@@ -98,7 +98,7 @@
       "$126$"
     ],
     "answer": "B",
-    "solution": "Write the five zeros first. The two ends and four internal gaps give six places. At most one 1 can enter any gap, so choose four different gaps in $\\binom64=15$ ways.",
+    "solution": "Write the five zeros first. The two ends and four internal gaps give six places. At most one $1$ can enter any gap, so choose four different gaps in $\\binom64=15$ ways.",
     "pitfall": "Omitting one or both end gaps"
   },
   {
@@ -119,13 +119,13 @@
     "skill": "Labeled allocations",
     "prompt": "Four distinct jobs are assigned to three labeled servers. Every server must receive a job. Which statements hold?",
     "options": [
-      "A specified server receives two jobs in 12 assignments.",
+      "A specified server receives two jobs in $12$ assignments.",
       "If the jobs become indistinguishable, there are three allocations.",
       "Exactly one server receives two jobs.",
-      "There are 24 valid assignments."
+      "There are $24$ valid assignments."
     ],
     "answer": "ABC",
-    "solution": "The loads must be $2,1,1$. For a fixed double-load server, choose its pair and assign the rest in $\\binom42\\,2!=12$ ways. Three choices of that server give 36 assignments. With identical jobs only the choice of double-load server remains.",
+    "solution": "The loads must be $2,1,1$. For a fixed double-load server, choose its pair and assign the rest in $\\binom42\\,2!=12$ ways. Three choices of that server give $36$ assignments. With identical jobs only the choice of double-load server remains.",
     "pitfall": "Confusing load patterns with assignments"
   },
   {
@@ -162,10 +162,10 @@
     "skill": "Overlapping adjacency constraints",
     "prompt": "All five distinct symbols A, B, C, D, E are permuted in a line. Adjacency is undirected. Which counts are correct?",
     "options": [
-      "A is adjacent to neither B nor C in 36 permutations.",
-      "A is adjacent to B in 48 permutations.",
-      "A is adjacent to both B and C in 24 permutations.",
-      "A is adjacent to exactly one of B and C in 72 permutations."
+      "A is adjacent to neither B nor C in $36$ permutations.",
+      "A is adjacent to B in $48$ permutations.",
+      "A is adjacent to both B and C in $24$ permutations.",
+      "A is adjacent to exactly one of B and C in $72$ permutations."
     ],
     "answer": "ABD",
     "solution": "Joining A and B gives $2\\cdot4!=48$ permutations. For both adjacencies the block must be BAC or CAB, giving $2\\cdot3!=12$. Exactly one occurs in $2(48-12)=72$, and neither in $120-72-12=36$.",
@@ -192,7 +192,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Overlapping substrings",
-    "prompt": "How many binary strings of length eight contain the substring 101 exactly twice? Count overlaps, so 10101 has two occurrences.",
+    "prompt": "How many binary strings of length eight contain the substring $101$ exactly twice? Count overlaps, so $10101$ has two occurrences.",
     "options": [],
     "answer": "38",
     "solution": "There are six possible starts. Adjacent starts conflict. Four pairs at distance two each fix five bits. Six pairs at distance at least three each fix six bits. Thus the sum over pairs is $4\\cdot8+6\\cdot4=56$. Three starts must have gaps $(2,2),(2,3)$ or $(3,2)$. The first has two placements with one free bit each. The other two have one placement each with no free bits. Hence six strings have three occurrences and none have four. Four occurrences would require a seventh start position. Each triple contributed three pairs, so exactly $56-3\\cdot6=38$ strings qualify.",
@@ -205,7 +205,7 @@
     "skill": "Constrained paths",
     "prompt": "A path from $(0,0)$ to $(4,4)$ uses unit right and up steps and never goes above $y=x$. Which statements are true?",
     "options": [
-      "There are 14 such paths.",
+      "There are $14$ such paths.",
       "Exactly four pass through $(2,2)$.",
       "Exactly five meet the diagonal only at the endpoints.",
       "Exactly seven begin with two right steps."

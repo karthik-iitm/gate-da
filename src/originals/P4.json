@@ -4,7 +4,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Restricting the sample space",
-    "prompt": "Of 80 records, 32 are tagged and 12 of the tagged records are duplicates. A record is drawn uniformly. Given that it is tagged, what is the probability it is a duplicate?",
+    "prompt": "Of $80$ records, $32$ are tagged and $12$ of the tagged records are duplicates. A record is drawn uniformly. Given that it is tagged, what is the probability it is a duplicate?",
     "options": [
       "$0.15$",
       "$0.375$",
@@ -12,8 +12,8 @@
       "$0.625$"
     ],
     "answer": "B",
-    "solution": "Conditioning leaves 32 equally likely records. Exactly 12 qualify, giving $\\frac{12}{32}=\\frac38=0.375$.",
-    "pitfall": "Dividing by all 80 records"
+    "solution": "Conditioning leaves $32$ equally likely records. Exactly $12$ qualify, giving $\\frac{12}{32}=\\frac38=0.375$.",
+    "pitfall": "Dividing by all $80$ records"
   },
   {
     "id": "P4-02",
@@ -23,7 +23,7 @@
     "prompt": "A delivery is local with probability $0.7$. Given that it is local, it arrives early with probability $0.4$. Find the probability that it is both local and early.",
     "options": [],
     "answer": "0.28",
-    "solution": "Write $L$ for local and $E$ for early. The multiplication rule gives $P(L\\cap E)=P(L)P(E\\mid L)=0.7(0.4)=0.28$. No independence assumption is needed.",
+    "solution": "Write $L$ for local and $E$ for early. The multiplication rule gives $P(L\\cap E)=P(L)P(E\\mid L)$. Substituting gives $0.7(0.4)=0.28$. No independence assumption is needed.",
     "pitfall": "Reporting the conditional probability alone"
   },
   {
@@ -63,7 +63,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Total probability",
-    "prompt": "A service sends 30% of jobs to a fast queue and the rest to a standard queue. Their respective timeout probabilities are $0.02$ and $0.08$. Find the overall timeout probability.",
+    "prompt": "A service sends $30\\%$ of jobs to a fast queue and the rest to a standard queue. Their respective timeout probabilities are $0.02$ and $0.08$. Find the overall timeout probability.",
     "options": [],
     "answer": "0.062",
     "solution": "The two routes partition the jobs. Their timeout contributions are $0.3(0.02)=0.006$ and $0.7(0.08)=0.056$. Adding gives $0.062$.",
@@ -106,7 +106,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Unknown mixture",
-    "prompt": "A ticket is urgent with probability $p$. It is escalated with probability $0.85$ if urgent and $0.10$ otherwise. Overall, 55% of tickets are escalated. Find $p$.",
+    "prompt": "A ticket is urgent with probability $p$. It is escalated with probability $0.85$ if urgent and $0.10$ otherwise. Overall, $55\\%$ of tickets are escalated. Find $p$.",
     "options": [],
     "answer": "0.6",
     "solution": "Split the escalation probability by urgency.$$0.55=0.85p+0.10(1-p).$$Subtracting $0.10$ gives $0.75p=0.45$, so $p=0.6$.",
@@ -149,10 +149,10 @@
     "level": 4,
     "marks": 2,
     "skill": "Three-stage conditioning",
-    "prompt": "A test has stages A, B and C. For a random candidate, $P(A)=0.8$, $P(B\\mid A)=0.75$ and $P(C\\mid A\\cap B)=0.5$, where each event denotes passing that stage. Given that the candidate failed to pass all three together, find the probability they passed A and B. Enter seven times this probability.",
+    "prompt": "Let $A,B,C$ denote the events that a candidate passes each of three stages of a test, respectively. Suppose $P(A)=0.8$, $P(B\\mid A)=0.75$ and $P(C\\mid A\\cap B)=0.5$. Given that the candidate failed at least one stage, let $p$ be the conditional probability that they passed both of the first two stages. Enter $7p$.",
     "options": [],
     "answer": "3",
-    "solution": "The probability of passing A and B is $0.8(0.75)=0.6$. Passing all three has probability $0.3$. Among the mass $1-0.3=0.7$ failing at least one stage, $0.6-0.3=0.3$ passed A and B. The conditional is $\\frac37$, so the requested value is 3.",
+    "solution": "The probability of passing A and B is $0.8(0.75)=0.6$. Passing all three has probability $0.3$. Among the mass $1-0.3=0.7$ failing at least one stage, $0.6-0.3=0.3$ passed A and B. The conditional is $\\frac37$, so the requested value is $3$.",
     "pitfall": "Including candidates who passed all three in the numerator"
   },
   {

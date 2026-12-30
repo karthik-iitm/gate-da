@@ -6,10 +6,10 @@
     "skill": "Block transpose",
     "prompt": "If $M=\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}$, which formulas for blocks of $M^T$ are always correct?",
     "options": [
-      "Top left $A^T$",
-      "Bottom right $D$",
-      "Bottom left $B$",
-      "Top right $C^T$"
+      "The top-left block is $A^T$.",
+      "The bottom-right block is $D$.",
+      "The bottom-left block is $B$.",
+      "The top-right block is $C^T$."
     ],
     "answer": "AD",
     "solution": "Transposition exchanges the block positions and transposes each block, giving $\\begin{pmatrix}A^T&C^T\\\\ B^T&D^T\\end{pmatrix}$. Neither $B$ nor $D$ is assumed symmetric.",
@@ -20,7 +20,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Block size",
-    "prompt": "A $9\\times8$ matrix is split after row 4 and column 3. How many entries are in the lower-right block?",
+    "prompt": "A $9\\times8$ matrix is split after row $4$ and column $3$. How many entries are in the lower-right block?",
     "options": [],
     "answer": "25",
     "solution": "Five rows and five columns remain, giving $5\\cdot5=25$.",
@@ -31,12 +31,12 @@
     "level": 1,
     "marks": 1,
     "skill": "Stacking",
-    "prompt": "Which dimensions must match to form $[A\\ B]$?",
+    "prompt": "Which condition is necessary and sufficient to concatenate two matrices horizontally as $[A\\ B]$?",
     "options": [
-      "Both counts",
-      "Column counts",
-      "Row counts",
-      "Ranks"
+      "Both the row counts and the column counts must match.",
+      "Only the column counts need to match.",
+      "Only the row counts need to match.",
+      "The two matrices must have equal rank."
     ],
     "answer": "C",
     "solution": "Horizontal concatenation places the rows side by side. Widths may differ.",
@@ -47,15 +47,15 @@
     "level": 2,
     "marks": 1,
     "skill": "Block diagonal",
-    "prompt": "For $M=\\operatorname{diag}(A,B)$ with square blocks, which hold?",
+    "prompt": "Let $M=\\operatorname{diag}(A,B)$ be a block diagonal matrix with square blocks $A$ and $B$. Which identities always hold?",
     "options": [
       "$\\det M=\\det A\\det B$",
-      "Determinants add",
-      "Ranks add",
-      "Nullities add"
+      "$\\det M=\\det A+\\det B$",
+      "$\\operatorname{rank}M=\\operatorname{rank}A+\\operatorname{rank}B$",
+      "The nullity of $M$ equals the sum of the nullities of $A$ and $B$."
     ],
     "answer": "ACD",
-    "solution": "Independent coordinate groups give direct sums of images and kernels. Determinant expansion separates into a product.",
+    "solution": "The two blocks act on separate coordinate groups. Their images and kernels therefore form direct sums, so ranks and nullities add. Expanding the determinant gives $\\det M=\\det A\\det B$. Taking both blocks to be identity matrices rules out addition of determinants.",
     "pitfall": "Adding determinants"
   },
   {
@@ -79,7 +79,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Block trace",
-    "prompt": "For square diagonal blocks of traces 7 and $-3$, find the full matrix trace.",
+    "prompt": "A square matrix is partitioned into four blocks. Its two square diagonal blocks have traces $7$ and $-3$. What is the trace of the full matrix?",
     "options": [],
     "answer": "4",
     "solution": "Only entries on the two diagonal blocks contribute, giving $7-3=4$.",
@@ -92,10 +92,10 @@
     "skill": "Gram blocks",
     "prompt": "Let $M=[A\\ B]$ for real matrices. Which identities always hold?",
     "options": [
-      "$M^TM$ is always block diagonal",
-      "The upper-right block of $M^TM$ is $A^TB$",
+      "$M^TM$ is always block diagonal.",
+      "The upper-right block of $M^TM$ is $A^TB$.",
       "$MM^T=AA^T+BB^T$",
-      "$M^TM$ is always positive definite"
+      "$M^TM$ is always positive definite."
     ],
     "answer": "BC",
     "solution": "Block multiplication gives the stated sum and cross term. The latter need not vanish, as $A=B=I$ shows. The quadratic form is $\\Vert Mx\\Vert^2$. For $A=B=I$, the nonzero input $(x,-x)$ with $x\\ne0$ is killed, ruling out strict positivity.",
@@ -106,7 +106,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Repeated blocks",
-    "prompt": "If $A$ has rank 4, find the rank of $\\begin{pmatrix}A&A\\\\A&A\\end{pmatrix}$.",
+    "prompt": "If $A$ has rank $4$, find the rank of $\\begin{pmatrix}A&A\\\\A&A\\end{pmatrix}$.",
     "options": [],
     "answer": "4",
     "solution": "Subtract the first block row from the second and then the first block column from the second. Only one copy remains.",
@@ -125,7 +125,7 @@
       "$0$"
     ],
     "answer": "B",
-    "solution": "Multiplying two unit block shears adds their upper-right blocks. The sum must vanish.",
+    "solution": "Write the inverse with identity blocks on the diagonal, zero below and $X$ above. Multiplying the two block matrices gives upper-right block $B+X$. The product must be the identity, so $X=-B$.",
     "pitfall": "Inverting the off-diagonal block"
   },
   {
@@ -133,12 +133,12 @@
     "level": 4,
     "marks": 2,
     "skill": "Off-diagonal map",
-    "prompt": "Let $M=\\begin{pmatrix}0&A\\\\B&0\\end{pmatrix}$ with square blocks of order $n$. Which hold?",
+    "prompt": "Let $M=\\begin{pmatrix}0&A\\\\B&0\\end{pmatrix}$ with square blocks of order $n$. Which of the following statements are true?",
     "options": [
-      "Ranks of $A,B$ add to rank of $M$",
+      "$\\operatorname{rank}M=\\operatorname{rank}A+\\operatorname{rank}B$",
       "$M^2=\\operatorname{diag}(AB,BA)$",
-      "Trace is zero",
-      "$M$ is always singular"
+      "$\\operatorname{tr}M=0$",
+      "$M$ is always singular."
     ],
     "answer": "ABC",
     "solution": "The map sends $(x,y)$ to $(Ay,Bx)$, so image dimensions add. Applying twice gives the products. Identity blocks give an invertible swap with zero trace. The zero diagonal makes the trace zero, regardless of the two off-diagonal blocks.",
@@ -168,7 +168,7 @@
     "prompt": "With $I=I_2$, compute $\\det\\begin{pmatrix}2I&I\\\\4I&5I\\end{pmatrix}$.",
     "options": [],
     "answer": "36",
-    "solution": "Subtract twice the upper block row from the lower. The diagonal blocks become $2I,3I$ with determinants 4 and 9.",
+    "solution": "Subtract twice the upper block row from the lower. The diagonal blocks become $2I,3I$ with determinants $4$ and $9$. The block row addition preserves the determinant. Multiplying the two diagonal determinants gives $4(9)=36$.",
     "pitfall": "Using scalar block sizes"
   },
   {
@@ -192,12 +192,12 @@
     "level": 5,
     "marks": 2,
     "skill": "Rank correction",
-    "prompt": "A square block matrix $M$ has invertible leading block $A$ of order 4 and Schur complement $S=D-CA^{-1}B$ of order 3 and rank 1. Which hold?",
+    "prompt": "Let $M=\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}$ be a real square matrix, where $A$ is invertible of order $4$. The Schur complement $S=D-CA^{-1}B$ has order $3$ and rank $1$. Which statements must be true?",
     "options": [
-      "Every vector in $\\mathbb R^3$ occurs as the last three entries of some kernel vector",
-      "Nullity is 2",
-      "Rank of $M$ is 5",
-      "$D$ must be singular"
+      "Every vector in $\\mathbb R^3$ occurs as the last three entries of some vector in $\\ker M$.",
+      "The nullity of $M$ is $2$.",
+      "The rank of $M$ is $5$.",
+      "$D$ must be singular."
     ],
     "answer": "BC",
     "solution": "Elimination reduces the rank to $4+1$. For $Sy=0$ the first coordinates are $-A^{-1}By$. Taking $A=I$, $CB=I_3$ and $S=\\operatorname{diag}(1,0,0)$ makes $D=I+S$ invertible. The last three entries must lie in the two-dimensional kernel of $S$. For that example use $B$ equal to $I_3$ with a fourth zero row and $C=B^T$.",

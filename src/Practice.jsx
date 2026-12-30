@@ -1,4 +1,5 @@
 import {
+  Lightbulb,
   Layers,
   BookOpen,
   Bookmark,
@@ -12,6 +13,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { grade, levels, validNumber } from "./content";
+import hints from "./hints.json";
 import katex from "katex";
 function Formula({ s }) {
   return s
@@ -20,27 +22,31 @@ function Formula({ s }) {
       i % 2 ? <pre key={i}>{piece}</pre> : <MathText key={i} s={piece} />,
     );
 }
-import { memo, useEffect, useRef } from "react";
+import { useState, memo, useEffect, useRef } from "react";
 const Equation = memo(function Equation({ tex, display, standalone }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
     function fit() {
+      if (!el.isConnected) return;
       const box = el.querySelector(".katex-html");
       if (!box) return;
+      el.classList.remove("wideMath");
       el.style.fontSize = "";
       const width = box.getBoundingClientRect().width;
       // Keep fractional pixels on both sides. Rounding a single glyph's
       // container down to an integer can falsely trigger the shrink rule.
       const available = el.getBoundingClientRect().width;
       if (available > 0 && width > available + 1)
-        el.style.fontSize = Math.max(0.78, (available - 3) / width) + "em";
+        el.style.fontSize = Math.max(0.88, (available - 3) / width) + "em";
+      if (box.getBoundingClientRect().width > el.getBoundingClientRect().width + 1)
+        el.classList.add("wideMath");
     }
     const observer = new ResizeObserver(fit);
     observer.observe(el.parentElement);
     document.fonts.ready.then(fit);
     return () => observer.disconnect();
-  }, [tex]);
+  }, [tex, display, standalone]);
   return (
     <span
       ref={ref}
@@ -70,6 +76,24 @@ function MathText({ s }) {
       />
     );
   });
+}
+
+function Hint({ used, attempted, reveal, text }) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <div className="hint">
+      <button type="button" aria-expanded={visible} onClick={() => {
+        if (!attempted && !used) reveal();
+        setVisible(!visible);
+      }}>
+        <Lightbulb aria-hidden="true" /> {visible ? "Hide hint" : "Show hint"}
+      </button>
+      {!attempted && <small>{used
+        ? "Excluded from first-try accuracy"
+        : "Using a hint excludes this question from first-try accuracy."}</small>}
+      {visible && <div className="hintText"><Formula s={text} /></div>}
+    </div>
+  );
 }
 
 export default function Practice({
@@ -105,7 +129,8 @@ export default function Practice({
   }
   const count = (test) => bank.filter(([k]) => test(data[k] || {})).length;
   const tried = count((x) => x.attempts),
-    first = count((x) => x.first),
+    eligible = count((x) => x.attempts && !x.hinted),
+    first = count((x) => x.first && !x.hinted),
     solved = count((x) => x.solved);
   const status = (x) =>
     x?.solved ? "Correct" : x?.attempts ? "Incorrect" : "Unattempted";
@@ -144,11 +169,11 @@ export default function Practice({
           {meta?.figure && (
             <img
               className="diagram"
-              src={source + (id === "2025-Q10" ? "-chart.svg" : "-fig.webp")}
+              src={source + (["2025-Q10", "2025-Q44"].includes(id) ? "-chart.svg" : "-fig.webp")}
               alt={
                 id === "2025-Q10"
                   ? "5, 6, 7 and 8 patients occurred in 20, 40, 30 and 10 shifts respectively."
-                  : "Figure for GATE DA " + id
+                  : id === "2025-Q44" ? "Directed costs SA 4, SE 1, AB 2, BC 2, EC 2, CD 3, DG 3. Heuristics A 2, B 2, C 6, D 2, E 6, G 0." : "Figure for GATE DA " + id
               }
             />
           )}
@@ -162,6 +187,10 @@ export default function Practice({
               alt={"Original GATE DA " + id}
             />
           </details>
+        )}
+        {!done && !test && !review && hints[id] && (
+          <Hint key={id} text={hints[id]} used={r.hinted}
+            attempted={mock || !!r.attempts} reveal={() => update({ hinted: true })} />
         )}
         <form
           onSubmit={(e) => {
@@ -254,7 +283,8 @@ export default function Practice({
                       : r.correct
                         ? "Correct!"
                         : "Incorrect"}{" "}
-                    · {meta?.year ? "Official answer" : "Answer"} {answer}
+                    · {meta?.year ? "Official answer" : "Answer"}{" "}
+                    {nat ? <Formula s={answer.split(" to ").map(n => "$" + n + "$").join(" to ")} /> : answer}
                   </>
                 )}
               </strong>
@@ -264,7 +294,7 @@ export default function Practice({
                 {meta && (
                   <>
                     <h3>Common mistake</h3>
-                    {meta.pitfall}.
+                    <Formula s={meta.pitfall} />.
                     {meta.related.length > 0 && (
                       <>
                         <h3>Related topics</h3>
@@ -412,7 +442,7 @@ export default function Practice({
               </p>
               <p className="row">
                 First-attempt accuracy{" "}
-                <b>{tried ? Math.round((first / tried) * 100) + "%" : "—"}</b>
+                <b>{eligible ? Math.round((first / eligible) * 100) + "%" : "—"}</b>
               </p>
               <button className="link" onClick={() => show("Analytics")}>
                 View progress <ArrowRight />

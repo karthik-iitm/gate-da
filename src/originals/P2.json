@@ -106,10 +106,10 @@
     "level": 3,
     "marks": 2,
     "skill": "Three-event inclusion and exclusion",
-    "prompt": "Among 200 applicants, 90 know Python, 80 know SQL and 70 know R. The pairwise intersection counts are 35, 30 and 25, including 15 who know all three. How many know none of these languages?",
+    "prompt": "Among $200$ applicants, $90$ know Python, $80$ know SQL and $70$ know R. The numbers who know both Python and SQL, both Python and R, and both SQL and R are $35$, $30$ and $25$, respectively. Each pairwise count includes the $15$ who know all three languages. How many applicants know none of the three?",
     "options": [],
     "answer": "35",
-    "solution": "The sum of individual counts is 240. Subtracting all pair counts removes 90 but also leaves each triple member counted zero times. Add back 15 to get $240-90+15=165$ in the union. Thus $200-165=35$ know none.",
+    "solution": "The sum of individual counts is $240$. Subtracting all pair counts removes $90$ but also leaves each triple member counted zero times. Add back $15$ to get $240-90+15=165$ in the union. Thus $200-165=35$ know none.",
     "pitfall": "Reading inclusive pair counts as counts of exactly two languages"
   },
   {
@@ -165,7 +165,7 @@
       "$P(A\\cap B)=0.4$",
       "$P(A^c\\cup B)=0.8$",
       "$P(B\\setminus A)=0$",
-      "$B\\subseteq A$ as sets"
+      "Every outcome in $B$ also belongs to $A$."
     ],
     "answer": "ABC",
     "solution": "The extra part $B\\setminus A$ has zero mass, so the intersection has mass $0.4$. The union of $A^c$ and B then has mass $0.4+0.4-0=0.8$. For a counterexample to option D, use a uniform point on $[0,1]$ with $A=[0,0.6]$ and $B=[0,0.4]\\cup\\{1\\}$. The extra point has probability zero.",

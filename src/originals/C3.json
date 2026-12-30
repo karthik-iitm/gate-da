@@ -31,15 +31,15 @@
     "level": 1,
     "marks": 1,
     "skill": "Jump size",
-    "prompt": "The left and right limits at 2 are 7 and 4. What is the absolute jump size?",
+    "prompt": "The left-hand and right-hand limits of $f$ at $x=2$ are $7$ and $4$, respectively. What is the magnitude of the jump in $f$ at this point?",
     "options": [
-      "11",
-      "3",
-      "4",
-      "7"
+      "$11$",
+      "$3$",
+      "$4$",
+      "$7$"
     ],
     "answer": "B",
-    "solution": "Subtract the one-sided limits and take the magnitude, $\\lvert4-7\\rvert=3$. The value assigned at 2 cannot change the jump.",
+    "solution": "Subtract the one-sided limits and take the magnitude, $\\lvert4-7\\rvert=3$. The value assigned at $2$ cannot change the jump.",
     "pitfall": "Using the function value instead of the side limits"
   },
   {
@@ -47,15 +47,15 @@
     "level": 2,
     "marks": 1,
     "skill": "Removable hole",
-    "prompt": "What value at 2 makes $(x^3-8)/(x-2)$ continuous there?",
+    "prompt": "What value at $2$ makes $(x^3-8)/(x-2)$ continuous there?",
     "options": [
-      "4",
-      "6",
-      "8",
-      "12"
+      "$4$",
+      "$6$",
+      "$8$",
+      "$12$"
     ],
     "answer": "D",
-    "solution": "Factoring gives $x^2+2x+4$ off the hole. At 2 the extension takes value $4+4+4=12$.",
+    "solution": "Factoring gives $x^2+2x+4$ off the hole. At $2$ the extension takes value $4+4+4=12$.",
     "pitfall": "Substituting before cancelling"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A function equals $ax-1$ for $x<2$ and $x^2+1$ otherwise. Find $a$ for continuity.",
     "options": [],
     "answer": "3",
-    "solution": "The left limit $2a-1$ must equal the right value 5. Thus $2a=6$ and $a=3$.",
+    "solution": "Only the junction needs checking because each branch is a polynomial. The right branch gives both the value and right limit $2^2+1=5$. Matching the left limit gives $2a-1=5$, hence $a=3$.",
     "pitfall": "Matching slopes instead of values"
   },
   {
@@ -103,10 +103,10 @@
     "skill": "Intermediate values",
     "prompt": "A continuous function on $[0,3]$ has values $1,-2,4,-1$ at consecutive integers starting at zero. What is the minimum possible number of distinct zeros?",
     "options": [
-      "1",
-      "2",
-      "3",
-      "4"
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$"
     ],
     "answer": "C",
     "solution": "Each of the three disjoint open unit intervals has a sign change and hence a zero. Linear interpolation between the given points attains exactly three.",
@@ -133,7 +133,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Two junctions",
-    "prompt": "A function equals $x^2$ for $x<1$, $ax+b$ for $1\\le x<3$ and $2x+1$ thereafter. For continuity find $ab$.",
+    "prompt": "Let $f(x)=x^2$ for $x<1$, $f(x)=ax+b$ for $1\\le x<3$ and $f(x)=2x+1$ for $x\\ge3$. If $f$ is continuous on $\\mathbb R$, find the product $ab$.",
     "options": [],
     "answer": "-6",
     "solution": "Matching gives $a+b=1$ and $3a+b=7$. Subtracting gives $a=3$, then $b=-2$, so $ab=-6$.",
@@ -144,15 +144,15 @@
     "level": 4,
     "marks": 2,
     "skill": "Dense subsets",
-    "prompt": "Let $f(x)=x^2$ for rational $x$ and $f(x)=2x$ otherwise. Where is $f$ continuous?",
+    "prompt": "A function $f:\\mathbb R\\to\\mathbb R$ is defined by $f(x)=x^2$ when $x$ is rational and $f(x)=2x$ when $x$ is irrational. At which points is $f$ continuous?",
     "options": [
-      "Only at 0",
-      "Only at 2",
+      "Only at $0$",
+      "Only at $2$",
       "Everywhere",
-      "Exactly at 0 and 2"
+      "Exactly at $0$ and $2$"
     ],
     "answer": "D",
-    "solution": "Both subsets are dense, so the branch limits must agree. Solving $x^2=2x$ gives 0 and 2. At either point both continuous branch formulas approach the assigned value.",
+    "solution": "Both subsets are dense, so the branch limits must agree. Solving $x^2=2x$ gives $0$ and $2$. At either point both continuous branch formulas approach the assigned value.",
     "pitfall": "Testing only rational sequences"
   },
   {
@@ -168,7 +168,7 @@
       "$g(x)-g(0)$"
     ],
     "answer": "BC",
-    "solution": "The finite limits bound $g$ locally, so multiplying by either vanishing factor gives limit and value zero. Side limits 1 and 2 remain unequal after squaring or subtracting a constant.",
+    "solution": "The finite limits bound $g$ locally, so multiplying by either vanishing factor gives limit and value zero. Side limits $1$ and $2$ remain unequal after squaring or subtracting a constant.",
     "pitfall": "Assuming squaring always removes a jump"
   },
   {
@@ -208,7 +208,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Continuous difference",
-    "prompt": "A continuous $f$ on $[0,1]$ satisfies $f(0)=f(1)$. For how many integers $n$ from 2 through 10 must some $x\\in[0,1-1/n]$ satisfy $f(x)=f(x+1/n)$?",
+    "prompt": "A continuous $f$ on $[0,1]$ satisfies $f(0)=f(1)$. For how many integers $n$ from $2$ through $10$ must some $x\\in[0,1-1/n]$ satisfy $f(x)=f(x+1/n)$?",
     "options": [],
     "answer": "9",
     "solution": "For fixed $n$, let $g(x)=f(x+1/n)-f(x)$. Its values at $k/n$ for $0\\le k<n$ sum to zero by telescoping. Either one vanishes or there are opposite signs. Continuity gives a zero in both cases. All nine integers work.",

@@ -4,10 +4,10 @@
     "level": 1,
     "marks": 1,
     "skill": "ReLU",
-    "prompt": "Find $\\operatorname{ReLU}(2x-7)$ at $x=2$.",
+    "prompt": "A neuron takes a scalar input $x$, has weight $2$ and bias $-7$, and uses a ReLU activation. What is its output for $x=2$?",
     "options": [],
     "answer": "0",
-    "solution": "The preactivation is $4-7=-3$. Clipping below zero gives 0.",
+    "solution": "The weighted input including bias is $2(2)-7=-3$. Applying $\\operatorname{ReLU}(z)=\\max(0,z)$ gives an output of $0$.",
     "pitfall": "Returning the preactivation"
   },
   {
@@ -17,7 +17,7 @@
     "skill": "Nonlinearity",
     "prompt": "Which are nonlinear functions on the entire real line?",
     "options": [
-      "Scaling by 3",
+      "Scaling by $3$",
       "ReLU",
       "Sigmoid",
       "Identity"
@@ -31,15 +31,15 @@
     "level": 1,
     "marks": 1,
     "skill": "Bias units",
-    "prompt": "A dense layer maps 4 inputs to 3 outputs with one bias per output. How many trainable scalars are there?",
+    "prompt": "A dense layer maps $4$ inputs to $3$ outputs with one bias per output. How many trainable scalars are there?",
     "options": [
-      "12",
-      "16",
-      "7",
-      "15"
+      "$12$",
+      "$16$",
+      "$7$",
+      "$15$"
     ],
     "answer": "D",
-    "solution": "There are $3(4)=12$ weights plus three biases.",
+    "solution": "Each of the three outputs has four incoming weights and one bias. Counting all trainable scalars gives $3(4+1)=15$.",
     "pitfall": "Counting one bias per input"
   },
   {
@@ -47,12 +47,12 @@
     "level": 2,
     "marks": 1,
     "skill": "Linear stacks",
-    "prompt": "A network uses only dense affine layers. Which hold?",
+    "prompt": "A network uses only dense affine layers. Which of the following statements are true?",
     "options": [
-      "Its overall function is affine",
-      "Biases can shift the output at input zero",
-      "It can perfectly separate XOR by one output threshold",
-      "A narrow hidden layer can limit the rank of the linear part"
+      "Its overall function is affine.",
+      "Biases can shift the output at input zero.",
+      "It can perfectly separate XOR by one output threshold.",
+      "A narrow hidden layer can limit the rank of the linear part."
     ],
     "answer": "ABD",
     "solution": "Composing affine maps multiplies their linear parts and accumulates offsets. Rank cannot exceed an intermediate width. A threshold on an affine score cannot separate XOR.",
@@ -66,12 +66,12 @@
     "prompt": "For logits $(0,\\ln2,0)$, find the middle softmax probability.",
     "options": [
       "$2/3$",
-      "0.25",
-      "0.5",
-      "1"
+      "$0.25$",
+      "$0.5$",
+      "$1$"
     ],
     "answer": "C",
-    "solution": "Exponentiation gives weights $(1,2,1)$. Normalize by their sum 4.",
+    "solution": "Exponentiation gives weights $(1,2,1)$. Normalize by their sum $4$. The middle class receives $2/4=0.5$.",
     "pitfall": "Applying independent sigmoids"
   },
   {
@@ -82,7 +82,7 @@
     "prompt": "For $x=3$, let $h_1=\\max(0,x-1)$ and $h_2=\\max(0,4-x)$. Find $2h_1-3h_2+1$.",
     "options": [],
     "answer": "2",
-    "solution": "The hidden activations are 2 and 1. The output is $4-3+1=2$.",
+    "solution": "The hidden activations are $2$ and $1$. The output is $4-3+1=2$.",
     "pitfall": "Applying a hidden activation to the output"
   },
   {
@@ -92,13 +92,13 @@
     "skill": "Chain rule",
     "prompt": "For $h=\\operatorname{ReLU}(wx)$, $y=3h$ and loss $y^2/2$, evaluate the derivative with respect to $w$ at $x=2,w=1$.",
     "options": [
-      "18",
-      "36",
-      "12",
-      "6"
+      "$18$",
+      "$36$",
+      "$12$",
+      "$6$"
     ],
     "answer": "B",
-    "solution": "The hidden value is 2 and output is 6. The active ReLU has derivative one, so the derivative is $6(3)(2)=36$.",
+    "solution": "The hidden value is $2$ and output is $6$. The active ReLU has derivative one, so the derivative is $6(3)(2)=36$.",
     "pitfall": "Dropping the input factor"
   },
   {
@@ -108,10 +108,10 @@
     "skill": "Softmax invariance",
     "prompt": "For finite multiclass logits, which statements are true?",
     "options": [
-      "Subtracting their maximum preserves probabilities",
-      "Equal logits yield a uniform distribution",
-      "Doubling every logit always preserves probabilities",
-      "Adding one common constant preserves probabilities"
+      "Subtracting their maximum preserves probabilities.",
+      "Equal logits yield a uniform distribution.",
+      "Doubling every logit always preserves probabilities.",
+      "Adding one common constant preserves probabilities."
     ],
     "answer": "ABD",
     "solution": "A common shift multiplies all exponentials by the same factor, which cancels. Scaling changes logit differences unless they vanish. Equal weights normalize uniformly.",
@@ -122,10 +122,10 @@
     "level": 3,
     "marks": 2,
     "skill": "Parameter sharing",
-    "prompt": "One dense map from 5 inputs to 4 units including biases is applied to two inputs with shared parameters. The two outputs are concatenated and fed to a scalar affine output. Count trainable scalars.",
+    "prompt": "A dense layer with $5$ input coordinates, $4$ output units and one bias per unit is applied separately to two vectors using the same parameters. The two outputs are concatenated and passed to a scalar affine output layer with a bias. How many distinct trainable scalars are there?",
     "options": [],
     "answer": "33",
-    "solution": "The shared map costs $5(4)+4=24$ once. Concatenation gives eight inputs and one final bias, adding 9.",
+    "solution": "The shared map costs $5(4)+4=24$ once. Concatenation gives eight inputs and one final bias, adding $9$. The total is $24+8+1=33$. Sharing means that the first map is counted only once.",
     "pitfall": "Counting shared weights twice"
   },
   {
@@ -137,11 +137,11 @@
     "options": [
       "All $x\\ge2$",
       "No finite maximum",
-      "Only at 2",
-      "Only at 1"
+      "Only at $2$",
+      "Only at $1$"
     ],
     "answer": "D",
-    "solution": "The successive slopes are 0, 1, $-1$, 0 across knots 0, 1, 2. The function rises from zero to one then returns to zero.",
+    "solution": "The successive slopes are $0$, $1$, $-1$, $0$ across knots $0$, $1$, $2$. The function rises from zero to one then returns to zero.",
     "pitfall": "Ignoring cancellation past the knots"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "A scalar weight $w$ occurs twice in $y=w\\operatorname{ReLU}(3w-1)$. Find $dy/dw$ at $w=2$.",
     "options": [],
     "answer": "11",
-    "solution": "Near 2 the unit is active, so $y=3w^2-w$. The derivative $6w-1$ gives 11. Both occurrences contribute.",
+    "solution": "Near $2$ the unit is active, so $y=3w^2-w$. The derivative $6w-1$ gives $11$. Both occurrences contribute.",
     "pitfall": "Differentiating only the outer weight"
   },
   {
@@ -160,12 +160,12 @@
     "level": 4,
     "marks": 2,
     "skill": "Symmetry",
-    "prompt": "Two hidden ReLU units start with identical incoming weights, biases and outgoing weights. Training uses deterministic full-batch gradient descent with identical update rules and no stochastic layers. Which hold?",
+    "prompt": "Two ReLU units in the same fully connected hidden layer of a feed-forward network start with identical incoming weights, biases and outgoing weights. Training uses deterministic full-batch gradient descent with the same derivative convention at zero, a loss depending only on the predictions and targets, identical update rules and no stochastic layers. Which of the following statements are true?",
     "options": [
-      "Their incoming weights immediately diverge",
-      "Their parameters remain equal",
-      "They receive identical gradients",
-      "They must have zero gradients"
+      "Their incoming weights immediately diverge.",
+      "Their parameters remain equal.",
+      "They receive identical gradients.",
+      "They must have zero gradients."
     ],
     "answer": "BC",
     "solution": "Permuting the two units leaves the network unchanged. At identical parameters their computed derivatives match under the same activation derivative convention. Equal updates preserve symmetry without requiring zero gradients.",
@@ -176,12 +176,12 @@
     "level": 5,
     "marks": 2,
     "skill": "Rescaling",
-    "prompt": "For one hidden contribution $v\\max(0,w^Tx+b)$ replace $(w,b,v)$ by $(cw,cb,v/c)$ with $c>0$. Which hold?",
+    "prompt": "For one hidden contribution $v\\max(0,w^Tx+b)$ replace $(w,b,v)$ by $(cw,cb,v/c)$ with $c>0$. Which of the following statements are true?",
     "options": [
-      "The represented function is unchanged",
-      "The unregularized prediction loss is unchanged",
-      "The sum of squared parameters is always unchanged",
-      "The gradient with respect to the new output weight always equals the old one"
+      "The represented function is unchanged.",
+      "The unregularized prediction loss is unchanged.",
+      "The sum of squared parameters is always unchanged.",
+      "The gradient with respect to the new output weight always equals the old one."
     ],
     "answer": "AB",
     "solution": "Positive homogeneity cancels the scale in the output. Incoming squares scale by $c^2$ and the outgoing square by $1/c^2$. The activation multiplying the output gradient scales by $c$.",
@@ -192,12 +192,12 @@
     "level": 5,
     "marks": 2,
     "skill": "Linear regions",
-    "prompt": "A scalar input feeds one hidden layer of 6 ReLU units followed by a scalar affine readout. What is the maximum number of intervals of affine behavior with distinct adjacent slopes?",
+    "prompt": "A scalar input feeds a hidden layer of $6$ ReLU units, each with its own trainable weight and bias. A scalar affine output layer follows. What is the maximum number of linear regions on the real line if adjacent regions must have different slopes?",
     "options": [
-      "64",
-      "7",
-      "12",
-      "6"
+      "$64$",
+      "$7$",
+      "$12$",
+      "$6$"
     ],
     "answer": "B",
     "solution": "Each unit adds at most one breakpoint. Six distinct thresholds with positive output weights and unit input weights make all six slope changes visible, yielding seven intervals.",
@@ -211,7 +211,7 @@
     "prompt": "Let $h_1=\\max(0,2x-1)$, $h_2=\\max(0,3-x)$ and $f=\\max(0,3h_1-h_2)+2h_2$. Find $f'(1)$.",
     "options": [],
     "answer": "5",
-    "solution": "At 1 the hidden values are 1 and 2 and the outer argument is 1. All gates are active. Thus $f=3h_1+h_2$ locally, giving $6-1=5$.",
+    "solution": "At $1$ the hidden values are $1$ and $2$ and the outer argument is $1$. All gates are active. Thus $f=3h_1+h_2$ locally, giving $6-1=5$.",
     "pitfall": "Dropping a path through the second unit"
   }
 ]

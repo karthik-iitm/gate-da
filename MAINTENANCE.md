@@ -14,6 +14,8 @@ The browser stores answers, saved questions and attempts in localStorage. Accura
 
 Use reference/phase-1/topics.txt as the initial syllabus map. Expand it whenever a valid syllabus concept needs additional coverage. PYQ frequencies are descriptive only. Never use them as eligibility filters, difficulty ceilings or generation weights. For each topic plan three original focused questions at each of five levels, plus mixed practice as specified in reference/phase-1/index.html. Track named subtopics separately to prevent gaps. Keep all five levels when revising allocations. Verify solutions, distractors and NAT tolerances independently.
 
+Read each prompt as a first-time student. State the relevant domain, units, conventions and requested quantity without naming a solution method unnecessarily. Read every choice with its stem, checking for dropped verbs and parallel wording. Verify that hints address the actual question and stop short of giving the answer. Use KaTeX even for isolated values in prose, answer choices, explanations, hints and pitfalls. Preserve literal code in backticks. After refreshing the review JSON, run `node tests/bank.mjs` and check narrow screens for clipped content.
+
 ## Data and navigation
 
 The hash routes use the same static entry point under any Pages base path. Practice uses the original v1 localStorage IDs. Incorrect responses are kept in the mistake notebook, including after a successful retry. There is no scheduled review. Test answers and history live separately from practice answers in the same browser. A test deadline persists across refreshes and is checked when the app reopens.
@@ -57,3 +59,11 @@ Every build regenerates `review/GATE-DA-Complete-Question-Bank-Gemini-Review.jso
 ## Machine Learning
 
 Run `python3 tests/check_ml.py` with NumPy and SciPy installed. It checks M1–M18 for 270 distinct prompts, one MCQ, MSQ and NAT per difficulty level in each topic, and all 90 numerical answer keys. The browser grading check exercises the saved keys separately from mathematical verification.
+
+## Bank checks and hints
+
+Keep hints in `src/hints.json` keyed by stable question ID, including the mock ID before display shuffling. Each scored question needs a hint. A hint opened before the first submission excludes that question from both parts of first-try accuracy. Retrying with a hint leaves an existing first attempt unchanged. Mock practice is separate from bank progress. Timed exams must never display hints.
+
+Run `npm run review:json` followed by `node tests/bank.mjs` to validate the combined export, including hint coverage, solution presence, option structure, numerical ranges and KaTeX syntax. Run `python3 tests/check_papers.py` for the mock and past-paper calculation checks. Run the subject checks listed above after content changes.
+
+For the browser check, serve the built site at http://127.0.0.1:3000/ or set `SITE_URL` to your preview base URL. Run `python3 tests/browser/hints.py` with Python Playwright and Chromium installed. The test uses an isolated browser session.

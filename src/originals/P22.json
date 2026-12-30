@@ -7,7 +7,7 @@
     "prompt": "A symmetric confidence interval for a mean is $[12,20]$. Find its margin of error.",
     "options": [],
     "answer": "4",
-    "solution": "The centre is 16. Either endpoint is four units away, equivalently half the width $8/2=4$.",
+    "solution": "The centre is $16$. Either endpoint is four units away, equivalently half the width $8/2=4$.",
     "pitfall": "Reporting the full width"
   },
   {
@@ -15,15 +15,15 @@
     "level": 1,
     "marks": 1,
     "skill": "Coverage",
-    "prompt": "Which statement describes exact 95% frequentist coverage for a fixed mean under the model?",
+    "prompt": "Which statement describes exact $95\\%$ frequentist coverage for a fixed mean under the model?",
     "options": [
-      "95% of observations fall inside each interval.",
-      "Across repeated samples, 95% of intervals cover the mean in the long run.",
-      "Each observed interval contains 95% of future sample means.",
-      "The sample mean equals the true mean with probability 0.95."
+      "$95\\%$ of observations fall inside each interval.",
+      "Across repeated samples, $95\\%$ of intervals cover the mean in the long run.",
+      "Each observed interval contains $95\\%$ of future sample means.",
+      "The sample mean equals the true mean with probability $0.95$."
     ],
     "answer": "B",
-    "solution": "Before sampling, the endpoints vary and the parameter is fixed. The probability that those endpoints bracket the parameter is 0.95. Coverage concerns that event across samples.",
+    "solution": "Before sampling, the endpoints vary and the parameter is fixed. The probability that those endpoints bracket the parameter is $0.95$. Coverage concerns that event across samples.",
     "pitfall": "Interpreting coverage as the proportion of data inside the interval"
   },
   {
@@ -47,10 +47,10 @@
     "level": 2,
     "marks": 1,
     "skill": "Known variance interval",
-    "prompt": "A normal sample of size 100 has mean 32 and known population standard deviation 10. Using 1.96, find the upper endpoint of the central 95% interval.",
+    "prompt": "A normal sample of size $100$ has mean $32$ and known population standard deviation $10$. Using $1.96$, find the upper endpoint of the central $95\\%$ interval.",
     "options": [],
     "answer": "33.96",
-    "solution": "The standard error is $10/10=1$. The upper endpoint is $32+1.96(1)=33.96$.",
+    "solution": "The interval is centered at the sample mean. Its half-width is the critical value times the standard error, $1.96(10/\\sqrt{100})=1.96$. Add the half-width to $32$ to obtain the upper endpoint $33.96$.",
     "pitfall": "Multiplying the critical value by the raw standard deviation"
   },
   {
@@ -58,7 +58,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Critical quantile",
-    "prompt": "Write $z_p$ for the standard normal quantile at probability $p$. Which multiplier gives a central 98% confidence interval?",
+    "prompt": "Write $z_p$ for the standard normal quantile at probability $p$. Which multiplier gives a central $98\\%$ confidence interval?",
     "options": [
       "$z_{0.98}$",
       "$z_{0.95}$",
@@ -66,7 +66,7 @@
       "$z_{0.99}$"
     ],
     "answer": "D",
-    "solution": "The excluded 2% leaves 1% in each tail. The positive endpoint therefore has cumulative probability 0.99.",
+    "solution": "The excluded $2\\%$ leaves $1\\%$ in each tail. The positive endpoint therefore has cumulative probability $0.99$.",
     "pitfall": "Placing the whole error probability in one tail"
   },
   {
@@ -74,15 +74,15 @@
     "level": 2,
     "marks": 1,
     "skill": "Unknown scale",
-    "prompt": "A normal sample has size 16, mean 20 and usual sample standard deviation 4. Use $t_{0.975,15}=2.131$. Which statements hold for the usual central 95% Student interval?",
+    "prompt": "A normal sample has size $16$, mean $20$ and usual sample standard deviation $4$. Use $t_{0.975,15}=2.131$. Which statements hold for the usual central $95\\%$ Student interval?",
     "options": [
-      "It uses 15 degrees of freedom.",
-      "The standard error is 1.",
-      "Its full width is 2.131.",
-      "It contains 22."
+      "It uses $15$ degrees of freedom.",
+      "The standard error is $1$.",
+      "Its full width is $2.131$.",
+      "It contains $22$."
     ],
     "answer": "ABD",
-    "solution": "The estimated standard error is $4/\\sqrt{16}=1$. Estimating one mean leaves 15 degrees of freedom. The interval $20\\pm2.131$ includes 22 and has width 4.262.",
+    "solution": "The estimated standard error is $4/\\sqrt{16}=1$. Estimating one mean leaves $15$ degrees of freedom. The interval $20\\pm2.131$ includes $22$ and has width $4.262$.",
     "pitfall": "Using the margin as the width"
   },
   {
@@ -90,10 +90,10 @@
     "level": 3,
     "marks": 2,
     "skill": "Planning sample size",
-    "prompt": "A normal mean has known standard deviation 9. Using critical value 1.96, find the smallest sample size giving margin at most 2.",
+    "prompt": "Measurements are independent draws from a normal population with known standard deviation $9$. Using a critical value of $1.96$, find the minimum sample size for a two-sided mean interval with margin of error at most $2$.",
     "options": [],
     "answer": "78",
-    "solution": "Solve $1.96(9)/\\sqrt n\\le2$. This gives $n\\ge8.82^2=77.7924$, requiring 78 observations.",
+    "solution": "Solve $1.96(9)/\\sqrt n\\le2$. This gives $n\\ge8.82^2=77.7924$, requiring $78$ observations.",
     "pitfall": "Rounding a minimum requirement down"
   },
   {
@@ -101,7 +101,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Proportion planning",
-    "prompt": "For a large-sample Wald interval with multiplier 2 and no prior estimate of the proportion, what sample size guarantees a formula-based margin at most 0.05 for every sample proportion?",
+    "prompt": "A survey will estimate a proportion using a large-sample Wald interval with multiplier $2$. With no prior estimate, what is the smallest sample size that guarantees a formula-based margin of error at most $0.05$ for every sample proportion?",
     "options": [
       "$100$",
       "$200$",
@@ -109,7 +109,7 @@
       "$800$"
     ],
     "answer": "C",
-    "solution": "The maximum of $\\hat p(1-\\hat p)$ is $1/4$. The worst margin is $1/\\sqrt n$. Requiring this to be at most $0.05$ gives $n\\ge400$. This controls the formula’s width, without promising exact coverage.",
+    "solution": "The maximum of $\\hat p(1-\\hat p)$ is $1/4$. The worst margin is $1/\\sqrt n$. Requiring this to be at most $0.05$ gives $n\\ge400$. This controls the formula’s width, without promising exact coverage. A sample of $800$ would also meet the bound, but it is larger than necessary.",
     "pitfall": "Assuming a convenient small proportion at the planning stage"
   },
   {
@@ -117,15 +117,15 @@
     "level": 3,
     "marks": 2,
     "skill": "Nested intervals",
-    "prompt": "Central 90% and 99% normal intervals for the same mean use identical data and known variance. Which conclusions must hold?",
+    "prompt": "Central $90\\%$ and $99\\%$ normal intervals for the same mean use identical data and known variance. Which conclusions must hold?",
     "options": [
       "They have the same midpoint.",
-      "The 90% interval contains the 99% interval.",
-      "Any value excluded by the 99% interval is excluded by the 90% interval.",
-      "The 99% interval has the larger margin for positive variance."
+      "The $90\\%$ interval contains the $99\\%$ interval.",
+      "Any value excluded by the $99\\%$ interval is excluded by the $90\\%$ interval.",
+      "The $99\\%$ interval has the larger margin for positive variance."
     ],
     "answer": "ACD",
-    "solution": "The common centre is the sample mean. The 99% multiplier is larger, so its interval contains the narrower one. A point outside the wider interval cannot belong to the narrower one.",
+    "solution": "The common centre is the sample mean. The $99\\%$ multiplier is larger, so its interval contains the narrower one. A point outside the wider interval cannot belong to the narrower one.",
     "pitfall": "Reversing the direction of containment"
   },
   {
@@ -133,7 +133,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Difference of means",
-    "prompt": "Two independent normal samples have means 15 and 11, sizes 25 and 16, and known population standard deviations 5 and 4. Use multiplier 2. Which interval estimates the first mean minus the second?",
+    "prompt": "Two independent normal samples have means $15$ and $11$, sizes $25$ and $16$, and known population standard deviations $5$ and $4$. Use multiplier $2$. Which interval estimates the first mean minus the second?",
     "options": [
       "$4\\pm2\\sqrt2$",
       "$4\\pm4$",
@@ -149,7 +149,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Simultaneous coverage",
-    "prompt": "Two intervals for fixed parameters have independent coverage events and each has exact 90% coverage. Find the probability that exactly one covers its parameter.",
+    "prompt": "Two intervals for fixed parameters have independent coverage events and each has exact $90\\%$ coverage. Find the probability that exactly one covers its parameter.",
     "options": [],
     "answer": "0.18",
     "solution": "Either the first covers and the second misses or the reverse. These disjoint events give $2(0.9)(0.1)=0.18$.",
@@ -160,7 +160,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Transforming an interval",
-    "prompt": "For a positive parameter $\\theta$, an exact 95% confidence interval has observed endpoints 2 and 5. Assume all generated endpoints are positive. Which transformed intervals preserve exact coverage for their specified parameters?",
+    "prompt": "For a positive parameter $\\theta$, an exact $95\\%$ confidence interval has observed endpoints $2$ and $5$. Assume all generated endpoints are positive. Which transformed intervals preserve exact coverage for their specified parameters?",
     "options": [
       "$[4,25]$ for $\\theta^2$",
       "$[1/5,1/2]$ for $1/\\theta$",
@@ -176,7 +176,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Variance interval",
-    "prompt": "For 11 independent normal observations, $S^2=6$ with divisor 10. Use lower and upper 2.5% tail cutoffs 3.25 and 20.48 for $\\chi^2_{10}$. Which central 95% interval estimates $\\sigma^2$?",
+    "prompt": "For $11$ i.i.d. normal observations, $S^2=6$ with divisor $10$. Use lower and upper $2.5\\%$ tail cutoffs $3.25$ and $20.48$ for $\\chi^2_{10}$. Which central $95\\%$ interval estimates $\\sigma^2$?",
     "options": [
       "$[3.25,20.48]$",
       "$[60/20.48,60/3.25]$",
@@ -203,7 +203,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Dependent coverage events",
-    "prompt": "Two confidence procedures each cover their target with probability 0.95. Their dependence is unknown. Which joint coverage probabilities are attainable under these constraints?",
+    "prompt": "Two confidence procedures each cover their target with probability $0.95$. Their dependence is unknown. Which joint coverage probabilities are attainable under these constraints?",
     "options": [
       "$0.89$",
       "$0.90$",

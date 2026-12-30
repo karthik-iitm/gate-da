@@ -25,7 +25,7 @@ export default function Home({ onReset }) {
           <ul>
             <li>GPT-6.3 Astra (Light) for website UI/UX.</li>
             <li>GPT-6.3 Astra (Light/Medium) for question creation and review.</li>
-            <li>Gemini Neon (High) — Independent question review pending.</li>
+            <li>GPT-6.3 Astra (High) for question review.</li>
           </ul>
         </div>
       </section>
@@ -103,8 +103,9 @@ export default function Home({ onReset }) {
               <p>
                 Resume from the <a href="#Dashboard">Dashboard</a> or open{" "}
                 <a href="#Analytics">Analytics</a> to review topic performance.
-                A correct retry counts as solved. First-try accuracy keeps your
-                original result. Mark topics complete in the syllabus when you
+                Use <b>Show hint</b> in Practice, PYQs or untimed mock practice.
+                Opening a hint before your first check excludes the question
+                from first-try accuracy. A correct retry still counts as solved. Mark topics complete in the syllabus when you
                 finish studying them.
               </p>
             </div>

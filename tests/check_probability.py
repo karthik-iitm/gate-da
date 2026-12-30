@@ -35,6 +35,12 @@ assert [len(paths),sum(sum(s[:4])==0 for s in paths),
         sum(all(sum(s[:i]) for i in range(1,8)) for s in paths),
         sum(s[:2]==(1,1) for s in paths)]==[14,4,5,9]
 
+check("P2-02", 1-F(18,100))
+check("P2-05", F(2+4,sum(range(1,5))))
+check("P2-08", 200-90-80-70+35+30+25-15)
+check("P3-02", F(1,2)**4)
+check("P3-05", (F(76,100)-F(4,10))/(1-F(4,10)))
+
 # Enumerate integer Venn region masses. Each unit is 1/scale.
 def feasible(scale, marginals, pairs):
     a,b,c=marginals

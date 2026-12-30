@@ -4,7 +4,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Inverse",
-    "prompt": "For real orthogonal $Q$, which always equals $Q^{-1}$?",
+    "prompt": "Let $Q$ be a real orthogonal matrix. Which expression always equals $Q^{-1}$?",
     "options": [
       "$-Q$",
       "$Q$",
@@ -50,7 +50,7 @@
     "prompt": "An orthogonal matrix has negative determinant. What is its determinant?",
     "options": [],
     "answer": "-1",
-    "solution": "Taking determinants of $Q^TQ=I$ gives $(\\det Q)^2=1$. Select the negative root.",
+    "solution": "Taking determinants in $Q^TQ=I$ gives $(\\det Q)^2=1$. The two possibilities are $1$ and $-1$. The given sign selects $-1$.",
     "pitfall": "Assuming positive orientation"
   },
   {
@@ -58,7 +58,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Closure",
-    "prompt": "For same-size orthogonal $Q,R$, which must be orthogonal?",
+    "prompt": "Let $Q$ and $R$ be real orthogonal matrices of the same order. Which matrices must also be orthogonal?",
     "options": [
       "$Q-R$",
       "$Q+R$",
@@ -74,7 +74,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Completion",
-    "prompt": "Which vector completes $(3/5,4/5)$ as the second column of a planar rotation?",
+    "prompt": "Which vector can follow the first column $(3/5,4/5)$ as the second column of a planar rotation matrix?",
     "options": [
       "$(-4/5,3/5)$",
       "$(4/5,3/5)$",
@@ -92,8 +92,8 @@
     "skill": "Complex spectrum",
     "prompt": "Which number cannot be an eigenvalue of a real orthogonal matrix of any order?",
     "options": [
-      "1",
-      "2",
+      "$1$",
+      "$2$",
       "$i$",
       "$-1$"
     ],
@@ -106,7 +106,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Reflection",
-    "prompt": "For unit $u$ in $\\mathbb R^9$, find $\\operatorname{tr}(I-2uu^T)$.",
+    "prompt": "Let $u$ be a unit vector in $\\mathbb R^9$. Find $\\operatorname{tr}(I-2uu^T)$.",
     "options": [],
     "answer": "7",
     "solution": "The rank-one term has trace $u^Tu=1$. Thus the trace is $9-2=7$.",
@@ -117,12 +117,12 @@
     "level": 3,
     "marks": 2,
     "skill": "Column geometry",
-    "prompt": "A real square matrix has orthonormal columns. Which hold?",
+    "prompt": "A real square matrix has orthonormal columns. Which of the following statements are true?",
     "options": [
-      "All singular values equal 1",
-      "Its condition number in the 2-norm is 1",
-      "Rows are orthonormal",
-      "All entries are nonnegative"
+      "All its singular values equal $1$.",
+      "Its condition number in the $2$-norm is $1$.",
+      "Rows are orthonormal.",
+      "All entries are nonnegative."
     ],
     "answer": "ABC",
     "solution": "The transpose is the inverse on both sides and the Gram matrix is identity. The negative identity disproves entrywise positivity.",
@@ -133,15 +133,15 @@
     "level": 4,
     "marks": 2,
     "skill": "Fixed directions",
-    "prompt": "For real orthogonal $Q$ of odd order with determinant $-1$, which must hold?",
+    "prompt": "Let $Q$ be a real orthogonal matrix of odd order with determinant $-1$. Which statements must be true?",
     "options": [
-      "The eigenspace for $-1$ has dimension exactly one",
-      "1 is an eigenvalue",
-      "$-1$ is an eigenvalue",
-      "$I+Q$ is singular"
+      "The eigenspace for $-1$ has dimension exactly one.",
+      "$1$ is an eigenvalue.",
+      "$-1$ is an eigenvalue.",
+      "$I+Q$ is singular."
     ],
     "answer": "CD",
-    "solution": "Nonreal eigenvalues come in conjugate pairs of unit modulus, each with product 1. The determinant forces an odd number of $-1$ eigenvalues, counting multiplicity. Thus $I+Q$ is singular. For $Q=-I_3$ the $-1$ eigenspace has dimension 3 and $+1$ is absent.",
+    "solution": "Nonreal eigenvalues come in conjugate pairs of unit modulus, each with product $1$. The determinant forces an odd number of $-1$ eigenvalues, counting multiplicity. Thus $I+Q$ is singular. For $Q=-I_3$ the $-1$ eigenspace has dimension $3$ and $+1$ is absent.",
     "pitfall": "Assuming a fixed axis for every isometry"
   },
   {
@@ -149,12 +149,12 @@
     "level": 4,
     "marks": 2,
     "skill": "Cayley transform",
-    "prompt": "For real skew-symmetric $S$, let $Q=(I-S)(I+S)^{-1}$. What is $\\det Q$?",
+    "prompt": "For a real skew-symmetric matrix $S$, define $Q=(I-S)(I+S)^{-1}$. What is $\\det Q$?",
     "options": [
       "$-1$",
-      "1",
+      "$1$",
       "Depends on dimension",
-      "0"
+      "$0$"
     ],
     "answer": "B",
     "solution": "The numerator and denominator matrices are transposes, so determinants agree. The denominator is nonsingular since $x^T(I+S)x=x^Tx$.",
@@ -165,10 +165,10 @@
     "level": 4,
     "marks": 2,
     "skill": "Rotation trace",
-    "prompt": "An orthogonal $3\\times3$ matrix has determinant 1 and trace 2. Find $\\operatorname{tr}(Q^3)$ where $Q$ denotes this matrix.",
+    "prompt": "An orthogonal $3\\times3$ matrix has determinant $1$ and trace $2$. Find $\\operatorname{tr}(Q^3)$ where $Q$ denotes this matrix.",
     "options": [],
     "answer": "-1",
-    "solution": "A real orthogonal matrix of order 3 and determinant 1 has a unit eigenvalue 1. The other two roots are conjugate unit numbers $e^{\\pm it}$, including the case of equal real signs. Therefore $1+2\\cos t=2$, so $\\cos t=1/2$ and $\\cos(3t)=-1$. Cubing the eigenvalues gives trace $1+2\\cos(3t)=-1$.",
+    "solution": "A real orthogonal matrix of order $3$ and determinant $1$ has a unit eigenvalue $1$. The other two roots are conjugate unit numbers $e^{\\pm it}$, including the case of equal real signs. Therefore $1+2\\cos t=2$, so $\\cos t=1/2$ and $\\cos(3t)=-1$. Cubing the eigenvalues gives trace $1+2\\cos(3t)=-1$.",
     "pitfall": "Cubing the trace"
   },
   {
@@ -176,15 +176,15 @@
     "level": 5,
     "marks": 2,
     "skill": "Best rotation",
-    "prompt": "For planar rotations $R$ what is the maximum of $\\operatorname{tr}(R^TA)$ if $A$ has rows $(2,-4),(4,4)$?",
+    "prompt": "Let $A$ have rows $(2,-4)$ and $(4,4)$. As $R$ varies over all planar rotation matrices, what is the maximum value of $\\operatorname{tr}(R^TA)$?",
     "options": [
-      "6",
-      "14",
-      "10",
-      "8"
+      "$6$",
+      "$14$",
+      "$10$",
+      "$8$"
     ],
     "answer": "C",
-    "solution": "The trace is $6\\cos t+8\\sin t$. Cauchy–Schwarz bounds it by 10, attained at cosine $3/5$ and sine $4/5$.",
+    "solution": "The trace is $6\\cos t+8\\sin t$. Cauchy–Schwarz bounds it by $10$, attained at cosine $3/5$ and sine $4/5$.",
     "pitfall": "Maximizing sine and cosine independently"
   },
   {
@@ -192,7 +192,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Skew component",
-    "prompt": "Let $Q$ be real orthogonal of order 8 with $\\operatorname{tr}(Q^2)=3$. Compute $\\Vert Q-Q^T\\Vert_F^2$.",
+    "prompt": "Let $Q$ be real orthogonal of order $8$ with $\\operatorname{tr}(Q^2)=3$. Compute $\\Vert Q-Q^T\\Vert_F^2$.",
     "options": [],
     "answer": "10",
     "solution": "Expand $(Q^T-Q)(Q-Q^T)=2I-Q^2-(Q^2)^T$. Its trace is $16-3-3=10$. The constraint is feasible, for example with four fixed directions, one quarter turn and one rotation by $30^\\circ$.",
@@ -203,15 +203,15 @@
     "level": 5,
     "marks": 2,
     "skill": "Orthogonal midpoint",
-    "prompt": "For real orthogonal $Q,R$, set $M=(Q+R)/2$. Which hold?",
+    "prompt": "Let $Q$ and $R$ be real orthogonal matrices of the same order $n\\ge 2$. Define $M=(Q+R)/2$. Which statements must be true? Here $\\lVert M\\rVert_2$ denotes the spectral norm of $M$.",
     "options": [
-      "$M$ always invertible",
-      "$\\Vert M\\Vert_2\\le1$",
-      "If $M$ is singular then $Q=-R$",
-      "$M$ orthogonal implies $Q=R$"
+      "$M$ is always invertible.",
+      "$\\lVert M\\rVert_2\\le 1$",
+      "If $M$ is singular, then $Q=-R$.",
+      "If $M$ is orthogonal, then $Q=R$."
     ],
     "answer": "BD",
-    "solution": "For every $x$, expanding the square gives $\\Vert Mx\\Vert^2=\\Vert x\\Vert^2-\\Vert(Q-R)x\\Vert^2/4$. Thus $M$ is a contraction and preserves all lengths only for $Q=R$. With $Q=I_2$ and $R=\\operatorname{diag}(1,-1)$ the average is singular but $Q\\ne-R$.",
+    "solution": "Since $Q$ and $R$ preserve lengths, expanding the squared norms gives $$\\lVert Mx\\rVert_2^2=\\lVert x\\rVert_2^2-\\frac14\\lVert(Q-R)x\\rVert_2^2.$$ Thus $\\lVert Mx\\rVert_2\\le\\lVert x\\rVert_2$ for every $x$, proving B. If $M$ is orthogonal, equality holds for every $x$, so $(Q-R)x=0$ for every $x$. This proves D. For A and C, take $Q=I_2$ and $R=\\operatorname{diag}(1,-1)$. Then $M=\\operatorname{diag}(1,0)$ is singular even though $Q\\ne -R$.",
     "pitfall": "Assuming convex averages preserve isometries"
   }
 ]

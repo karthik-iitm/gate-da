@@ -4,10 +4,10 @@
     "level": 1,
     "marks": 1,
     "skill": "Compression",
-    "prompt": "An encoder maps each 40-feature observation to 10 real coordinates. What percentage of the coordinate count is removed?",
+    "prompt": "An encoder maps each $40$-feature observation to $10$ real coordinates. What percentage of the coordinate count is removed?",
     "options": [],
     "answer": "75",
-    "solution": "Thirty of forty coordinates are removed. The fraction is $30/40=0.75$.",
+    "solution": "Thirty of forty coordinates are removed. The fraction is $30/40=0.75$. Multiplying by $100$ gives a reduction of $75$ percent.",
     "pitfall": "Reporting the retained percentage"
   },
   {
@@ -33,8 +33,8 @@
     "skill": "Feature extraction",
     "prompt": "Which operation creates a new feature by combining original coordinates?",
     "options": [
-      "Keep only column 1",
-      "Drop column 2",
+      "Keep only column $1$",
+      "Drop column $2$",
       "Replace two coordinates by their sum",
       "Remove a duplicate row"
     ],
@@ -66,7 +66,7 @@
       "$12\\times3$"
     ],
     "answer": "D",
-    "solution": "The decoder accepts three inputs and produces twelve outputs, one per row.",
+    "solution": "A decoder maps the three code coordinates back to twelve output coordinates. It therefore has twelve rows and three columns, giving a $12\\times3$ matrix.",
     "pitfall": "Reversing input and output dimensions"
   },
   {
@@ -74,15 +74,15 @@
     "level": 2,
     "marks": 1,
     "skill": "Information loss",
-    "prompt": "For a linear encoder from $\\mathbb R^8$ to $\\mathbb R^3$, which hold?",
+    "prompt": "For a linear encoder from $\\mathbb R^8$ to $\\mathbb R^3$, which statements are true?",
     "options": [
-      "Its kernel has dimension at least 5",
-      "Some distinct inputs share a code",
-      "Every finite sample contains a collision",
-      "It can be injective on all of space"
+      "Its kernel has dimension at least $5$.",
+      "Some distinct inputs share a code.",
+      "Every finite sample contains a collision.",
+      "It can be injective on all of space."
     ],
     "answer": "AB",
-    "solution": "Rank is at most 3, so nullity is at least 5. Inputs differing by a kernel vector coincide in code, though distinct sampled inputs can avoid such differences.",
+    "solution": "Rank is at most $3$, so nullity is at least $5$. Inputs differing by a kernel vector coincide in code, though distinct sampled inputs can avoid such differences.",
     "pitfall": "Extending global noninjectivity to every dataset"
   },
   {
@@ -101,7 +101,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Affine reconstruction",
-    "prompt": "Mean is $(3,1)$ and retained unit direction is $(0,1)$. Which point reconstructs $(8,4)$ by centering, projecting and restoring the mean?",
+    "prompt": "A dataset has mean $(3,1)$ and the retained unit direction is $(0,1)$. What is the reconstruction of $(8,4)$ after centering, projecting onto this direction and adding the mean back?",
     "options": [
       "$(3,3)$",
       "$(0,3)$",
@@ -117,12 +117,12 @@
     "level": 3,
     "marks": 2,
     "skill": "Orthonormal codes",
-    "prompt": "For $U$ with orthonormal columns and code $z=U^Tx$, which hold?",
+    "prompt": "For $U$ with orthonormal columns and code $z=U^Tx$, which statements are true?",
     "options": [
       "$UU^T=I$ for every such $U$",
       "$U^T(x-Uz)=0$",
       "$\\Vert z\\Vert=\\Vert Uz\\Vert$",
-      "$Uz$ is the closest point in the column space to $x$"
+      "$Uz$ is the closest point in the column space to $x$."
     ],
     "answer": "BCD",
     "solution": "The residual is orthogonal by $U^TU=I$, proving minimum distance. The same identity preserves code length on decoding. A proper subspace projector differs from identity.",
@@ -133,10 +133,10 @@
     "level": 4,
     "marks": 2,
     "skill": "Storage budget",
-    "prompt": "A matrix with 200 rows and 50 features is stored as a $200\\times k$ score matrix and $50\\times k$ loading matrix, ignoring means. What is the largest integer $k$ giving strictly fewer stored scalars?",
+    "prompt": "A matrix with $200$ rows and $50$ features is stored as a $200\\times k$ score matrix and $50\\times k$ loading matrix, ignoring means. What is the largest integer $k$ giving strictly fewer stored scalars?",
     "options": [],
     "answer": "39",
-    "solution": "Original storage is 10000. Require $250k<10000$, hence $k<40$. The largest integer is 39.",
+    "solution": "Original storage is $10000$. Require $250k<10000$, hence $k<40$. The largest integer is $39$.",
     "pitfall": "Ignoring loadings"
   },
   {
@@ -144,12 +144,12 @@
     "level": 4,
     "marks": 2,
     "skill": "Geometry",
-    "prompt": "Two points are distance 13 apart. Their projections onto a subspace are distance 5 apart. How far apart are their residuals under the same orthogonal projection?",
+    "prompt": "Two points are distance $13$ apart. Their projections onto a subspace are distance $5$ apart. How far apart are their residuals under the same orthogonal projection?",
     "options": [
-      "18",
-      "12",
-      "8",
-      "144"
+      "$18$",
+      "$12$",
+      "$8$",
+      "$144$"
     ],
     "answer": "B",
     "solution": "Decompose their difference into perpendicular projected and residual parts. The residual distance is $\\sqrt{169-25}=12$.",
@@ -160,7 +160,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Coordinate change",
-    "prompt": "Let $U$ have orthonormal columns and $R$ be square orthogonal of matching size. Replacing $U$ by $UR$ preserves which quantities for every input?",
+    "prompt": "An encoder uses $z=U^Tx$ and its decoder returns $Uz$, where $U$ has orthonormal columns. Let $R$ be an orthogonal matrix of compatible size. If $U$ is replaced by $UR$ in both steps, which quantities are preserved for all inputs?",
     "options": [
       "Reconstruction error",
       "Each individual code coordinate",
@@ -176,15 +176,15 @@
     "level": 5,
     "marks": 2,
     "skill": "Exact compression",
-    "prompt": "A set of centered data vectors spans dimension 4 in $\\mathbb R^{20}$. What is the smallest latent dimension allowing exact reconstruction of them all by a linear encoder and linear decoder?",
+    "prompt": "A set of centered data vectors spans dimension $4$ in $\\mathbb R^{20}$. What is the smallest latent dimension allowing exact reconstruction of them all by a linear encoder and linear decoder?",
     "options": [
-      "16",
-      "3",
-      "4",
-      "20"
+      "$16$",
+      "$3$",
+      "$4$",
+      "$20$"
     ],
     "answer": "C",
-    "solution": "The reconstruction map has rank at most the code dimension and must fix a four-dimensional span. Encoding in an orthonormal basis of that span attains 4.",
+    "solution": "The reconstruction map has rank at most the code dimension and must fix a four-dimensional span. Encoding in an orthonormal basis of that span attains $4$.",
     "pitfall": "Using ambient dimension as a lower bound"
   },
   {
@@ -192,12 +192,12 @@
     "level": 5,
     "marks": 2,
     "skill": "Finite embeddings",
-    "prompt": "A finite set of distinct vectors in $\\mathbb R^d$, $d>1$, is mapped to scalar scores $w^Tx$. Which hold?",
+    "prompt": "A finite set of distinct vectors in $\\mathbb R^d$, $d>1$, is mapped to scalar scores $w^Tx$. Which of the following statements are true?",
     "options": [
-      "Distinct scores guarantee exact linear decoding for every set",
-      "Some $w$ produces all distinct scores",
-      "Every nonzero $w$ works for every such set",
-      "For a Gaussian $w$ with identity covariance collisions have probability zero"
+      "Distinct scores guarantee exact linear decoding for every set.",
+      "Some $w$ produces all distinct scores.",
+      "Every nonzero $w$ works for every such set.",
+      "For a Gaussian $w$ with identity covariance collisions have probability zero."
     ],
     "answer": "BD",
     "solution": "Each pair collides on one proper hyperplane of directions. A finite union has zero Gaussian probability. A perpendicular direction can create a collision. A scalar linear decoder has image dimension at most one.",
@@ -211,7 +211,7 @@
     "prompt": "A decoder has columns $(1,0,1)^T,(0,1,1)^T$. For input $(1,2,6)^T$, find the sum of coordinates of its least-squares code.",
     "options": [],
     "answer": "5",
-    "solution": "The normal equations are $2a+b=7$ and $a+2b=8$. Adding gives $3(a+b)=15$.",
+    "solution": "The normal equations are $2a+b=7$ and $a+2b=8$. Adding gives $3(a+b)=15$. Dividing by $3$ gives the requested sum of $5$.",
     "pitfall": "Using transpose as inverse for a nonorthogonal basis"
   }
 ]

@@ -4,7 +4,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Degrees of freedom",
-    "prompt": "For 14 independent normal observations with unknown variance, how many degrees of freedom does the usual one-sample Student statistic for the mean have?",
+    "prompt": "For $14$ i.i.d. normal observations with unknown variance, how many degrees of freedom does the usual one-sample Student statistic for the mean have?",
     "options": [],
     "answer": "13",
     "solution": "Estimating the sample mean imposes one constraint on the residuals. Their dimension is $14-1=13$.",
@@ -23,7 +23,7 @@
       "$0.98$"
     ],
     "answer": "A",
-    "solution": "Symmetry gives lower tail $0.04$ as well. The central probability is $1-2(0.04)=0.92$.",
+    "solution": "Symmetry gives lower tail $0.04$ as well. The central probability is $1-2(0.04)=0.92$. The endpoints carry no probability because the distribution is continuous.",
     "pitfall": "Removing one tail only"
   },
   {
@@ -31,15 +31,15 @@
     "level": 1,
     "marks": 1,
     "skill": "Student representation",
-    "prompt": "Let $Z$ be standard normal and $V\\sim\\chi^2_5$ independently. Which variables have a $t_5$ law?",
+    "prompt": "Let $Z$ and $W$ be independent standard normal variables. Independently of both, draw $V\\sim\\chi^2_5$. Which expressions have a Student $t$ distribution with five degrees of freedom?",
     "options": [
       "$Z/\\sqrt V$",
       "$Z/\\sqrt{V/5}$",
       "$-Z/\\sqrt{V/5}$",
-      "$\\sqrt5 Z/\\sqrt V$"
+      "$\\dfrac{Z+W}{\\sqrt{2V/5}}$"
     ],
     "answer": "BCD",
-    "solution": "The defining ratio divides by the square root of the chi-square per degree of freedom. Moving $\\sqrt5$ upstairs preserves it, as does reversing the symmetric numerator. The first ratio omits this factor.",
+    "solution": "The numerator must be standard normal and independent of the square root of $V/5$. Both $Z$ and $-Z$ qualify. The sum $Z+W$ has variance $2$, so dividing it by $\\sqrt2$ gives another independent standard normal numerator. In contrast, $Z/\\sqrt V$ is smaller in scale by a factor of $\\sqrt5$.",
     "pitfall": "Forgetting to normalize the denominator"
   },
   {
@@ -47,7 +47,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Quantile notation",
-    "prompt": "Write $t_{p,\\nu}$ for the lower $p$ quantile. Which is the upper critical point bounding a central 90% interval for $t_{12}$?",
+    "prompt": "For $T$ with a Student $t$ distribution with $\\nu$ degrees of freedom, write $t_{p,\\nu}$ for the quantile satisfying $P(T\\le t_{p,\\nu})=p$. What is the upper endpoint of the central $90\\%$ probability interval when $\\nu=12$?",
     "options": [
       "$t_{0.90,12}$",
       "$t_{0.05,12}$",
@@ -55,7 +55,7 @@
       "$t_{0.975,12}$"
     ],
     "answer": "C",
-    "solution": "The excluded 10% splits into two 5% tails. The upper endpoint therefore has cumulative probability $0.95$.",
+    "solution": "The excluded $10\\%$ splits into two $5\\%$ tails. The upper endpoint therefore has cumulative probability $0.95$.",
     "pitfall": "Using the central coverage as a quantile"
   },
   {
@@ -63,7 +63,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Computing a pivot",
-    "prompt": "A sample of size 16 has mean 24 and sample standard deviation 8. Find the Student statistic for reference mean 27.",
+    "prompt": "A sample of size $16$ has mean $24$ and sample standard deviation $8$. Find the Student statistic for reference mean $27$.",
     "options": [],
     "answer": "-1.5",
     "solution": "The estimated standard error is $8/\\sqrt{16}=2$. The signed statistic is $(24-27)/2=-1.5$.",
@@ -78,11 +78,11 @@
     "options": [
       "They are symmetric about zero.",
       "All have variance one.",
-      "Their upper 97.5th percentiles exceed the standard normal counterpart for finite positive degrees of freedom.",
+      "Their upper $97.5$th percentiles exceed the standard normal counterpart for finite positive degrees of freedom.",
       "They approach the standard normal as degrees of freedom grow."
     ],
     "answer": "ACD",
-    "solution": "The independent random denominator preserves symmetry and produces heavier tails. At four degrees of freedom the variance is 2. As the degrees of freedom grow the normalized denominator concentrates at one, giving the normal limit.",
+    "solution": "The independent random denominator preserves symmetry and produces heavier tails. At four degrees of freedom the variance is $2$. As the degrees of freedom grow the normalized denominator concentrates at one, giving the normal limit.",
     "pitfall": "Assuming standard Student means unit variance"
   },
   {
@@ -106,7 +106,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Recovering degrees of freedom",
-    "prompt": "A standard Student variable has variance 1.25. Find its degrees of freedom.",
+    "prompt": "A standard Student variable has variance $1.25$. Find its degrees of freedom.",
     "options": [],
     "answer": "10",
     "solution": "For $\\nu>2$ the variance is $\\nu/(\\nu-2)$. Solving $4\\nu=5(\\nu-2)$ gives $\\nu=10$.",
@@ -125,7 +125,7 @@
       "$1-2p$"
     ],
     "answer": "D",
-    "solution": "The squared inequality keeps values from $-2$ to 2. Each excluded tail has mass $p$, so the retained mass is $1-2p$.",
+    "solution": "The squared inequality keeps values from $-2$ to $2$. Each excluded tail has mass $p$, so the retained mass is $1-2p$.",
     "pitfall": "Ignoring negative values with large magnitude"
   },
   {
@@ -160,7 +160,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Exact normal pivot",
-    "prompt": "For independent $N(\\mu,\\sigma^2)$ observations with $n\\ge3$ and $\\sigma>0$, let $S$ be the usual sample standard deviation. Which claims hold?",
+    "prompt": "For independent $N(\\mu,\\sigma^2)$ observations with $n\\ge3$ and $\\sigma>0$, let $S$ be the usual sample standard deviation. Which statements are true?",
     "options": [
       "$\\bar X$ and $S$ are independent.",
       "$(n-1)S^2/\\sigma^2\\sim\\chi^2_{n-1}$",
@@ -176,7 +176,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Shared scale",
-    "prompt": "Let $Z_1,Z_2$ be independent standard normals independent of $V\\sim\\chi^2_8$. Put $T_i=Z_i/\\sqrt{V/8}$. Which claims hold?",
+    "prompt": "Let $Z_1,Z_2$ be independent standard normals independent of $V\\sim\\chi^2_8$. Put $T_i=Z_i/\\sqrt{V/8}$. Which statements are true?",
     "options": [
       "Both variables have a $t_8$ law.",
       "They are independent.",
@@ -192,7 +192,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Future observation",
-    "prompt": "A normal sample of 9 has mean 12 and sample standard deviation 3. An independent future observation from the same population equals 17. Let $T$ be the standard Student prediction pivot for this difference. Find $T^2$.",
+    "prompt": "An independent random sample of size $9$ from a normal population has mean $12$ and sample standard deviation $3$ (divisor $8$ for the variance). A new, independent observation from the same population equals $17$. Let $T$ be the usual Student prediction statistic comparing this new observation with the sample mean. Find $T^2$.",
     "options": [],
     "answer": "2.5",
     "solution": "The future observation and sample mean contribute variances $\\sigma^2$ and $\\sigma^2/9$. The difference is independent of the sample variance, yielding a $t_8$ pivot. Its square is $(17-12)^2/[9(1+1/9)]=25/10=2.5$.",

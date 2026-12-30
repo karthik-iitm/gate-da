@@ -4,7 +4,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Targets",
-    "prompt": "Which task is ordinarily regression?",
+    "prompt": "A weather service is choosing a learning task. Which task would ordinarily be formulated as regression?",
     "options": [
       "Predict tomorrow’s rainfall in mm",
       "Group stations without labels",
@@ -20,10 +20,10 @@
     "level": 1,
     "marks": 1,
     "skill": "Squared loss",
-    "prompt": "A model predicts 7 minutes for a trip lasting 11 minutes. Find its squared error.",
+    "prompt": "A model predicts $7$ minutes for a trip lasting $11$ minutes. Find its squared error.",
     "options": [],
     "answer": "16",
-    "solution": "The residual is $11-7=4$. Squaring gives 16.",
+    "solution": "The residual is $11-7=4$. Squaring gives $16$.",
     "pitfall": "Reporting absolute error"
   },
   {
@@ -49,13 +49,13 @@
     "skill": "Constant fit",
     "prompt": "Which constant minimizes squared error on targets $1,1,10$?",
     "options": [
-      "1",
-      "4",
-      "5.5",
-      "10"
+      "$1$",
+      "$4$",
+      "$5.5$",
+      "$10$"
     ],
     "answer": "B",
-    "solution": "Differentiating the sum gives $6c-24$. Its unique zero is 4 and curvature is positive.",
+    "solution": "Differentiating the sum gives $6c-24$. Its unique zero is $4$ and curvature is positive.",
     "pitfall": "Using the median"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "Find the mean absolute error for residuals $-3,0,2,-7$.",
     "options": [],
     "answer": "3",
-    "solution": "The magnitudes sum to 12. Divide by four observations to get 3.",
+    "solution": "The magnitudes sum to $12$. Divide by four observations to get $3$.",
     "pitfall": "Cancelling signed errors"
   },
   {
@@ -74,12 +74,12 @@
     "level": 2,
     "marks": 1,
     "skill": "Encoding",
-    "prompt": "A three-class label is stored as 1, 2 or 3 with no natural order. Which hold?",
+    "prompt": "A categorical target has three possible labels, encoded as $1$, $2$ and $3$. The labels have no natural ordering. Which statements are true?",
     "options": [
-      "Squared distance between codes is intrinsic",
-      "One-hot encoding avoids an imposed ranking",
-      "This can be a classification task",
-      "A prediction of 1.5 is a class"
+      "The squared distance between two codes is an intrinsic measure of dissimilarity between the classes.",
+      "One-hot encoding avoids imposing an order on the classes.",
+      "Predicting the label can be treated as a classification task.",
+      "The value $1.5$ is a valid class label."
     ],
     "answer": "BC",
     "solution": "The codes are identifiers. Relabelling changes code distances but leaves class membership intact. Only the three labels are valid decisions.",
@@ -92,10 +92,10 @@
     "skill": "Median interval",
     "prompt": "Which set contains exactly the minimizers of total absolute deviation for $0,2,5,20$?",
     "options": [
-      "Only 6.75",
+      "Only $6.75$",
       "$[2,5]$",
-      "Only 5",
-      "Only 2"
+      "Only $5$",
+      "Only $2$"
     ],
     "answer": "B",
     "solution": "Between the middle values two distances increase and two decrease equally. Outside that interval moving inward decreases total loss.",
@@ -106,15 +106,15 @@
     "level": 3,
     "marks": 2,
     "skill": "Loss sensitivity",
-    "prompt": "Each residual is multiplied by $-3$. Which metrics always transform as stated?",
+    "prompt": "Each residual in a regression model is multiplied by $-3$. Which statements describe the resulting error measures correctly?",
     "options": [
-      "Mean signed error triples without sign reversal",
-      "MSE increases by a factor of 9",
-      "MAE triples",
-      "RMSE triples"
+      "The mean signed error is multiplied by $3$.",
+      "The mean squared error is multiplied by $9$.",
+      "The mean absolute error is multiplied by $3$.",
+      "The root mean squared error is multiplied by $3$."
     ],
     "answer": "BCD",
-    "solution": "Absolute values scale by 3 and squares by 9. Taking a square root restores factor 3. Signed means acquire factor $-3$.",
+    "solution": "Absolute values scale by $3$ and squares by $9$. Taking a square root restores factor $3$. Signed means acquire factor $-3$.",
     "pitfall": "Ignoring the root"
   },
   {
@@ -122,10 +122,10 @@
     "level": 3,
     "marks": 2,
     "skill": "Conditional mean",
-    "prompt": "At a fixed input, $Y$ takes 2 and 8 with probabilities 0.75 and 0.25. Find the minimum expected squared loss.",
+    "prompt": "At a fixed input, $Y$ takes $2$ and $8$ with probabilities $0.75$ and $0.25$. Find the minimum expected squared loss.",
     "options": [],
     "answer": "6.75",
-    "solution": "The optimum is the mean 3.5. The risk is $0.75(1.5)^2+0.25(4.5)^2=6.75$.",
+    "solution": "The optimum is the mean $3.5$. The risk is $0.75(1.5)^2+0.25(4.5)^2=6.75$.",
     "pitfall": "Returning the prediction"
   },
   {
@@ -133,15 +133,15 @@
     "level": 4,
     "marks": 2,
     "skill": "Asymmetric loss",
-    "prompt": "Underpredicting demand costs 3 per unit and overpredicting costs 1. Demand is 0, 5 or 9 with probabilities 0.4, 0.3 and 0.3. Which prediction minimizes expected cost?",
+    "prompt": "Underpredicting demand costs $3$ per unit and overpredicting costs $1$. Demand is $0$, $5$ or $9$ with probabilities $0.4$, $0.3$ and $0.3$. Which prediction minimizes expected cost?",
     "options": [
-      "9",
-      "4.2",
-      "0",
-      "5"
+      "$9$",
+      "$4.2$",
+      "$0$",
+      "$5$"
     ],
     "answer": "A",
-    "solution": "Between demand values the slope is $4F(c)-3$. It remains negative through cumulative mass 0.7 and turns positive at 9. Thus choose the 75th percentile.",
+    "solution": "Between demand values the slope is $4F(c)-3$. It remains negative through cumulative mass $0.7$ and turns positive at $9$. Thus choose the $75$th percentile.",
     "pitfall": "Swapping costs"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "A constant $c$ minimizes $(c-1)^2+3(c-5)^2+4(c-8)^2$. Find $c$.",
     "options": [],
     "answer": "6",
-    "solution": "Setting the derivative to zero gives $8c=1+15+32=48$. Divide by total weight 8.",
+    "solution": "Setting the derivative to zero gives $8c=1+15+32=48$. Divide by total weight $8$.",
     "pitfall": "Dividing by sample count"
   },
   {
@@ -160,15 +160,15 @@
     "level": 4,
     "marks": 2,
     "skill": "Probability scores",
-    "prompt": "For binary $Y$ with $P(Y=1)=0.7$, compare constant probability predictions under expected losses. Which hold?",
+    "prompt": "Let $Y\\in\\{0,1\\}$ with $P(Y=1)=0.7$. A model always predicts the same probability $p$ for class $1$. Which statements about the expected losses are true?",
     "options": [
-      "Squared loss is minimized at 0.7",
-      "Log loss is minimized at 0.7",
-      "Absolute loss is minimized at 0.7",
-      "Predicting 1 has finite log loss"
+      "Squared loss is minimized at $0.7$.",
+      "Log loss is minimized at $0.7$.",
+      "Absolute loss is minimized at $0.7$.",
+      "At $p=1$, the expected log loss is finite."
     ],
     "answer": "AB",
-    "solution": "The mean minimizes squared loss. Log risk has derivative $(p-0.7)/(p(1-p))$ inside the interval and diverges at 1. Absolute loss selects the median 1.",
+    "solution": "The mean minimizes squared loss. Log risk has derivative $(p-0.7)/(p(1-p))$ inside the interval and diverges at $1$. Absolute loss selects the median $1$.",
     "pitfall": "Confusing probability estimation with decisions"
   },
   {
@@ -176,10 +176,10 @@
     "level": 5,
     "marks": 2,
     "skill": "Information value",
-    "prompt": "Under squared loss, an equally likely binary feature gives conditional means 2 and 10 and conditional variances 3 and 7. By how much does the optimal risk decrease when the feature is revealed?",
+    "prompt": "A binary feature takes its two values with equal probability. The corresponding conditional means of a response are $2$ and $10$, and its conditional variances are $3$ and $7$. Under squared loss, how much lower is the minimum expected loss when the feature is observed than when a single constant prediction must be used?",
     "options": [],
     "answer": "16",
-    "solution": "With the feature the risk is 5. Without it add the variance of the conditional means, $(4^2+4^2)/2=16$. Only that extra term disappears.",
+    "solution": "With the feature the risk is $5$. Without it add the variance of the conditional means, $(4^2+4^2)/2=16$. Only that extra term disappears.",
     "pitfall": "Including irreducible variance"
   },
   {
@@ -187,15 +187,15 @@
     "level": 5,
     "marks": 2,
     "skill": "Restricted predictors",
-    "prompt": "For square-integrable $Y$, put $m=E[Y\\mid X]$ and let $g$ be any square-integrable function of $X$. Which hold?",
+    "prompt": "Let $X$ be a predictor and $Y$ a square-integrable response. Define $m=E[Y\\mid X]$, and let $g$ be any square-integrable function of $X$. Use expected squared prediction error as the risk. Which statements must hold?",
     "options": [
-      "Excess squared risk of $g$ over $m$ is $E[(m-g)^2]$",
-      "Equal risks imply $g=m$ almost surely",
+      "The excess risk of $g$ over $m$ is $E[(m-g)^2]$.",
+      "Equal risks imply $g=m$ almost surely.",
       "$E[(Y-m)g]=0$",
-      "The residual is independent of $X$"
+      "The residual $Y-m$ is independent of $X$."
     ],
     "answer": "ABC",
-    "solution": "Conditioning gives zero residual mean, killing the cross term in the squared expansion. A nonnegative square has expectation zero only if zero almost surely. Residual variance may depend on $X$, precluding independence.",
+    "solution": "Since $E[Y-m\\mid X]=0$, the residual is orthogonal to every square-integrable function of $X$, including $g$ and $m-g$. Expanding $(Y-g)^2$ and taking expectations therefore gives an excess risk of $E[(m-g)^2]$. It vanishes only if $g=m$ almost surely. The conditional variance of the residual can still depend on $X$, so independence need not hold.",
     "pitfall": "Equating orthogonality and independence"
   },
   {
@@ -203,15 +203,15 @@
     "level": 5,
     "marks": 2,
     "skill": "Robust fit",
-    "prompt": "For targets $0,0,10$, each contributes loss with derivative in the residual $r=c-y$ equal to $\\max(-2,\\min(2,r))$. Find the optimal constant.",
+    "prompt": "A model predicts a constant $c$ for three targets $0,0,10$. For each target $y$, the loss $\\ell$ has derivative $\\ell'(r)=\\max(-2,\\min(2,r))$ with respect to the residual $r=c-y$. Which value of $c$ minimizes the total loss?",
     "options": [
       "$10/3$",
-      "1",
-      "2",
-      "0"
+      "$1$",
+      "$2$",
+      "$0$"
     ],
     "answer": "B",
-    "solution": "For $0<c<2$ the derivative sum is $2c-2$. It crosses zero at 1. Each derivative is nondecreasing, so this is the unique minimum.",
+    "solution": "For $0<c<2$ the derivative sum is $2c-2$. It crosses zero at $1$. Each derivative is nondecreasing, so this is the unique minimum.",
     "pitfall": "Clipping the targets themselves"
   }
 ]

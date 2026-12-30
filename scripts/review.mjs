@@ -6,11 +6,12 @@ const target='review/GATE-DA-Complete-Question-Bank-Gemini-Review.json'
 function generate(){
   const [subjects,topics,rows]=read('src/catalog.json')
   const pyq=read('src/pyq.json'), descriptions=read('scripts/figures.json')
+  const hints=read("src/hints.json")
   const questions=[], ids=new Set()
   function add(q,code){
     if(ids.has(q.id)||!q.prompt||!q.solution||!q.answer) throw Error(q.id)
     ids.add(q.id)
-    questions.push({...q,subject:subjects[code[0]],topicCode:code,topic:topics[code][0],
+    questions.push({...q,hint:hints[q.id]??null,subject:subjects[code[0]],topicCode:code,topic:topics[code][0],
       difficulty:['Unscored','Foundational','Easy','Moderate','Hard','Challenge'][q.level]})
   }
   for(const file of readdirSync('src/originals').filter(f=>f.endsWith('.json')).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))){
@@ -26,7 +27,7 @@ function generate(){
     const q={id,source:'PYQ',year,number:n,format,marks,level,prompt,options,answer,solution,pitfall,
       relatedTopics:secondary.map(t=>({code:t,topic:topics[t][0]}))}
     if(hasFigure){
-      const file=id+(id==='2025-Q10'?'-chart.svg':'-fig.webp')
+      const file=id+(['2025-Q10','2025-Q44'].includes(id)?'-chart.svg':'-fig.webp')
       if(!existsSync('public/pyq/'+file)) throw Error(file)
       q.figure={description:descriptions[id]??null,
         requiresVisualCheck:!descriptions[id]||['2024-Q2','2024-Q9','2024-Q42','2024-Q53','2025-Q8','2026-Q3'].includes(id),

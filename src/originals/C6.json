@@ -4,10 +4,10 @@
     "level": 1,
     "marks": 1,
     "skill": "Stationary point",
-    "prompt": "Find the stationary input of $x^2-6x+8$.",
+    "prompt": "At what value of $x$ does $f(x)=x^2-6x+8$ have a stationary point?",
     "options": [],
     "answer": "3",
-    "solution": "Set $2x-6=0$ to obtain 3. The second derivative is positive there.",
+    "solution": "A stationary input makes the derivative vanish. Here $f'(x)=2x-6$, which has its only zero at $x=3$. The positive second derivative confirms a minimum.",
     "pitfall": "Returning the function value"
   },
   {
@@ -15,7 +15,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Curvature",
-    "prompt": "If $f'(2)=0$ and $f''(2)=-3$, what must occur at 2?",
+    "prompt": "If $f'(2)=0$ and $f''(2)=-3$, what must occur at $2$?",
     "options": [
       "Strict local maximum",
       "Strict local minimum",
@@ -47,15 +47,15 @@
     "level": 2,
     "marks": 1,
     "skill": "Sign change",
-    "prompt": "A differentiable function has negative derivative immediately left of 1 and positive derivative immediately right of 1. What occurs at 1?",
+    "prompt": "A differentiable function has negative derivative immediately left of $1$ and positive derivative immediately right of $1$. What occurs at $1$?",
     "options": [
-      "Strict maximum",
-      "Strict minimum",
-      "Neither",
-      "A jump"
+      "Strict local maximum",
+      "Strict local minimum",
+      "Stationary point without a local extremum",
+      "A point with nonzero derivative"
     ],
     "answer": "B",
-    "solution": "The function decreases toward 1 and increases away from it. Both sides therefore have greater values nearby.",
+    "solution": "The function decreases toward $1$ and increases away from it. Both sides therefore have greater values nearby.",
     "pitfall": "Reversing the derivative signs"
   },
   {
@@ -63,7 +63,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Two critical points",
-    "prompt": "For $f(x)=x^3-12x$, find the input of its local maximum.",
+    "prompt": "At which value of $x$ does $f(x)=x^3-12x$ attain a local maximum?",
     "options": [],
     "answer": "-2",
     "solution": "Solving $3(x^2-4)=0$ gives $\\pm2$. Since $f''(x)=6x$, only $-2$ has negative curvature.",
@@ -74,7 +74,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Necessary conditions",
-    "prompt": "At an interior local maximum of a twice differentiable function, which must hold?",
+    "prompt": "At an interior local maximum of a twice differentiable function, which statements must be true?",
     "options": [
       "The maximum is global.",
       "$f''<0$",
@@ -93,7 +93,7 @@
     "prompt": "If $f'(x)=(x-1)^2(x+2)$, how many distinct local extrema does $f$ have on $\\mathbb R$?",
     "options": [],
     "answer": "1",
-    "solution": "The squared factor preserves the sign at 1. Only $-2$ changes the derivative from negative to positive, giving one minimum.",
+    "solution": "The squared factor preserves the sign at $1$. Only $-2$ changes the derivative from negative to positive, giving one minimum.",
     "pitfall": "Counting every stationary point"
   },
   {
@@ -104,12 +104,12 @@
     "prompt": "Where does $x/(1+x^2)$ attain a local maximum?",
     "options": [
       "$-1$",
-      "0",
-      "1",
-      "2"
+      "$0$",
+      "$1$",
+      "$2$"
     ],
     "answer": "C",
-    "solution": "The derivative is $(1-x^2)/(1+x^2)^2$. It changes from positive to negative at 1 and in the opposite direction at $-1$.",
+    "solution": "The derivative is $(1-x^2)/(1+x^2)^2$. It changes from positive to negative at $1$ and in the opposite direction at $-1$.",
     "pitfall": "Treating both critical inputs as peaks"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "For $f(x)=x^3-6x^2+9x+1$, find the local maximum value minus the local minimum value.",
     "options": [],
     "answer": "4",
-    "solution": "The derivative $3(x-1)(x-3)$ changes from positive to negative at 1 and back at 3. The values are 5 and 1, differing by 4.",
+    "solution": "The derivative $3(x-1)(x-3)$ changes from positive to negative at $1$ and back at $3$. The values are $5$ and $1$, differing by $4$.",
     "pitfall": "Subtracting input coordinates"
   },
   {
@@ -160,7 +160,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Higher-order test",
-    "prompt": "A function has expansion $f(x)=f(0)-2x^6+o(x^6)$ at zero. Which follow?",
+    "prompt": "A function has expansion $f(x)=f(0)-2x^6+o(x^6)$ at zero. Which conclusions follow?",
     "options": [
       "A strict local maximum occurs at zero.",
       "$f'(0)=0$",
@@ -195,7 +195,7 @@
     "prompt": "How many strict local extrema does $f(x)=\\sin x+\\sin(2x)$ have in $(0,2\\pi)$?",
     "options": [],
     "answer": "4",
-    "solution": "Put $u=\\cos x$. Then $f'=4u^2+u-2$. Both roots $(-1\\pm\\sqrt{33})/8$ lie strictly between $-1$ and 1. Each corresponds to two inputs with a derivative sign change. Thus there are four extrema.",
+    "solution": "Put $u=\\cos x$. Then $f'=4u^2+u-2$. Both roots $(-1\\pm\\sqrt{33})/8$ lie strictly between $-1$ and $1$. Each corresponds to two inputs with a derivative sign change. Thus there are four extrema.",
     "pitfall": "Counting cosine values instead of angles"
   },
   {
@@ -203,7 +203,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Oscillatory extrema",
-    "prompt": "Let $f(0)=0$ and $f(x)=x^2(2+\\sin(1/x))$ elsewhere. Which hold?",
+    "prompt": "Let $f(0)=0$ and $f(x)=x^2(2+\\sin(1/x))$ elsewhere. Which of the following statements are true?",
     "options": [
       "Zero is a strict global minimum.",
       "$f'$ takes both signs arbitrarily close to zero on its right.",

@@ -4,15 +4,15 @@
     "level": 1,
     "marks": 1,
     "skill": "Leave one out",
-    "prompt": "For 25 observations, how many fits does direct leave-one-out validation require for one configuration?",
+    "prompt": "For $25$ observations, how many fits does direct leave-one-out validation require for one configuration?",
     "options": [
-      "1",
-      "24",
-      "25",
-      "625"
+      "$1$",
+      "$24$",
+      "$25$",
+      "$625$"
     ],
     "answer": "C",
-    "solution": "Each observation is held out once. There are 25 distinct training subsets of size 24.",
+    "solution": "Each observation is held out once. There are $25$ distinct training subsets of size $24$.",
     "pitfall": "Counting training rows"
   },
   {
@@ -20,10 +20,10 @@
     "level": 1,
     "marks": 1,
     "skill": "Fold size",
-    "prompt": "In equal 5-fold cross-validation on 150 samples, how many samples train each model?",
+    "prompt": "In equal $5$-fold cross-validation on $150$ samples, how many samples train each model?",
     "options": [],
     "answer": "120",
-    "solution": "Each fold contains 30. Training uses the remaining $150-30=120$.",
+    "solution": "Each fold contains $30$. Training uses the remaining $150-30=120$.",
     "pitfall": "Returning validation size"
   },
   {
@@ -65,10 +65,10 @@
     "skill": "Fold coverage",
     "prompt": "In one ordinary disjoint exhaustive $k$-fold run, $k\\ge2$, which hold for each observation?",
     "options": [
-      "It participates in $k-1$ training sets",
-      "It is validated once",
-      "It is never used for training",
-      "It occurs in every validation fold"
+      "It participates in $k-1$ training sets.",
+      "It is validated once.",
+      "It is never used for training.",
+      "It occurs in every validation fold."
     ],
     "answer": "AB",
     "solution": "Its own fold excludes it from training once. Every other held-out fold leaves it in training.",
@@ -79,10 +79,10 @@
     "level": 2,
     "marks": 1,
     "skill": "Fit count",
-    "prompt": "Evaluate 7 fixed hyperparameter settings using 4 folds each and then refit the selected setting once. Count total fits.",
+    "prompt": "Evaluate $7$ fixed hyperparameter settings using $4$ folds each and then refit the selected setting once. Count total fits.",
     "options": [],
     "answer": "29",
-    "solution": "There are $7(4)=28$ validation fits plus one final fit.",
+    "solution": "Each configuration is trained once per fold. This requires $7\\times4=28$ fits. The final refit of the selected configuration brings the total to $29$.",
     "pitfall": "Skipping the refit"
   },
   {
@@ -106,7 +106,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Unequal folds",
-    "prompt": "Three validation folds have sizes 10, 20 and 30 and errors 2, 2 and 5 respectively. Find the pooled misclassification rate.",
+    "prompt": "Three validation folds have sizes $10$, $20$ and $30$ and errors $2$, $2$ and $5$ respectively. Find the pooled misclassification rate.",
     "options": [],
     "answer": "0.15",
     "solution": "Pool nine errors over sixty observations. The pooled rate is $9/60=0.15$.",
@@ -133,10 +133,10 @@
     "level": 4,
     "marks": 2,
     "skill": "Nested validation",
-    "prompt": "Use 5 outer folds. Within each outer training set compare 6 configurations by 4-fold validation, then fit the chosen model once on that outer training set. No final deployment fit. How many fits occur?",
+    "prompt": "A nested cross-validation procedure uses $5$ outer folds. Within each outer training set, it compares $6$ configurations using $4$-fold cross-validation, then refits the selected model once on that outer training set. How many model fits are performed in total, excluding any final deployment fit?",
     "options": [],
     "answer": "125",
-    "solution": "Each outer fold uses $6(4)+1=25$ fits. Multiply by five outer iterations for 125.",
+    "solution": "Each outer fold uses $6(4)+1=25$ fits. Multiply by five outer iterations for $125$.",
     "pitfall": "Adding only one refit overall"
   },
   {
@@ -144,15 +144,15 @@
     "level": 4,
     "marks": 2,
     "skill": "Overlap",
-    "prompt": "In equal disjoint 5-fold validation on 100 samples, which are true of any two different training sets?",
+    "prompt": "In equal disjoint $5$-fold validation on $100$ samples, which are true of any two different training sets?",
     "options": [
-      "They share 60 samples",
-      "Their union contains 100 samples",
-      "Each has 80 samples",
-      "They are independent samples by construction"
+      "They share $60$ samples.",
+      "Their union contains $100$ samples.",
+      "Each has $80$ samples.",
+      "They are independent samples by construction."
     ],
     "answer": "ABC",
-    "solution": "Each excludes a different group of 20. Both include the remaining 60 and together cover everyone. Shared observations generally induce dependence.",
+    "solution": "Each excludes a different group of $20$. Both include the remaining $60$ and together cover everyone. Shared observations generally induce dependence.",
     "pitfall": "Treating fold estimates as independent replicates"
   },
   {
@@ -176,10 +176,10 @@
     "level": 5,
     "marks": 2,
     "skill": "LOO shortcut",
-    "prompt": "A constant mean model is trained on five targets with total squared deviation from their full mean equal to 16. Compute leave-one-out MSE.",
+    "prompt": "A model always predicts the mean of the training responses. For five observations, the sum of squared deviations of the responses from their full-sample mean is $16$. What is the mean squared error under leave-one-out cross-validation?",
     "options": [],
     "answer": "5",
-    "solution": "Deleting row $i$ changes its residual to $5(y_i-\\bar y)/4$. Thus MSE is $(25/16)(16/5)=5$.",
+    "solution": "Let $\\bar y$ be the full mean. With observation $i$ held out, the training mean is $(5\\bar y-y_i)/4$. The prediction error is therefore $5(y_i-\\bar y)/4$. Squaring and averaging gives $(25/16)(16/5)=5$.",
     "pitfall": "Using full-sample residuals unchanged"
   },
   {
@@ -187,15 +187,15 @@
     "level": 5,
     "marks": 2,
     "skill": "Nearest validation",
-    "prompt": "Distinct input locations 0, 1, 4, 10 have labels A, A, B, B. What is the leave-one-out classification error of 1-NN?",
+    "prompt": "Distinct input locations $0$, $1$, $4$, $10$ have labels A, A, B, B. What is the leave-one-out classification error of $1$-NN?",
     "options": [
-      "0.5",
-      "0",
-      "0.25",
-      "0.75"
+      "$0.5$",
+      "$0$",
+      "$0.25$",
+      "$0.75$"
     ],
     "answer": "C",
-    "solution": "Inputs 0 and 1 retrieve each other. Input 4 retrieves 1 rather than 10 and is wrong. Input 10 retrieves 4 correctly. One of four fails.",
+    "solution": "Inputs $0$ and $1$ retrieve each other. Input $4$ retrieves $1$ rather than $10$ and is wrong. Input $10$ retrieves $4$ correctly. One of four fails.",
     "pitfall": "Allowing a point to retrieve itself"
   },
   {
@@ -203,15 +203,15 @@
     "level": 5,
     "marks": 2,
     "skill": "Selection bias",
-    "prompt": "Two models both have true error 0.2. Their validation estimates independently equal 0.1 or 0.3 with equal probability. Choose the smaller estimate. Which hold?",
+    "prompt": "Two models both have true error $0.2$. Their validation estimates independently equal $0.1$ or $0.3$ with equal probability. Choose the smaller estimate. Which of the following statements are true?",
     "options": [
-      "Expected reported minimum is 0.15",
-      "The reported minimum equals 0.3 with probability 0.25",
-      "The selected model’s true error remains 0.2",
-      "The minimum is unbiased"
+      "Expected reported minimum is $0.15$.",
+      "The reported minimum equals $0.3$ with probability $0.25$.",
+      "The selected model’s true error remains $0.2$.",
+      "The minimum is unbiased."
     ],
     "answer": "ABC",
-    "solution": "Only two high estimates give minimum 0.3. Otherwise it is 0.1. The weighted mean is $0.25(0.3)+0.75(0.1)=0.15$. Selection changes neither true error.",
+    "solution": "Only two high estimates give minimum $0.3$. Otherwise it is $0.1$. The weighted mean is $0.25(0.3)+0.75(0.1)=0.15$. Selection changes neither true error.",
     "pitfall": "Assuming unbiased estimates remain unbiased after selection"
   }
 ]

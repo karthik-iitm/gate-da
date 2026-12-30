@@ -47,7 +47,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Base rates",
-    "prompt": "One percent of transactions are fraudulent. A detector flags 90% of frauds and 9% of genuine transactions. What fraction of flagged transactions are fraudulent?",
+    "prompt": "One percent of transactions are fraudulent. A detector flags $90\\%$ of frauds and $9\\%$ of genuine transactions. What fraction of flagged transactions are fraudulent?",
     "options": [
       "$\\dfrac{10}{109}$",
       "$\\dfrac1{10}$",
@@ -55,7 +55,7 @@
       "$\\dfrac9{100}$"
     ],
     "answer": "A",
-    "solution": "Per 10,000 transactions the expected counts are 90 flagged frauds and $9900(0.09)=891$ flagged genuine transactions. The fraction is $\\frac{90}{981}=\\frac{10}{109}$.",
+    "solution": "Per $10{,}000$ transactions the expected counts are $90$ flagged frauds and $9900(0.09)=891$ flagged genuine transactions. The fraction is $\\frac{90}{981}=\\frac{10}{109}$.",
     "pitfall": "Ignoring the large number of genuine transactions"
   },
   {
@@ -63,7 +63,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Negative evidence",
-    "prompt": "A component is faulty with probability $0.2$. A check passes 20% of faulty components and 95% of working ones. Given a pass, find the probability of a fault.",
+    "prompt": "A component is faulty with probability $0.2$. A check passes $20\\%$ of faulty components and $95\\%$ of working ones. Given a pass, find the probability of a fault.",
     "options": [],
     "answer": "0.05",
     "solution": "Faulty passes have mass $0.2(0.2)=0.04$ and working passes have mass $0.8(0.95)=0.76$. The posterior is $\\frac{0.04}{0.8}=0.05$.",
@@ -90,7 +90,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Multiple sources",
-    "prompt": "Three factories A, B and C supply 20%, 30% and 50% of a stock. Their defect rates are 5%, 4% and 2%, respectively. For a random defective item, what is the probability that its source was B?",
+    "prompt": "Three factories A, B and C supply $20\\%$, $30\\%$ and $50\\%$ of a stock. Their defect rates are $5\\%$, $4\\%$ and $2\\%$, respectively. For a random defective item, what is the probability that its source was B?",
     "options": [
       "$\\dfrac3{10}$",
       "$\\dfrac13$",
@@ -117,7 +117,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Sequential updates",
-    "prompt": "A hypothesis $H$ has prior probability $\\frac13$. Tests A and B are independent conditional on $H$ and also conditional on $H^c$. Their observed outcomes have likelihood ratios 4 and $\\frac12$, respectively, in favour of $H$. Which statements hold?",
+    "prompt": "A hypothesis $H$ has prior probability $\\frac13$. Tests A and B are independent conditional on $H$ and also conditional on $H^c$. Their observed outcomes have likelihood ratios $4$ and $\\frac12$, respectively, in favour of $H$. Which statements hold?",
     "options": [
       "After A alone the posterior is $\\frac23$.",
       "After both the posterior is $\\frac12$.",
@@ -133,7 +133,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Posterior prediction",
-    "prompt": "One of two coins is chosen uniformly and retained. Its probability of heads is either $\\frac14$ or $\\frac34$. Tosses are independent given the coin. After two heads, what is the probability of heads on the third toss?",
+    "prompt": "One of two coins is chosen uniformly and retained. The two coins have respective head probabilities $\\frac14$ and $\\frac34$. Tosses are independent given the coin. After two heads, what is the probability of heads on the third toss?",
     "options": [
       "$\\dfrac58$",
       "$\\dfrac7{10}$",
@@ -162,9 +162,9 @@
     "skill": "Repeated evidence",
     "prompt": "A switch is on with probability $0.5$. A sensor reports high with probability $0.8$ when on and $0.2$ when off. A display copies that same report twice without error. Which statements hold?",
     "options": [
-      "Seeing two high copies gives posterior on probability $\\frac{16}{17}$.",
-      "Seeing two high copies gives posterior on probability $0.8$.",
-      "Two separate high readings, independent given the switch state and with the same sensor rates, give posterior $\\frac{16}{17}$.",
+      "Given two copies of a high reading, the probability that the switch is on is $\\frac{16}{17}$.",
+      "Given two copies of a high reading, the probability that the switch is on is $0.8$.",
+      "If two separate readings were independent given the switch state and had the same sensor rates, two high readings would give a posterior probability of $\\frac{16}{17}$ that the switch is on.",
       "The two copies are independent conditional on the switch being on."
     ],
     "answer": "BC",
@@ -176,7 +176,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Observation protocol",
-    "prompt": "A coin is chosen uniformly from two coins with head probabilities $\\frac14$ and $\\frac34$. It is tossed twice independently given the choice. A reporter announces heads with probability 1 for two heads, 0 for two tails and $r$ for exactly one head. Given a heads announcement, the probability of two heads is $\\frac{10}{19}$. What is $r$?",
+    "prompt": "A coin is chosen uniformly from two coins with head probabilities $\\frac14$ and $\\frac34$. It is tossed twice independently given the choice. A reporter announces heads with probability $1$ for two heads, $0$ for two tails and $r$ for exactly one head. Given a heads announcement, the probability of two heads is $\\frac{10}{19}$. What is $r$?",
     "options": [
       "$\\dfrac14$",
       "$\\dfrac13$",

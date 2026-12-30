@@ -7,7 +7,7 @@
     "prompt": "Evaluate $2x^2+4xy+3y^2$ at $(2,-1)$.",
     "options": [],
     "answer": "3",
-    "solution": "Substitution gives $8-8+3=3$.",
+    "solution": "The mixed term has a negative sign because the coordinates have opposite signs. The value is $\\begin{aligned}&2(2)^2+4(2)(-1)+3(-1)^2\\\\&=8-8+3=3\\end{aligned}$.",
     "pitfall": "Losing the negative sign"
   },
   {
@@ -17,13 +17,13 @@
     "skill": "Mixed term",
     "prompt": "What is the off-diagonal entry of the symmetric matrix for $x^2+6xy+y^2$?",
     "options": [
-      "3",
-      "12",
-      "1",
-      "6"
+      "$3$",
+      "$12$",
+      "$1$",
+      "$6$"
     ],
     "answer": "A",
-    "solution": "Both off-diagonal entries contribute to $xy$. Their equal values sum to 6.",
+    "solution": "Both off-diagonal entries contribute to $xy$. Their equal values sum to $6$. Each entry therefore equals $3$. Using $6$ in both positions would produce $12xy$.",
     "pitfall": "Counting the mixed term once"
   },
   {
@@ -47,7 +47,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Skew part",
-    "prompt": "For real skew-symmetric $K$ and real square $A$ of the same size, which hold for every real $x$?",
+    "prompt": "Let $K$ be a real skew-symmetric matrix and $A$ an arbitrary real square matrix of the same size. Which statements hold for every real column vector $x$ of the appropriate size?",
     "options": [
       "$x^T(A+K)x=x^TAx$",
       "$x^TAx=x^TA^Tx$",
@@ -82,7 +82,7 @@
     "prompt": "Find the maximum of $3x^2+8y^2$ on $x^2+y^2=1$.",
     "options": [],
     "answer": "8",
-    "solution": "Rewrite as $3+5y^2$. Since $y^2\\le1$, equality occurs at $(0,\\pm1)$.",
+    "solution": "The constraint gives $x^2=1-y^2$. The expression becomes $3+5y^2$, which is at most $8$ because $y^2\\le1$. Both $(0,1)$ and $(0,-1)$ attain $8$.",
     "pitfall": "Adding both coefficients"
   },
   {
@@ -90,12 +90,12 @@
     "level": 3,
     "marks": 2,
     "skill": "Semidefinite tests",
-    "prompt": "If real symmetric $A$ is positive semidefinite, which hold?",
+    "prompt": "If real symmetric $A$ is positive semidefinite, which statements are true?",
     "options": [
-      "All entries are nonnegative",
-      "$x^TAx=0$ implies $Ax=0$",
-      "All principal minors are nonnegative",
-      "Every diagonal entry is strictly positive"
+      "All entries are nonnegative.",
+      "$x^TAx=0$ implies $Ax=0$.",
+      "All principal minors are nonnegative.",
+      "Every diagonal entry is strictly positive."
     ],
     "answer": "BC",
     "solution": "Coordinate restrictions remain semidefinite. In an eigenbasis zero total forces every positive component to vanish. The form $(x-y)^2$ has a negative cross coefficient. The zero matrix disproves strict positivity.",
@@ -109,7 +109,7 @@
     "prompt": "Find the minimum over real $x,y$ of $x^2+2xy+3y^2-4x$.",
     "options": [],
     "answer": "-6",
-    "solution": "Rewrite as $(x+y-2)^2+2(y+1)^2-6$. Both squares vanish at $(3,-1)$.",
+    "solution": "Rewrite as $(x+y-2)^2+2(y+1)^2-6$. Both squares vanish at $(3,-1)$. Since squares cannot be negative and both can attain zero together, the global minimum is $-6$.",
     "pitfall": "Optimizing one variable alone"
   },
   {
@@ -117,7 +117,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Parameter test",
-    "prompt": "When is $4x^2+2axy+y^2$ positive definite?",
+    "prompt": "For which real values of $a$ is the quadratic form $Q(x,y)=4x^2+2axy+y^2$ positive definite on $\\mathbb{R}^2$?",
     "options": [
       "$-2<a<2$",
       "$a>0$",
@@ -125,7 +125,7 @@
       "$-2\\le a\\le2$"
     ],
     "answer": "A",
-    "solution": "Write $(y+ax)^2+(4-a^2)x^2$. Strict positivity requires $4-a^2>0$.",
+    "solution": "Write $(y+ax)^2+(4-a^2)x^2$. Strict positivity requires $4-a^2>0$. To see necessity, take $y=-ax$ with $x$ nonzero. At either endpoint this gives zero, so the endpoints are excluded.",
     "pitfall": "Including singular endpoints"
   },
   {
@@ -133,7 +133,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Congruence",
-    "prompt": "For real symmetric $A$ and real invertible $S$, what is unchanged under $A\\mapsto S^TAS$?",
+    "prompt": "Let $A$ be a real symmetric matrix and $S$ a real invertible matrix of the same size. Which quantities are unchanged when $A$ is replaced by $S^TAS$?",
     "options": [
       "Sign of determinant",
       "Trace",
@@ -141,7 +141,7 @@
       "Largest eigenvalue"
     ],
     "answer": "AC",
-    "solution": "The substitution $x\\mapsto Sx$ preserves dimensions of positive subspaces. Invertible factors preserve rank and determinant gains a positive square. Scaling changes trace in general. With $A=I$ and $S=2I$, each eigenvalue grows from 1 to 4.",
+    "solution": "The substitution $x\\mapsto Sx$ preserves dimensions of positive subspaces. Invertible factors preserve rank and determinant gains a positive square. Scaling changes trace in general. With $A=I$ and $S=2I$, each eigenvalue grows from $1$ to $4$.",
     "pitfall": "Confusing congruence and similarity"
   },
   {
@@ -153,7 +153,7 @@
     "options": [
       "$11/3$",
       "$-27/5$",
-      "0",
+      "$0$",
       "$-3$"
     ],
     "answer": "D",
@@ -168,7 +168,7 @@
     "prompt": "Minimize $x^2+2y^2+2z^2$ subject to $x+y+z=6$. Give the minimum.",
     "options": [],
     "answer": "18",
-    "solution": "Weighted Cauchy gives $36\\le(1+1/2+1/2)(x^2+2y^2+2z^2)$. Equality at $(3,1.5,1.5)$ gives 18.",
+    "solution": "Weighted Cauchy gives $36\\le(1+1/2+1/2)(x^2+2y^2+2z^2)$. Equality at $(3,1.5,1.5)$ gives $18$.",
     "pitfall": "Choosing equal coordinates despite different costs"
   },
   {
@@ -187,12 +187,12 @@
     "level": 5,
     "marks": 2,
     "skill": "Bounded loss",
-    "prompt": "For real symmetric positive semidefinite $A$, let $F(x)=x^TAx-2b^Tx$. Which hold?",
+    "prompt": "Let $A$ be a real symmetric positive semidefinite matrix of order $n$ and let $b\\in\\mathbb R^n$. Define $F(x)=x^TAx-2b^Tx$ on $\\mathbb R^n$. Which statements must be true?",
     "options": [
-      "A minimum is always unique",
-      "If $b$ lies outside the image, the infimum is $-\\infty$",
-      "Every minimizer solves $Ax=b$",
-      "If $b$ lies in the image of $A$, a minimum exists"
+      "Whenever a minimizer exists, it is unique.",
+      "If $b$ lies outside the image of $A$, the infimum of $F$ is $-\\infty$.",
+      "Every minimizer solves $Ax=b$.",
+      "If $b$ lies in the image of $A$, a minimum exists."
     ],
     "answer": "BCD",
     "solution": "For $Az=b$, complete the square about $z$. Kernel shifts preserve the value and gradients vanish at minima. Otherwise $b$ has a nonzero kernel component along which the linear term drives the loss down. Explicitly, if $Az=b$ then $F(x)=(x-z)^TA(x-z)-z^TAz$. Otherwise take the nonzero kernel component $u$ of $b$ and let $x=tu$. Then $F(tu)=-2t\\Vert u\\Vert^2$.",
@@ -203,12 +203,12 @@
     "level": 5,
     "marks": 2,
     "skill": "Orthogonal pair",
-    "prompt": "A real symmetric $3\\times3$ matrix has eigenvalues $1,4,9$. Over orthonormal $u,v$, maximize $u^TAu+v^TAv$.",
+    "prompt": "A real symmetric $3\\times3$ matrix $A$ has eigenvalues $1,4,9$. What is the maximum of $u^TAu+v^TAv$ over all pairs of orthogonal unit vectors $u,v\\in\\mathbb R^3$?",
     "options": [
-      "10",
-      "14",
-      "13",
-      "18"
+      "$10$",
+      "$14$",
+      "$13$",
+      "$18$"
     ],
     "answer": "C",
     "solution": "Complete the pair by a unit vector $w$. The sum is trace minus $w^TAw$, at most $14-1=13$, attained along the top two eigendirections.",

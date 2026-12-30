@@ -754,3 +754,39 @@ article.bad strong {
 .mockSubject {margin:20px 0; font-size:15px; font-variant-numeric:tabular-nums;}
 .mockTrack {margin-top:7px; background:var(--border); border-radius:6px; overflow:hidden;}
 .mockTrack div {height:9px; border-radius:6px;}
+
+.hint {
+  margin: 12px 0;
+  display: flex;
+  gap: 8px 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.hint button {
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--green);
+  background: var(--tint);
+}
+.hint small { font-size: 13px; }
+.hintText {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--soft);
+  border-left: 3px solid var(--green);
+  line-height: 1.6;
+}
+
+/* Keep long expressions readable on phones and let the entire line scroll. */
+.equation.wideMath {
+  display: block;
+  overflow-x: auto;
+  padding-block: .32em;
+  text-align: left;
+}
+.optionText pre {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 0.87em/1.5 "JetBrains Mono Variable", monospace;
+}

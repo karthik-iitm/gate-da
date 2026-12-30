@@ -4,10 +4,10 @@
     "level": 1,
     "marks": 1,
     "skill": "Zero relation",
-    "prompt": "How many vectors can a largest independent subset of $\\{(1,0),(0,1),(1,1)\\}$ contain?",
+    "prompt": "What is the largest number of linearly independent vectors you can choose from $\\{(1,0),(0,1),(1,1)\\}$?",
     "options": [],
     "answer": "2",
-    "solution": "The first two vectors form a basis and the last is their sum. Hence the maximum is 2.",
+    "solution": "The first two vectors form a basis and the last is their sum. Hence the maximum is $2$.",
     "pitfall": "Counting distinct directions"
   },
   {
@@ -15,7 +15,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Multiples",
-    "prompt": "Which pair is independent over the reals?",
+    "prompt": "Which pair of vectors in $\\mathbb{R}^2$ is linearly independent?",
     "options": [
       "$(1,2),(2,1)$",
       "$(1,1),(2,2)$",
@@ -31,15 +31,15 @@
     "level": 1,
     "marks": 1,
     "skill": "Dependence",
-    "prompt": "Which real vector families must be dependent?",
+    "prompt": "Which of the following lists of vectors in a real vector space must be linearly dependent?",
     "options": [
-      "Two nonzero vectors in a plane",
-      "Four vectors in three dimensions",
-      "A list repeating a vector",
-      "A family containing zero"
+      "Two nonzero vectors in a two-dimensional space",
+      "Four vectors in a three-dimensional space",
+      "A list in which the same vector appears twice",
+      "A list containing the zero vector"
     ],
     "answer": "BCD",
-    "solution": "A zero or a repetition gives an explicit nontrivial relation. Four vectors exceed dimension 3. Two coordinate axes give an independent pair.",
+    "solution": "A zero or a repetition gives an explicit nontrivial relation. Four vectors exceed dimension $3$. Two coordinate axes give an independent pair.",
     "pitfall": "Assuming nonzero suffices"
   },
   {
@@ -63,10 +63,10 @@
     "level": 2,
     "marks": 1,
     "skill": "Parameter",
-    "prompt": "For what $t$ are $(1,3)$ and $(2,t)$ dependent?",
+    "prompt": "For which real value of $t$ are the vectors $(1,3)$ and $(2,t)$ linearly dependent?",
     "options": [],
     "answer": "6",
-    "solution": "The first coordinate forces multiplier 2. The second must therefore be $2\\cdot3=6$.",
+    "solution": "The first coordinate forces multiplier $2$. The second must therefore be $2\\cdot3=6$.",
     "pitfall": "Using the reciprocal multiplier"
   },
   {
@@ -74,7 +74,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Functions",
-    "prompt": "Which list is independent as real functions on $\\mathbb R$?",
+    "prompt": "Which list of real-valued functions is linearly independent on $\\mathbb R$?",
     "options": [
       "$x,2x,x^2$",
       "$1,x,x^2$",
@@ -93,7 +93,7 @@
     "prompt": "Find the Gram determinant of $(1,1,0),(0,1,1)$ with the standard inner product.",
     "options": [],
     "answer": "3",
-    "solution": "Both squared lengths are 2 and the dot product is 1. Thus the determinant is $4-1=3$.",
+    "solution": "Both squared lengths are $2$ and the dot product is $1$. Thus the determinant is $4-1=3$.",
     "pitfall": "Using lengths instead of squared lengths"
   },
   {
@@ -101,12 +101,12 @@
     "level": 3,
     "marks": 2,
     "skill": "Orthogonality",
-    "prompt": "For a real matrix $A$ with independent columns, which must hold?",
+    "prompt": "For a real matrix $A$ with independent columns, which statements must be true?",
     "options": [
-      "$AA^T$ is invertible",
-      "$Ax=0$ implies $x=0$",
-      "$Ax=b$ is solvable for every $b$",
-      "$A^TA$ is invertible"
+      "$AA^T$ is invertible.",
+      "$Ax=0$ implies $x=0$.",
+      "$Ax=b$ is solvable for every $b$.",
+      "$A^TA$ is invertible."
     ],
     "answer": "BD",
     "solution": "Since $x^TA^TAx=\\Vert Ax\\Vert ^2$, the Gram kernel is trivial. Solutions differ by a kernel vector. A single column in a plane shows row independence can fail. The same column misses every vector outside its span.",
@@ -117,15 +117,15 @@
     "level": 3,
     "marks": 2,
     "skill": "Added vector",
-    "prompt": "A list of six vectors has rank 4. Appending one vector gives rank 5. How many independent coefficient relations now exist?",
+    "prompt": "Six vectors span a space of dimension $4$. After a seventh vector is added, the span has dimension $5$. What is the dimension of the space of coefficient vectors $(c_1,\\ldots,c_7)$ satisfying $\\sum_{i=1}^7 c_i v_i=0$ for these seven vectors $v_i$?",
     "options": [
-      "2",
-      "1",
-      "5",
-      "3"
+      "$2$",
+      "$1$",
+      "$5$",
+      "$3$"
     ],
     "answer": "A",
-    "solution": "The coefficient map has seven inputs and rank 5. Its kernel has dimension $7-5=2$.",
+    "solution": "The coefficient map has seven inputs and rank $5$. Its kernel has dimension $7-5=2$.",
     "pitfall": "Counting vectors before appending"
   },
   {
@@ -133,15 +133,15 @@
     "level": 4,
     "marks": 2,
     "skill": "Minimal dependence",
-    "prompt": "A list of five real vectors is dependent but each four-element sublist is independent. Which hold?",
+    "prompt": "A list of five real vectors is dependent but each four-element sublist is independent. Which of the following statements are true?",
     "options": [
-      "Every nontrivial relation uses every vector",
-      "Rank is 4",
-      "Each vector in the list is a linear combination of the remaining four",
-      "There are two independent relations"
+      "Every nontrivial relation uses every vector.",
+      "The list has rank $4$.",
+      "Each vector in the list is a linear combination of the remaining four.",
+      "There are two linearly independent relations among the five vectors."
     ],
     "answer": "ABC",
-    "solution": "Rank is at least 4 and below 5. Thus the relation space is one-dimensional. A missing coefficient contradicts independence of four, so solve for any vector.",
+    "solution": "Rank is at least $4$ and below $5$. Thus the relation space is one-dimensional. A missing coefficient contradicts independence of four, so solve for any vector.",
     "pitfall": "Allowing a zero coefficient"
   },
   {
@@ -149,7 +149,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Cyclic sums",
-    "prompt": "For the standard basis of $\\mathbb R^8$, take $v_i=e_i+e_{i+1}$ with cyclic indices. Find the rank of these eight vectors.",
+    "prompt": "Let $e_1,\\ldots,e_8$ be the standard basis of $\\mathbb R^8$ and take $e_9=e_1$. Define $v_i=e_i+e_{i+1}$ for $1\\le i\\le8$. Find the rank of the matrix with columns $v_1,\\ldots,v_8$.",
     "options": [],
     "answer": "7",
     "solution": "In a zero combination, adjacent coefficients sum to zero. Alternating signs close after eight steps and leave one free coefficient. Rank is $8-1$.",
@@ -160,7 +160,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Shared shift",
-    "prompt": "For independent real $u,v,w$, when are $u+tv,v+tw,w+tu$ dependent?",
+    "prompt": "Let $u,v,w$ be linearly independent vectors in a real vector space. For which real values of $t$ are $u+tv$, $v+tw$ and $w+tu$ linearly dependent?",
     "options": [
       "$t=1$",
       "$t=-1$",
@@ -179,9 +179,9 @@
     "prompt": "Let $v_1,\\ldots,v_n$ be a real basis and $w=\\sum a_i v_i$. Which condition is necessary and sufficient for the list $(v_1-w,\\ldots,v_n-w)$ to be dependent?",
     "options": [
       "$\\sum a_i=1$",
-      "All $a_i$ equal",
+      "All coefficients $a_i$ are equal.",
       "$\\sum a_i=0$",
-      "Some $a_i=0$"
+      "At least one coefficient $a_i$ is zero."
     ],
     "answer": "A",
     "solution": "For a relation with coefficient sum $s$, comparing coordinates gives $c_i=sa_i$. A nonzero relation needs $s\\ne0$ and hence $\\sum a_i=1$. Conversely use $c_i=a_i$. For the converse, $\\sum a_i(v_i-w)=w-w=0$ and at least one coefficient is nonzero.",
@@ -192,7 +192,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Equiangular vectors",
-    "prompt": "Six unit vectors have all pairwise inner products $-1/5$. Find their span dimension.",
+    "prompt": "Six unit vectors in a real inner product space have inner product $-1/5$ for every pair of distinct vectors. What is the dimension of their span?",
     "options": [],
     "answer": "5",
     "solution": "The Gram matrix is $(6I-J)/5$ with $J$ all ones. It kills the constant direction and scales its five-dimensional orthogonal complement by $6/5$. Gram rank equals span dimension.",
@@ -203,15 +203,15 @@
     "level": 5,
     "marks": 2,
     "skill": "Krylov vectors",
-    "prompt": "A real matrix $A$ has three distinct real eigenvalues and an eigenbasis. A vector $v$ has nonzero components in exactly two distinct eigenspaces. Which hold?",
+    "prompt": "A real matrix $A$ has three distinct real eigenvalues and an eigenbasis. A vector $v$ has nonzero components in exactly two distinct eigenspaces. Which of the following statements are true?",
     "options": [
-      "The span of $v,Av$ is invariant under $A$",
-      "$A^2v$ must be a multiple of $v$",
-      "$Av,A^2v$ must be independent",
-      "$v,Av$ are independent"
+      "The span of $v,Av$ is invariant under $A$.",
+      "$A^2v$ must be a multiple of $v$.",
+      "$Av,A^2v$ must be independent.",
+      "$v,Av$ are independent."
     ],
     "answer": "AD",
-    "solution": "Different eigenvalues prevent $Av$ being proportional to $v$. The pair spans the two component directions, an invariant plane. If one eigenvalue is zero, applying $A$ drops that component. For eigenvalues 1 and 2, squaring scales the two components by 1 and 4, so proportionality fails.",
+    "solution": "Different eigenvalues prevent $Av$ being proportional to $v$. The pair spans the two component directions, an invariant plane. If one eigenvalue is zero, applying $A$ drops that component. For eigenvalues $1$ and $2$, squaring scales the two components by $1$ and $4$, so proportionality fails.",
     "pitfall": "Assuming every active eigenvalue is nonzero"
   }
 ]

@@ -23,7 +23,7 @@
       "$4$"
     ],
     "answer": "BD",
-    "solution": "Both 2 and 4 occur twice. Every other value occurs once. Each value tied for highest frequency is a mode.",
+    "solution": "Both $2$ and $4$ occur twice. Every other value occurs once. Each value tied for highest frequency is a mode.",
     "pitfall": "Assuming that every dataset has a unique mode"
   },
   {
@@ -31,7 +31,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Mean from counts",
-    "prompt": "A score of 2 occurs three times, 4 occurs once and 8 occurs twice. What is the arithmetic mean?",
+    "prompt": "A score of $2$ occurs three times, $4$ occurs once and $8$ occurs twice. What is the arithmetic mean?",
     "options": [
       "$\\dfrac{13}3$",
       "$\\dfrac{14}3$",
@@ -47,7 +47,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Shifting data",
-    "prompt": "Every observation in a nonconstant dataset is increased by 7. Which quantities remain unchanged?",
+    "prompt": "Every observation in a nonconstant dataset is increased by $7$. Which quantities remain unchanged?",
     "options": [
       "Mean",
       "Median",
@@ -55,7 +55,7 @@
       "Range"
     ],
     "answer": "CD",
-    "solution": "Both mean and median increase by 7. Each deviation from the mean stays the same, and the same shift cancels in the maximum minus minimum. Thus spread is preserved.",
+    "solution": "Both mean and median increase by $7$. Each deviation from the mean stays the same, and the same shift cancels in the maximum minus minimum. Thus spread is preserved.",
     "pitfall": "Adding the offset to a measure of spread"
   },
   {
@@ -71,7 +71,7 @@
       "$\\dfrac4{\\sqrt3}$"
     ],
     "answer": "B",
-    "solution": "The mean is 3 and every squared deviation is 4. Dividing their sum by four gives variance 4, whose square root is 2.",
+    "solution": "The mean is $3$ and every squared deviation is $4$. Dividing their sum by four gives variance $4$, whose square root is $2$.",
     "pitfall": "Dividing by three as for a sample variance estimate"
   },
   {
@@ -79,10 +79,10 @@
     "level": 2,
     "marks": 1,
     "skill": "Correcting an entry",
-    "prompt": "The mean of 20 recorded measurements is 31. One entry recorded as 86 should be 26. Find the corrected mean.",
+    "prompt": "The mean of $20$ recorded measurements is $31$. One entry recorded as $86$ should be $26$. Find the corrected mean.",
     "options": [],
     "answer": "28",
-    "solution": "The original total is $20(31)=620$. Correcting the entry reduces it by 60, giving $560/20=28$.",
+    "solution": "The original total is $20(31)=620$. Correcting the entry reduces it by $60$, giving $560/20=28$.",
     "pitfall": "Reducing the mean by the entire change in one entry"
   },
   {
@@ -90,12 +90,12 @@
     "level": 3,
     "marks": 2,
     "skill": "Negative rescaling",
-    "prompt": "A dataset has mean 6, median 5, unique mode 4 and standard deviation 3. Replace each $x$ by $10-2x$. Which are correct for the new data?",
+    "prompt": "A dataset has mean $6$, median $5$, unique mode $4$ and standard deviation $3$. Replace each $x$ by $10-2x$. Which are correct for the new data?",
     "options": [
-      "Mean $-2$",
-      "Median $0$",
-      "Mode $-2$",
-      "Standard deviation $6$"
+      "The mean is $-2$.",
+      "The median is $0$.",
+      "The mode is $-2$.",
+      "The standard deviation is $6$."
     ],
     "answer": "ABD",
     "solution": "The mean transforms to $10-12=-2$. Reversing order preserves the central position or pair, giving median $10-10=0$. Frequencies are unchanged, so the mode becomes $10-8=2$. The standard deviation is $2(3)=6$.",
@@ -106,7 +106,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Pooled variation",
-    "prompt": "Two groups of sizes 2 and 6 have means 4 and 8 and population variances 1 and 5, respectively. Find the population variance of the combined data.",
+    "prompt": "Two groups of sizes $2$ and $6$ have means $4$ and $8$ and population variances $1$ and $5$, respectively. Find the population variance of the combined data.",
     "options": [],
     "answer": "7",
     "solution": "The combined mean is $(2\\cdot4+6\\cdot8)/8=7$. The within-group sum of squares is $2(1)+6(5)=32$. The group means contribute $2(4-7)^2+6(8-7)^2=24$ more. Thus the variance is $56/8=7$.",
@@ -117,7 +117,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Inserting an observation",
-    "prompt": "Insert one real number $x$ into the dataset $2,5,7,12,18$. For which values of $x$ is the resulting median exactly 6?",
+    "prompt": "Insert one real number $x$ into the dataset $2,5,7,12,18$. For which values of $x$ is the resulting median exactly $6$?",
     "options": [
       "Only $x=5$",
       "$5\\le x\\le7$",
@@ -125,7 +125,7 @@
       "$x\\ge7$"
     ],
     "answer": "C",
-    "solution": "If $x\\le5$ the central pair is 5 and 7. For $5<x<7$ the central pair becomes $x,7$, whose average exceeds 6. At $x\\ge7$ the lower middle value is 7, so the median is at least 7.",
+    "solution": "If $x\\le5$ the central pair is $5$ and $7$. For $5<x<7$ the central pair becomes $x,7$, whose average exceeds $6$. At $x\\ge7$ the lower middle value is $7$, so the median is at least $7$.",
     "pitfall": "Assuming the inserted observation must be one of the central values"
   },
   {
@@ -133,7 +133,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Removing an outlier",
-    "prompt": "Ten observations have mean 5 and population variance 9. After one observation equal to 14 is removed, what is the population standard deviation of the remaining nine?",
+    "prompt": "Ten observations have mean $5$ and population variance $9$. After one observation equal to $14$ is removed, what is the population standard deviation of the remaining nine?",
     "options": [
       "$3$",
       "$1$",
@@ -141,7 +141,7 @@
       "$0$"
     ],
     "answer": "D",
-    "solution": "The original squared deviations sum to 90. Removing 14 leaves $90-81=9$ around the old mean. The new mean is $(50-14)/9=4$. Recentring subtracts $9(5-4)^2=9$, leaving zero. All nine remaining values must equal 4.",
+    "solution": "The original squared deviations sum to $90$. Removing $14$ leaves $90-81=9$ around the old mean. The new mean is $(50-14)/9=4$. Recentring subtracts $9(5-4)^2=9$, leaving zero. All nine remaining values must equal $4$.",
     "pitfall": "Keeping the old centre when calculating the new spread"
   },
   {
@@ -149,7 +149,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Replication",
-    "prompt": "A nonconstant dataset of five values has sample variance $s^2$ computed with divisor 4. Each value is duplicated once to form ten observations. Which statements hold?",
+    "prompt": "A nonconstant dataset of five values has sample variance $s^2$ computed with divisor $4$. Each value is duplicated once to form ten observations. Which statements hold?",
     "options": [
       "The new sample variance is $\\frac89s^2$.",
       "The population variance doubles.",
@@ -157,7 +157,7 @@
       "The sum of squared deviations about the mean doubles."
     ],
     "answer": "ACD",
-    "solution": "The mean stays fixed and every squared deviation occurs twice. The new sum is $8s^2$, with sample divisor 9. The population divisor doubles along with the sum, leaving population variance unchanged. Both middle positions now contain the old middle observation.",
+    "solution": "The mean stays fixed and every squared deviation occurs twice. The new sum is $8s^2$, with sample divisor $9$. The population divisor doubles along with the sum, leaving population variance unchanged. Both middle positions now contain the old middle observation.",
     "pitfall": "Assuming sample variance is invariant under replication"
   },
   {
@@ -165,10 +165,10 @@
     "level": 4,
     "marks": 2,
     "skill": "Recovering missing data",
-    "prompt": "Eight observations have mean 6 and population variance 5. Six known observations are $3,4,5,7,8,9$. Find the product of the two missing observations.",
+    "prompt": "Eight observations have mean $6$ and population variance $5$. Six known observations are $3,4,5,7,8,9$. Find the product of the two missing observations.",
     "options": [],
     "answer": "30",
-    "solution": "The missing pair sums to $48-36=12$. Around 6 the known squared deviations total $2(9+4+1)=28$. The pair contributes $8(5)-28=12$. Its deviations are opposites, so each has square 6. The product is $(6-\\sqrt6)(6+\\sqrt6)=30$.",
+    "solution": "The missing pair sums to $48-36=12$. Around $6$ the known squared deviations total $2(9+4+1)=28$. The pair contributes $8(5)-28=12$. Its deviations are opposites, so each has square $6$. The product is $(6-\\sqrt6)(6+\\sqrt6)=30$.",
     "pitfall": "Assuming missing observations have to be integers"
   },
   {
@@ -176,7 +176,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Sharp bounds on spread",
-    "prompt": "Five real observations have mean 4 and median 2. What is their smallest possible population variance?",
+    "prompt": "Five real observations have mean $4$ and median $2$. What is their smallest possible population variance?",
     "options": [
       "$4$",
       "$6$",
@@ -184,7 +184,7 @@
       "$10$"
     ],
     "answer": "B",
-    "solution": "The lowest three have mean $a\\le2$. The upper two then have mean $b=(20-3a)/2$. Within-group variation is nonnegative, so the variance is at least$$\\frac{3(a-4)^2+2(b-4)^2}{5}=\\frac32(4-a)^2.$$This is minimized at $a=2$. The data $2,2,2,7,7$ attain 6.",
+    "solution": "The lowest three have mean $a\\le2$. The upper two then have mean $b=(20-3a)/2$. Within-group variation is nonnegative, so the variance is at least$$\\frac{3(a-4)^2+2(b-4)^2}{5}=\\frac32(4-a)^2.$$This is minimized at $a=2$. The data $2,2,2,7,7$ attain $6$.",
     "pitfall": "Giving a bound without a dataset that meets the median constraint"
   },
   {
@@ -192,10 +192,10 @@
     "level": 5,
     "marks": 2,
     "skill": "Constrained modes",
-    "prompt": "Five positive integers have mean 6, median 5 and unique mode 4. How many distinct sorted datasets are possible?",
+    "prompt": "Five positive integers have mean $6$, median $5$ and unique mode $4$. How many distinct sorted datasets are possible?",
     "options": [],
     "answer": "3",
-    "solution": "The two values below the median must both be 4, since a unique mode in five observations must repeat. Write the data as $4,4,5,a,b$. To avoid tying the mode we need $5<a<b$, and the total requires $a+b=17$. Thus $a$ can be 6, 7 or 8, giving three datasets.",
+    "solution": "The two values below the median must both be $4$, since a unique mode in five observations must repeat. Write the data as $4,4,5,a,b$. To avoid tying the mode we need $5<a<b$, and the total requires $a+b=17$. Thus $a$ can be $6$, $7$ or $8$, giving three datasets.",
     "pitfall": "Allowing another value to tie the required unique mode"
   },
   {
@@ -206,12 +206,12 @@
     "prompt": "Four real observations have mean zero and population variance one. Which statements must hold?",
     "options": [
       "Every observation has absolute value at most $\\sqrt3$.",
-      "At least one observation has absolute value at least 1.",
+      "At least one observation has absolute value at least $1$.",
       "At least two observations are strictly positive.",
       "If one observation equals $\\sqrt3$, the other three are equal."
     ],
     "answer": "ABD",
-    "solution": "The squares sum to 4, so some square is at least one. For any value $x$, the other three sum to $-x$. By Cauchy–Schwarz their squared sum is at least $x^2/3$. Hence $4\\ge4x^2/3$, with equality only if those three are equal. The data $\\sqrt3,-1/\\sqrt3,-1/\\sqrt3,-1/\\sqrt3$ have only one positive value.",
+    "solution": "The squares sum to $4$, so some square is at least one. For any value $x$, the other three sum to $-x$. By Cauchy–Schwarz their squared sum is at least $x^2/3$. Hence $4\\ge4x^2/3$, with equality only if those three are equal. The data $\\sqrt3,-1/\\sqrt3,-1/\\sqrt3,-1/\\sqrt3$ have only one positive value.",
     "pitfall": "Using the sum of squares without enforcing the zero sum"
   }
 ]
