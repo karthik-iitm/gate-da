@@ -1,0 +1,217 @@
+[
+  {
+    "id": "D1-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "List aliases",
+    "prompt": "In Python $3$, what does this program print?\n`a = [3, 5]\nb = a\nb[0] += 2\nprint(a)`",
+    "options": [
+      "`[3, 5]`",
+      "`[5, 5]`",
+      "`[3, 7]`",
+      "`[2, 5]`"
+    ],
+    "answer": "B",
+    "solution": "Assignment binds both names to one list. Writing through b changes its first element from $3$ to $5$.",
+    "pitfall": "Confusing assignment with copying"
+  },
+  {
+    "id": "D1-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Negative indices",
+    "prompt": "In Python $3$, what integer is printed?\n`a = [2, 4, 6, 8, 10]\nprint(a[-2] - a[1])`",
+    "options": [],
+    "answer": "4",
+    "solution": "Negative indices count back from the end, so index $-2$ selects the second-to-last entry, $8$. Index $1$ selects the second entry from the left, $4$. The program prints $8-4=4$.",
+    "pitfall": "Counting from the right starting at zero"
+  },
+  {
+    "id": "D1-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Types",
+    "prompt": "Which expressions evaluate to a value of type int in Python $3$?",
+    "options": [
+      "`8 / 2`",
+      "`8 // 2`",
+      "`int(3.9)`",
+      "`2 ** -1`"
+    ],
+    "answer": "BC",
+    "solution": "True division produces $4.0$, floor division of integers produces $4$, and int truncates to $3$. A negative exponent here gives $0.5$.",
+    "pitfall": "Inferring the type from the displayed value"
+  },
+  {
+    "id": "D1-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Slicing",
+    "prompt": "In Python $3$, which list is printed?\n`a = [1, 3, 5, 7, 9]\nprint(a[4:0:-2])`",
+    "options": [
+      "`[9, 7, 5, 3]`",
+      "`[9, 5, 1]`",
+      "`[9, 5]`",
+      "`[]`"
+    ],
+    "answer": "C",
+    "solution": "Starting at index $4$, step back to $2$. The stop index $0$ is excluded. The selected entries are $9$ and $5$.",
+    "pitfall": "Including the stopping index"
+  },
+  {
+    "id": "D1-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Rebinding",
+    "prompt": "In Python $3$, what integer is printed after both calls?\n`def bump(a):\n    a[0] += 1\n    a = [9]\n    return a[0]\n\nv = [2]\nbump(v)\nprint(bump(v) + v[0])`",
+    "options": [],
+    "answer": "13",
+    "solution": "Both calls increment the first entry of the caller’s list. Reassigning the local parameter to a new list leaves the caller’s reference intact. After the two increments the original list is $[4]$. The second call returns $9$ from its local list, giving $9+4=13$.",
+    "pitfall": "Treating local rebinding as a write to the original list"
+  },
+  {
+    "id": "D1-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "List copies",
+    "prompt": "In Python $3$, after this code runs, which statements are true?\n`a = [1, 2]\nb = a[:]\nc = a\nb.append(3)\nc.pop()`",
+    "options": [
+      "`a == [1]`",
+      "`b == [1, 3]`",
+      "`a is c`",
+      "`a is b`"
+    ],
+    "answer": "AC",
+    "solution": "Slicing creates a separate list. Appending makes b equal to $[1, 2, 3]$. Popping through c leaves a and c pointing to the same list $[1]$.",
+    "pitfall": "Confusing identity with equality"
+  },
+  {
+    "id": "D1-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Scope",
+    "prompt": "In Python $3$, what happens when the program runs?\n`x = 7\ndef f():\n    x = x + 1\n    return x\n\nprint(f())`",
+    "options": [
+      "It prints $8$.",
+      "It prints $7$.",
+      "It prints None.",
+      "It raises UnboundLocalError."
+    ],
+    "answer": "D",
+    "solution": "Assignment makes x local throughout f. The right side reads that local before its first binding, so the call raises UnboundLocalError.",
+    "pitfall": "Reading a shadowed global name"
+  },
+  {
+    "id": "D1-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Default lifetime",
+    "prompt": "In Python $3$, what integer is printed?\n`def add(x, a=[]):\n    a.append(x)\n    return sum(a)\n\np = add(2)\nq = add(5, [])\nr = add(3)\nprint(p + q + r)`",
+    "options": [],
+    "answer": "12",
+    "solution": "The first and last calls share the default list. Their sums are $2$ and $5$. The middle call uses its own list and returns $5$. The total is $12$.",
+    "pitfall": "Assuming each call creates a fresh default list"
+  },
+  {
+    "id": "D1-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Nested mutation",
+    "prompt": "In Python $3$, which expressions are true after execution?\n`a = [[1], [2]]\nb = a.copy()\nb[0].append(4)\nb[1] = [9]`",
+    "options": [
+      "`a[0] == [1]`",
+      "`a[1] == [2]`",
+      "`a[0] is b[0]`",
+      "`a[1] is b[1]`"
+    ],
+    "answer": "BC",
+    "solution": "The inner list at index $0$ is shared and becomes $[1, 4]$. Replacing entry $1$ in b changes only b’s reference. The corresponding list in a remains $[2]$.",
+    "pitfall": "Assuming a shallow copy duplicates inner lists"
+  },
+  {
+    "id": "D1-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Closure binding",
+    "prompt": "In Python $3$, what pair of sums is printed?\n`r = range(3)\np = [lambda: i for i in r]\nq = [lambda i=i: i for i in r]\nprint(sum(f() for f in p),\n      sum(f() for f in q))`",
+    "options": [
+      "`3 3`",
+      "`6 3`",
+      "`3 6`",
+      "`6 6`"
+    ],
+    "answer": "B",
+    "solution": "The first list holds functions that read the same loop variable when called. Its final value is $2$, so their sum is $2+2+2=6$. The second list fixes a separate default argument when each function is created. These defaults sum to $0+1+2=3$.",
+    "pitfall": "Confusing definition time with call time"
+  },
+  {
+    "id": "D1-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Shared rows",
+    "prompt": "In Python $3$, what is the sum printed by this program?\n`a = [[0] * 3] * 3\nfor i in range(3):\n    a[i][i] += i + 1\na[1] = a[1][:]\na[0][2] += 4\nprint(sum(map(sum, a)))`",
+    "options": [],
+    "answer": "26",
+    "solution": "Repetition creates three references to a single row. The diagonal updates therefore produce the same row $[1,2,3]$ in all three positions. Slicing then copies the middle row. The final update adds $4$ to the last entry of the two still-shared rows, giving $10+6+10=26$.",
+    "pitfall": "Treating repeated references as independent rows"
+  },
+  {
+    "id": "D1-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Dictionary keys",
+    "prompt": "In Python $3$, after the loop, which expressions are true?\n`d = {}\nfor x in (1, True, 1.0, 0, False):\n    d[x] = d.get(x, 0) + 1`",
+    "options": [
+      "`len(d) == 2`",
+      "`d[True] == 1`",
+      "`d[0.0] == 2`",
+      "`sum(d.values()) == 5`"
+    ],
+    "answer": "ACD",
+    "solution": "Equal numeric keys share an entry. The first three keys give count $3$ and the last two give count $2$. All five increments survive.",
+    "pitfall": "Counting numeric keys by type"
+  },
+  {
+    "id": "D1-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Augmented assignment",
+    "prompt": "In Python $3$, what does the program print?\n`t = ([1],)\ntry:\n    t[0] += [2]\nexcept TypeError:\n    print(t[0])\nelse:\n    print(\"ok\")`",
+    "options": [
+      "`[1, 2]`",
+      "`[1]`",
+      "`ok`",
+      "`[2]`"
+    ],
+    "answer": "A",
+    "solution": "List augmentation first extends the inner list. Storing the result back into a tuple slot then raises TypeError. The handler sees the mutation because the earlier extension is not rolled back.",
+    "pitfall": "Assuming an exception reverses an earlier mutation"
+  },
+  {
+    "id": "D1-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Independent closures",
+    "prompt": "In Python $3$, what integer is printed?\n`def make():\n    s = 0\n    def f(x):\n        nonlocal s\n        s = 2 * s + x\n        return s\n    return f\n\na = make()\nb = a\nc = make()\nprint(a(1) + c(2) + b(3) + a(4))`",
+    "options": [],
+    "answer": "22",
+    "solution": "The names $a$ and $b$ refer to the same function, so their calls share one state variable. The function assigned to $c$ has a separate state. Evaluating from left to right gives $1$, $2$, $2(1)+3=5$ and $2(5)+4=14$. Their sum is $22$.",
+    "pitfall": "Creating a new closure for each alias"
+  },
+  {
+    "id": "D1-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Iterator state",
+    "prompt": "In Python $3$, after this code finishes, which expressions are true?\n`a = [1, 2, 3, 4]\nit = iter(a)\nx = next(it)\na.pop(0)\ny = next(it)\na.append(5)\nz = list(it)`",
+    "options": [
+      "`x == 1`",
+      "`y == 2`",
+      "`z == [4, 5]`",
+      "`list(it) == []`"
+    ],
+    "answer": "ACD",
+    "solution": "The iterator tracks an index in the current list. After it yields $1$, its next index is $1$. Removing the first entry shifts $3$ to that index. After yielding $3$, the iterator resumes at index $2$ and sees both $4$ and the appended $5$. Collecting them leaves the iterator exhausted.",
+    "pitfall": "Forgetting that deletion shifts list elements"
+  }
+]

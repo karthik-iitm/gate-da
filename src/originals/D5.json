@@ -1,0 +1,253 @@
+[
+  {
+    "id": "D5-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "FIFO removal",
+    "prompt": "Starting with the queue shown, enqueue $6$, dequeue once and enqueue $8$. What value is now at the front?",
+    "options": [
+      "$3$",
+      "$7$",
+      "$6$",
+      "$8$"
+    ],
+    "answer": "B",
+    "solution": "The first removal takes $3$. The remaining queue from front to rear is $7,4,6,8$.",
+    "pitfall": "Reading the rear instead of the front",
+    "figure": {
+      "path": "illustrations/D5-01.svg",
+      "description": "Left to right, 3, 7, 4. The left is the front."
+    }
+  },
+  {
+    "id": "D5-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Queue length",
+    "prompt": "A service queue starts as shown. Two customers leave from the front, three join at the rear and one more leaves. How many customers remain?",
+    "options": [],
+    "answer": "4",
+    "solution": "There are $4$ initial customers, $3$ arrivals and $3$ departures. The length returns to $4$.",
+    "pitfall": "Ignoring the last departure",
+    "figure": {
+      "path": "illustrations/D5-02.svg",
+      "description": "Left to right, 1, 2, 3, 4. The left is the front."
+    }
+  },
+  {
+    "id": "D5-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Queue interface",
+    "prompt": "A queue contains the entries shown. Which statements are true? Evaluate each option from the starting state. Peek reads the front without removal.",
+    "options": [
+      "A peek returns $6$.",
+      "A dequeue followed by a peek returns $6$ on the peek.",
+      "Enqueuing $1$ leaves $9$ at the rear.",
+      "Two dequeues leave $9$ at the front."
+    ],
+    "answer": "AD",
+    "solution": "A peek returns $6$ without removal. One removal exposes $2$ and two expose $9$. Enqueuing $1$ makes it the rear.",
+    "pitfall": "Assuming a peek advances the front",
+    "figure": {
+      "path": "illustrations/D5-03.svg",
+      "description": "Left to right, 6, 2, 9. The left is the front."
+    }
+  },
+  {
+    "id": "D5-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Circular insertion",
+    "prompt": "A circular buffer uses all $6$ slots and tracks its size separately. The slot labels are indices. The arrow marked write indicates the next insertion slot. After two enqueues, where will the next write occur? Give the slot index.",
+    "options": [
+      "$0$",
+      "$5$",
+      "$2$",
+      "$1$"
+    ],
+    "answer": "D",
+    "solution": "The inserts occupy slots $5$ and $0$. The next free position is $1$.",
+    "pitfall": "Reporting the last written index",
+    "figure": {
+      "path": "illustrations/D5-04.svg",
+      "description": "Array of 6 slots, front at 2, next write at 5. Shaded slots are occupied."
+    }
+  },
+  {
+    "id": "D5-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Rotation",
+    "prompt": "One step removes the front entry and immediately appends it at the rear. Starting with the queue shown, what value is at the front after $17$ steps?",
+    "options": [],
+    "answer": "1",
+    "solution": "Five steps restore the queue. Seventeen steps have the effect of two steps, moving $4$ and $8$ behind the other entries.",
+    "pitfall": "Reducing by the number of distinct values instead of the queue length",
+    "figure": {
+      "path": "illustrations/D5-05.svg",
+      "description": "Left to right, 4, 8, 1, 6, 9. The left is the front."
+    }
+  },
+  {
+    "id": "D5-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Deque operations",
+    "prompt": "Starting from the deque shown, insert $7$ at the left, remove the rightmost entry, insert $5$ at the right, then remove the leftmost entry. Which statements are true?",
+    "options": [
+      "The first removed entry is $8$.",
+      "The second removed entry is $2$.",
+      "The final rightmost entry is $5$.",
+      "The final length is $3$."
+    ],
+    "answer": "ACD",
+    "solution": "The intermediate sequences are $7,2,4,8$, then $7,2,4$, then $7,2,4,5$. Removing $7$ leaves $2,4,5$.",
+    "pitfall": "Removing both entries from the same end",
+    "figure": {
+      "path": "illustrations/D5-06.svg",
+      "description": "Left to right, 2, 4, 8. The left is the front."
+    }
+  },
+  {
+    "id": "D5-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "Reserved slot",
+    "prompt": "The circular queue shown uses an array of length $9$. The front index is $7$ and the next write index is $3$. One slot must always remain unused so equal indices mean empty. How many additional enqueues can succeed without a dequeue?",
+    "options": [
+      "$2$",
+      "$4$",
+      "$3$",
+      "$5$"
+    ],
+    "answer": "C",
+    "solution": "Slots $7$, $8$, $0$, $1$ and $2$ are occupied. The usable capacity is $8$, leaving room for $3$ more entries.",
+    "pitfall": "Counting the reserved slot as available",
+    "figure": {
+      "path": "illustrations/D5-07.svg",
+      "description": "Array of 9 slots, front at 7, next write at 3. Shaded slots are occupied."
+    }
+  },
+  {
+    "id": "D5-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Round robin",
+    "prompt": "Three jobs A, B and C enter a FIFO ready queue in that order with processing times of $5$, $3$ and $7$ units. Each runs for up to $2$ units per turn. Unfinished jobs rejoin the rear. With no overhead or new arrivals, at what elapsed time does A finish?",
+    "options": [],
+    "answer": "12",
+    "solution": "The first round uses $6$ units and leaves work $3,1,5$. The next uses $5$ units as B finishes early. A then needs $1$ more unit, finishing at time $12$.",
+    "pitfall": "Charging a complete time slice to a job that finishes early"
+  },
+  {
+    "id": "D5-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Two-stack queue",
+    "prompt": "A queue pushes arrivals onto stack I. To dequeue, it transfers all entries from I to O only if O is empty, then pops O. Starting empty, enqueue $1$, $2$ and $3$, dequeue once, enqueue $4$ and dequeue again. Which statements are true?",
+    "options": [
+      "The second removal returns $2$.",
+      "Exactly four entries have moved between stacks.",
+      "The top of I is $4$.",
+      "The top of O is $3$."
+    ],
+    "answer": "ACD",
+    "solution": "Only the first removal needs a transfer. It reverses three items, exposing $1$ and then $2$. The new arrival stays on I, while $3$ remains on O.",
+    "pitfall": "Transferring on every dequeue"
+  },
+  {
+    "id": "D5-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Queue generation",
+    "prompt": "The Python program generates strings using a FIFO queue. Which string is printed after the loop?\n`from collections import deque\nq = deque([\"1\"])\nfor i in range(10):\n    x = q.popleft()\n    q.append(x + \"0\")\n    q.append(x + \"1\")\nprint(x)`",
+    "options": [
+      "$1010$",
+      "$1001$",
+      "$1011$",
+      "$10000$"
+    ],
+    "answer": "A",
+    "solution": "The first seven removals run from $1$ through $111$ in binary order. The next three are $1000$, $1001$ and $1010$. Appending the zero child first preserves that order.",
+    "pitfall": "Counting the newly appended strings as already removed"
+  },
+  {
+    "id": "D5-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Transfer cost",
+    "prompt": "A queue uses two initially empty stacks. Each enqueue pushes onto I. A dequeue transfers all of I to O only when O is empty, then pops O. The sequence is $8$ enqueues, $3$ dequeues, $6$ enqueues, $7$ dequeues. How many individual stack pushes and pops occur in total?",
+    "options": [],
+    "answer": "52",
+    "solution": "There are $14$ arrival pushes and $10$ removal pops. The first transfer moves $8$ items. After the remaining $5$ old items leave, another transfer moves $6$. The total is $14+10+2(8+6)=52$.",
+    "pitfall": "Charging for only one side of a transfer"
+  },
+  {
+    "id": "D5-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Window maxima",
+    "prompt": "We process an array from left to right using a fixed positive window width. At index $i$, remove expired indices from the front of a deque, then remove indices from the rear while their values are at most the incoming value. Append $i$ at the rear. Which properties hold after every update?",
+    "options": [
+      "Indices increase from front to rear.",
+      "Stored values strictly decrease from front to rear.",
+      "The front holds the oldest occurrence of the current maximum.",
+      "Each input index is removed at most once."
+    ],
+    "answer": "ABD",
+    "solution": "New indices arrive in increasing order. Rear pruning removes all values no larger than the incoming one, so ties favour the newest maximum. A removed index is never reinserted.",
+    "pitfall": "Confusing strict and non-strict pruning"
+  },
+  {
+    "id": "D5-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Circular state",
+    "prompt": "A ring of $8$ slots initially has the state shown. It tracks size separately and uses every slot. Slot labels are indices. A dequeue advances the front and an enqueue advances the write index. Repeat the following block three times. Dequeue twice, then enqueue three times. Which final pair gives the front index and size, respectively?",
+    "options": [
+      "$(4,7)$",
+      "$(5,8)$",
+      "$(4,8)$",
+      "$(3,8)$"
+    ],
+    "answer": "C",
+    "solution": "Five slots start occupied. Each block increases size by $1$ after first freeing space, giving final size $8$. The front advances six slots from $6$ to $4$ modulo $8$. Equal indices now represent a full ring.",
+    "pitfall": "Interpreting equal indices as necessarily empty",
+    "figure": {
+      "path": "illustrations/D5-13.svg",
+      "description": "Array of 8 slots, front at 6, next write at 3. Shaded slots are occupied."
+    }
+  },
+  {
+    "id": "D5-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Elimination order",
+    "prompt": "The queue starts in the order shown. While more than one item remains, move the front item to the rear twice, then permanently remove the front item. What value survives?",
+    "options": [],
+    "answer": "4",
+    "solution": "The removed values are $3$, $6$, $2$, $7$, $5$ and $1$. After $5$ leaves the queue is $1,4$. Two rotations restore that pair, leaving $4$ after the last removal.",
+    "pitfall": "Restarting the count at the smallest surviving label",
+    "figure": {
+      "path": "illustrations/D5-14.svg",
+      "description": "Left to right, 1, 2, 3, 4, 5, 6, 7. The left is the front."
+    }
+  },
+  {
+    "id": "D5-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Feasible schedules",
+    "prompt": "A FIFO queue of capacity two starts empty. A schedule consists of exactly three enqueues and three dequeues. A schedule is legal only if every operation succeeds. Enqueued values are distinct and arrive in a fixed order. Which claims hold?",
+    "options": [
+      "There are four legal operation strings.",
+      "Every legal schedule produces the same output order.",
+      "Every legal schedule reaches size two.",
+      "Exactly one legal schedule keeps the size at most one."
+    ],
+    "answer": "ABD",
+    "solution": "Write E for enqueue and D for dequeue. The legal strings are EDEDED, EDEEDD, EEDDED and EEDEDD. Only the alternating string avoids size two. All preserve arrival order.",
+    "pitfall": "Including the schedule with three consecutive initial enqueues"
+  }
+]

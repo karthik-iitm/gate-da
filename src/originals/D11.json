@@ -1,0 +1,245 @@
+[
+  {
+    "id": "D11-01",
+    "skill": "Selection pass",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Ascending selection sort swaps the smallest remaining entry with the first entry of the unsorted suffix. Which array results after the first pass?",
+    "options": [
+      "$1,3,5,6,4$",
+      "$1,6,3,5,4$",
+      "$3,5,1,4,6$",
+      "$3,6,5,1,4$"
+    ],
+    "answer": "A",
+    "solution": "The minimum $1$ is at index $3$. Exchanging it with the first entry moves $6$ to index $3$. All other positions are unchanged.",
+    "pitfall": "Shifting the entire prefix instead of swapping",
+    "figure": {
+      "path": "illustrations/D11-01.svg",
+      "description": "Array from index zero, 6, 3, 5, 1, 4."
+    }
+  },
+  {
+    "id": "D11-02",
+    "skill": "Adjacent swaps",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Make one left-to-right bubble sort pass over the array shown, swapping adjacent entries whenever the left one is larger. How many swaps occur?",
+    "options": [],
+    "answer": "3",
+    "solution": "The value $4$ passes $1$ and $3$, then stays before $5$. Finally $5$ passes $2$. That gives three swaps.",
+    "pitfall": "Comparing only pairs from the original array",
+    "figure": {
+      "path": "illustrations/D11-02.svg",
+      "description": "Array from index zero, 4, 1, 3, 5, 2."
+    }
+  },
+  {
+    "id": "D11-03",
+    "skill": "Stability",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Records are sorted by numerical key alone. Letters identify individual records in the input shown. Which statements must hold after a stable ascending sort?",
+    "options": [
+      "C precedes A.",
+      "A precedes B.",
+      "B precedes D.",
+      "D precedes A."
+    ],
+    "answer": "CD",
+    "solution": "B precedes D among the ones and A precedes C among the twos. Both orders survive and all ones precede all twos. The result is B, D, A, C.",
+    "pitfall": "Checking only the numerical ordering",
+    "figure": {
+      "path": "illustrations/D11-03.svg",
+      "description": "Array from index zero, 2A, 1B, 2C, 1D."
+    }
+  },
+  {
+    "id": "D11-04",
+    "skill": "Insertion step",
+    "level": 2,
+    "marks": 1,
+    "prompt": "In ascending insertion sort, the first four entries shown already form the sorted prefix. Insert the next entry by shifting strictly larger keys one position right. Which sequence results before the last entry is processed?",
+    "options": [
+      "$1,2,5,6,7,9$",
+      "$2,5,6,9,7,1$",
+      "$2,5,7,6,9,1$",
+      "$2,5,6,7,9,1$"
+    ],
+    "answer": "D",
+    "solution": "Shift $9$ and $7$ right, then place $6$ immediately after $5$. The final $1$ has not yet been processed.",
+    "pitfall": "Sorting the unprocessed suffix",
+    "figure": {
+      "path": "illustrations/D11-04.svg",
+      "description": "Array from index zero, 2, 5, 7, 9, 6, 1."
+    }
+  },
+  {
+    "id": "D11-05",
+    "skill": "Selection comparisons",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Selection sort on $13$ distinct entries finds the minimum of each remaining suffix by comparing the current candidate with each later entry once. How many key comparisons occur on already sorted input?",
+    "options": [],
+    "answer": "78",
+    "solution": "The comparison counts are $12$ down to $1$ regardless of order. Their sum is $12\\cdot13/2=78$. The number of actual exchanges may be zero.",
+    "pitfall": "Confusing comparisons with swaps"
+  },
+  {
+    "id": "D11-06",
+    "skill": "Early exit",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Ascending bubble sort on $n\\ge2$ entries scans adjacent pairs left to right, shortens the active prefix by one per pass and stops after a pass with no swaps. Which statements hold for every input?",
+    "options": [
+      "An already sorted input costs $n-1$ comparisons.",
+      "A swap-free pass certifies that sorting is complete.",
+      "Every input requires exactly $n-1$ passes.",
+      "A largest key reaches the last position after the first pass."
+    ],
+    "answer": "ABD",
+    "solution": "A maximum travels to the end of the active prefix each pass. A pass with no swaps finds the remaining prefix ordered. Sorted input thus ends after one pass of $n-1$ comparisons.",
+    "pitfall": "Ignoring early termination"
+  },
+  {
+    "id": "D11-07",
+    "skill": "Stability counterexample",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Selection sort finds the leftmost minimum in each remaining suffix and swaps it with the first entry of that suffix. Keys are numerical and letters identify records. What is the final sequence of record labels?",
+    "options": [
+      "C A B D",
+      "C B A D",
+      "A B C D",
+      "C B D A"
+    ],
+    "answer": "B",
+    "solution": "The first swap exchanges A and C. The remaining suffix has keys $3$, $3$ and $4$, so the leftmost minimum already occupies the correct position on each remaining pass. B stays ahead of A.",
+    "pitfall": "Assuming leftmost minimum selection guarantees stability",
+    "figure": {
+      "path": "illustrations/D11-07.svg",
+      "description": "Array from index zero, 3A, 3B, 1C, 4D."
+    }
+  },
+  {
+    "id": "D11-08",
+    "skill": "Insertion shifts",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Standard ascending insertion sort shifts an earlier entry to the right only if its key is strictly greater than the key being inserted. How many such shifts occur over the whole input? Exclude final placements.",
+    "options": [],
+    "answer": "8",
+    "solution": "The incoming values $2$, $4$, $2$ and $1$ cause $1$, $1$, $2$ and $4$ shifts. Equal keys do not cross. The total is $8$.",
+    "pitfall": "Counting the equal pair as an inversion",
+    "figure": {
+      "path": "illustrations/D11-08.svg",
+      "description": "Array from index zero, 5, 2, 4, 2, 1."
+    }
+  },
+  {
+    "id": "D11-09",
+    "skill": "Algorithm invariants",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Consider ascending sorts on distinct keys. Which statements hold after each completed outer pass of the specified algorithm?",
+    "options": [
+      "Selection sort that selects minima has a prefix in final positions.",
+      "Left-to-right bubble sort with a shrinking active prefix fixes the smallest remaining entry at the front.",
+      "Insertion sort has a sorted processed prefix.",
+      "Insertion sort has every processed key in its final position."
+    ],
+    "answer": "AC",
+    "solution": "Selection fixes successive minima and bubble sort fixes successive maxima. Insertion maintains internal order of the processed prefix, but a later minimum can move every earlier entry right.",
+    "pitfall": "Equating an ordered prefix with a finalized prefix"
+  },
+  {
+    "id": "D11-10",
+    "skill": "Boundary tests",
+    "level": 4,
+    "marks": 2,
+    "prompt": "How many times is the expression comparing an array entry with x evaluated by this Python program? Exclude tests of j against zero.\n`a = [5, 2, 4, 1, 3]\nfor i in range(1, len(a)):\n    x = a[i]\n    j = i - 1\n    while j >= 0 and a[j] > x:\n        a[j+1] = a[j]\n        j -= 1\n    a[j+1] = x`",
+    "options": [
+      "$7$",
+      "$8$",
+      "$9$",
+      "$10$"
+    ],
+    "answer": "C",
+    "solution": "Inserting $2$, $4$, $1$ and $3$ takes $1$, $2$, $3$ and $3$ key comparisons. Two insertions end at the left boundary without a final failed key test. The total is $9$.",
+    "pitfall": "Adding a failed key comparison after every insertion"
+  },
+  {
+    "id": "D11-11",
+    "skill": "Expected inversions",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A uniformly random permutation of $12$ distinct keys is sorted by adjacent exchanges of inverted neighbours only. What is the expected number of exchanges until sorted?",
+    "options": [],
+    "answer": "33",
+    "solution": "Each of $\\binom{12}2=66$ pairs is inverted with probability $1/2$. Every adjacent inverted swap removes exactly one inversion. The expected count is therefore $33$.",
+    "pitfall": "Assuming all inputs take the worst-case number of swaps"
+  },
+  {
+    "id": "D11-12",
+    "skill": "Changing the comparison",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Insertion sort of labelled records shifts an earlier record when its key is greater than or equal to the incoming key. Which statements are true for this version?",
+    "options": [
+      "On $n$ equal keys it performs $n(n-1)/2$ shifts.",
+      "It preserves the original order of every equal-key pair.",
+      "It still sorts the keys in nondecreasing order.",
+      "With distinct keys it performs more shifts than the strict comparison version."
+    ],
+    "answer": "AC",
+    "solution": "Each arrival goes before earlier ties, reversing their order without disturbing numerical sortedness. Equal keys cause $1+2+\\cdots+(n-1)$ shifts. With distinct keys the equality branch never matters. Hence both versions make the same shifts on distinct keys.",
+    "pitfall": "Treating equality as irrelevant to stability"
+  },
+  {
+    "id": "D11-13",
+    "skill": "Bubble passes",
+    "level": 5,
+    "marks": 2,
+    "prompt": "The shown array is bubble sorted by left-to-right passes. Each pass skips the suffix already fixed by earlier passes. The algorithm stops after a swap-free pass or after $n-1$ passes, whichever comes first. How many key comparisons occur?",
+    "options": [
+      "$18$",
+      "$15$",
+      "$20$",
+      "$21$"
+    ],
+    "answer": "A",
+    "solution": "The $1$ moves left one position per pass and reaches the front after three passes. A fourth pass detects no swaps. The comparison counts are $6+5+4+3=18$.",
+    "pitfall": "Stopping as soon as the array first becomes sorted",
+    "figure": {
+      "path": "illustrations/D11-13.svg",
+      "description": "Array from index zero, 2, 3, 4, 1, 5, 6, 7."
+    }
+  },
+  {
+    "id": "D11-14",
+    "skill": "One-pass counting",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Take all permutations of $1,2,3,4,5,6$. For how many inputs is the array sorted after one left-to-right bubble pass? Compare each adjacent pair once in order, swapping inverted pairs. Include the already sorted input.",
+    "options": [],
+    "answer": "32",
+    "solution": "The minimum must start first or second because it can move left at most once. The first comparison fixes it and leaves the other five keys in their original relative order. Apply the same argument to the remaining pass. There are two choices at each size from $6$ down to $2$, giving $2^5=32$.",
+    "pitfall": "Allowing the minimum to travel several steps left"
+  },
+  {
+    "id": "D11-15",
+    "skill": "Comparing costs",
+    "level": 5,
+    "marks": 2,
+    "prompt": "For a permutation of $n\\ge2$ distinct keys, let $I$ be its inversion count. Ascending insertion sort shifts larger keys, bubble sort swaps adjacent inverted pairs, and selection sort swaps the suffix minimum into place only when necessary. Which claims always hold?",
+    "options": [
+      "Insertion sort performs exactly $I$ right shifts.",
+      "Bubble sort performs exactly $I$ swaps.",
+      "Selection sort performs exactly $I$ swaps.",
+      "The number of selection sort swaps and $I$ have the same parity."
+    ],
+    "answer": "ABD",
+    "solution": "Insertion crosses every inverted pair exactly once, as does bubble sort. Swapping positions at distance $d$ is equivalent to $2d-1$ adjacent swaps, so it changes inversion parity. Selection can fix several inversions at once. On $(3,2,1)$ it needs one swap for three inversions.",
+    "pitfall": "Assuming every kind of exchange changes inversion count by exactly one"
+  }
+]

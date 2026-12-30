@@ -30,6 +30,7 @@ import {
   record,
 } from "./content";
 
+import pdsaOptionSwaps from "./pdsaOptionSwaps.json";
 import Practice from "./Practice";
 import "./hub.css";
 import Home from "./Home";
@@ -93,6 +94,16 @@ function Hub() {
         attempt.i = Math.max(0, mockBank.findIndex(q => q[0] === id));
         attempt.currentId = mockBank[attempt.i][0];
       }
+      // The first PDSA preview stored answer letters before the option reorder.
+      // Move both correct and incorrect selections with their original text.
+      if (!stored.pdsaOrderVersion) {
+        for (const [id, [a, b]] of Object.entries(pdsaOptionSwaps)) {
+          const entry = stored[id];
+          if (entry?.value === a) entry.value = b;
+          else if (entry?.value === b) entry.value = a;
+        }
+        stored.pdsaOrderVersion = 1;
+      }
       set(stored);
     } catch {
       warn(true);
@@ -127,7 +138,7 @@ function Hub() {
     window.scrollTo(0, 0);
   }
   function save(patch) {
-    const next = { ...d, ...patch };
+    const next = { ...d, ...patch, pdsaOrderVersion: 1 };
     set(next);
     try {
       localStorage.setItem(key, JSON.stringify(next));

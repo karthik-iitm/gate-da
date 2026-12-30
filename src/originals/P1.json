@@ -24,7 +24,11 @@
     "options": [],
     "answer": "56",
     "solution": "There are $8\\cdot7\\cdot6$ ordered triples. Each subset occurs in $3!$ orders, so the count is $\\binom83=336/6=56$.",
-    "pitfall": "Counting every ordering as a different subset"
+    "pitfall": "Counting every ordering as a different subset",
+    "figure": {
+      "path": "illustrations/P1-02.svg",
+      "description": "Eight labelled sensor channels and three selection slots."
+    }
   },
   {
     "id": "P1-03",
@@ -83,7 +87,11 @@
     ],
     "answer": "BCD",
     "solution": "Both serving leaves one place for any of four people. Exactly one serving gives $2\\binom42=12$ committees. Neither serving gives $\\binom43=4$. Thus at least one serves in $4+12=16$.",
-    "pitfall": "Choosing only one of the remaining two members"
+    "pitfall": "Choosing only one of the remaining two members",
+    "figure": {
+      "path": "illustrations/P1-06.svg",
+      "description": "R and S alongside the other four candidates."
+    }
   },
   {
     "id": "P1-07",

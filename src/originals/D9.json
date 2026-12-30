@@ -1,0 +1,237 @@
+[
+  {
+    "id": "D9-01",
+    "skill": "First occurrence",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A left-to-right scan stops at the first occurrence of $7$ in the array shown. Which zero-based index does it return?",
+    "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$"
+    ],
+    "answer": "B",
+    "solution": "The first three values inspected are $9,4,7$. The third inspection is at index $2$. The later match at index $4$ is never reached.",
+    "pitfall": "Returning the number of inspections",
+    "figure": {
+      "path": "illustrations/D9-01.svg",
+      "description": "Array from index zero, 9, 4, 7, 1, 7, 5."
+    }
+  },
+  {
+    "id": "D9-02",
+    "skill": "Unsuccessful scan",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A linear search for $15$ checks one entry at a time, stopping on equality or at the end. How many key equality tests does it perform on the array shown? Exclude bounds checks.",
+    "options": [],
+    "answer": "7",
+    "solution": "The array is unsorted and no entry equals $15$. All seven entries must be tested. The final bounds check is separate.",
+    "pitfall": "Stopping at a larger value in an unsorted list",
+    "figure": {
+      "path": "illustrations/D9-02.svg",
+      "description": "Array from index zero, 6, 12, 20, 3, 18, 8, 1."
+    }
+  },
+  {
+    "id": "D9-03",
+    "skill": "Search contract",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A scan of an arbitrary unsorted array returns immediately on finding an entry equal to the target. It scans from left to right. Which statements are true?",
+    "options": [
+      "The array must contain distinct keys.",
+      "The first entry can give a successful result.",
+      "The returned match must be the last occurrence.",
+      "An absent key requires inspecting every entry."
+    ],
+    "answer": "BD",
+    "solution": "A match in the first position ends the search immediately. Without a match, every position must be checked. Duplicates are allowed and the leftmost match wins.",
+    "pitfall": "Assuming uniqueness"
+  },
+  {
+    "id": "D9-04",
+    "skill": "Early stopping",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A nondecreasing array is scanned from the left until the current value is at least the target or the array ends. For target $11$, how many entries are inspected, including the one that ends the search?",
+    "options": [
+      "$4$",
+      "$7$",
+      "$6$",
+      "$5$"
+    ],
+    "answer": "D",
+    "solution": "The first four values are below $11$. At the fifth entry, $12$ exceeds the target. Sorted order rules out all later entries.",
+    "pitfall": "Excluding the stopping comparison",
+    "figure": {
+      "path": "illustrations/D9-04.svg",
+      "description": "Array from index zero, 2, 4, 4, 8, 12, 13, 17."
+    }
+  },
+  {
+    "id": "D9-05",
+    "skill": "Uniform lookup",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A file contains $24$ distinct records. Each query requests exactly one uniformly chosen record. A scan starts at the first record and stops at the match. What is the expected number of records inspected? Give the exact decimal.",
+    "options": [],
+    "answer": "12.5",
+    "solution": "The possible costs are $1$ through $24$, equally likely. Their mean is $(1+24)/2=12.5$.",
+    "pitfall": "Averaging zero-based indices"
+  },
+  {
+    "id": "D9-06",
+    "skill": "Last occurrence",
+    "level": 2,
+    "marks": 1,
+    "prompt": "The following Python function runs on the array shown. Which statements are true for a call with target $6$?\n`def find(a, x):\n    pos = -1\n    for i, v in enumerate(a):\n        if v == x:\n            pos = i\n    return pos`",
+    "options": [
+      "The assignment inside the if block executes three times.",
+      "It performs three equality tests.",
+      "It leaves the array unchanged.",
+      "It returns $4$."
+    ],
+    "answer": "ACD",
+    "solution": "All six entries are tested. The matches write indices $0$, $2$ and $4$ to the local variable. The last write determines the result. No array entry is changed.",
+    "pitfall": "Confusing successful tests with all tests",
+    "figure": {
+      "path": "illustrations/D9-06.svg",
+      "description": "Array from index zero, 6, 2, 6, 3, 6, 4."
+    }
+  },
+  {
+    "id": "D9-07",
+    "skill": "Sentinel search",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A list initially contains six integers. A program appends the target as a seventh entry and scans from the beginning until equality. If the target was originally absent, how many element-to-target comparisons occur, and what does the final index tell us?",
+    "options": [
+      "Seven comparisons, absent.",
+      "Six comparisons, absent.",
+      "Seven comparisons, present.",
+      "Six comparisons, present."
+    ],
+    "answer": "A",
+    "solution": "The six original entries fail and the appended entry matches. Its index equals the original length, so the target was absent. The sentinel removes the need for a per-step bounds check.",
+    "pitfall": "Reporting the artificial match as a real one"
+  },
+  {
+    "id": "D9-08",
+    "skill": "Mixed queries",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A linear search checks an unsorted list of $9$ distinct keys from the beginning. A query misses with probability $1/4$. Conditional on success, each key is equally likely. What is the expected number of key comparisons?",
+    "options": [],
+    "answer": "6",
+    "solution": "A hit costs $5$ comparisons on average. A miss costs $9$. The weighted mean is $(3/4)\\cdot 5+(1/4)\\cdot 9=6$.",
+    "pitfall": "Giving a miss the average hit cost"
+  },
+  {
+    "id": "D9-09",
+    "skill": "Frequency ordering",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Four distinct records A, B, C and D have request probabilities $0.4,0.3,0.2,0.1$ respectively. A scan always starts at the first record and stops at the requested one. Which claims are correct?",
+    "options": [
+      "Reversing A B C D reduces the worst-case cost.",
+      "A B C D costs $2$ comparisons on average.",
+      "A B C D minimizes expected comparisons.",
+      "Swapping adjacent records with unequal probabilities leaves the mean unchanged."
+    ],
+    "answer": "BC",
+    "solution": "Putting the more probable neighbour earlier saves their probability difference. The optimum is A B C D with cost $0.4+0.6+0.6+0.4=2$. Every order still has a record in position $4$.",
+    "pitfall": "Confusing expected cost with worst-case cost"
+  },
+  {
+    "id": "D9-10",
+    "skill": "Move to front",
+    "level": 4,
+    "marks": 2,
+    "prompt": "The list initially reads A B C D E. After each successful left-to-right search, the matched record moves to the front while all others retain their relative order. What is the total number of records inspected for requests D, B, D, E, B in sequence?",
+    "options": [
+      "$14$",
+      "$15$",
+      "$16$",
+      "$17$"
+    ],
+    "answer": "D",
+    "solution": "The orders after the first four requests are D A B C E, B D A C E, D B A C E and E D B A C. The costs are $4+3+2+5+3=17$.",
+    "pitfall": "Reusing the original order"
+  },
+  {
+    "id": "D9-11",
+    "skill": "Two occurrences",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Two of eight slots contain the target. The pair of occupied target positions is uniform over all unordered pairs. A scan starts at the left and stops at the first match. What is the expected number of inspections?",
+    "options": [],
+    "answer": "3",
+    "solution": "If the first match is at one-based position $i$, the other has $8-i$ choices. Thus $\\sum_{i=1}^{7}i(8-i)=84$ is the total cost over $\\binom82=28$ pairs. The mean is $3$.",
+    "pitfall": "Averaging the two target positions"
+  },
+  {
+    "id": "D9-12",
+    "skill": "Random order",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A uniformly shuffled array contains $10$ distinct keys. Two fixed distinct keys are requested together. A single scan starts from the left and stops once both have appeared. Which statements are true?",
+    "options": [
+      "The probability of finishing within five inspections is $1/4$.",
+      "The stopping position is the earlier of the two matches.",
+      "The probability of inspecting all ten entries is $1/5$.",
+      "The scan always takes at least two inspections."
+    ],
+    "answer": "CD",
+    "solution": "The later location determines the cost, which is at least $2$. Both are in the first five with probability $\\binom52/\\binom{10}2=2/9$. The last slot contains a requested key with probability $2/10$.",
+    "pitfall": "Treating the two locations as independent"
+  },
+  {
+    "id": "D9-13",
+    "skill": "Unequal costs",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A scan checks records in a fixed order and stops at the requested record. The table gives each record’s request probability and inspection cost, paid even on a match. Exactly one record is requested. Which order minimizes expected total cost?",
+    "options": [
+      "A B C",
+      "B C A",
+      "C B A",
+      "B A C"
+    ],
+    "answer": "B",
+    "solution": "Putting $i$ before $j$ saves $p_i c_j-p_j c_i$ relative to the reverse. Order by decreasing $p_i/c_i$. The ratios for A, B and C are $0.125,0.3,0.2$, giving B C A.",
+    "pitfall": "Sorting only by request frequency",
+    "figure": {
+      "path": "illustrations/D9-13.svg",
+      "description": "Records A, B, C have request probabilities 0.5, 0.3, 0.2 and inspection costs 4, 1, 1 respectively."
+    }
+  },
+  {
+    "id": "D9-14",
+    "skill": "Independent matches",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Each of five independent sensor readings triggers an alarm with probability $1/2$. Readings are inspected in order until the first alarm or until all five have been inspected. What is the expected number inspected? Give the exact decimal.",
+    "options": [],
+    "answer": "1.9375",
+    "solution": "Slot $i$ is reached only if all earlier readings are quiet. Summing reach probabilities gives $1+1/2+1/4+1/8+1/16=31/16$. The fifth term already covers both possible final outcomes.",
+    "pitfall": "Adding a sixth inspection when no alarm occurs"
+  },
+  {
+    "id": "D9-15",
+    "skill": "Searching from both ends",
+    "level": 5,
+    "marks": 2,
+    "prompt": "An array of $9$ distinct keys is searched in rounds. In each round test the leftmost remaining key, then the rightmost if still needed. Never test a position twice. The target is uniformly chosen from the array. Which claims hold?",
+    "options": [
+      "The expected number of rounds is $25/9$.",
+      "The middle position is tested in round $4$.",
+      "The worst case uses $9$ individual tests.",
+      "The expected number of individual tests is $5$."
+    ],
+    "answer": "ACD",
+    "solution": "The inspection order is a permutation of the nine positions, giving mean $5$ and maximum $9$. Four rounds cover two positions each and the middle takes round $5$. The mean round is $(2(1+2+3+4)+5)/9=25/9$.",
+    "pitfall": "Counting a pair of sequential tests as one comparison"
+  }
+]

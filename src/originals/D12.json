@@ -1,0 +1,233 @@
+[
+  {
+    "id": "D12-01",
+    "skill": "Merge heads",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Two runs shown are sorted in ascending order. A merge repeatedly takes the smaller front item. Which key is emitted third?",
+    "options": [
+      "$2$",
+      "$4$",
+      "$6$",
+      "$7$"
+    ],
+    "answer": "B",
+    "solution": "Take $1$ from the lower run and $2$ from the upper run. The next comparison is between $6$ and $4$, so $4$ is third.",
+    "pitfall": "Advancing both cursors after each comparison",
+    "figure": {
+      "path": "illustrations/D12-01.svg",
+      "description": "Runs from top to bottom: 2,6,9 then 1,4,7."
+    }
+  },
+  {
+    "id": "D12-02",
+    "skill": "First pass",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Bottom-up merge sort starts with $18$ singleton runs. How many two-run merges occur in the first pass?",
+    "options": [],
+    "answer": "9",
+    "solution": "Each merge consumes two singleton runs. All $18$ entries pair up, producing $18/2=9$ merges.",
+    "pitfall": "Counting the entries instead of the pairs"
+  },
+  {
+    "id": "D12-03",
+    "skill": "Merge contract",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A standard two-way merge repeatedly compares the first remaining keys of two ascending runs. When one run empties it copies the remainder. Which statements hold?",
+    "options": [
+      "The runs must have equal lengths.",
+      "Each input record appears exactly once in the output.",
+      "The final copy requires further comparisons between the two runs.",
+      "The output is nondecreasing."
+    ],
+    "answer": "BD",
+    "solution": "One of the two front keys is always minimal. Each selection consumes one record. When only one run remains it is already ordered, regardless of its length.",
+    "pitfall": "Assuming the two runs must be balanced"
+  },
+  {
+    "id": "D12-04",
+    "skill": "Stable ties",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Each record has a numerical key and a letter identifying it. The upper run preceded the lower run in the original array. Which label order results from a stable ascending merge?",
+    "options": [
+      "A B C E F D G",
+      "A B E C F D G",
+      "A E B C F G D",
+      "A B C E F G D"
+    ],
+    "answer": "A",
+    "solution": "The records with key $2$ must remain B, C, E. Those with key $5$ must remain D, G. Inserting A and F by key gives A B C E F D G.",
+    "pitfall": "Resolving only the first tie stably",
+    "figure": {
+      "path": "illustrations/D12-04.svg",
+      "description": "Runs from top to bottom: 1A,2B,2C,5D then 2E,3F,5G."
+    }
+  },
+  {
+    "id": "D12-05",
+    "skill": "Comparison count",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Merge these runs by comparing the two current front keys once per selection until one run empties. How many key comparisons occur? Copying a remaining suffix costs no comparisons.",
+    "options": [],
+    "answer": "5",
+    "solution": "The compared selections produce $1,2,3,4,5$. The first run is now empty. Both $6$ and $8$ are copied without further comparisons.",
+    "pitfall": "Charging a comparison for each output item",
+    "figure": {
+      "path": "illustrations/D12-05.svg",
+      "description": "Runs from top to bottom: 1,3,5 then 2,4,6,8."
+    }
+  },
+  {
+    "id": "D12-06",
+    "skill": "Uneven runs",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A bottom-up merge sort pairs adjacent runs from the left on each pass. A final unpaired run carries over unchanged. The array starts with $11$ singleton runs. Which statements are true?",
+    "options": [
+      "Three runs remain after two passes.",
+      "All runs after two passes have length four.",
+      "Four passes are needed to obtain one run.",
+      "Six runs remain after one pass."
+    ],
+    "answer": "ACD",
+    "solution": "Successive run counts are $11,6,3,2,1$. After two passes the lengths are $4,4,3$, since the last run contains only three entries.",
+    "pitfall": "Discarding the unpaired suffix"
+  },
+  {
+    "id": "D12-07",
+    "skill": "Inversion count",
+    "level": 3,
+    "marks": 2,
+    "prompt": "During a merge used to count inversions, a cross inversion is a pair with the upper-run item greater than the lower-run item. How many cross inversions are present?",
+    "options": [
+      "$3$",
+      "$6$",
+      "$7$",
+      "$8$"
+    ],
+    "answer": "C",
+    "solution": "The lower items $1$, $6$ and $9$ are smaller than $4$, $2$ and $1$ upper items respectively. The total is $4+2+1=7$.",
+    "pitfall": "Counting just one inversion for each winning comparison",
+    "figure": {
+      "path": "illustrations/D12-07.svg",
+      "description": "Runs from top to bottom: 2,5,8,10 then 1,6,9."
+    }
+  },
+  {
+    "id": "D12-08",
+    "skill": "Minimum comparisons",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Top-down merge sort divides $32$ distinct keys into equal halves at every split. Every merge compares front keys until one half empties, even if the runs are already ordered. What is the minimum possible total number of key comparisons?",
+    "options": [],
+    "answer": "80",
+    "solution": "A merge of two length-$m$ runs needs at least $m$ comparisons. Sorted input achieves this throughout. Each of the five merge levels therefore needs $16$ comparisons, giving $80$.",
+    "pitfall": "Assuming a sorted input bypasses every merge"
+  },
+  {
+    "id": "D12-09",
+    "skill": "Tie handling",
+    "level": 3,
+    "marks": 2,
+    "prompt": "The Python function below merges ascending lists of records, each stored as a pair (key, label). The left input preceded the right input in the original data. Which claims hold for all such inputs?\n`def merge(a, b):\n    i = j = 0\n    out = []\n    m, n = len(a), len(b)\n    while i < m and j < n:\n        if a[i][0] < b[j][0]:\n            out.append(a[i])\n            i += 1\n        else:\n            out.append(b[j])\n            j += 1\n    return out + a[i:] + b[j:]`",
+    "options": [
+      "The output is sorted by key.",
+      "Equal keys always preserve their original order.",
+      "The function modifies the input lists.",
+      "The relative order of records within each input is preserved."
+    ],
+    "answer": "AD",
+    "solution": "Either branch emits a minimum key. Each cursor moves only forwards and neither input is written. Equality takes the right record first, reversing ties across runs.",
+    "pitfall": "Confusing order within a run with global stability"
+  },
+  {
+    "id": "D12-10",
+    "skill": "Worst-case split",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Merge sort splits $7$ distinct entries into parts of sizes $3$ and $4$, recursively splitting each part as evenly as possible. Each merge compares front keys until one input empties. What is the largest possible total number of key comparisons?",
+    "options": [
+      "$12$",
+      "$13$",
+      "$14$",
+      "$15$"
+    ],
+    "answer": "C",
+    "solution": "Sorting $3$ costs at most $1+2=3$ comparisons. Sorting $4$ costs $1+1+3=5$. The final merge needs at most $6$. Interleaving ranks at each split attains all three maxima, giving $14$.",
+    "pitfall": "Charging seven comparisons for the last merge"
+  },
+  {
+    "id": "D12-11",
+    "skill": "Merge scheduling",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Four sorted files have lengths $3$, $5$, $8$ and $11$. Any two may be merged at a cost equal to their combined length. The resulting file may participate in later merges. What is the minimum total cost to obtain one file?",
+    "options": [],
+    "answer": "51",
+    "solution": "The two shortest files can be placed as deepest siblings in an optimal merge tree by exchanging heavier leaves with lighter ones. Merge $3$ and $5$, then the two files of size $8$, then $16$ and $11$. The cost is $8+16+27=51$.",
+    "pitfall": "Charging only the size of the final output"
+  },
+  {
+    "id": "D12-12",
+    "skill": "Auxiliary storage",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A recursive merge sort on $n=2^k$ entries passes index ranges into a single array. It allocates one reusable buffer of $n$ entries. Each call uses constant local storage and the two subcalls execute sequentially. Which claims are correct for large $n$?",
+    "options": [
+      "The maximum number of active frames is $\\Theta(\\log n)$.",
+      "The peak buffer storage is $\\Theta(n)$.",
+      "The recursion creates $\\Theta(n\\log n)$ calls.",
+      "The overall peak auxiliary storage is $\\Theta(n)$."
+    ],
+    "answer": "ABD",
+    "solution": "The tree has $n$ leaves and $n-1$ internal calls. At most $k+1$ frames coexist. Their logarithmic storage plus one length-$n$ buffer is linear.",
+    "pitfall": "Summing allocations across time to estimate peak space"
+  },
+  {
+    "id": "D12-13",
+    "skill": "Longest merges",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Two sorted runs of lengths $3$ and $4$ contain distinct keys. A source string records which run supplies each item in the sorted output. How many distinct source strings force exactly $6$ front-key comparisons before one run empties?",
+    "options": [
+      "$10$",
+      "$15$",
+      "$35$",
+      "$20$"
+    ],
+    "answer": "D",
+    "solution": "The final two symbols must come from different runs. Their order has two choices. The first five positions then contain two items from the shorter run, giving $2\\binom52=20$ strings.",
+    "pitfall": "Counting every interleaving as a worst case"
+  },
+  {
+    "id": "D12-14",
+    "skill": "Expected merge cost",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Two ascending runs of lengths $2$ and $3$ contain five distinct keys. Each choice of two ranks for the shorter run is equally likely. A merge compares the front keys once per selection until one run empties. What is the expected number of comparisons? Give the exact decimal.",
+    "options": [],
+    "answer": "3.5",
+    "solution": "The short run occupies ranks $1$ and $2$ in one case, costing $2$. Two choices end it at rank $3$, and one more has the long run finish at rank $3$. The other six cost $4$. The mean is $(2+3\\cdot3+6\\cdot4)/10=3.5$.",
+    "pitfall": "Averaging the minimum and maximum without counting their frequencies"
+  },
+  {
+    "id": "D12-15",
+    "skill": "Skipping merges",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A stable merge sort on $n=2^k$ entries with $k\\ge1$ sorts both contiguous halves recursively, then skips the merge if the last left key is at most the first right key. Otherwise it uses a stable linear merge. Which statements hold?",
+    "options": [
+      "On nondecreasing input exactly $n-1$ boundary tests occur.",
+      "Skipping on equality can destroy stability.",
+      "The best-case running time is $\\Theta(n)$.",
+      "The worst-case running time becomes $\\Theta(n)$."
+    ],
+    "answer": "AC",
+    "solution": "Every internal call performs a boundary test. On sorted input all $n-1$ tests succeed and the recursion takes linear time. Leaving equal keys in place preserves left-before-right order. Reverse-sorted distinct input still requires linear merge work per level.",
+    "pitfall": "Assuming the shortcut eliminates the recursive calls"
+  }
+]

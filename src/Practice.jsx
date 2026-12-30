@@ -15,11 +15,12 @@ import {
 import { grade, levels, validNumber } from "./content";
 import hints from "./hints.json";
 import katex from "katex";
+import CodeBlock from "./CodeBlock";
 function Formula({ s }) {
   return s
     .split("`")
     .map((piece, i) =>
-      i % 2 ? <pre key={i}>{piece}</pre> : <MathText key={i} s={piece} />,
+      i % 2 ? <CodeBlock key={i} text={piece} /> : <MathText key={i} s={piece} />,
     );
 }
 import { useState, memo, useEffect, useRef } from "react";
@@ -166,7 +167,12 @@ export default function Practice({
         </div>
         <div className={"prompt" + (meta ? " native" : "")}>
           <Formula s={prompt} />
-          {meta?.figure && (
+          {meta?.figure?.path ? (
+            <img className="originalDiagram"
+              src={import.meta.env.BASE_URL.replace(/\/$/, "") + "/" + meta.figure.path}
+              alt={meta.figure.description}
+            />
+          ) : meta?.figure && (
             <img
               className="diagram"
               src={source + (["2025-Q10", "2025-Q44"].includes(id) ? "-chart.svg" : "-fig.webp")}

@@ -1,0 +1,261 @@
+[
+  {
+    "id": "D14-01",
+    "skill": "Degree",
+    "level": 1,
+    "marks": 1,
+    "prompt": "What is the degree of B in the undirected graph shown?",
+    "options": [
+      "$4$",
+      "$3$",
+      "$2$",
+      "$5$"
+    ],
+    "answer": "A",
+    "solution": "B is adjacent to A, C, D and E. These four distinct incident edges give degree $4$.",
+    "pitfall": "Counting an edge between neighbours of B",
+    "figure": {
+      "path": "illustrations/D14-01.svg",
+      "description": "Undirected graph on A through F. Edges: A–B, A–C, B–C, B–D, B–E, E–F."
+    }
+  },
+  {
+    "id": "D14-02",
+    "skill": "Degree sum",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A simple undirected graph has eight vertices with degrees $3,3,3,3,2,2,1,1$. How many edges does it have?",
+    "options": [],
+    "answer": "9",
+    "solution": "The sum of degrees is $18$. Each edge contributes one at each endpoint, so there are $18/2=9$ edges.",
+    "pitfall": "Using the sum of degrees as the edge count"
+  },
+  {
+    "id": "D14-03",
+    "skill": "Directed neighbours",
+    "level": 1,
+    "marks": 1,
+    "prompt": "In the directed graph shown, which statements about B are true?",
+    "options": [
+      "It has a directed edge to C.",
+      "Its indegree is $2$.",
+      "Its outdegree is $3$.",
+      "It has a directed edge to E."
+    ],
+    "answer": "BD",
+    "solution": "The arrows from A and C enter B. The arrows to D and E leave B. Hence both degrees are $2$ and there is no arrow from B to C.",
+    "pitfall": "Ignoring edge direction",
+    "figure": {
+      "path": "illustrations/D14-03.svg",
+      "description": "Directed graph on A through F. Edges: A to B, C to B, B to D, B to E, C to E, D to F, E to F."
+    }
+  },
+  {
+    "id": "D14-04",
+    "skill": "Connected components",
+    "level": 2,
+    "marks": 1,
+    "prompt": "How many connected components does the undirected graph shown have?",
+    "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$"
+    ],
+    "answer": "C",
+    "solution": "A, B and C form one component. D and E form a second, and F alone forms a third.",
+    "pitfall": "Omitting isolated vertices",
+    "figure": {
+      "path": "illustrations/D14-04.svg",
+      "description": "Undirected graph on A through F. Edges: A–B, A–C, B–C, D–E."
+    }
+  },
+  {
+    "id": "D14-05",
+    "skill": "Tree completion",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A forest contains $15$ vertices and $9$ edges. How many edges must be added to turn it into a tree on the same vertices? Any two components may be joined.",
+    "options": [],
+    "answer": "5",
+    "solution": "A tree on $15$ vertices has $14$ edges. Each new edge joining separate components preserves acyclicity. Adding $14-9=5$ such edges completes the tree.",
+    "pitfall": "Adding one edge per component"
+  },
+  {
+    "id": "D14-06",
+    "skill": "Topological orders",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Which sequences are valid topological orders of the directed graph shown?",
+    "options": [
+      "A C B D F E",
+      "A B E C D F",
+      "A B C D E F",
+      "A C E B D F"
+    ],
+    "answer": "CD",
+    "solution": "Both branches must follow A and finish before F. The two branches may interleave. E must follow C, and F must follow E. An order placing E before C or F before E violates a constraint.",
+    "pitfall": "Assuming vertices on separate branches have a fixed relative order",
+    "figure": {
+      "path": "illustrations/D14-06.svg",
+      "description": "Directed graph on A through F. Edges: A to B, A to C, B to D, C to E, D to F, E to F."
+    }
+  },
+  {
+    "id": "D14-07",
+    "skill": "Bipartite graphs",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Which single edge can be added to the undirected graph shown while preserving bipartiteness? Each option joins previously nonadjacent vertices.",
+    "options": [
+      "BC",
+      "DE",
+      "AD",
+      "BE"
+    ],
+    "answer": "D",
+    "solution": "The colour classes are {A, D, E} and {B, C, F}. Only B and E lie in opposite classes among the proposed pairs. Every other choice creates an odd cycle.",
+    "pitfall": "Assuming every chord destroys bipartiteness",
+    "figure": {
+      "path": "illustrations/D14-07.svg",
+      "description": "Undirected graph on A through F. Edges: A–B, B–D, D–F, F–E, E–C, C–A."
+    }
+  },
+  {
+    "id": "D14-08",
+    "skill": "Cycle removal",
+    "level": 3,
+    "marks": 2,
+    "prompt": "What is the minimum number of edges to delete from this undirected graph to leave a connected acyclic graph on all six vertices?",
+    "options": [],
+    "answer": "3",
+    "solution": "The graph is connected and has $8$ edges. A spanning tree keeps $5$, so exactly $3$ must be removed. Keeping AB, AC, BD, CE and DF is one witness.",
+    "pitfall": "Counting visible cycles as independent deletions",
+    "figure": {
+      "path": "illustrations/D14-08.svg",
+      "description": "Undirected graph on A through F. Edges: A–B, A–C, B–C, B–D, C–E, D–E, D–F, E–F."
+    }
+  },
+  {
+    "id": "D14-09",
+    "skill": "Cut vertices",
+    "level": 3,
+    "marks": 2,
+    "prompt": "In the undirected graph shown, which operations increase the number of connected components? Consider each operation separately. Deleting a vertex also removes its incident edges.",
+    "options": [
+      "Delete edge BD.",
+      "Delete vertex E.",
+      "Delete edge AC.",
+      "Delete vertex B."
+    ],
+    "answer": "AD",
+    "solution": "BD is the sole link between the triangles. Removing B or removing BD breaks that link. Removing E leaves D joined to F, and deleting AC leaves an alternate route through B.",
+    "pitfall": "Mistaking each edge of a cycle for a bridge",
+    "figure": {
+      "path": "illustrations/D14-09.svg",
+      "description": "Undirected graph on A through F. Edges: A–B, A–C, B–C, B–D, D–E, D–F, E–F."
+    }
+  },
+  {
+    "id": "D14-10",
+    "skill": "Strong components",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Which partition gives the strongly connected components of the directed graph shown? A string of vertex labels denotes one component.",
+    "options": [
+      "ABC and DEF",
+      "ABCD and EF",
+      "ABCDEF",
+      "ABC, D, E and F"
+    ],
+    "answer": "A",
+    "solution": "Each directed triangle permits mutual reachability within it. The edge from B to D goes only one way and no route returns. Thus the two components are ABC and DEF.",
+    "pitfall": "Using weak connectivity instead of mutual reachability",
+    "figure": {
+      "path": "illustrations/D14-10.svg",
+      "description": "Directed graph on A through F. Edges: A to B, B to C, C to A, B to D, D to E, E to F, F to D."
+    }
+  },
+  {
+    "id": "D14-11",
+    "skill": "Counting orders",
+    "level": 4,
+    "marks": 2,
+    "prompt": "How many topological orders does this directed graph admit?",
+    "options": [],
+    "answer": "5",
+    "solution": "A is first and F last. If B follows A, the middle three are C, D and E with C before E, giving $3$ orders. If C follows A, B is forced next and D and E can be exchanged. The total is $5$.",
+    "pitfall": "Treating all currently unavailable vertices as freely permutable",
+    "figure": {
+      "path": "illustrations/D14-11.svg",
+      "description": "Directed graph on A through F. Edges: A to B, A to C, B to D, B to E, C to E, D to F, E to F."
+    }
+  },
+  {
+    "id": "D14-12",
+    "skill": "Degree sequences",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Which sequences can be degree sequences of simple undirected graphs on five vertices?",
+    "options": [
+      "$2,2,2,2,2$",
+      "$3,2,2,1,1$",
+      "$4,4,1,1,0$",
+      "$3,3,2,2,2$"
+    ],
+    "answer": "AD",
+    "solution": "A vertex of degree $4$ cannot coexist with an isolated vertex. A five-cycle with one chord realizes $3,3,2,2,2$, and a five-cycle alone realizes five twos. The remaining sequence sums to an odd number.",
+    "pitfall": "Treating even degree sum as sufficient"
+  },
+  {
+    "id": "D14-13",
+    "skill": "Extremal connectivity",
+    "level": 5,
+    "marks": 2,
+    "prompt": "What is the smallest number of edges that guarantees every simple undirected graph on $10$ vertices with at least that many edges is connected?",
+    "options": [
+      "$9$",
+      "$36$",
+      "$37$",
+      "$45$"
+    ],
+    "answer": "C",
+    "solution": "Complete every component internally. Moving vertices from a smaller component into a larger one increases the total until only a singleton remains outside a nine-vertex clique. This disconnected graph has $\\binom92=36$ edges, so $37$ guarantees connectivity.",
+    "pitfall": "Using the minimum size of some connected graph"
+  },
+  {
+    "id": "D14-14",
+    "skill": "Spanning trees",
+    "level": 5,
+    "marks": 2,
+    "prompt": "How many distinct spanning trees does the undirected graph shown have? Count different edge sets separately.",
+    "options": [],
+    "answer": "9",
+    "solution": "The bridge BD is mandatory. A tree retains exactly two edges in each triangle, with three independent choices for which edge to omit in each. The count is $3\\cdot3=9$.",
+    "pitfall": "Adding independent choices instead of multiplying them",
+    "figure": {
+      "path": "illustrations/D14-14.svg",
+      "description": "Undirected graph on A through F. Edges: A–B, A–C, B–C, B–D, D–E, D–F, E–F."
+    }
+  },
+  {
+    "id": "D14-15",
+    "skill": "Walk counts",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Let $M$ be the adjacency matrix of the simple undirected graph shown, with rows and columns labelled by vertex. Which statements hold?",
+    "options": [
+      "$\\mathrm{tr}(M^3)=6$",
+      "$(M^3)_{AF}=2$",
+      "$(M^2)_{AA}=2$",
+      "$(M^2)_{BE}=2$"
+    ],
+    "answer": "BCD",
+    "solution": "A has two neighbours to visit and return from. B and E have common neighbours C and D. The three-edge routes from A to F run via B, D or C, E. Each of the two triangles contributes six oriented closed walks with a chosen start, giving trace $12$.",
+    "pitfall": "Counting an undirected triangle only once in the trace",
+    "figure": {
+      "path": "illustrations/D14-15.svg",
+      "description": "Undirected graph on A through F. Edges: A–B, A–C, B–C, B–D, C–E, D–E, D–F, E–F."
+    }
+  }
+]

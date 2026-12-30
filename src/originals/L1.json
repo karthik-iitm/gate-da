@@ -13,7 +13,11 @@
     ],
     "answer": "A",
     "solution": "All multiples satisfy $x+2y=0$. Only $(6,-3)$ satisfies this relation, with multiplier $3$.",
-    "pitfall": "Scaling coordinates separately"
+    "pitfall": "Scaling coordinates separately",
+    "figure": {
+      "path": "illustrations/L1-01.svg",
+      "description": "A vector from the origin to (2, −1)."
+    }
   },
   {
     "id": "L1-02",
@@ -67,7 +71,11 @@
     "options": [],
     "answer": "4",
     "solution": "Adding $a+b=7$ and $a-b=1$ gives $2a=8$, hence $a=4$.",
-    "pitfall": "Using standard coordinates"
+    "pitfall": "Using standard coordinates",
+    "figure": {
+      "path": "illustrations/L1-05.svg",
+      "description": "The basis directions (1, 1) and (1, −1) from the origin."
+    }
   },
   {
     "id": "L1-06",

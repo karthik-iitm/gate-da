@@ -61,6 +61,7 @@ export const originals = Object.values(sets)
       answer,
       solution,
       pitfall,
+      figure,
     }) => {
       const t = id.split("-")[0];
       const format = !options.length
@@ -68,7 +69,7 @@ export const originals = Object.values(sets)
         : answer.length > 1
           ? "MSQ"
           : "MCQ";
-      const meta = { level, format, skill, pitfall, related: [] };
+      const meta = { level, format, skill, pitfall, figure, related: [] };
       return {
         id,
         t,

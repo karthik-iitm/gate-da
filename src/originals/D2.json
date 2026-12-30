@@ -1,0 +1,217 @@
+[
+  {
+    "id": "D2-01",
+    "level": 1,
+    "marks": 1,
+    "skill": "Stepped range",
+    "prompt": "What integer does this Python program print?\n`s = 1\nfor k in range(2, 9, 3):\n    s += k\nprint(s)`",
+    "options": [
+      "$16$",
+      "$15$",
+      "$19$",
+      "$24$"
+    ],
+    "answer": "A",
+    "solution": "The loop visits $2$, $5$ and $8$. Adding them to the initial $1$ gives $16$.",
+    "pitfall": "Starting the sum at zero"
+  },
+  {
+    "id": "D2-02",
+    "level": 1,
+    "marks": 1,
+    "skill": "Conditional sum",
+    "prompt": "What is the final printed total?\n`total = 0\nfor x in [5, 2, 7, 4, 1]:\n    if x % 2:\n        total += x\nprint(total)`",
+    "options": [],
+    "answer": "13",
+    "solution": "The odd entries $5$, $7$ and $1$ have nonzero remainder. Their sum is $13$.",
+    "pitfall": "Adding the even entries"
+  },
+  {
+    "id": "D2-03",
+    "level": 1,
+    "marks": 1,
+    "skill": "Loop exit",
+    "prompt": "Which statements hold when execution finishes?\n`x = 17\nn = 0\nwhile x > 2:\n    x //= 2\n    n += 1`",
+    "options": [
+      "The final value of $x$ is $2$.",
+      "The body runs $4$ times.",
+      "The loop condition is tested $4$ times.",
+      "The body runs $3$ times."
+    ],
+    "answer": "ACD",
+    "solution": "The successive values are $17$, $8$, $4$ and $2$. Three divisions occur and the fourth test fails.",
+    "pitfall": "Equating tests with iterations"
+  },
+  {
+    "id": "D2-04",
+    "level": 2,
+    "marks": 1,
+    "skill": "Skipping entries",
+    "prompt": "What integer is printed by the following scan?\n`s = 0\nfor x in [2, 0, 3, -1, 5]:\n    if x == 0:\n        continue\n    if x < 0:\n        break\n    s = 10*s + x\nprint(s)`",
+    "options": [
+      "$203$",
+      "$235$",
+      "$23$",
+      "$5$"
+    ],
+    "answer": "C",
+    "solution": "Zero skips the update and the negative entry terminates the loop. The two updates produce $2$ and $23$.",
+    "pitfall": "Confusing continue with break"
+  },
+  {
+    "id": "D2-05",
+    "level": 2,
+    "marks": 1,
+    "skill": "Simultaneous update",
+    "prompt": "What value is printed after the loop?\n`a, b = 1, 3\nfor i in range(4):\n    a, b = b, a + b\nprint(b)`",
+    "options": [],
+    "answer": "18",
+    "solution": "Both expressions use the old pair. The successive pairs are $(3,4)$, $(4,7)$, $(7,11)$ and $(11,18)$.",
+    "pitfall": "Updating the left variable prematurely"
+  },
+  {
+    "id": "D2-06",
+    "level": 2,
+    "marks": 1,
+    "skill": "Loop else",
+    "prompt": "Which statements are true after this search?\n`hits = []\nfor n in [3, 4, 5, 9]:\n    for d in [2, 3]:\n        if n % d == 0:\n            break\n    else:\n        hits.append(n)`",
+    "options": [
+      "The list contains $3$.",
+      "The list contains $5$.",
+      "The inner loop breaks three times.",
+      "The last value of $d$ is $2$."
+    ],
+    "answer": "BC",
+    "solution": "Only $5$ passes both divisibility tests without a break. The searches for $3$, $4$ and $9$ break, with the final break at divisor $3$.",
+    "pitfall": "Attaching else to the if statement"
+  },
+  {
+    "id": "D2-07",
+    "level": 3,
+    "marks": 2,
+    "skill": "In-place scan",
+    "prompt": "Which list does the program print?\n`a = [1, 2, 3, 4, 5]\nfor i in range(1, len(a)):\n    a[i] -= a[i-1]\nprint(a)`",
+    "options": [
+      "`[1, 1, 2, 2, 3]`",
+      "`[1, 1, 1, 1, 1]`",
+      "`[1, 3, 6, 10, 15]`",
+      "`[1, 1, 2, 3, 4]`"
+    ],
+    "answer": "A",
+    "solution": "The scan overwrites each entry. Subtracting the updated predecessor gives $1$, $2$, $2$ and $3$ after the unchanged first entry.",
+    "pitfall": "Taking differences of the original list"
+  },
+  {
+    "id": "D2-08",
+    "level": 3,
+    "marks": 2,
+    "skill": "Triangular loops",
+    "prompt": "How many times is the counter incremented?\n`count = 0\nfor i in range(1, 9):\n    for j in range(i, 9, i):\n        count += 1\nprint(count)`",
+    "options": [],
+    "answer": "20",
+    "solution": "For each $i$ there are $\\lfloor 8/i\\rfloor$ multiples. The counts $8,4,2,2,1,1,1,1$ sum to $20$.",
+    "pitfall": "Assuming a rectangular iteration space"
+  },
+  {
+    "id": "D2-09",
+    "level": 3,
+    "marks": 2,
+    "skill": "Running maximum",
+    "prompt": "Let $a$ be any nonempty list of integers. Which statements are true immediately after each iteration, for every such list? The processed prefix includes the current entry.\n`m = a[0]\nk = 0\nfor x in a:\n    if x >= m:\n        m = x\n        k += 1`",
+    "options": [
+      "$m$ is the maximum of the processed prefix.",
+      "$k$ counts distinct values in the prefix.",
+      "$k$ counts entries at least as large as every preceding entry.",
+      "$k$ is unchanged when the current maximum repeats."
+    ],
+    "answer": "AC",
+    "solution": "The first item is counted. Later entries update the maximum and count on equality as well as strict improvement. A constant prefix of length two disproves both distinct counting and the no-change claim.",
+    "pitfall": "Overlooking ties"
+  },
+  {
+    "id": "D2-10",
+    "level": 4,
+    "marks": 2,
+    "skill": "Nested exits",
+    "prompt": "What integer is printed by this factor search?\n`s = 0\nfor n in range(2, 11):\n    for d in range(2, n):\n        if n % d == 0:\n            s += d\n            break\n    else:\n        s -= 1\nprint(s)`",
+    "options": [
+      "$10$",
+      "$7$",
+      "$6$",
+      "$5$"
+    ],
+    "answer": "B",
+    "solution": "For $4$, $6$, $8$, $9$ and $10$ the first divisors sum to $11$. The four primes $2$, $3$, $5$ and $7$ each subtract $1$, giving $7$.",
+    "pitfall": "Missing the empty inner range for two"
+  },
+  {
+    "id": "D2-11",
+    "level": 4,
+    "marks": 2,
+    "skill": "Binary accumulation",
+    "prompt": "What integer is printed? All arithmetic is exact integer arithmetic.\n`x, y, s = 7, 45, 0\nwhile y:\n    if y % 2:\n        s += x\n    x *= 2\n    y //= 2\nprint(s)`",
+    "options": [],
+    "answer": "315",
+    "solution": "The value $s+xy$ is invariant. If $y=2k$, doubling $x$ and halving $y$ preserves the product. If $y=2k+1$, the new product is $2kx$ and the missing $x$ is added to $s$. At termination $y=0$, so the printed value is $7\\cdot45=315$.",
+    "pitfall": "Doubling before adding"
+  },
+  {
+    "id": "D2-12",
+    "level": 4,
+    "marks": 2,
+    "skill": "Partition boundary",
+    "prompt": "The Python list $a$ contains one or more integers. Let $p$ be its original first value. Which statements must be true after the loop for every permitted input?\n`p = a[0]\ni = 0\nfor j in range(1, len(a)):\n    if a[j] < p:\n        i += 1\n        a[i], a[j] = a[j], a[i]`",
+    "options": [
+      "The pivot is at index $i$.",
+      "Indices $1$ through $i$ contain only values below $p$.",
+      "All indices greater than $i$ contain values at least $p$.",
+      "The relative order of values below $p$ is preserved."
+    ],
+    "answer": "BCD",
+    "solution": "Each small item joins the end of the accepted block. Any displaced item is at least $p$. Thus the accepted items retain order and the rest form the suffix. Index $0$ is untouched, so the pivot does not move when $i$ grows.",
+    "pitfall": "Assuming a final pivot swap"
+  },
+  {
+    "id": "D2-13",
+    "level": 5,
+    "marks": 2,
+    "skill": "Cycle detection",
+    "prompt": "Which pair is printed? The list maps each index to its successor.\n`a = [2, 4, 3, 1, 5, 3]\nx = y = 0\nn = 0\nwhile True:\n    x = a[x]\n    y = a[a[y]]\n    n += 1\n    if x == y:\n        break\nprint(n, x)`",
+    "options": [
+      "`2 3`",
+      "`6 3`",
+      "`4 3`",
+      "`4 4`"
+    ],
+    "answer": "D",
+    "solution": "The path begins $0,2,3,1,4,5,3,1,4$. The first match after movement occurs at positions $4$ and $8$, both holding $4$.",
+    "pitfall": "Counting the initial equality"
+  },
+  {
+    "id": "D2-14",
+    "level": 5,
+    "marks": 2,
+    "skill": "Amortized scan",
+    "prompt": "What is the final value printed by this program?\n`i = n = 0\nfor j in range(1, 33):\n    while i < j:\n        i = 2*i + 1\n        n += j\nprint(n)`",
+    "options": [],
+    "answer": "63",
+    "solution": "The successive thresholds reached by $i$ are $1$, $3$, $7$, $15$, $31$ and $63$. Updates occur at $j=1,2,4,8,16,32$, whose sum is $63$.",
+    "pitfall": "Resetting the threshold at each iteration"
+  },
+  {
+    "id": "D2-15",
+    "level": 5,
+    "marks": 2,
+    "skill": "Cancellation invariant",
+    "prompt": "Let $a$ be a nonempty list of integers. A strict majority value occurs more than half the time. Which statements about the final state hold for every such list?\n`k = 0\nfor x in a:\n    if k == 0:\n        c = x\n    k += 1 if x == c else -1`",
+    "options": [
+      "$k$ has the same parity as the list length.",
+      "If $k>0$, then $c$ occurs more than half the time.",
+      "If a strict majority exists, $c$ is that majority value.",
+      "If $k=0$, no strict majority exists."
+    ],
+    "answer": "ACD",
+    "solution": "Every step changes parity. Cancelling unequal pairs cannot eliminate a strict majority. The residual items, if any, all equal $c$. A list of three distinct items leaves the last item with count $1$ but has no majority.",
+    "pitfall": "Treating the candidate as a verified majority"
+  }
+]

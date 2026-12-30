@@ -1,0 +1,249 @@
+[
+  {
+    "id": "D7-01",
+    "skill": "Leaves",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Which set contains exactly the leaves of the rooted binary tree shown?",
+    "options": [
+      "D, E",
+      "D, E, F",
+      "B, C",
+      "A, D, E, F"
+    ],
+    "answer": "B",
+    "solution": "B has two children and C has one. A is the root with two children. Only D, E and F have none.",
+    "pitfall": "Excluding the only child of a parent",
+    "figure": {
+      "path": "illustrations/D7-01.svg",
+      "description": "Root A. B is the left child of A, C is the right child of A, D is the left child of B, E is the right child of B, F is the left child of C. No other nodes."
+    }
+  },
+  {
+    "id": "D7-02",
+    "skill": "Tree height",
+    "level": 1,
+    "marks": 1,
+    "prompt": "What is the height of the tree shown? Measure height by the number of edges on a longest root-to-leaf path.",
+    "options": [],
+    "answer": "3",
+    "solution": "The path from A through B and D to G uses $3$ edges. No branch goes deeper.",
+    "pitfall": "Counting levels instead of edges",
+    "figure": {
+      "path": "illustrations/D7-02.svg",
+      "description": "Root A. B is the left child of A, C is the right child of A, D is the left child of B, E is the right child of B, F is the left child of C, G is the left child of D. No other nodes."
+    }
+  },
+  {
+    "id": "D7-03",
+    "skill": "Ancestors",
+    "level": 1,
+    "marks": 1,
+    "prompt": "In the rooted tree shown, a proper ancestor excludes the node itself. Which statements are true?",
+    "options": [
+      "B and F are siblings.",
+      "B is a proper ancestor of E.",
+      "C is the parent of G.",
+      "A is the lowest common ancestor of D and F."
+    ],
+    "answer": "BCD",
+    "solution": "D lies below B and F below C, so their first common ancestor is A. E is a child of B and G a child of C. B and F have different parents.",
+    "pitfall": "Treating nodes in different generations as siblings",
+    "figure": {
+      "path": "illustrations/D7-03.svg",
+      "description": "Root A. B is the left child of A, C is the right child of A, D is the left child of B, E is the right child of B, F is the left child of C, G is the right child of C. No other nodes."
+    }
+  },
+  {
+    "id": "D7-04",
+    "skill": "Inorder traversal",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Which sequence results from an inorder traversal of the binary tree shown?",
+    "options": [
+      "A B D E C G",
+      "D E B G C A",
+      "D B E A G C",
+      "D B E A C G"
+    ],
+    "answer": "D",
+    "solution": "The left subtree contributes D B E, then A is visited. C has only a right child, giving C G at the end.",
+    "pitfall": "Visiting the sole child before its parent regardless of side",
+    "figure": {
+      "path": "illustrations/D7-04.svg",
+      "description": "Root A. B is the left child of A, C is the right child of A, D is the left child of B, E is the right child of B, G is the right child of C. No other nodes."
+    }
+  },
+  {
+    "id": "D7-05",
+    "skill": "Complete trees",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A complete binary tree has $86$ nodes. Levels fill from left to right, and all but the last level are full. How many nodes have no children?",
+    "options": [],
+    "answer": "43",
+    "solution": "Node $i$ has a left child if $2i\\le86$. There are $43$ internal nodes, leaving $86-43=43$ leaves.",
+    "pitfall": "Counting only the nodes on the deepest level"
+  },
+  {
+    "id": "D7-06",
+    "skill": "Search paths",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A binary search tree stores distinct keys as shown. Each search starts at the root. Which statements are true?",
+    "options": [
+      "Inserting $13$ as a leaf makes it the left child of $14$.",
+      "Searching for $10$ visits $3$.",
+      "Searching for $5$ visits $8$, $3$ and $6$ before failing.",
+      "The inorder successor of $8$ is $12$."
+    ],
+    "answer": "AC",
+    "solution": "The key $5$ lies between $3$ and $6$. The search for $10$ goes right at $8$, then left at $12$. The minimum of the right subtree is $10$, and $13$ follows $8$, $12$, $14$ to the vacant left link.",
+    "pitfall": "Using only the immediate right child as the successor",
+    "figure": {
+      "path": "illustrations/D7-06.svg",
+      "description": "Root 8. 3 is the left child of 8, 12 is the right child of 8, 1 is the left child of 3, 6 is the right child of 3, 10 is the left child of 12, 14 is the right child of 12. No other nodes."
+    }
+  },
+  {
+    "id": "D7-07",
+    "skill": "Reconstruction",
+    "level": 3,
+    "marks": 2,
+    "prompt": "An ordered binary tree has distinct labels. Its preorder is A B D E C F and its inorder is D B E A F C. What is its postorder?",
+    "options": [
+      "D E B F C A",
+      "D B E F C A",
+      "D E B C F A",
+      "F C D E B A"
+    ],
+    "answer": "A",
+    "solution": "A separates D B E from F C. The left subtree has root B with children D and E. The right subtree has root C with left child F. Visit each root last to obtain D E B F C A.",
+    "pitfall": "Reversing preorder without swapping subtree order"
+  },
+  {
+    "id": "D7-08",
+    "skill": "Unary nodes",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A nonempty binary tree has $41$ nodes, of which $12$ have exactly one child. How many leaves does it have?",
+    "options": [],
+    "answer": "15",
+    "solution": "There are $40$ edges. If $b$ nodes have two children, then $12+2b=40$, so $b=14$. The remaining $41-12-14=15$ nodes are leaves.",
+    "pitfall": "Assuming all internal nodes have two children"
+  },
+  {
+    "id": "D7-09",
+    "skill": "Traversal information",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Consider ordered binary trees with distinct node labels. Which data sets always determine the tree uniquely? Each sequence lists every node once.",
+    "options": [
+      "Preorder and level order from left to right.",
+      "Preorder and inorder.",
+      "Preorder and postorder.",
+      "Inorder and postorder."
+    ],
+    "answer": "BD",
+    "solution": "Inorder splits the labels into left and right subtrees once the root is known. The first preorder label or last postorder label identifies the root. Apply the same argument recursively. A root with one child gives identical preorder, postorder and level-order data whether that child is on the left or right. Inorder distinguishes those two trees.",
+    "pitfall": "Assuming any two traversals suffice"
+  },
+  {
+    "id": "D7-10",
+    "skill": "BST insertion orders",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Start with an empty binary search tree. Insert the five distinct keys shown, one at a time without rebalancing. How many insertion orders produce exactly this tree?",
+    "options": [
+      "$4$",
+      "$6$",
+      "$8$",
+      "$12$"
+    ],
+    "answer": "C",
+    "solution": "The key $4$ must lead. The left subsequence starts with $2$ and allows $1$ and $3$ in either order. The lone right key $5$ can occupy any of four remaining positions. Thus there are $2\\cdot4=8$ orders.",
+    "pitfall": "Forcing the two subtrees to be built consecutively",
+    "figure": {
+      "path": "illustrations/D7-10.svg",
+      "description": "Root 4. 2 is the left child of 4, 5 is the right child of 4, 1 is the left child of 2, 3 is the right child of 2. No other nodes."
+    }
+  },
+  {
+    "id": "D7-11",
+    "skill": "Internal path length",
+    "level": 4,
+    "marks": 2,
+    "prompt": "What is the minimum possible sum of all node depths in a binary tree with $20$ nodes? The root has depth $0$.",
+    "options": [],
+    "answer": "54",
+    "solution": "Fill depths $0$ through $3$ with $1,2,4,8$ nodes. The remaining $5$ must go at depth $4$ or deeper. Placing them at depth $4$ attains $2+8+24+20=54$. Any tree with a vacant shallower position and a deeper leaf can be improved by moving that leaf up.",
+    "pitfall": "Counting depth from one"
+  },
+  {
+    "id": "D7-12",
+    "skill": "Rotation",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Perform one right rotation at the root of the binary search tree shown. Which statements describe the resulting tree?",
+    "options": [
+      "The inorder sequence changes.",
+      "The height in edges increases by $1$.",
+      "The left child of $40$ has key $30$.",
+      "The root key is $20$."
+    ],
+    "answer": "BCD",
+    "solution": "The key $20$ rises and $40$ becomes its right child. The subtree rooted at $30$ becomes the left subtree of $40$. Key order is unchanged. The path through $20$, $40$, $70$ and $80$ now has $3$ edges instead of the original maximum of $2$.",
+    "pitfall": "Forgetting to reattach the middle subtree",
+    "figure": {
+      "path": "illustrations/D7-12.svg",
+      "description": "Root 40. 20 is the left child of 40, 70 is the right child of 40, 10 is the left child of 20, 30 is the right child of 20, 60 is the left child of 70, 80 is the right child of 70. No other nodes."
+    }
+  },
+  {
+    "id": "D7-13",
+    "skill": "Ambiguous reconstruction",
+    "level": 5,
+    "marks": 2,
+    "prompt": "An ordered binary tree with distinct labels has preorder A B C D E F and postorder C B F E D A. How many different ordered binary trees have both traversals?",
+    "options": [
+      "$2$",
+      "$4$",
+      "$6$",
+      "$8$"
+    ],
+    "answer": "D",
+    "solution": "A has subtrees rooted at B and D. B has only C. D has only E, which has only F. Each of the three single-child links may independently go left or right. This yields $2^3=8$ trees.",
+    "pitfall": "Treating a whole chain as one orientation choice"
+  },
+  {
+    "id": "D7-14",
+    "skill": "Pair distances",
+    "level": 5,
+    "marks": 2,
+    "prompt": "In the tree shown, how many unordered pairs of distinct vertices have a unique simple path containing exactly three edges? Paths may travel up or down the tree.",
+    "options": [],
+    "answer": "8",
+    "solution": "For a central edge $uv$, there are $(\\deg u-1)(\\deg v-1)$ choices. Edges AB and AC contribute $2$ each and BD contributes $4$. Edges incident to leaves contribute zero. The sum is $8$.",
+    "pitfall": "Counting the two directions of a path separately",
+    "figure": {
+      "path": "illustrations/D7-14.svg",
+      "description": "Root A. B is the left child of A, C is the right child of A, D is the left child of B, E is the right child of B, F is the left child of C, G is the right child of C, H is the left child of D, I is the right child of D. No other nodes."
+    }
+  },
+  {
+    "id": "D7-15",
+    "skill": "Full binary trees",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A full ordered binary tree has exactly $7$ internal nodes, each with two children. Height counts edges. Which statements hold for every such tree?",
+    "options": [
+      "There are exactly $7$ leaves.",
+      "The sum of the leaf depths equals the sum of the internal depths plus $14$.",
+      "At least two internal nodes have two leaf children each.",
+      "The height is at least $3$ and at most $7$."
+    ],
+    "answer": "BD",
+    "solution": "There are $14$ edges and $15$ nodes, leaving $8$ leaves. At most $2^h-1$ internal nodes fit at height $h$, and a root-to-leaf path uses at most $7$ internal nodes. A chain of internal nodes has just one parent of two leaves. Each internal depth $d$ contributes $2(d+1)$ to the sum of all child depths. Subtracting the internal sum proves the last identity.",
+    "pitfall": "Assuming full trees must also be balanced"
+  }
+]

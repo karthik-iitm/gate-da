@@ -1,0 +1,245 @@
+[
+  {
+    "id": "D8-01",
+    "skill": "Home bucket",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A hash table has slots numbered $0$ through $10$ and uses $h(k)=k\\bmod 11$. Which slot is the home position of key $47$?",
+    "options": [
+      "$4$",
+      "$3$",
+      "$7$",
+      "$2$"
+    ],
+    "answer": "B",
+    "solution": "Dividing $47$ by $11$ gives $47=4\\cdot11+3$. The hash function uses the remainder, so the home slot is $3$.",
+    "pitfall": "Using the quotient as the hash value"
+  },
+  {
+    "id": "D8-02",
+    "skill": "Load factor",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A table with $12$ buckets uses separate chaining and contains $30$ distinct keys. What is its load factor, defined as the mean number of keys per bucket?",
+    "options": [],
+    "answer": "2.5",
+    "solution": "Each key belongs to one chain. Dividing the total by the number of buckets gives $30/12=2.5$. Chaining allows more keys than buckets.",
+    "pitfall": "Assuming load factor cannot exceed one"
+  },
+  {
+    "id": "D8-03",
+    "skill": "Colliding keys",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Which keys collide with $19$ under the hash function $h(k)=k\\bmod 7$?",
+    "options": [
+      "$12$",
+      "$14$",
+      "$21$",
+      "$33$"
+    ],
+    "answer": "AD",
+    "solution": "The home bucket of $19$ is $5$. Keys $12$ and $33$ leave remainder $5$, while $14$ and $21$ both leave remainder $0$.",
+    "pitfall": "Comparing the last decimal digits"
+  },
+  {
+    "id": "D8-04",
+    "skill": "Linear probing",
+    "level": 2,
+    "marks": 1,
+    "prompt": "The table shown uses $h(k)=k\\bmod 7$ and linear probing with wraparound. A dash denotes an empty slot. Where is key $19$ inserted? The top row shows indices. Probing advances one slot at a time, wrapping from the last slot to the first.",
+    "options": [
+      "$1$",
+      "$5$",
+      "$0$",
+      "$2$"
+    ],
+    "answer": "A",
+    "solution": "The home position is $5$. Slots $5$, $6$ and $0$ are occupied, so the first available slot is $1$.",
+    "pitfall": "Stopping at the array boundary",
+    "figure": {
+      "path": "illustrations/D8-04.svg",
+      "description": "Slot contents from index zero in order, 13, empty, empty, empty, empty, 5, 12."
+    }
+  },
+  {
+    "id": "D8-05",
+    "skill": "Chaining cost",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Keys $2,7,4,12,17,9$ are inserted in that order into an empty table with $h(k)=k\\bmod 5$. Each new key goes at the front of its chain. How many key comparisons does a successful lookup of $7$ make when scanning from the front?",
+    "options": [],
+    "answer": "3",
+    "solution": "The keys mapping to bucket $2$ arrive as $2$, $7$, $12$ and $17$. The final chain reads $17$, $12$, $7$, $2$. The third comparison succeeds.",
+    "pitfall": "Scanning in insertion order"
+  },
+  {
+    "id": "D8-06",
+    "skill": "Unsuccessful search",
+    "level": 2,
+    "marks": 1,
+    "prompt": "The table shown uses linear probing with $h(k)=k\\bmod 7$. A dash denotes a never-used slot. No deletions have occurred. Which slots are inspected when searching for absent key $23$, including the stopping slot? The top row shows indices. Probing advances one slot at a time, wrapping from the last slot to the first.",
+    "options": [
+      "Slot $1$.",
+      "Slot $2$.",
+      "Slot $5$.",
+      "Slot $6$."
+    ],
+    "answer": "BC",
+    "solution": "The search starts at $2$ and sees $9$, $16$ and $4$. The first never-used slot is $5$. It must be inspected, but slot $6$ is never reached. Slot $1$ precedes the home position and is never examined.",
+    "pitfall": "Omitting the final empty slot",
+    "figure": {
+      "path": "illustrations/D8-06.svg",
+      "description": "Slot contents from index zero in order, empty, empty, 9, 16, 4, empty, empty."
+    }
+  },
+  {
+    "id": "D8-07",
+    "skill": "Deletion markers",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A table uses linear probing with $h(k)=k\\bmod 7$. A cross denotes a deleted slot and a dash denotes a never-used slot. How many slots are inspected in a successful search for key $22$? The top row shows indices. Probing advances one slot at a time, wrapping from the last slot to the first.",
+    "options": [
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$"
+    ],
+    "answer": "C",
+    "solution": "The home position is $1$. The search inspects slots $1$, $2$, $3$ and $4$. The deleted marker at $2$ preserves the path to later keys.",
+    "pitfall": "Treating a deleted slot as never used",
+    "figure": {
+      "path": "illustrations/D8-07.svg",
+      "description": "Slot contents from index zero in order, empty, 8, deleted, 15, 22, empty, empty."
+    }
+  },
+  {
+    "id": "D8-08",
+    "skill": "Quadratic probing",
+    "level": 3,
+    "marks": 2,
+    "prompt": "An initially empty table of size $11$ uses probes $(k+i^2)\\bmod 11$ starting at $i=0$. Insert $10,21,32,43$ in order, stopping at the first empty slot for each key. Which slot receives $43$? Give its index.",
+    "options": [],
+    "answer": "8",
+    "solution": "The offsets are $0,1,4,9$. Adding these to $10$ modulo $11$ gives slots $10,0,3,8$ in order. The fourth key takes slot $8$.",
+    "pitfall": "Adding squared steps cumulatively"
+  },
+  {
+    "id": "D8-09",
+    "skill": "Double hashing",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A table has $12$ slots. For a fixed key, the probe sequence is $(h+is)\\bmod 12$ for $i=0,1,\\ldots$, with fixed starting position $h$. Which step sizes visit every slot before repeating?",
+    "options": [
+      "$5$",
+      "$6$",
+      "$7$",
+      "$11$"
+    ],
+    "answer": "ACD",
+    "solution": "The period is $12/\\gcd(s,12)$. Steps $5$, $7$ and $11$ are coprime to $12$. Step $6$ alternates between just two positions.",
+    "pitfall": "Assuming any nonzero step suffices"
+  },
+  {
+    "id": "D8-10",
+    "skill": "Insertion history",
+    "level": 4,
+    "marks": 2,
+    "prompt": "An empty table with seven slots uses linear probing with $h(k)=k\\bmod7$. There have been no deletions. Which insertion order could have produced the final table shown? Dashes indicate empty slots. The top row shows indices. Probing advances one slot at a time, wrapping from the last slot to the first.",
+    "options": [
+      "$2,8,15,9$",
+      "$15,8,2,9$",
+      "$8,2,9,15$",
+      "$8,15,2,9$"
+    ],
+    "answer": "D",
+    "solution": "Key $8$ must precede $15$. The latter takes slot $2$ before key $2$ can reach slot $3$. Key $9$ then skips slots $2$ and $3$. The other options put either $2$ or $15$ in a different slot.",
+    "pitfall": "Assuming a key always occupies its home slot",
+    "figure": {
+      "path": "illustrations/D8-10.svg",
+      "description": "Slot contents from index zero in order, empty, 8, 15, 2, 9, empty, empty."
+    }
+  },
+  {
+    "id": "D8-11",
+    "skill": "Expected collisions",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Ten distinct keys are independently hashed uniformly into five buckets using separate chaining. Let $X$ count unordered pairs of keys that share a bucket. What is $\\mathbb E[X]$?",
+    "options": [],
+    "answer": "9",
+    "solution": "There are $\\binom{10}{2}=45$ unordered pairs. A fixed pair shares a bucket with probability $1/5$. Summing the expectations gives $45/5=9$.",
+    "pitfall": "Counting all but one key per occupied bucket"
+  },
+  {
+    "id": "D8-12",
+    "skill": "Probe costs",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Dashes indicate never-used slots. The table shown uses linear probing with $h(k)=k\\bmod 8$. There have been no deletions. Count each slot inspected, including the last one. Which statements are true? The top row shows indices. Probing advances one slot at a time, wrapping from the last slot to the first.",
+    "options": [
+      "A lookup of $11$ takes $3$ probes.",
+      "Inserting the absent key $15$ places it in slot $2$.",
+      "A lookup of $22$ takes $4$ probes.",
+      "An unsuccessful lookup of $30$ takes $4$ probes."
+    ],
+    "answer": "BC",
+    "solution": "From slot $6$ the search visits $6$, $7$, $0$, $1$ and, if needed, $2$. Thus $22$ takes four probes and $30$ takes five. Key $11$ is at $4$ after starting at $3$. Key $15$ starts at $7$ and reaches the empty slot $2$.",
+    "pitfall": "Treating the wraparound cluster as two independent runs",
+    "figure": {
+      "path": "illustrations/D8-12.svg",
+      "description": "Slot contents from index zero in order, 14, 22, empty, 3, 11, empty, 6, 7."
+    }
+  },
+  {
+    "id": "D8-13",
+    "skill": "Counting insertion orders",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Four distinct keys are inserted into an initially empty table using linear probing with $h(k)=k\\bmod 7$. The final table is shown. How many of the $24$ insertion orders produce it? Dashes indicate empty slots. The top row shows indices. Probing advances one slot at a time, wrapping from the last slot to the first.",
+    "options": [
+      "$2$",
+      "$4$",
+      "$6$",
+      "$8$"
+    ],
+    "answer": "C",
+    "solution": "Key $1$ must precede $8$ and key $3$ must precede $10$. Neither pair can interfere with the other. Choosing two of four positions for the first pair fixes both internal orders, giving $\\binom42=6$.",
+    "pitfall": "Counting only orders in which each pair arrives consecutively",
+    "figure": {
+      "path": "illustrations/D8-13.svg",
+      "description": "Slot contents from index zero in order, empty, 1, 8, 3, 10, empty, empty."
+    }
+  },
+  {
+    "id": "D8-14",
+    "skill": "Mean miss cost",
+    "level": 5,
+    "marks": 2,
+    "prompt": "An unsuccessful linear-probing search with wraparound starts at a uniformly random slot of the table shown. Dashes are never-used slots. Count every inspected slot, including the terminating empty one. What is the expected probe count? Give an exact decimal. The top row shows indices. Probing advances one slot at a time, wrapping from the last slot to the first.",
+    "options": [],
+    "answer": "2.625",
+    "solution": "The wraparound run $6,7,0,1$ contributes $5+4+3+2=14$ probes across its four starting slots. The run $3,4$ contributes $3+2=5$. The two empty starts contribute $2$. The mean is $21/8=2.625$.",
+    "pitfall": "Forgetting the cost of a search starting at an empty slot",
+    "figure": {
+      "path": "illustrations/D8-14.svg",
+      "description": "Slot contents from index zero in order, 8, 1, empty, 3, 4, empty, 6, 7."
+    }
+  },
+  {
+    "id": "D8-15",
+    "skill": "Rehashing",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A separate-chaining table starts empty with $4$ buckets. Immediately before an insertion that would make its load factor exceed $1$, it doubles the bucket count and rehashes every existing key exactly once. Insert $33$ distinct keys, with no deletions. Which statements are true?",
+    "options": [
+      "The first key is rehashed exactly three times.",
+      "The existing keys undergo $60$ rehash operations in total.",
+      "Counting the original placements too, the total number of placements is $93$.",
+      "The final table has $64$ buckets."
+    ],
+    "answer": "BCD",
+    "solution": "The four expansions occur with $4$, $8$, $16$ and $32$ resident keys. They give $64$ buckets and $4+8+16+32=60$ repeated placements. The first key participates in all four expansions. Adding $33$ initial placements gives $93$.",
+    "pitfall": "Expanding when the load factor merely reaches one"
+  }
+]

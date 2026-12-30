@@ -16,9 +16,9 @@ Project credits
 
 ## What's available
 
-[Practice](https://karthik-iitm.github.io/gate-da/#Practice) includes **1,170 questions**.
+[Practice](https://karthik-iitm.github.io/gate-da/#Practice) includes **1,410 questions**.
 
-- **975 originals** cover Probability and Statistics (375), Linear Algebra (225), Calculus and Optimization (105) and Machine Learning (270). Each topic has five difficulty levels.
+- **1,215 originals** cover Probability and Statistics (375), Linear Algebra (225), Calculus and Optimization (105), Programming, Data Structures and Algorithms (240) and Machine Learning (270). Each topic has five difficulty levels.
 - **195 [previous-year questions](https://karthik-iitm.github.io/gate-da/#PYQs)** cover the 2024, 2025 and 2026 GATE DA papers. Filter by year or topic and open the original layout to compare a question with the paper.
 
 [Mock papers](https://karthik-iitm.github.io/gate-da/#Tests) has one Difficult paper with 65 additional questions worth 100 marks. Practice mode offers untimed feedback and retries. Exam mode runs for three hours without pausing. Only exam attempts receive a scorecard, subject chart and answer review on submission or timeout.
