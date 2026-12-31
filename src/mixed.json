@@ -45,7 +45,7 @@
     "topicCode": "L9",
     "level": 5,
     "marks": 2,
-    "prompt": "A real matrix $A$ has $6$ rows and $4$ independent columns. For arbitrary $b\\in\\mathbb R^6$, which hold?",
+    "prompt": "Let $A\\in\\mathbb R^{6\\times4}$ have linearly independent columns. For $b\\in\\mathbb R^6$, consider minimizing $\\lVert Ax-b\\rVert_2^2$ over $x\\in\\mathbb R^4$. Which statements hold as $b$ varies?",
     "options": [
       "The least-squares minimizer is unique",
       "The residual is orthogonal to every column",
@@ -190,7 +190,7 @@
     "topicCode": "L6",
     "level": 4,
     "marks": 2,
-    "prompt": "An orthogonal matrix of order $5$ has determinant $-1$. Which are guaranteed?",
+    "prompt": "A real orthogonal matrix of order $5$ has determinant $-1$. Which are guaranteed?",
     "options": [
       "All singular values equal $1$",
       "Its trace is negative",
@@ -241,7 +241,7 @@
     "topicCode": "M5",
     "level": 3,
     "marks": 1,
-    "prompt": "For orthogonal design columns with squared lengths $3$ and $9$, ordinary least-squares coefficients are $8$ and $4$. Minimize squared error plus $3\\|w\\|^2$ without intercept. What is the sum of the fitted coefficients?",
+    "prompt": "A regression without an intercept has two orthogonal design columns with squared lengths $3$ and $9$. Its ordinary least-squares coefficients are $8$ and $4$, respectively. Refit without an intercept by minimizing $\\lVert y-Xw\\rVert_2^2+3\\lVert w\\rVert_2^2$. What is the sum of the fitted coefficients?",
     "options": [],
     "answer": "7",
     "format": "NAT",
@@ -349,7 +349,7 @@
     "options": [],
     "answer": "3",
     "format": "NAT",
-    "solution": "The maximum and minimum are $a+2$ and $a-2$. Strict straddling requires $-2<a<2$, giving three integers.",
+    "solution": "The local maximum and local minimum are $a+2$ and $a-2$. Strict straddling requires $-2<a<2$, giving three integers.",
     "pitfall": "Including repeated roots"
   },
   {
@@ -449,7 +449,7 @@
     "topicCode": "G1",
     "level": 3,
     "marks": 1,
-    "prompt": "Choose the completion that makes the sentence grammatical. “Neither the maps nor the survey report ___ available when the committee met yesterday.”",
+    "prompt": "Choose the correct completion in formal English using the proximity rule for subject–verb agreement. “Neither the maps nor the survey report ___ available when the committee met yesterday.”",
     "options": [
       "was",
       "were",
@@ -570,7 +570,7 @@
     "topicCode": "P25",
     "level": 4,
     "marks": 2,
-    "prompt": "A goodness-of-fit test starts with $9$ categories. Three are combined into one and two independent model parameters are estimated from the grouped counts. What are the usual asymptotic degrees of freedom?",
+    "prompt": "A Pearson chi-square goodness-of-fit test starts with $9$ categories. Three are combined into one before sampling. With the sample size fixed, two free model parameters are estimated by maximum likelihood from the grouped counts. What are the usual asymptotic degrees of freedom?",
     "options": [
       "$5$",
       "$6$",
@@ -662,7 +662,7 @@
     "topicCode": "A2",
     "level": 5,
     "marks": 2,
-    "prompt": "Directed edges are $S\\to A:4,S\\to B:1,B\\to A:1,A\\to T:4,B\\to T:8$. Use A-star with estimates $h(S)=0,h(A)=0,h(B)=5,h(T)=0$. Closed states never reopen and updates to them are ignored. By how much does the returned goal cost exceed the optimum?",
+    "prompt": "Directed edges are $S\\to A:4,S\\to B:1,B\\to A:1,A\\to T:4,B\\to T:8$. Search from $S$ to goal $T$ using A-star with estimates $h(S)=0,h(A)=0,h(B)=5,h(T)=0$. Closed states never reopen and updates to them are ignored. By how much does the returned goal cost exceed the optimum?",
     "options": [],
     "answer": "2",
     "format": "NAT",
@@ -814,7 +814,7 @@
     "topicCode": "G2",
     "level": 3,
     "marks": 1,
-    "prompt": "A curator wrote, “The restoration was painstaking, yet the result was scarcely discernible.” What surprised the curator?",
+    "prompt": "A curator wrote, “The restoration was painstaking, yet the result was scarcely discernible.” Which contrast does the curator express?",
     "options": [
       "Careless repairs produced a striking improvement",
       "Very careful work produced little visible change",
@@ -995,7 +995,7 @@
     "topicCode": "B13",
     "level": 4,
     "marks": 2,
-    "prompt": "A dense monthly snapshot table has one row per active store and product combination. All $12$ products are active throughout. Of $8$ stores, $2$ close after March. How many rows are stored for the calendar year?",
+    "prompt": "A dense monthly snapshot table has one row per active store and product combination. All $12$ products are active throughout. All $8$ stores operate from January through March. Only $6$ remain active from April through December. How many rows are stored for the calendar year?",
     "options": [],
     "answer": "936",
     "format": "NAT",
@@ -1058,7 +1058,7 @@
     "topicCode": "A6",
     "level": 3,
     "marks": 1,
-    "prompt": "The only arrows in a Bayesian network are $A\\to C,B\\to C,C\\to D$. Which evidence sets d-separate $A$ and $B$?",
+    "prompt": "A Bayesian network on exactly four nodes has only the arrows $A\\to C,B\\to C,C\\to D$. Which evidence sets d-separate $A$ and $B$?",
     "options": [
       "Both $\\{C\\}$ and $\\{D\\}$",
       "Only the empty set",
@@ -1104,7 +1104,7 @@
     "topicCode": "M6",
     "level": 4,
     "marks": 2,
-    "prompt": "A binary model has logit $b+wx$. At $b=w=0$, use one gradient descent step of size $1$ on mean binary cross-entropy for $(x,y)=(1,0),(3,1),(5,1)$. What is the new weight $w$?",
+    "prompt": "A binary model has logit $b+wx$. At $b=w=0$, use one gradient descent step of size $1$ on mean binary cross-entropy (natural logarithms) for $(x,y)=(1,0),(3,1),(5,1)$. What is the new weight $w$?",
     "options": [
       "$-7/6$",
       "$7/6$",
@@ -1178,7 +1178,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "Truncating to rank one gives spectral error $4$. Every rank-one approximation annihilates some unit vector in the first two right singular directions, where the original norm is at least $4$.",
+    "solution": "Truncating to rank one gives spectral error $4$. Every rank-one approximation annihilates some unit vector in the span of the first two right singular vectors, where the original norm is at least $4$.",
     "pitfall": "Combining discarded energies"
   },
   {
@@ -1186,7 +1186,7 @@
     "topicCode": "M10",
     "level": 3,
     "marks": 1,
-    "prompt": "The separating plane is $3x+4y=10$. The nearest samples on either side lie on $3x+4y=4$ and $3x+4y=16$. What is the full width between these parallel support planes?",
+    "prompt": "The separating line in the plane is $3x+4y=10$. The nearest samples on either side lie on $3x+4y=4$ and $3x+4y=16$. What is the full width between these parallel support lines?",
     "options": [
       "$12/25$",
       "$6/5$",
@@ -1215,7 +1215,7 @@
     "topicCode": "D7",
     "level": 5,
     "marks": 2,
-    "prompt": "An ordered full binary tree has leaves at depths $2$ and $4$ only. Exactly two leaves have depth $2$. How many leaves have depth $4$?",
+    "prompt": "In a finite binary tree, each internal node has two children. The root is at depth $0$ and all leaves are at depth $2$ or $4$. Exactly two leaves have depth $2$. How many leaves have depth $4$?",
     "options": [
       "$10$",
       "$8$",
@@ -1285,7 +1285,7 @@
     "topicCode": "D6",
     "level": 4,
     "marks": 2,
-    "prompt": "A list has a prefix of $5$ nodes followed by a cycle of $7$. Two pointers start at the head and advance one and two links per round. In which positive round do they first meet?",
+    "prompt": "A list has a prefix of $5$ nodes followed by a cycle of $7$. Two pointers start at the head and advance one and two links per round. At the end of which positive round do they first occupy the same node?",
     "options": [],
     "answer": "7",
     "format": "NAT",
@@ -1343,11 +1343,11 @@
     "topicCode": "D9",
     "level": 4,
     "marks": 2,
-    "prompt": "Three records have probabilities $0.5$, $0.3$ and $0.2$ and inspection costs $5$, $1$ and $1$. A scan stops on the requested record. Find the minimum expected cost over fixed orders.",
+    "prompt": "Three records have probabilities $0.5$, $0.3$ and $0.2$ and inspection costs $5$, $1$ and $1$. The scan pays for each inspection, including the requested record, and stops when it finds that record. Find the minimum expected cost over fixed orders.",
     "options": [],
     "answer": "4.2",
     "format": "NAT",
-    "solution": "Descending probability per unit cost places the second, third and first records in order. The cost is $0.3+0.2(2)+0.5(7)=4.2$.",
+    "solution": "For records $i,j$ with costs $c_i,c_j$ and probabilities $p_i,p_j$, checking $i$ first adds $p_jc_i$ in waiting cost, versus $p_ic_j$ in the opposite order. Sorting by descending probability per unit cost therefore places the second, third and first records in order. The cost is $0.3+0.2(2)+0.5(7)=4.2$.",
     "pitfall": "Ordering by frequency alone"
   },
   {
@@ -1418,7 +1418,7 @@
     "topicCode": "D11",
     "level": 4,
     "marks": 2,
-    "prompt": "Which algorithms can reverse equal keys under the specified ascending implementation?",
+    "prompt": "Which algorithms can reverse the relative order of records with equal keys under the specified ascending implementation?",
     "options": [
       "Merge sort preferring the right run on ties",
       "Bubble sort swapping strictly inverted pairs",
@@ -1476,7 +1476,7 @@
     "topicCode": "D3",
     "level": 5,
     "marks": 2,
-    "prompt": "Count calls including the initial call in this Python computation.\n`def g(n):\n    if n < 3:\n        return 1\n    return g(n//2) + g(n-3)\ng(12)`",
+    "prompt": "Count calls to $g$, including the initial call, in this Python computation.\n`def g(n):\n    if n < 3:\n        return 1\n    return g(n//2) + g(n-3)\ng(12)`",
     "options": [],
     "answer": "19",
     "format": "NAT",
@@ -1517,7 +1517,7 @@
     "topicCode": "G4",
     "level": 3,
     "marks": 1,
-    "prompt": "A factory's morning and evening shifts produce items in the ratio $3:2$. Their rejection rates are $4\\%$ and $9\\%$. If $180$ items are rejected in total, how many were made on the evening shift?",
+    "prompt": "A factory's morning and evening shifts produce items in the ratio $3:2$. Their rejection rates are $4\\%$ and $9\\%$. If the two shifts together reject $180$ items, how many items in total does the evening shift produce, including both accepted and rejected items?",
     "options": [],
     "answer": "1200",
     "format": "NAT",
@@ -1623,7 +1623,7 @@
     "topicCode": "A1",
     "level": 4,
     "marks": 2,
-    "prompt": "In a full binary tree a goal is the last node at depth $4$ in left-to-right order. Iterative deepening performs depth-limited preorder searches with limits $0$ through $4$. How many node visits occur including repeats and the goal?",
+    "prompt": "In a perfect binary tree of depth $4$, the root has depth $0$ and every internal node has two children. The only goal is the rightmost leaf. Iterative deepening performs depth-limited preorder searches with limits $0$ through $4$. How many node visits occur including repeats and the goal?",
     "options": [],
     "answer": "57",
     "format": "NAT",
@@ -1635,7 +1635,7 @@
     "topicCode": "D13",
     "level": 4,
     "marks": 2,
-    "prompt": "Randomized quicksort chooses uniform pivots independently in each active range. On $10$ distinct keys, what is the probability that the minimum and maximum are directly compared?",
+    "prompt": "Randomized quicksort chooses a pivot uniformly in each active range. Each partition compares the pivot with every other key in that range and makes no other key comparisons. On $10$ distinct keys, what is the probability that the minimum and maximum are directly compared?",
     "options": [
       "$0.5$",
       "$0.1$",
@@ -1790,7 +1790,7 @@
     "topicCode": "A8",
     "level": 5,
     "marks": 2,
-    "prompt": "In a Gibbs update a binary node has prior probability $0.3$ of being $1$. Given node values $1$ and $0$ respectively, likelihoods of the two observed, conditionally independent children are $(0.8,0.5)$ and $(0.2,0.4)$. What is the probability of sampling $1$?",
+    "prompt": "A Bayesian network consists of a binary root and two observed children. The root has prior probability $0.3$ of being $1$. Given node values $1$ and $0$ respectively, likelihoods of the two observed, conditionally independent children are $(0.8,0.5)$ and $(0.2,0.4)$. In a Gibbs update of the root, what is the probability of sampling $1$?",
     "options": [
       "$15/22$",
       "$3/10$",
@@ -1988,7 +1988,7 @@
     "topicCode": "D5",
     "level": 4,
     "marks": 2,
-    "prompt": "Jobs of lengths $7$, $4$ and $5$ enter a FIFO queue together in that order. Each turn runs at most $3$ units before unfinished jobs rejoin the rear. With no overhead, when does the second job finish?",
+    "prompt": "Jobs of lengths $7$, $4$ and $5$ enter a FIFO queue together in that order. Starting at time $0$, each job runs for $3$ time units or until completion, whichever comes first. Unfinished jobs rejoin the rear. With no overhead, when does the second job finish?",
     "options": [
       "$16$",
       "$12$",
@@ -2082,7 +2082,7 @@
     "topicCode": "B6",
     "level": 4,
     "marks": 2,
-    "prompt": "A table initially contains keys $1$ and $2$. Its nullable parent column references the same table with immediate checking. Which single-row inserts of (key, parent) succeed independently?",
+    "prompt": "A table has a primary key and a nullable parent column that references that primary key. The foreign key is checked at the end of each statement. Initially only keys $1$ and $2$ are present. Which single-row inserts of (key, parent) succeed independently?",
     "options": [
       "$(3,4)$",
       "$(2,1)$",
@@ -2420,7 +2420,7 @@
     "topicCode": "G5",
     "level": 5,
     "marks": 2,
-    "prompt": "Two workers together finish a job in $12$ days. After working together for $4$ days, the faster worker alone completes it in $12$ more days. How many days would the slower worker need alone for the whole job?",
+    "prompt": "Two workers have constant individual work rates that add when they work together. Together they can finish a job in $12$ days. After working together for $4$ days, the faster worker alone completes it in $12$ more days. How many days would the slower worker need alone for the whole job?",
     "options": [],
     "answer": "36",
     "format": "NAT",
@@ -2453,7 +2453,7 @@
     ],
     "answer": "AD",
     "format": "MSQ",
-    "solution": "An incident edge gives its reverse by symmetry and then a loop by transitivity. A single loop on a two-element set satisfies the last two conditions but leaves one element uncovered.",
+    "solution": "An incident edge gives its reverse by symmetry and then a loop by transitivity. For a counterexample to the other two conditions, take $R=\\{(a,a)\\}$ on $\\{a,b\\}$. This symmetric, transitive relation has an edge and is antisymmetric, yet it lacks $(b,b)$.",
     "pitfall": "Assuming all elements participate"
   },
   {
@@ -2497,7 +2497,7 @@
     "topicCode": "L13",
     "level": 4,
     "marks": 2,
-    "prompt": "A map $T$ sends a real vector space of dimension $9$ onto a space of dimension $5$. A subspace $W$ of the domain has dimension $7$. What is the smallest possible dimension of $T(W)$?",
+    "prompt": "Let $T:V\\to U$ be a surjective linear map between real vector spaces of dimensions $9$ and $5$, respectively. A subspace $W$ of the domain has dimension $7$. What is the smallest possible dimension of $T(W)$?",
     "options": [
       "$5$",
       "$3$",
@@ -2804,7 +2804,7 @@
     "topicCode": "L2",
     "level": 5,
     "marks": 2,
-    "prompt": "A list of $6$ vectors spans a space of dimension $4$. How many unordered pairs of positions can be removed while retaining the span, at most?",
+    "prompt": "A list of $6$ vectors spans a real vector space of dimension $4$. How many unordered pairs of positions can be removed while retaining the span, at most?",
     "options": [
       "$15$",
       "$12$",
@@ -2845,7 +2845,7 @@
     "topicCode": "M5",
     "level": 5,
     "marks": 2,
-    "prompt": "Two identical columns $u$ with $u^\\top u=5$ predict $y=6u$. Minimize $\\|y-Xw\\|^2+2\\|w\\|^2$. What is either coefficient at the optimum?",
+    "prompt": "Let $X=[u\\;u]$ with $u^\\top u=5$ and let $y=6u$. Minimize $\\|y-Xw\\|^2+2\\|w\\|^2$. What is either coefficient at the optimum?",
     "options": [],
     "answer": "2.5",
     "format": "NAT",
