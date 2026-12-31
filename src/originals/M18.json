@@ -90,12 +90,12 @@
     "level": 3,
     "marks": 2,
     "skill": "Standardization",
-    "prompt": "For nonconstant features, which statements are true?",
+    "prompt": "Consider principal component analysis (PCA) of a centred dataset with no constant features. Use the sample covariance matrix and orthonormal principal directions. Which statements are correct?",
     "options": [
-      "Changing one feature’s units can change covariance PCA.",
+      "Changing the units of one feature can alter the principal directions.",
       "Standardizing each feature to unit sample variance makes sample covariance equal the original correlation matrix.",
       "Scores along orthogonal principal directions have zero sample covariance.",
-      "PCA always produces independent scores."
+      "Distinct principal component scores are necessarily statistically independent."
     ],
     "answer": "ABC",
     "solution": "Centering and scaling divides covariances by both standard deviations. Unscaled PCA depends on units. The principal basis diagonalizes covariance, which need not imply independence.",

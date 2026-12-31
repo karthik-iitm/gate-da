@@ -22,10 +22,10 @@
     "skill": "Overfitting",
     "prompt": "A team trains models of increasing complexity on the same sample and evaluates each on unseen data. Which statements about overfitting are correct?",
     "options": [
-      "Overfitting can occur only if training error is high.",
-      "Very low training error together with high test error can indicate overfitting.",
-      "A linear model with many predictors cannot overfit.",
-      "A rise in test error while training error falls as complexity increases can indicate overfitting."
+      "A model with zero training error has no scope to overfit.",
+      "A large gap between low training error and high test error can indicate overfitting.",
+      "Restricting the model to linear functions rules out overfitting even with many predictors.",
+      "Falling training error and rising test error as complexity grows can indicate overfitting."
     ],
     "answer": "BD",
     "solution": "A flexible fit can capture sample noise, improving training results but worsening unseen performance. Both linear and nonlinear families can do this.",
@@ -74,10 +74,10 @@
     "level": 2,
     "marks": 1,
     "skill": "Underfitting",
-    "prompt": "Suppose every training set produces the same predictor $g$ and $g(x)\\ne E[Y\\mid x]$. Which hold at $x$?",
+    "prompt": "Every training sample gives the same deterministic regression predictor $g$. At a fixed input $x$, the response has a finite second moment and $g(x)\\ne E[Y\\mid X=x]$. Which statements hold under squared-error loss?",
     "options": [
       "Prediction variance is zero.",
-      "The predictor need not be accurate.",
+      "A predictor with zero prediction variance can still have positive expected test error.",
       "Squared bias is positive.",
       "Expected error must vanish."
     ],

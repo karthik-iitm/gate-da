@@ -90,7 +90,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Pivot obstruction",
-    "prompt": "Which invertible matrix requires a row exchange for ordinary unit-lower LU elimination?",
+    "prompt": "For which matrix must the rows be exchanged to complete Gaussian elimination and obtain a factorization $PA=LU$, with $L$ unit lower triangular and $U$ upper triangular? Here $P$ represents the row permutation.",
     "options": [
       "$\\operatorname{diag}(-1,2)$",
       "$\\begin{pmatrix}0&1\\\\1&1\\end{pmatrix}$",

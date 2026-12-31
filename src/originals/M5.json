@@ -90,7 +90,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Orthogonal fit",
-    "prompt": "For $X^TX=4I$, $X^Ty=(6,18)^T$ and objective RSS plus $2\\Vert b\\Vert^2$, find the sum of coefficients.",
+    "prompt": "Fit ridge regression by minimizing $\\lVert y-Xb\\rVert_2^2+2\\lVert b\\rVert_2^2$ over both coefficients, with no separate intercept. Given $X^TX=4I$ and $X^Ty=(6,18)^T$, find the sum of the fitted coefficients.",
     "options": [],
     "answer": "4",
     "solution": "The normal equations reduce to $6b=(6,18)^T$. The coefficients are $1$ and $3$. Their requested sum is $1+3=4$.",

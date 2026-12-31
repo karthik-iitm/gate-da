@@ -188,7 +188,7 @@
     "skill": "Max versus sum",
     "level": 5,
     "marks": 2,
-    "prompt": "A joint probability table is shown. A decision selects one value of X to maximize its marginal probability, with Y unobserved. Which result is correct?",
+    "prompt": "The table gives the joint distribution of $X$ and $Y$. Without observing $Y$, you must predict a single value of $X$. Which prediction maximizes the probability of being correct, and what is that probability?",
     "options": [
       "$X=0$ with probability $0.55$",
       "$X=1$ with probability $0.45$",
@@ -223,7 +223,7 @@
     "skill": "Evidence likelihood",
     "level": 5,
     "marks": 2,
-    "prompt": "All three variables in the chain are binary, with $P(A=1)=0.5$. The probabilities of $B=1$ for $A=0$ and $A=1$ are $0.2$ and $0.8$, respectively. The probabilities of $C=1$ for $B=0$ and $B=1$ are $0.1$ and $0.9$, respectively. Which statements hold?",
+    "prompt": "The graph shows a chain of binary variables, with $P(A=1)=0.5$. The conditional probabilities are $$\\begin{aligned}P(B=1\\mid A=0)&=0.2,\\\\P(B=1\\mid A=1)&=0.8,\\\\P(C=1\\mid B=0)&=0.1,\\\\P(C=1\\mid B=1)&=0.9.\\end{aligned}$$Which statements follow?",
     "options": [
       "$P(A=1,C=1)=0.37$",
       "$P(C=1)=0.5$",

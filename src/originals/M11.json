@@ -90,7 +90,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Regression trees",
-    "prompt": "Under unweighted squared error, which hold when fitting a regression tree?",
+    "prompt": "A regression tree predicts a constant in each nonempty leaf. It minimizes the unweighted training residual sum of squares (RSS), with no complexity penalty. Which statements hold when a leaf can be split into two nonempty children?",
     "options": [
       "Splitting always decreases test error.",
       "Splitting a leaf and refitting cannot increase training RSS.",

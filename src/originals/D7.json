@@ -90,10 +90,10 @@
     "skill": "Search paths",
     "level": 2,
     "marks": 1,
-    "prompt": "A binary search tree stores distinct keys as shown. Each search starts at the root. Which statements are true?",
+    "prompt": "The figure shows a binary search tree with distinct keys. Start each operation independently from the tree shown. Which statements are true?",
     "options": [
       "Inserting $13$ as a leaf makes it the left child of $14$.",
-      "Searching for $10$ visits $3$.",
+      "A search for $10$ visits $3$ before reaching $10$.",
       "Searching for $5$ visits $8$, $3$ and $6$ before failing.",
       "The inorder successor of $8$ is $12$."
     ],
@@ -204,7 +204,7 @@
     "skill": "Ambiguous reconstruction",
     "level": 5,
     "marks": 2,
-    "prompt": "An ordered binary tree with distinct labels has preorder A B C D E F and postorder C B F E D A. How many different ordered binary trees have both traversals?",
+    "prompt": "A binary tree has six distinct labels. Its preorder traversal is A B C D E F and its postorder traversal is C B F E D A. A left child and a right child occupy different positions, even when a node has only one child. How many trees match both traversals?",
     "options": [
       "$2$",
       "$4$",
@@ -235,7 +235,7 @@
     "skill": "Full binary trees",
     "level": 5,
     "marks": 2,
-    "prompt": "A full ordered binary tree has exactly $7$ internal nodes, each with two children. Height counts edges. Which statements hold for every such tree?",
+    "prompt": "A full binary tree has exactly $7$ internal nodes, each with two children. A node’s depth is the number of edges from the root to that node. The height is the largest depth. Which statements hold for every such tree?",
     "options": [
       "There are exactly $7$ leaves.",
       "The sum of the leaf depths equals the sum of the internal depths plus $14$.",
@@ -243,7 +243,7 @@
       "The height is at least $3$ and at most $7$."
     ],
     "answer": "BD",
-    "solution": "There are $14$ edges and $15$ nodes, leaving $8$ leaves. At most $2^h-1$ internal nodes fit at height $h$, and a root-to-leaf path uses at most $7$ internal nodes. A chain of internal nodes has just one parent of two leaves. Each internal depth $d$ contributes $2(d+1)$ to the sum of all child depths. Subtracting the internal sum proves the last identity.",
+    "solution": "There are $14$ edges, hence $15$ nodes and $8$ leaves. Height $h$ allows at most $2^h-1$ internal nodes, and no path uses more than seven internal nodes. A chain of internal nodes gives only one sibling pair of leaves. For the depth claim, let $I$ and $L$ be the sums of internal and leaf depths. Each internal node at depth $d$ contributes $2(d+1)$ to the sum of its children’s depths. Summing counts every node except the root, whose depth is zero. Thus $I+L=2I+14$, giving $L=I+14$.",
     "pitfall": "Assuming full trees must also be balanced"
   }
 ]

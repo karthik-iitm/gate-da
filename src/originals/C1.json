@@ -144,7 +144,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Fractional transformation",
-    "prompt": "For $f(x)=(x+1)/(1-x)$, what is the domain of $f(f(x))$?",
+    "prompt": "Let $f$ be the real function given by $f(x)=(x+1)/(1-x)$ on its natural domain. For which real inputs $x$ is $f(f(x))$ defined?",
     "options": [
       "$\\mathbb R\\setminus\\{0\\}$",
       "$\\mathbb R\\setminus\\{1\\}$",
@@ -152,7 +152,7 @@
       "$\\mathbb R\\setminus\\{0,1\\}$"
     ],
     "answer": "D",
-    "solution": "The inner input cannot equal $1$. The outer input cannot equal $1$ either, and $f(x)=1$ gives $x=0$. Both exclusions survive simplification to $-1/x$.",
+    "solution": "The first evaluation requires $x\\ne1$. The second requires $f(x)\\ne1$, excluding $x=0$. Although the composite simplifies to $-1/x$ where it is defined, that simplification cannot restore the input $1$.",
     "pitfall": "Recovering the domain only after cancellation"
   },
   {

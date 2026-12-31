@@ -33,13 +33,13 @@
     "marks": 1,
     "prompt": "Breadth-first search (BFS) runs on a finite graph with a reachable goal. It marks vertices on discovery and stops at the first goal it discovers. What does this guarantee?",
     "options": [
-      "A goal will be found.",
-      "Every state is expanded before termination.",
-      "The path returned has the fewest edges among all paths from the start to any goal.",
-      "The cheapest goal is found for arbitrary positive costs."
+      "The search terminates at a goal.",
+      "Every vertex with smaller depth than the returned goal has already been expanded.",
+      "The returned path uses the fewest edges to reach any goal.",
+      "With positive edge costs, the returned path has minimum total cost."
     ],
     "answer": "AC",
-    "solution": "BFS visits reachable layers in increasing depth. A single costly edge can be worse than two cheap ones. The search may stop with many states still pending.",
+    "solution": "BFS discovers vertices in order of distance in edges. Reachability gives a goal at some finite distance. The first vertex expanded in a layer can discover a goal before its peers are expanded. A single expensive edge may also cost more than two cheap ones.",
     "pitfall": "Equating depth with cost"
   },
   {
@@ -145,7 +145,7 @@
     "skill": "Premature termination",
     "level": 4,
     "marks": 2,
-    "prompt": "Uniform-cost graph search from A stops as soon as F is generated, even inside an expansion. By how much does the returned cost exceed the optimum?",
+    "prompt": "Run uniform-cost graph search from A on the graph shown. Update a frontier entry if a cheaper path is found. This implementation stops as soon as it generates F, even partway through expanding a vertex. By how much does the returned path cost exceed the true minimum cost to F?",
     "options": [
       "$7$",
       "$6$",
@@ -192,16 +192,17 @@
     "skill": "Zero-cost chain",
     "level": 5,
     "marks": 2,
-    "prompt": "At the root, one edge reaches a goal at cost $1$. A second starts an infinite chain of distinct states, with every edge on that route costing zero. What happens under uniform-cost search with a goal test on removal?",
+    "prompt": "A tree has just two branches from the root. One leads directly to a goal at cost $1$. The other is an infinite chain of distinct non-goal states. Every edge along the chain, including the first, costs $0$. Uniform-cost search tests for goals on removal. Which statements hold?",
     "options": [
-      "A reached-state set ends the chain.",
-      "The goal remains pending forever.",
-      "The goal is returned immediately.",
-      "It depends on ties between the two branches."
+      "Recording every reached state ensures termination.",
+      "The goal stays in the frontier indefinitely.",
+      "A different tie-breaking rule can make the goal come out next after expanding the root.",
+      "Finite branching is enough to ensure that this search returns a goal."
     ],
     "answer": "B",
-    "solution": "Each expansion supplies another distinct cost-zero state. The cost-one goal is never minimal. No repeated state exists for a reached set to eliminate.",
-    "pitfall": "Treating nonnegative costs as bounded away from zero"
+    "solution": "After every finite number of expansions the frontier contains the goal at cost $1$ and a chain node at cost $0$. There is no tie and no repeated state. Branching is finite, but infinitely many cheaper nodes precede the goal.",
+    "pitfall": "Treating nonnegative costs as bounded away from zero",
+    "format": "MSQ"
   },
   {
     "id": "A1-14",
@@ -222,8 +223,8 @@
     "prompt": "A depth-limited depth-first search starts at A and tests for F on entry to each vertex. It considers outgoing neighbours alphabetically and explores at most three edges per path. A global visited set marks each vertex on entry, even at the depth limit. No marked vertex is revisited. Which statements hold?",
     "options": [
       "The first visit to E is at depth $3$.",
-      "Allowing a revisit at a strictly smaller depth suffices here.",
-      "The search finds F.",
+      "Allowing a marked vertex to be revisited at a smaller depth would let the search find F.",
+      "With the global visited set, the search reaches F within the limit.",
       "A path-local cycle check would find F."
     ],
     "answer": "ABD",

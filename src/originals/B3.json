@@ -192,16 +192,17 @@
     "skill": "Relational comparison",
     "level": 5,
     "marks": 2,
-    "prompt": "Let $R(A,B)$ and $S(A,B)$ be relations under set semantics. When do the following two expressions give different results? Choose the necessary and sufficient condition.$$ \\pi_A(R-S)\\quad\\text{and}\\quad \\pi_A(R)-\\pi_A(S) $$",
+    "prompt": "Let $R(A,B)$ and $S(A,B)$ be relations under set semantics. Which conditions are each sufficient for the two results below to differ?$$\\pi_A(R-S)\\quad\\text{and}\\quad \\pi_A(R)-\\pi_A(S)$$",
     "options": [
-      "S is nonempty.",
-      "The relations have a common tuple.",
-      "Some A occurs only in R.",
-      "Some A occurs in S and also in a tuple of R absent from S."
+      "Some value of $A$ occurs in both relations.",
+      "Some tuple of $R$ does not occur in $S$.",
+      "A value of $A$ occurs with two different $B$ values in $R$.",
+      "A tuple in $R-S$ has an $A$ value that also occurs in $S$."
     ],
     "answer": "D",
-    "solution": "The right side is always contained in the left. A discrepancy needs a surviving R tuple whose A appears somewhere in S, even paired with another B.",
-    "pitfall": "Looking only for identical tuples"
+    "solution": "A value appears on the left if some tuple with that value of $A$ survives the subtraction. On the right it must also be absent from $\\pi_A(S)$. For example, with $R=\\{(a,1)\\}$ and $S=\\{(a,2)\\}$, only the left side contains $a$. Sharing a value alone is insufficient, as $R=S$ shows. With $S$ empty, $R$ can contain two different tuples with the same $A$ and the projections still agree.",
+    "pitfall": "Looking only for identical tuples",
+    "format": "MSQ"
   },
   {
     "id": "B3-14",
@@ -223,7 +224,7 @@
     "skill": "Composing relations",
     "level": 5,
     "marks": 2,
-    "prompt": "For a binary relation R, let $R^2$ contain pairs joined by a path of exactly two edges in R. Which claims hold for all finite R?",
+    "prompt": "Let $R$ be a binary relation on a finite set. Define $(x,z)\\in R^2$ if there is a $y$ with $(x,y)\\in R$ and $(y,z)\\in R$. The three elements need not be distinct. Which claims hold for every such $R$?",
     "options": [
       "If R is symmetric, $R^2$ is symmetric.",
       "$R^2$ is always transitive.",
@@ -231,7 +232,7 @@
       "If R is transitive, $R^2\\subseteq R$."
     ],
     "answer": "ACD",
-    "solution": "Transitivity shortcuts two steps, reflexivity allows padding and symmetry reverses both edges. A directed chain of four edges gives two consecutive two-step paths but no two-step shortcut.",
+    "solution": "Symmetry reverses both steps. Reflexivity lets us precede an edge by a loop, and transitivity turns any two steps into a single edge. For a counterexample to transitivity of $R^2$, let $R$ contain just the edges of $a\\to b\\to c\\to d\\to e$. Then $R^2$ contains $(a,c)$ and $(c,e)$ but lacks $(a,e)$.",
     "pitfall": "Confusing a fixed power with transitive closure"
   }
 ]

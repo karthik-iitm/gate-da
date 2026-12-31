@@ -101,12 +101,12 @@
     "level": 3,
     "marks": 2,
     "skill": "Chain effect",
-    "prompt": "Under single linkage, cut after all merges of height at most $t$. Which of the following statements are true?",
+    "prompt": "Run agglomerative single-linkage clustering on a finite set of points with pairwise distances. Stop after all merges at distance at most $t$ have been performed. Which statements are true?",
     "options": [
       "Different clusters have all cross distances above $t$.",
       "Points joined by a path of edges of length at most $t$ are together.",
       "Each cluster has diameter at most $t$.",
-      "Replacing minimum by maximum gives identical clusters for all data."
+      "Complete linkage at the same threshold always gives the same partition."
     ],
     "answer": "AB",
     "solution": "Single linkage produces connected components of the threshold graph. A chain $0$, $1$, $2$ at threshold $1$ joins its endpoints despite distance $2$. Complete linkage cannot join all three then.",
@@ -117,7 +117,7 @@
     "level": 3,
     "marks": 2,
     "skill": "First merges",
-    "prompt": "For points $0$, $1$, $4$ and $9$ on a line, which merge follows the first under complete linkage?",
+    "prompt": "Begin agglomerative clustering with four singleton clusters at $0,1,4,9$ on the real line. Using Euclidean distance and complete linkage, which two clusters merge at the second step?",
     "options": [
       "Join $4$ to the pair $0$ and $1$",
       "All remaining distances tie",

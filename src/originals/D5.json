@@ -204,7 +204,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Circular state",
-    "prompt": "A ring of $8$ slots initially has the state shown. It tracks size separately and uses every slot. Slot labels are indices. A dequeue advances the front and an enqueue advances the write index. Repeat the following block three times. Dequeue twice, then enqueue three times. Which final pair gives the front index and size, respectively?",
+    "prompt": "A circular queue can hold up to eight items in its eight slots. It tracks its size separately. Slot labels are indices. The front index points to the next item to remove. The write index points to the next slot for insertion. Both advance cyclically in increasing index order. Starting from the figure, repeat this block three times.\n\nDequeue twice, then enqueue three times.\n\nWhich pair gives the final front index and size, in that order?",
     "options": [
       "$(4,7)$",
       "$(5,8)$",

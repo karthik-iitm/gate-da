@@ -55,9 +55,9 @@
     "prompt": "Which pair completes this sentence in standard edited English? “The final design differs ___ the draft but conforms ___ the regulations.”",
     "options": [
       "from, to",
-      "with, for",
-      "by, at",
-      "to, with"
+      "from, by",
+      "with, to",
+      "by, with"
     ],
     "answer": "A",
     "solution": "A design differs from another design and conforms to a standard. “By” could introduce a measured difference, which the draft is not.",
@@ -102,9 +102,9 @@
     "marks": 2,
     "prompt": "The guard reached the gate at noon. Which verb form explicitly places the van’s departure before that past arrival?\n“By the time the guard arrived, the van ___.”",
     "options": [
-      "will leave",
+      "would leave",
       "had left",
-      "is leaving",
+      "was leaving",
       "has left"
     ],
     "answer": "B",
@@ -167,9 +167,9 @@
     "prompt": "The train was missed yesterday, so we are still here today. Complete the counterfactual. “If we ___ the train yesterday, we ___ there now.”",
     "options": [
       "had caught, would be",
-      "would catch, were",
-      "have caught, had been",
-      "caught, will be"
+      "have caught, would be",
+      "were to catch, would be",
+      "had caught, will be"
     ],
     "answer": "A",
     "solution": "An unreal past condition takes “had caught”. Its imagined present result takes “would be”. A result completed in the past would require a different form.",
@@ -214,10 +214,10 @@
     "marks": 2,
     "prompt": "Which sentence uses the correct word order after “rarely” is placed at the beginning for emphasis?",
     "options": [
-      "Rarely has faced the panel such a choice.",
+      "Rarely the panel had faced such a choice.",
       "Rarely has the panel faced such a choice.",
       "Rarely the panel has faced such a choice.",
-      "Rarely the panel faced has such a choice."
+      "Rarely did the panel faced such a choice."
     ],
     "answer": "B",
     "solution": "Fronted “rarely” triggers subject–auxiliary inversion. “Has” precedes “the panel”, while the participle “faced” remains after the subject.",

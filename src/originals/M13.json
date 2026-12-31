@@ -117,12 +117,12 @@
     "level": 3,
     "marks": 2,
     "skill": "Grouped data",
-    "prompt": "Multiple readings come from each machine. Deployment predicts on entirely unseen machines. Which split best matches that goal?",
+    "prompt": "A monitoring system collects many readings per machine. It will predict failures on machines absent from the training data. Which validation split best estimates performance in that setting?",
     "options": [
-      "Shuffle readings independently",
-      "Hold out entire machines",
-      "Use the same machines in every fold",
-      "Duplicate rare machine records into every fold"
+      "Hold out a random sample of readings from each machine.",
+      "Hold out entire machines.",
+      "Hold out the latest readings of each training machine.",
+      "Stratify readings by failure status without grouping by machine."
     ],
     "answer": "B",
     "solution": "Grouping by machine prevents identity-specific information crossing the split and matches the intended deployment unit.",
@@ -144,7 +144,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Overlap",
-    "prompt": "In equal disjoint $5$-fold validation on $100$ samples, which are true of any two different training sets?",
+    "prompt": "Split $100$ distinct observations into five disjoint, equally sized validation folds. Each model trains on every observation outside its own validation fold. Which statements hold for any two different training sets?",
     "options": [
       "They share $60$ samples.",
       "Their union contains $100$ samples.",
@@ -160,15 +160,15 @@
     "level": 4,
     "marks": 2,
     "skill": "Time ordering",
-    "prompt": "For one-step forecasting from the past with possible drift, which scheme most closely reproduces sequential use?",
+    "prompt": "A forecasting system retrains on all observations available up to the current time, then predicts the next observation. The data distribution may drift. Which validation procedure most closely reproduces deployment?",
     "options": [
-      "Expanding training windows followed by the next observation",
-      "Train only on future values",
-      "Shuffle timestamps before extracting lags",
-      "Randomly split overlapping windows"
+      "Expand the training window and validate on the next observation at each step.",
+      "Hold out one date at a time and train on every other date.",
+      "Randomly assign complete, overlapping time windows to folds.",
+      "Hold out consecutive blocks and train on dates both before and after each block."
     ],
     "answer": "A",
-    "solution": "Train through time $t$ and predict $t+1$, then advance. This preserves the information available at each forecast origin.",
+    "solution": "At forecast time $t$, the system can use observations only through $t$. Training on this prefix and testing at $t+1$ repeats the deployed procedure. The other splits allow future observations into training, even when the validation dates themselves form a contiguous block.",
     "pitfall": "Letting later observations influence earlier forecasts"
   },
   {

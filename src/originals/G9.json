@@ -176,7 +176,7 @@
     "skill": "Weighing strategy",
     "level": 5,
     "marks": 2,
-    "prompt": "Nine visually identical coins include one heavier counterfeit. A balance scale reports left heavy, right heavy or balance. What is the smallest number of weighings guaranteed to identify the coin?",
+    "prompt": "Nine coins look identical. Eight have the same weight and the remaining coin is heavier. A two-pan balance shows which side is heavier or whether they balance. You may adapt each weighing to earlier results. What is the minimum number of weighings sufficient in the worst case to identify the heavier coin?",
     "options": [
       "$4$",
       "$1$",
@@ -203,7 +203,7 @@
     "skill": "Consistent assignments",
     "level": 5,
     "marks": 2,
-    "prompt": "Each of P, Q and R is either a truth-teller who always speaks truthfully or a liar who always speaks falsely. P says “Q is a liar.” Q says “R is a liar.” R says “P and I are the same type.” Which conclusions follow?",
+    "prompt": "P, Q and R each either always tell the truth or always lie. Each makes one statement.\n\nP says “Q is a liar.”\nQ says “R is a liar.”\nR says “P and I are the same type.”\n\nWhich conclusions follow?",
     "options": [
       "P tells the truth.",
       "Q is a liar.",

@@ -78,15 +78,15 @@
     "skill": "Dimension roles",
     "level": 2,
     "marks": 1,
-    "prompt": "A shipment fact has order-date and ship-date keys, both referencing a common Date table. Which statements hold?",
+    "prompt": "A shipment fact table has two foreign keys, order date and ship date. Each refers to the same Date dimension. Which statements hold?",
     "options": [
       "Both keys can use the same calendar definitions.",
       "Date plays two roles.",
       "Separate aliases can distinguish the roles in a query.",
-      "The two dates must be equal."
+      "The ship-date key alone always determines the calendar month of the order."
     ],
     "answer": "ABC",
-    "solution": "Role-playing dimensions reuse definitions while allowing distinct dates. An alias for each join separates order and shipping attributes.",
+    "solution": "The two foreign keys give Date two roles. They share calendar definitions, but an order in January may ship in February. Joining Date once per role under different aliases retrieves both months even when they differ.",
     "pitfall": "Equating shared domains with identical values"
   },
   {
@@ -137,15 +137,15 @@
     "skill": "Factless events",
     "level": 4,
     "marks": 2,
-    "prompt": "A warehouse records each student’s attendance at a scheduled session exactly once when present. Which design supports attendance counts without storing an explicit numeric measure?",
+    "prompt": "A student may attend several sessions, and a session may have several attendees. The warehouse must recover attendance counts for each student and each session simply by counting fact rows. Which row definition supports both reports without a numeric measure?",
     "options": [
-      "One row per course without student information",
-      "One row per calendar month",
-      "One row per student without session information",
-      "One row per attending student–session pair"
+      "One row per student and course attended",
+      "One row per course and session held",
+      "One row per student and day with any attendance",
+      "One row per student and session attended"
     ],
     "answer": "D",
-    "solution": "A factless attendance table represents the event by row existence. Counting those rows gives attendance. The coarser choices lose the event identity.",
+    "solution": "An attendance event is identified by both the student and the session. Count these pairs by student or by session for the two reports. A day or course can contain multiple sessions, and a session row without a student cannot distinguish one attendee from many.",
     "pitfall": "Assuming every fact requires a numeric measure"
   },
   {
@@ -166,10 +166,10 @@
     "marks": 2,
     "prompt": "Each customer may have several versions in a dimension table. Each version has a validity interval $[s,e)$, including its start and excluding its end. Events are matched to versions by customer ID and event time. Which statements are true?",
     "options": [
-      "Nonoverlap guarantees at most one match.",
+      "For each customer, disjoint validity intervals guarantee at most one match per event.",
       "Joining only on customer ID is sufficient for a multiversion customer.",
       "Adjacent versions can share a boundary without double matching.",
-      "Coverage of all event times guarantees at least one match."
+      "If every event time falls in a validity interval for that customer, every event has at least one match."
     ],
     "answer": "ACD",
     "solution": "An end is excluded and the next start is included. Coverage avoids gaps at event times and nonoverlap prevents duplicate matches. An ID alone can match historical rows.",

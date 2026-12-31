@@ -184,7 +184,7 @@
       "$1-\\dfrac{\\ln2}2$"
     ],
     "answer": "B",
-    "solution": "For $u<1/2$ every $v$ qualifies. For larger $u$ the permitted height is $1/(2u)$. The area is $\\frac12+\\int_{1/2}^1\\frac{du}{2u}=(1+\\ln2)/2$.",
+    "solution": "Condition on $U=u$. If $0<u\\le 1/2$, the inequality holds with probability one. Otherwise it requires $V<1/(2u)$. Averaging the two cases gives $$\\frac12+\\int_{1/2}^1\\frac{du}{2u}=\\frac{1+\\ln 2}{2}.$$",
     "pitfall": "Extending the hyperbola above the square"
   },
   {

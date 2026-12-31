@@ -40,11 +40,11 @@
       "MIN selects a child with smallest backed-up value.",
       "The root value assumes optimal play on both sides.",
       "MAX selects a child with largest backed-up value.",
-      "MIN chooses uniformly at random."
+      "MIN chooses the child with the lowest average terminal utility in its subtree."
     ],
     "answer": "ABC",
-    "solution": "Both players optimize opposite objectives using the same payoff scale. Chance averaging would model a different opponent.",
-    "pitfall": "Confusing an adversary with chance"
+    "solution": "Values represent the payoff to MAX. At each node, take the maximum or minimum of the child values according to the player to move. This models optimal responses. Averaging leaves instead would depend on how many leaves each continuation has.",
+    "pitfall": "Averaging over possible replies when the opponent chooses strategically"
   },
   {
     "id": "A3-04",
@@ -196,7 +196,7 @@
     "skill": "Changing the opponent",
     "level": 5,
     "marks": 2,
-    "prompt": "At the MAX root the left and right actions lead to the two opponent nodes shown. Suppose the opponent now selects uniformly between its two replies. What is the increase in MAX’s optimal expected payoff relative to the guarantee against a minimizing opponent?",
+    "prompt": "The payoffs at the leaves are for MAX. First assume the opponent minimizes the payoff. Then assume the opponent chooses uniformly between its two replies at either node. MAX can choose its preferred action separately in each case. How much higher is the best expected payoff in the second case than the guaranteed payoff in the first?",
     "options": [
       "$7$",
       "$2$",
@@ -227,7 +227,7 @@
     "skill": "Bound interpretation",
     "level": 5,
     "marks": 2,
-    "prompt": "A MIN node is entered with $\\alpha=7$ and $\\beta=+\\infty$. Its first child has exact value $5$. Two unevaluated children have arbitrary real utilities. Which conclusions are justified?",
+    "prompt": "During alpha–beta search, a MIN node is entered with $\\alpha=7$ and $\\beta=+\\infty$. Its first child returns the exact value $5$. The other two children are leaves with unknown real payoffs to MAX. Which conclusions are justified?",
     "options": [
       "The node’s true value is exactly $5$.",
       "The node’s true value is at most $5$.",

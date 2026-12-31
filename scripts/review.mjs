@@ -1,3 +1,4 @@
+import {originalFormat} from '../src/originalFormat.js'
 import {pyqFigure} from '../src/pyqFigure.js'
 import {readFileSync,writeFileSync,readdirSync,mkdirSync,renameSync,watch,existsSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
@@ -13,11 +14,11 @@ function generate(){
     if(ids.has(q.id)||!q.prompt||!q.solution||!q.answer) throw Error(q.id)
     ids.add(q.id)
     questions.push({...q,hint:hints[q.id]??null,subject:subjects[code[0]],topicCode:code,topic:topics[code][0],
-      difficulty:['Unscored','Foundational','Easy','Moderate','Hard','Challenge'][q.level]})
+      difficulty:q.source==='Mixed Practice' && q.level===3 ? 'Medium' : ['Unscored','Foundational','Easy','Moderate','Hard','Challenge'][q.level]})
   }
   for(const file of readdirSync('src/originals').filter(f=>f.endsWith('.json')).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))){
     for(const q of read('src/originals/'+file)){
-      add({...q,source:'Original',format:!q.options.length?'NAT':q.answer.length===1?'MCQ':'MSQ'},file.slice(0,-5))
+      add({...q,source:'Original',format:originalFormat(q)},file.slice(0,-5))
     }
   }
   const originals=questions.length
@@ -38,10 +39,12 @@ function generate(){
     add(q,code)
   }
   if(Object.keys(pyq).length) throw Error('Unindexed PYQs')
+  const mixed=read('src/mixed.json')
+  for(const q of mixed) add({...q,source:'Mixed Practice'},q.topicCode)
   const mock=read('src/mock01.json')
   for(const [index,q] of mock.questions.entries()) add({...q,number:index+1,source:mock.title,mockDifficulty:mock.difficulty},q.topicCode)
-  const data={mockQuestions:mock.questions.length,title:'GATE DA Complete Question Bank',total:questions.length,originals,previousYear:rows.length,
-    conventions:'Options are A, B, C, D in array order. MSQ keys list all correct letters. NAT keys are numbers or inclusive ranges. MTA means marks to all. Math uses LaTeX. Figure descriptions are review aids. Check the linked images for visual details.',questions}
+  const data={mixedQuestions:mixed.length,mockQuestions:mock.questions.length,title:'GATE DA Complete Question Bank',total:questions.length,originals,previousYear:rows.length,
+    conventions:'Options are A, B, C, D in array order. MSQ keys list all correct letters, which may be a single letter. NAT keys are numbers or inclusive ranges. MTA means marks to all. Math uses LaTeX. Figure descriptions are review aids. Check the linked images for visual details.',questions}
   mkdirSync('review',{recursive:true})
   const temp=target+'.'+process.pid
   writeFileSync(temp,JSON.stringify(data,null,2)+'\n')

@@ -106,7 +106,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Softmax invariance",
-    "prompt": "For finite multiclass logits, which statements are true?",
+    "prompt": "A classifier converts a vector of finite logits to class probabilities using softmax. Which statements are true for every such vector with at least two classes?",
     "options": [
       "Subtracting their maximum preserves probabilities.",
       "Equal logits yield a uniform distribution.",

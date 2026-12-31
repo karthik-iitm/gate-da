@@ -259,7 +259,7 @@
     "skill": "Tiling invariants",
     "level": 5,
     "marks": 2,
-    "prompt": "Two opposite corner squares have been removed from the displayed checkerboard. A domino covers exactly two edge-adjacent remaining squares. Which statements hold?",
+    "prompt": "The checkerboard shown has had two opposite corner squares removed. A domino covers two remaining squares that share an edge. Dominoes may be horizontal or vertical and cannot overlap. Which statements are true?",
     "options": [
       "The remaining numbers of the two colours differ by two.",
       "Every domino covers one square of each colour.",

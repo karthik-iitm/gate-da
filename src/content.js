@@ -1,3 +1,4 @@
+import { originalFormat } from "./originalFormat";
 import raw from "./catalog.json";
 
 export const [subjects, topics, rows] = raw;
@@ -62,13 +63,10 @@ export const originals = Object.values(sets)
       solution,
       pitfall,
       figure,
+      format: declaredFormat,
     }) => {
       const t = id.split("-")[0];
-      const format = !options.length
-        ? "NAT"
-        : answer.length > 1
-          ? "MSQ"
-          : "MCQ";
+      const format = originalFormat({ options, answer, format: declaredFormat });
       const meta = { level, format, skill, pitfall, figure, related: [] };
       return {
         id,
@@ -80,7 +78,18 @@ export const originals = Object.values(sets)
       };
     },
   );
-export const questions = [...previous, ...originals];
+import mixedData from "./mixed.json";
+// Keep the review classification out of filters, analytics and question headings.
+export const mixed = mixedData.map(
+  ({ id, level, marks, prompt, options, answer, solution, format, pitfall }) => {
+    const meta = { level, format, pitfall, related: [], mixed: true };
+    return {
+      id, level, format, t: "mixed",
+      q: [id, "Mixed Practice", marks, prompt, options, answer, solution, meta],
+    };
+  },
+);
+export const questions = [...previous, ...originals, ...mixed];
 export const papers = { 2024: true, 2025: true, 2026: true };
 export const validNumber = value => /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(value);
 export function grade(answer, value, nat) {

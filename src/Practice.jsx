@@ -162,9 +162,9 @@ export default function Practice({
           <span>
             {marks} mark{marks > 1 ? "s" : ""}
           </span>
-          <span>{topic}</span>
-          {meta && <span>{levels[meta.level]}</span>}
-          {meta?.level > 0 && (
+          {!test && !meta?.mixed && <span>{topic}</span>}
+          {!test && meta && <span>{meta.mixed && meta.level === 3 ? "Medium" : levels[meta.level]}</span>}
+          {!test && meta?.level > 0 && (
             <span>Est. {[0, 1, 1.5, 2, 3, 4][meta.level]} min</span>
           )}
         </div>
@@ -217,13 +217,14 @@ export default function Practice({
                 {nat
                   ? "Enter a numerical answer"
                   : multi
-                    ? "Select all correct options"
+                    ? "Select all correct options. One or more may be correct."
                     : "Select one option"}
               </p>
               {nat ? (
                 <input
                   aria-label="Numerical answer"
                   disabled={done}
+                  autoComplete="off"
                   value={value}
                   placeholder="Your answer"
                   onChange={(e) => update({ value: e.target.value })}
@@ -271,7 +272,7 @@ export default function Practice({
               )}
             </>
           )}{" "}
-          {nat && value && !valid && <p>Enter a valid number. Invalid entries count as skipped.</p>}
+          {nat && value && !valid && <p>Enter an integer or decimal without units.{test && " An invalid entry counts as skipped."}</p>}
           {done && (
             <article
               role="status"

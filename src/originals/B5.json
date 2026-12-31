@@ -86,7 +86,7 @@
     "skill": "Empty aggregates",
     "level": 2,
     "marks": 1,
-    "prompt": "Table T has an integer column x. The following query filters out every row. Which statements hold?\n`SELECT COUNT(*), SUM(x),\n       AVG(x)\nFROM T\nWHERE 1 = 0`",
+    "prompt": "Table T has an integer column x. Evaluate the following query using standard SQL semantics. Which statements describe the result?\n`SELECT COUNT(*), SUM(x),\n       AVG(x)\nFROM T\nWHERE 1 = 0`",
     "options": [
       "Exactly one row is returned.",
       "The sum is $0$.",
@@ -184,11 +184,11 @@
     "skill": "Anti-join semantics",
     "level": 4,
     "marks": 2,
-    "prompt": "R.id is a non-null key and S.rid may be NULL. Which statements about the query are true?\n`SELECT R.id FROM R\nWHERE NOT EXISTS (\n  SELECT 1 FROM S\n  WHERE S.rid = R.id\n)`",
+    "prompt": "R.id is a non-null primary key. S.rid may contain duplicates and NULLs. Which statements hold for every legal pair of tables?\n`SELECT R.id FROM R\nWHERE NOT EXISTS (\n  SELECT 1 FROM S\n  WHERE S.rid = R.id\n)`",
     "options": [
       "Duplicate rows in S cannot change the result.",
       "A NULL in S always empties the result.",
-      "Replacing the inner projection by NULL preserves the result.",
+      "Replacing the expression in the inner SELECT list with NULL leaves the result unchanged.",
       "It returns IDs without a match."
     ],
     "answer": "ACD",

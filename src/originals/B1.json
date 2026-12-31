@@ -96,10 +96,10 @@
     "marks": 2,
     "prompt": "Each order has exactly one buyer. Buyers may place many orders. Which mapping enforces exactly one buyer per order while allowing repeat buyers without a separate relationship table?",
     "options": [
-      "A mandatory buyer foreign key in Orders",
-      "An order foreign key in Buyers",
-      "A nullable buyer foreign key in Orders",
-      "A unique buyer foreign key in Orders"
+      "A non-null buyer foreign key in Orders with no uniqueness constraint",
+      "A non-null order foreign key in Buyers with no uniqueness constraint",
+      "A nullable buyer foreign key in Orders with no uniqueness constraint",
+      "A non-null, unique buyer foreign key in Orders"
     ],
     "answer": "A",
     "solution": "One mandatory reference per order suffices. Uniqueness would prevent repeat buyers, while a nullable field permits unassigned orders.",

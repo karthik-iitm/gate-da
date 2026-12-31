@@ -26,6 +26,7 @@ import {
   levels,
   papers,
   originals,
+  mixed,
   day,
   record,
 } from "./content";
@@ -54,13 +55,15 @@ const key = "gate-da.practice.v1",
   S = Object.entries(subjects),
   scored = Q.filter((x) => x.level).length;
 const percent = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "—");
-const name = (q) => topics[q.t][0];
+const name = (q) => q.t === "mixed" ? "Mixed Practice" : topics[q.t][0];
+const difficulty = (q) => q.t === "mixed" && q.level === 3 ? "Medium" : levels[q.level];
 const originalCounts = S.map(([code, subject]) => ({
   subject,
   count: originals.filter((q) => q.t[0] === code).length,
 })).filter(({ count }) => count > 0);
-const practiceOrder = [...originals, ...Q.filter((q) => q.year)];
+const practiceOrder = [...originals, ...mixed, ...Q.filter((q) => q.year)];
 function defaultGroup(q) {
+  if (q.t === "mixed") return mixed;
   if (q.year) return Q.filter((x) => x.year === q.year);
   return originals.filter((x) => x.t === q.t);
 }
@@ -281,7 +284,7 @@ function Hub() {
                 {q.skill && " · " + q.skill}
               </b>
               <small>
-                {q.format} · {levels[q.level]} · {q.q[2]} mark
+                {q.format} · {difficulty(q)} · {q.q[2]} mark
                 {q.q[2] > 1 ? "s" : ""}
               </small>
             </span>
@@ -319,10 +322,11 @@ function Hub() {
       </p>
     );
   }
+  const isMixed = page === "Practice-mixed";
   const practice = practiceOrder.filter(
     (q) =>
       matches(q.t, q.level, q.format) &&
-      (!filters.source || filters.source === (q.year ? "paper" : "original")),
+      (!filters.source || filters.source === (q.year ? "paper" : q.t === "mixed" ? "mixed" : "original")),
   );
   const past = practice.filter(
     (q) => q.year && (!filters.year || q.year == filters.year),
@@ -363,11 +367,11 @@ function Hub() {
               <div className="eyebrow">
                 {current.year
                   ? "GATE DA　/　" + current.year
-                  : "Original practice　 /　 " + current.id}
+                  : current.t === "mixed" ? current.id : "Original practice　 /　 " + current.id}
               </div>
-              <h2>{subjects[current.t[0]]}</h2>
+              <h2>{current.t === "mixed" ? name(current) : subjects[current.t[0]]}</h2>
               <p>
-                {current.skill
+                {current.t === "mixed" ? current.format + " · " + difficulty(current) : current.skill
                   ? name(current) + " · " + levels[current.level]
                   : "Question " +
                     (current.n || Q.indexOf(current) + 1) +
@@ -445,24 +449,26 @@ function Hub() {
             </div>
           </>
         );
+      case "Practice-mixed":
       case "Practice":
       case "Bookmarks": {
-        const visible = practice.filter(
+        const visible = isMixed ? mixed : practice.filter(
           (q) => page === "Practice" || d[q.id]?.saved,
         );
         return (
           <section>
-            {page === "Practice" && (
+            {page !== "Bookmarks" && (
               <div className="bankOverview">
-                <h2>{Q.length} practice questions</h2>
+                <h2>{isMixed ? mixed.length + " mixed practice questions" : Q.length + " practice questions"}</h2>
+                {!isMixed && <>
                 <p>
-                  {Q.length - originals.length} previous-year questions and{" "}
-                  {originals.length} originals
+                  {originals.length} originals · {mixed.length} mixed practice questions · {Q.length - originals.length - mixed.length} PYQs
                 </p>
                 <p>
                   Originals by subject{" · "}
                   {originalCounts.map(({ subject, count }) => subject + " (" + count + ")").join(" · ")}
                 </p>
+                </>}
                 <div
                   className="sourceSwitch"
                   role="group"
@@ -471,27 +477,41 @@ function Hub() {
                   {[
                     ["", "All questions"],
                     ["original", "Originals"],
-                    ["paper", "Past papers"],
+                    ["mixed", "Mixed Practice"],
+                    ["paper", "PYQs"],
                   ].map(([source, label]) => (
                     <button
                       key={source}
-                      aria-pressed={(filters.source || "") === source}
-                      onClick={() => F({ ...filters, source })}
+                      aria-pressed={(isMixed ? "mixed" : filters.source || "") === source}
+                      onClick={() => {
+                        if (source === "mixed") return show("Practice-mixed");
+                        if (isMixed) {
+                          history.replaceState(null, "", "#Practice");
+                          route("Practice");
+                        }
+                        F({ ...filters, source });
+                      }}
                     >
                       {label}
                     </button>
                   ))}
                 </div>
+                {isMixed && (
+                  <p className="mixedNote">
+                    <strong>Which subject is this, and which concept should you apply?</strong>{" "}
+                    Work that out for yourself across all eight subjects. We’ve hidden the subject and topic labels. You can still open a hint if you get stuck.
+                  </p>
+                )}
               </div>
             )}
-            {controls}
-            <p role="status">
+            {!isMixed && controls}
+            {isMixed ? <p role="status">{mixed.filter(q => d[q.id]?.attempts).length} of {mixed.length} attempted</p> : <p role="status">
               Showing {visible.length} of{" "}
               {page === "Practice"
                 ? Q.length
                 : Q.filter((q) => d[q.id]?.saved).length}{" "}
               questions
-            </p>
+            </p>}
             {list(visible)}
           </section>
         );

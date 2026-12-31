@@ -153,7 +153,7 @@
     "skill": "Progress failure",
     "level": 4,
     "marks": 2,
-    "prompt": "For which nonempty input does the Python loop fail to terminate? The array is shown first in each option, followed by the target.\n`def search(a, x):\n    lo, hi = 0, len(a)-1\n    while lo < hi:\n        m = (lo + hi) // 2\n        if a[m] < x:\n            lo = m\n        else:\n            hi = m\n    return lo`",
+    "prompt": "For which inputs does this Python loop run forever? Each option specifies the array and target. Trace each case independently.\n`def search(a, x):\n    lo, hi = 0, len(a)-1\n    while lo < hi:\n        m = (lo + hi) // 2\n        if a[m] < x:\n            lo = m\n        else:\n            hi = m\n    return lo`",
     "options": [
       "$[4],\\ x=4$",
       "$[2,5],\\ x=1$",
@@ -162,7 +162,8 @@
     ],
     "answer": "C",
     "solution": "With two candidates the floor midpoint is the lower bound. For target $5$ the first entry $2$ is smaller, so the assignment leaves the interval unchanged forever. The singleton skips the loop and the other two inputs reduce hi to zero.",
-    "pitfall": "Assuming each midpoint update shortens the interval"
+    "pitfall": "Assuming each midpoint update shortens the interval",
+    "format": "MSQ"
   },
   {
     "id": "D10-11",

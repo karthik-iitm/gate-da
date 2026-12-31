@@ -6,10 +6,10 @@
     "marks": 1,
     "prompt": "A postal code consists of exactly six decimal characters, may start with zero and is never used in arithmetic. Which storage type directly preserves the entered characters?",
     "options": [
-      "Integer",
-      "Boolean",
-      "Fixed-length character string of length six",
-      "Floating point"
+      "An integer with six digits of precision",
+      "A decimal with scale zero",
+      "A fixed-width string of six characters",
+      "A floating-point number"
     ],
     "answer": "C",
     "solution": "Character storage preserves leading zeros and the specified width. A numeric value alone loses the original padding.",
@@ -203,7 +203,7 @@
     "skill": "Ordered encodings",
     "level": 5,
     "marks": 2,
-    "prompt": "A column contains low, medium and high in that order. Which transformations preserve all strict comparisons and ties when output is compared numerically?",
+    "prompt": "An ordinal attribute has three possible values, ordered low, medium, high. Which encodings preserve every strict comparison and every tie when the codes are compared numerically?",
     "options": [
       "Apply a strictly increasing function to the codes $1,2,3$.",
       "Map low and medium to $0$ and high to $1$.",

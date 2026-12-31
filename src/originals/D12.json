@@ -102,7 +102,7 @@
     "skill": "Inversion count",
     "level": 3,
     "marks": 2,
-    "prompt": "During a merge used to count inversions, a cross inversion is a pair with the upper-run item greater than the lower-run item. How many cross inversions are present?",
+    "prompt": "The upper and lower runs in the figure are individually sorted. In the original array every upper-run entry preceded every lower-run entry. How many pairs consisting of one entry from each run are inversions, with the earlier entry larger than the later one?",
     "options": [
       "$3$",
       "$6$",
@@ -110,7 +110,7 @@
       "$8$"
     ],
     "answer": "C",
-    "solution": "The lower items $1$, $6$ and $9$ are smaller than $4$, $2$ and $1$ upper items respectively. The total is $4+2+1=7$.",
+    "solution": "Count the upper-run entries larger than each lower-run entry. For $1$ there are four, for $6$ there are two, and for $9$ there is one. Each inversion has exactly one lower-run endpoint, so the sum $4+2+1=7$ counts each pair once.",
     "pitfall": "Counting just one inversion for each winning comparison",
     "figure": {
       "path": "illustrations/D12-07.svg",
@@ -192,7 +192,7 @@
     "skill": "Longest merges",
     "level": 5,
     "marks": 2,
-    "prompt": "Two sorted runs of lengths $3$ and $4$ contain distinct keys. A source string records which run supplies each item in the sorted output. How many distinct source strings force exactly $6$ front-key comparisons before one run empties?",
+    "prompt": "Merge sorted runs A and B of lengths $3$ and $4$. All seven keys are distinct. While both runs are nonempty, compare their front keys and remove the smaller. Append any remaining keys without comparisons. Record an A or B for each output key according to its source. How many different seven-letter records correspond to exactly $6$ comparisons?",
     "options": [
       "$10$",
       "$15$",
@@ -200,7 +200,7 @@
       "$20$"
     ],
     "answer": "D",
-    "solution": "The final two symbols must come from different runs. Their order has two choices. The first five positions then contain two items from the shorter run, giving $2\\binom52=20$ strings.",
+    "solution": "If the last two letters agree, the other run ran out before the sixth comparison. If they differ, each run still has one key after five comparisons. Choose the final two letters as AB or BA. The prefix must contain two As and three Bs, so there are $2\\binom{5}{2}=20$ possibilities. Each is realizable by distributing the seven keys in ascending order according to its letters.",
     "pitfall": "Counting every interleaving as a worst case"
   },
   {

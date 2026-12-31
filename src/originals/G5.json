@@ -168,7 +168,7 @@
       "$\\log_a(b+1)-1$"
     ],
     "answer": "ABC",
-    "solution": "Inverting the reciprocal base change gives the desired ratio. Squaring both arguments introduces cancelling factors of two. For $a=b=2$ the expression with the sum differs from one.",
+    "solution": "By change of base, $\\log_a b=\\ln b/\\ln a=1/\\log_b a$. Squaring both arguments multiplies both logarithms by $2$, leaving the ratio unchanged. At $a=b=2$, the last expression is $\\log_2 3-1$, which differs from $1$.",
     "pitfall": "Splitting a logarithm across addition"
   },
   {

@@ -180,16 +180,17 @@
     "skill": "Conditional sampling",
     "level": 5,
     "marks": 2,
-    "prompt": "A fair coin selects one of two boxes with equal probability. Box A contains two red balls and one blue. Box B contains one red and three blue. A uniformly drawn ball from the chosen box is red. What is the probability that A was chosen?",
+    "prompt": "A fair coin selects box A or B with equal probability. Box A contains two red balls and one blue ball. Box B contains one red ball and three blue balls. One ball is drawn uniformly from the selected box. Let $A$ and $B$ denote the respective box selections, and let $R$ denote drawing red. Which statements are correct?",
     "options": [
-      "$\\dfrac{2}{3}$",
-      "$\\dfrac{8}{11}$",
-      "$\\dfrac{1}{2}$",
-      "$\\dfrac{3}{7}$"
+      "$P(A\\mid R)=\\dfrac{2}{3}$",
+      "$P(A\\mid R)=\\dfrac{8}{11}$",
+      "$P(B\\cap R)=\\dfrac{1}{4}$",
+      "$P(R)=\\dfrac{3}{7}$"
     ],
     "answer": "B",
-    "solution": "The joint probabilities for A and red and for B and red are $1/3$ and $1/8$. Normalizing gives $(1/3)/(1/3+1/8)=8/11$.",
-    "pitfall": "Pooling balls from differently sized boxes"
+    "solution": "The red outcomes have probabilities $P(A\\cap R)=\\frac12\\cdot\\frac23=\\frac13$ and $P(B\\cap R)=\\frac12\\cdot\\frac14=\\frac18$. Thus $P(R)=\\frac{11}{24}$ and $P(A\\mid R)=\\frac{8}{11}$. Pooling the balls would give equal selection probabilities to individual balls in the two boxes, which this experiment does not.",
+    "pitfall": "Pooling balls from differently sized boxes",
+    "format": "MSQ"
   },
   {
     "id": "G8-14",

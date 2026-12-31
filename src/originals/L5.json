@@ -90,10 +90,10 @@
     "level": 3,
     "marks": 2,
     "skill": "Plane distance",
-    "prompt": "Find the squared distance of $(3,0,0)$ from $x+2y+2z=0$.",
+    "prompt": "What is the squared Euclidean distance from the point $(3,0,0)$ to the plane $x+2y+2z=0$?",
     "options": [],
     "answer": "1",
-    "solution": "Divide the squared normal dot product $3^2$ by the squared normal length $1+4+4=9$.",
+    "solution": "The plane passes through the origin with normal $n=(1,2,2)$. The length of the projection of $(3,0,0)$ onto the unit normal is $3/\\sqrt{1+4+4}=1$. Its square is $1$.",
     "pitfall": "Skipping normalization"
   },
   {

@@ -35,7 +35,7 @@
     "options": [
       "$E[XY]=E[X]E[Y]$",
       "$\\operatorname{Cov}(X,Y)=0$",
-      "$\\operatorname{Var}(X+Y)$ equals the sum of the variances of $X$ and $Y$.",
+      "$\\operatorname{Var}(X+Y)$ equals the sum of the individual variances.",
       "$P(X=Y)=0$"
     ],
     "answer": "ABC",

@@ -63,7 +63,7 @@
     "skill": "Cascading rows",
     "level": 2,
     "marks": 1,
-    "prompt": "One author owns $3$ posts with $2$, $4$ and $1$ comments respectively. Both ownership links cascade on deletion and each child has one owner. How many rows disappear when this author is deleted, including the author?",
+    "prompt": "Deleting an author deletes all their posts. Deleting a post deletes all its comments. One author has three posts with $2$, $4$ and $1$ comments respectively. No other rows are affected. How many rows are deleted in total, including the author?",
     "options": [],
     "answer": "11",
     "solution": "There are $7$ comments, $3$ posts and one author. Cascading down both links removes $11$ rows.",
@@ -90,7 +90,7 @@
     "skill": "Composite reference",
     "level": 3,
     "marks": 2,
-    "prompt": "A foreign key (a,b) uses MATCH SIMPLE. Its only parent keys are $(1,2)$ and $(3,4)$. Both child columns are nullable. Which child is rejected?",
+    "prompt": "A nullable composite foreign key $(a,b)$ uses MATCH SIMPLE. The parent table contains exactly the keys $(1,2)$ and $(3,4)$. Which proposed rows would violate this foreign key? Consider each insertion separately.",
     "options": [
       "$(1,\\mathrm{NULL})$",
       "$(3,4)$",
@@ -99,7 +99,8 @@
     ],
     "answer": "C",
     "solution": "The complete pair $(1,4)$ is missing even though each value occurs. A NULL component exempts a MATCH SIMPLE reference from matching.",
-    "pitfall": "Checking components independently"
+    "pitfall": "Checking components independently",
+    "format": "MSQ"
   },
   {
     "id": "B6-08",

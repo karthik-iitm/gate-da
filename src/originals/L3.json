@@ -90,7 +90,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Nilpotent inverse",
-    "prompt": "If $N^3=0$, which expression always equals $(I+N)^{-1}$?",
+    "prompt": "Let $N$ be a real square matrix such that $N^3=0$, and let $I$ be the identity of the same size. Which expression always equals $(I+N)^{-1}$?",
     "options": [
       "$I+N+N^2$",
       "$N^2$",
@@ -206,12 +206,12 @@
     "prompt": "Let $A$ and $B$ be real $n\\times n$ matrices satisfying $AB-BA=A$, with $n\\ge1$. Which statements must be true?",
     "options": [
       "$\\operatorname{tr} A=0$",
-      "$A$ is singular for $n>0$.",
+      "$A$ is singular.",
       "$A=0$",
       "$\\operatorname{tr}(A^2)=0$"
     ],
     "answer": "ABD",
-    "solution": "Cyclic trace gives zero directly and after left multiplication by $A$. Invertibility would give $B-A^{-1}BA=I$, contradicting trace. For order two the matrix unit $E_{12}$ with $B=\\operatorname{diag}(0,1)$ gives a nonzero example.",
+    "solution": "Taking traces gives $\\operatorname{tr}A=0$ because $AB$ and $BA$ have the same trace. Multiplying on the left by $A$ and repeating gives $\\operatorname{tr}(A^2)=0$. If $A$ were invertible, then $B-A^{-1}BA=I$. The left side has trace zero, whereas the right has trace $n$. For a nonzero example take $$A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},\\quad B=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}.$$Then $AB=A$ and $BA=0$.",
     "pitfall": "Treating a commutator as identically zero"
   }
 ]

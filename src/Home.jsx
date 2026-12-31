@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { ArrowRight, Info, HardDrive } from "lucide-react";
-import { originals, previous } from "./content";
+import { originals, previous, mixed } from "./content";
 
 export default function Home({ onReset }) {
   const resetDialog = useRef(null);
@@ -40,8 +40,8 @@ export default function Home({ onReset }) {
             Practice <ArrowRight />
           </span>
           <p>
-            {(originals.length + previous.length).toLocaleString("en-IN")} questions across all eight GATE DA subjects. Choose from{" "}
-            {originals.length.toLocaleString("en-IN")} originals and{" "}
+            {(originals.length + previous.length + mixed.length).toLocaleString("en-IN")} questions across all eight GATE DA subjects. Choose from{" "}
+            {originals.length.toLocaleString("en-IN")} originals, {mixed.length} mixed practice questions and{" "}
             {previous.length} previous-year questions.
           </p>
         </a>
@@ -71,7 +71,7 @@ export default function Home({ onReset }) {
               <p>
                 Search the <a href="#Syllabus">Syllabus</a> for a topic. In{" "}
                 <a href="#Practice">Practice</a>, filter by subject, topic,
-                level or format. Choose <b>Originals</b> for AI-generated practice questions or <b>Past papers</b> for previous-year questions.
+                level or format. Choose <b>Originals</b> for AI-generated practice questions or <b>PYQs</b> for previous-year questions. Use <a href="#Practice-mixed">Mixed Practice</a> to identify the subject and concept yourself, without labels or filters.
               </p>
             </div>
           </li>
@@ -79,7 +79,7 @@ export default function Home({ onReset }) {
             <div>
               <h3>Try a question</h3>
               <p>
-                Choose one option for MCQ, select every correct option for MSQ,
+                Choose one option for MCQ, select all correct options for MSQ (one or more),
                 or enter a number for NAT. Select <b>Check answer</b> to see the
                 result and worked solution. Use the numbered palette to jump
                 between questions.

@@ -94,16 +94,17 @@
     "skill": "Vacuous truth",
     "level": 3,
     "marks": 2,
-    "prompt": "For each supplier s, a query requires that every part in P be supplied by s. There are $12$ suppliers, no parts and no supply records. How many suppliers qualify?",
+    "prompt": "A supplier table lists $12$ suppliers. A query returns each listed supplier who supplies every part in the parts table. Both the parts table and the supply table are empty. Which statements are true?",
     "options": [
-      "$1$",
-      "$0$",
-      "The query is undefined.",
-      "$12$"
+      "At least one supply record is needed for a supplier to qualify.",
+      "Inserting one part without adding supply records leaves the result unchanged.",
+      "With no parts, adding a supplier leaves the result size unchanged.",
+      "All $12$ suppliers currently qualify."
     ],
     "answer": "D",
-    "solution": "No part can witness failure. All $12$ suppliers pass because candidates come from the supplier relation.",
-    "pitfall": "Taking candidates from supply records"
+    "solution": "A supplier fails only if a required part is missing from its supplies. With no parts there is no such witness, so every listed supplier qualifies, including any newly added one. If a single part is added with no supply records, every supplier fails.",
+    "pitfall": "Taking candidates from supply records",
+    "format": "MSQ"
   },
   {
     "id": "B4-08",

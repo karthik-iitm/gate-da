@@ -141,7 +141,7 @@
     "skill": "Cover equivalence",
     "level": 4,
     "marks": 2,
-    "prompt": "Let F contain $A\\to B$, $B\\to C$ and $A\\to C$. Which single deletion preserves the full closure?",
+    "prompt": "Let $F=\\{A\\to B,\\ B\\to C,\\ A\\to C\\}$. Which dependency can be removed on its own without changing the set of dependencies implied by $F$?",
     "options": [
       "Delete $B\\to C$.",
       "Delete $A\\to B$.",
@@ -168,7 +168,7 @@
     "skill": "Minimal covers",
     "level": 4,
     "marks": 2,
-    "prompt": "Let F contain $A\\to BC$, $B\\to C$ and $A\\to B$. Which statements hold under the singleton-right-side convention?",
+    "prompt": "Let $F=\\{A\\to BC,\\ B\\to C,\\ A\\to B\\}$. Use the convention that every dependency in a minimal cover has a single attribute on the right. Which statements hold?",
     "options": [
       "Splitting the first dependency preserves equivalence.",
       "The rules $A\\to B$ and $B\\to C$ form a minimal cover.",
@@ -184,7 +184,7 @@
     "skill": "Key discovery",
     "level": 5,
     "marks": 2,
-    "prompt": "In $R(A,B,C,D,E)$ take $A\\to BC$, $CD\\to E$, $B\\to D$ and $E\\to A$. Which listed set is a candidate key?",
+    "prompt": "For $R(A,B,C,D,E)$, assume exactly the functional dependencies implied by $$A\\to BC,\\quad CD\\to E,\\quad B\\to D,\\quad E\\to A.$$Which of the listed attribute sets are candidate keys?",
     "options": [
       "$AC$",
       "$BC$",
@@ -192,8 +192,9 @@
       "$BD$"
     ],
     "answer": "B",
-    "solution": "BC yields D, then E and A. Neither B nor C suffices. BD cannot get C, and AC and DE contain singleton keys.",
-    "pitfall": "Stopping once coverage is shown"
+    "solution": "From $BC$, obtain $D$, then $E$, then $A$. Neither $B$ nor $C$ alone suffices. The closure of $BD$ is just $BD$. Although $AC$ and $DE$ determine the entire relation, each contains a smaller key, $A$ and $E$ respectively.",
+    "pitfall": "Stopping once coverage is shown",
+    "format": "MSQ"
   },
   {
     "id": "B7-14",
@@ -211,7 +212,7 @@
     "skill": "All legal relations",
     "level": 5,
     "marks": 2,
-    "prompt": "On $R(A,B,C,D)$ let the dependencies be $AB\\to C$, $C\\to D$ and $D\\to B$. Which statements follow?",
+    "prompt": "On $R(A,B,C,D)$ assume the functional dependencies are exactly those implied by $AB\\to C$, $C\\to D$ and $D\\to B$. Which statements follow?",
     "options": [
       "Every legal instance must contain repeated A values.",
       "Every candidate key includes A.",

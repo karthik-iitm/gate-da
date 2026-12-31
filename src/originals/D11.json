@@ -141,10 +141,10 @@
     "skill": "Algorithm invariants",
     "level": 3,
     "marks": 2,
-    "prompt": "Consider ascending sorts on distinct keys. Which statements hold after each completed outer pass of the specified algorithm?",
+    "prompt": "Sort distinct keys in ascending order. In selection sort, a pass places the minimum of the unsorted suffix. In insertion sort, a pass inserts one new key. In bubble sort, a pass scans the active prefix from left to right. Which properties are guaranteed after every completed pass?",
     "options": [
-      "Selection sort that selects minima has a prefix in final positions.",
-      "Left-to-right bubble sort with a shrinking active prefix fixes the smallest remaining entry at the front.",
+      "In selection sort, the first $k$ keys are in their final positions after $k$ passes.",
+      "A bubble sort pass places the smallest key of the active prefix in its final position.",
       "Insertion sort has a sorted processed prefix.",
       "Insertion sort has every processed key in its final position."
     ],

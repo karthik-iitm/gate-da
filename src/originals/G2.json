@@ -6,10 +6,10 @@
     "marks": 1,
     "prompt": "“The trail was arduous. Even the experienced hikers needed frequent rests.” Which word best replaces “arduous”?",
     "options": [
-      "Narrow",
-      "Scenic",
+      "Unfamiliar",
+      "Hazardous",
       "Demanding",
-      "Familiar"
+      "Winding"
     ],
     "answer": "C",
     "solution": "Frequent rests even for experienced hikers indicate a demanding journey. The passage gives no evidence about width or scenery.",
@@ -22,13 +22,13 @@
     "marks": 1,
     "prompt": "“The committee reached a unanimous decision.” Which statement directly contradicts this description of the vote?",
     "options": [
-      "The decision was delayed.",
-      "One committee member voted against the decision.",
-      "The decision surprised the audience.",
-      "The decision was written down."
+      "Some members initially opposed the motion.",
+      "One member voted against the final motion.",
+      "One member proposed a change before the vote.",
+      "The chair had expected a divided vote."
     ],
     "answer": "B",
-    "solution": "Unanimity requires agreement from every participating member. One dissenting vote defeats it, whereas an audience reaction does not.",
+    "solution": "Unanimity concerns the final decision. A vote against the final motion contradicts unanimity. Earlier disagreement, proposed amendments and expectations about the outcome are all compatible with a unanimous final vote.",
     "pitfall": "Confusing agreement with popularity"
   },
   {
@@ -54,13 +54,13 @@
     "marks": 1,
     "prompt": "“The pilot project broke even in June.” What does this mean financially for the period being described?",
     "options": [
-      "It recovered exactly its costs.",
-      "It split its budget equally.",
-      "It stopped operating.",
-      "It doubled its profits."
+      "Revenue equalled total costs for June.",
+      "Revenue covered only the variable costs for June.",
+      "June’s revenue equalled the previous month’s revenue.",
+      "The project spent exactly its June budget."
     ],
     "answer": "A",
-    "solution": "At break-even, revenue equals costs. There is neither a net gain nor a net loss. Equal shares of a budget are unrelated.",
+    "solution": "Breaking even means that revenue covers all costs, leaving zero profit. A project can meet its budget or match last month’s revenue and still make a loss.",
     "pitfall": "Interpreting the words literally"
   },
   {
@@ -70,9 +70,9 @@
     "marks": 1,
     "prompt": "Which verb most naturally completes the sentence in formal English? “The independent audit will ___ light on the discrepancy.”",
     "options": [
-      "ignite",
-      "pour",
-      "throw away",
+      "spread",
+      "bring",
+      "draw",
       "shed"
     ],
     "answer": "D",
@@ -105,10 +105,10 @@
       "complement",
       "implement",
       "compliment",
-      "supplementary"
+      "substitute"
     ],
     "answer": "A",
-    "solution": "Complementary methods supply what the other lacks. “Compliment” means praise, and “supplementary” is an adjective where a verb is required.",
+    "solution": "To complement something is to supply what it lacks. The second sentence describes the two methods filling gaps in each other’s coverage. To compliment means to praise.",
     "pitfall": "Confusing similar spellings"
   },
   {
@@ -118,13 +118,13 @@
     "marks": 2,
     "prompt": "A thermometer is related to temperature in a particular way. Which pair has the same relationship, in the same order?",
     "options": [
-      "Compass : map",
-      "Clock : battery",
-      "Barometer : pressure",
-      "Ruler : wood"
+      "Compass and magnetic needle",
+      "Distance and odometer",
+      "Barometer and pressure",
+      "Stopwatch and speed"
     ],
     "answer": "C",
-    "solution": "A thermometer measures temperature and a barometer measures pressure. A battery powers a clock and wood may form a ruler, but neither is the measured quantity.",
+    "solution": "A thermometer measures temperature. A barometer measures pressure. A needle is a component of a compass, and distance and odometer reverse the order. A stopwatch alone measures elapsed time. Speed also requires a distance.",
     "pitfall": "Choosing an associated object"
   },
   {
@@ -150,10 +150,10 @@
     "marks": 2,
     "prompt": "“After a promising start, negotiations reached an impasse.” Which development would most directly end that impasse?",
     "options": [
-      "Both sides repeat their demands.",
-      "The venue changes but positions remain fixed.",
+      "Both sides agree to meet again but retain their demands.",
+      "A mediator records both positions without resolving the dispute.",
       "Both sides accept a compromise that lets talks proceed.",
-      "The minutes are translated."
+      "Each side explains its original demand more clearly."
     ],
     "answer": "C",
     "solution": "An impasse is a deadlock. A compromise that enables further progress breaks it. Administrative changes alone need not resolve a disagreement.",
@@ -198,10 +198,10 @@
     "marks": 2,
     "prompt": "“The report was concise, whereas the reply was curt.” What contrast does the writer draw?",
     "options": [
-      "Both were courteous and elaborate.",
-      "The report was longer than the reply by necessity.",
+      "Both were brief, but only the report sounded rude.",
+      "The reply was more detailed and less formal.",
       "Both were brief, but the reply sounded abrupt.",
-      "The report was vague and the reply precise."
+      "The report lacked necessary details while the reply was complete."
     ],
     "answer": "C",
     "solution": "“Concise” suggests economical expression. “Curt” adds an impression of abruptness or discourtesy. Neither word specifies a relative word count.",
@@ -215,9 +215,9 @@
     "prompt": "“Far from being a panacea, the new filter removed sediment but left dissolved salts untouched.” What would a panacea be in this contrast?",
     "options": [
       "A remedy for every problem under discussion",
-      "A temporary delay in treatment",
-      "A method for sediment removal alone",
-      "A harmful by-product"
+      "A remedy requiring no further maintenance",
+      "A method for removing sediment alone",
+      "An inexpensive alternative to the existing filter"
     ],
     "answer": "A",
     "solution": "The filter solves only part of the problem. “Far from” rejects the description of the filter as a remedy for everything.",

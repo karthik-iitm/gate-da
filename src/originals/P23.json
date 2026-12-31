@@ -47,7 +47,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Two-sided significance",
-    "prompt": "An observed $z$-statistic is $-1.8$. Using $\\Phi(1.8)=0.9641$, estimate the two-sided $p$-value.",
+    "prompt": "An observed $z$-statistic is $-1.8$. Using $\\Phi(1.8)=0.9641$, estimate the two-sided $p$-value. Give your estimate to four decimal places.",
     "options": [],
     "answer": "0.0718",
     "solution": "Under the null, a two-sided test counts both $Z\\le-1.8$ and $Z\\ge1.8$. Each tail has probability $1-0.9641=0.0359$ by symmetry. The tails are disjoint, giving $p=0.0718$.",
@@ -58,16 +58,17 @@
     "level": 2,
     "marks": 1,
     "skill": "Decision rule",
-    "prompt": "A two-sided hypothesis test gives a $p$-value of $0.032$. Compare the decisions at significance levels of $5\\%$ and $1\\%$. Which statement is correct?",
+    "prompt": "A two-sided hypothesis test gives a $p$-value of $0.032$. Which conclusions are justified under the usual rule for testing a null hypothesis at a prespecified significance level?",
     "options": [
       "Reject at $5\\%$ but fail to reject at $1\\%$.",
-      "Reject at both levels.",
-      "Fail to reject at both levels.",
-      "Reject at $1\\%$ only."
+      "The null hypothesis has probability $0.032$ of being true.",
+      "At a significance level of $3\\%$, the result warrants rejection.",
+      "The observed effect must be large enough to be practically important."
     ],
     "answer": "A",
-    "solution": "The $p$-value is below $0.05$ but above $0.01$. Only the less stringent $5\\%$ threshold leads to rejection.",
-    "pitfall": "Reversing the comparison between $p$-value and level"
+    "solution": "The $p$-value is below $0.05$ and above both $0.03$ and $0.01$. This justifies rejection only at the largest of these thresholds. The $p$-value is computed under the null. It gives neither a posterior probability for the null nor the size or practical importance of the effect.",
+    "pitfall": "Reversing the comparison between $p$-value and level",
+    "format": "MSQ"
   },
   {
     "id": "P23-06",
@@ -133,7 +134,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Power at a fixed alternative",
-    "prompt": "A one-sided $z$-test rejects when $Z>1.645$. Under the alternative, $Z$ is normal with mean $2.645$ and variance one. Given $\\Phi(1)=0.8413$, estimate the power.",
+    "prompt": "A one-sided $z$-test rejects when $Z>1.645$. Under the alternative, $Z$ is normal with mean $2.645$ and variance one. Given $\\Phi(1)=0.8413$, estimate the power. Give your estimate to four decimal places.",
     "options": [],
     "answer": "0.8413",
     "solution": "Relative to the alternative mean, the threshold is $1.645-2.645=-1$. The probability above it is $\\Phi(1)=0.8413$.",

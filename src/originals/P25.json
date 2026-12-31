@@ -203,7 +203,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Loss under grouping",
-    "prompt": "Two cells in a goodness-of-fit test have fixed positive expectations $E_1,E_2$ and observations $O_1,O_2$. Merge them by adding observations and expectations without refitting. When does the combined Pearson contribution equal the original sum?",
+    "prompt": "In a Pearson goodness-of-fit test two cells have observed counts $O_1,O_2$ and fixed positive expected counts $E_1,E_2$. After merging the cells, both counts are added and the model is not refitted. Under what necessary and sufficient condition does the merged cell contribute exactly as much to the test statistic as the two original cells together?",
     "options": [
       "Only when $O_1=O_2$",
       "Only when both residuals vanish",

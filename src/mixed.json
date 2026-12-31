@@ -1,0 +1,2867 @@
+[
+  {
+    "id": "Mixed-001",
+    "topicCode": "C6",
+    "level": 4,
+    "marks": 2,
+    "prompt": "How many distinct local extrema does $x^5-5x^3$ have on the real line?",
+    "options": [
+      "$2$",
+      "$3$",
+      "$1$",
+      "$0$"
+    ],
+    "answer": "A",
+    "format": "MCQ",
+    "solution": "The derivative $5x^2(x^2-3)$ changes sign at both nonzero roots but not at zero.",
+    "pitfall": "Counting every stationary point"
+  },
+  {
+    "id": "Mixed-002",
+    "topicCode": "A1",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A robot may move only right or up one square at a time from $(0,0)$ to $(4,3)$. A tree search keeps different paths separate. How many shortest goal paths avoid $(2,1)$?",
+    "options": [],
+    "answer": "17",
+    "format": "NAT",
+    "solution": "There are $\\binom73=35$ paths. Exactly $\\binom31\\binom42=18$ pass through the obstacle, leaving $17$.",
+    "pitfall": "Counting distinct end states"
+  },
+  {
+    "id": "Mixed-003",
+    "topicCode": "G9",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Four runners finish without ties. Exactly two of these claims are true. Arun won. Bela won. Chitra did not win. Dev finished last. If Chitra finished second, how many finishing orders are possible?",
+    "options": [],
+    "answer": "2",
+    "format": "NAT",
+    "solution": "Chitra did not win, so exactly one other claim holds. If Dev wins none does. If Arun or Bela wins, Dev must avoid last and hence finish third. The other runner finishes last, giving $2$ orders.",
+    "pitfall": "Counting a Dev victory as satisfying two claims"
+  },
+  {
+    "id": "Mixed-004",
+    "topicCode": "L9",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A real matrix $A$ has $6$ rows and $4$ independent columns. For arbitrary $b\\in\\mathbb R^6$, which hold?",
+    "options": [
+      "The least-squares minimizer is unique",
+      "The residual is orthogonal to every column",
+      "Possible residuals span a plane",
+      "Every residual is zero"
+    ],
+    "answer": "ABC",
+    "format": "MSQ",
+    "solution": "The column space has dimension $4$ and its complement dimension $2$. Projection gives a unique coefficient vector by independence. Every vector in the complement can occur as a residual.",
+    "pitfall": "Confusing uniqueness and exact fit"
+  },
+  {
+    "id": "Mixed-005",
+    "topicCode": "A5",
+    "level": 5,
+    "marks": 2,
+    "prompt": "On a labelled three-element set, a relation $R$ satisfies $\\forall x\\,\\exists! y\\,R(x,y)$ and $\\forall x\\,\\neg R(x,x)$. Here $\\exists!$ means exactly one. How many such relations also satisfy $\\forall y\\,\\exists x\\,R(x,y)$?",
+    "options": [],
+    "answer": "2",
+    "format": "NAT",
+    "solution": "Three arrows must hit three distinct destinations. With loops forbidden the only possibilities are the two orientations of a three-cycle.",
+    "pitfall": "Counting functions with repeated images"
+  },
+  {
+    "id": "Mixed-006",
+    "topicCode": "D16",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A directed acyclic network has edges SA $5$, SB $2$, AB $-6$, AT $1$ and BT $4$. What is the shortest distance from S to T?",
+    "options": [
+      "$4$",
+      "$6$",
+      "$3$",
+      "$-1$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "Going through A reduces the cost to B to $-1$. Continuing to T gives $3$, beating both two-edge routes.",
+    "pitfall": "Finalizing B too early"
+  },
+  {
+    "id": "Mixed-007",
+    "topicCode": "C1",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A device reports $f(x)=\\lfloor x\\rfloor+\\lfloor 2x\\rfloor$. On $0\\le x<10$, how many distinct integers between $0$ and $29$ inclusive are never reported?",
+    "options": [],
+    "answer": "10",
+    "format": "NAT",
+    "solution": "Writing $x=k+t$ with $0\\le t<1$ gives $3k+\\lfloor 2t\\rfloor$. Each integer $k$ from $0$ through $9$ yields only $3k$ and $3k+1$, missing one value per interval.",
+    "pitfall": "Assuming every intermediate output occurs"
+  },
+  {
+    "id": "Mixed-008",
+    "topicCode": "L12",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A linear transformation of the plane sends $(1,2)$ to $(4,1)$ and $(3,1)$ to $(2,8)$. By what factor does it scale the area of every triangle?",
+    "options": [],
+    "answer": "6",
+    "format": "NAT",
+    "solution": "The original determinant is $1-6=-5$ and the image determinant is $32-2=30$. The absolute ratio is $6$. Triangles scale by the same factor.",
+    "pitfall": "Keeping the sign of the orientation change"
+  },
+  {
+    "id": "Mixed-009",
+    "topicCode": "M18",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A centered data matrix has $8$ rows and $20$ columns. Every column sums to zero and the only row dependency is that the rows sum to zero. How many positive eigenvalues does its feature covariance have?",
+    "options": [],
+    "answer": "7",
+    "format": "NAT",
+    "solution": "One independent dependency among $8$ rows leaves rank $7$. The Gram matrix preserves that rank and is positive semidefinite.",
+    "pitfall": "Counting all feature directions"
+  },
+  {
+    "id": "Mixed-010",
+    "topicCode": "L15",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A matrix has exactly three positive singular values $9$, $4$ and $2$. Find the smallest squared Frobenius error of a rank-one approximation.",
+    "options": [
+      "$16$",
+      "$4$",
+      "$20$",
+      "$85$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "The optimal truncation discards $4$ and $2$, giving squared error $16+4=20$.",
+    "pitfall": "Using spectral error"
+  },
+  {
+    "id": "Mixed-011",
+    "topicCode": "D2",
+    "level": 4,
+    "marks": 2,
+    "prompt": "What is printed in Python?\n`a = [1, 2, 3, 4, 5]\nfor i in range(5):\n    a[i] += a[i-1]\nprint(sum(a))`",
+    "options": [
+      "$55$",
+      "$60$",
+      "$35$",
+      "$65$"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "The running values become $6$, $8$, $11$, $15$ and $20$. They sum to $60$.",
+    "pitfall": "Starting with a zero predecessor"
+  },
+  {
+    "id": "Mixed-012",
+    "topicCode": "C2",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Evaluate $\\lim_{x\\to0}((1+x)^{1/x}-e)/x$.",
+    "options": [
+      "$e/2$",
+      "$-e/2$",
+      "$0$",
+      "$-1/2$"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "The logarithm is $1-x/2+O(x^2)$. Exponentiating gives $e(1-x/2+O(x^2))$, so the slope is $-e/2$.",
+    "pitfall": "Forgetting the exponential multiplier"
+  },
+  {
+    "id": "Mixed-013",
+    "topicCode": "P16",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Two independent uniform arrival times lie between $0$ and $20$ minutes. What is the probability that their separation is between $5$ and $10$ minutes?",
+    "options": [],
+    "answer": "0.3125",
+    "format": "NAT",
+    "solution": "For gap above $t$ the two corner triangles have total area $(20-t)^2$. The desired fraction is $(225-100)/400$.",
+    "pitfall": "Treating the gap as uniform"
+  },
+  {
+    "id": "Mixed-014",
+    "topicCode": "L6",
+    "level": 4,
+    "marks": 2,
+    "prompt": "An orthogonal matrix of order $5$ has determinant $-1$. Which are guaranteed?",
+    "options": [
+      "All singular values equal $1$",
+      "Its trace is negative",
+      "An eigenvalue of $1$",
+      "An eigenvalue of $-1$"
+    ],
+    "answer": "AD",
+    "format": "MSQ",
+    "solution": "Conjugate pairs multiply to one, so a negative real eigenvalue is required. Negative identity lacks positive eigenvalues. A single coordinate reflection has trace $3$.",
+    "pitfall": "Inferring trace sign from determinant"
+  },
+  {
+    "id": "Mixed-015",
+    "topicCode": "M7",
+    "level": 4,
+    "marks": 2,
+    "prompt": "With Euclidean distance, a query at the origin has training points $(1,3)$ and $(2,2)$ labelled red and $(3,0)$ labelled blue. Multiply all first coordinates by $s>0$. For which values is blue the unique nearest label?",
+    "options": [
+      "$0<s<3/\\sqrt8$",
+      "$s>2/\\sqrt5$",
+      "$0<s<2/\\sqrt5$",
+      "$0<s<1$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "Require $9s^2<s^2+9$ and $9s^2<4s^2+4$. The second bound is tighter, giving $s<2/\\sqrt5$.",
+    "pitfall": "Checking just one competitor"
+  },
+  {
+    "id": "Mixed-016",
+    "topicCode": "B10",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A B+ tree has four levels including the leaves. Only the root is cached. A range scan touches $6$ consecutive leaves using sibling links. How many index page reads are required?",
+    "options": [
+      "$18$",
+      "$6$",
+      "$9$",
+      "$8$"
+    ],
+    "answer": "D",
+    "format": "MCQ",
+    "solution": "Two uncached internal pages lead to the first leaf. Reading all six leaves gives eight reads.",
+    "pitfall": "Repeating the descent"
+  },
+  {
+    "id": "Mixed-017",
+    "topicCode": "M5",
+    "level": 3,
+    "marks": 1,
+    "prompt": "For orthogonal design columns with squared lengths $3$ and $9$, ordinary least-squares coefficients are $8$ and $4$. Minimize squared error plus $3\\|w\\|^2$ without intercept. What is the sum of the fitted coefficients?",
+    "options": [],
+    "answer": "7",
+    "format": "NAT",
+    "solution": "The factors are $3/6$ and $9/12$, giving coefficients $4$ and $3$. Their sum is $7$.",
+    "pitfall": "Applying equal shrinkage factors"
+  },
+  {
+    "id": "Mixed-018",
+    "topicCode": "A6",
+    "level": 5,
+    "marks": 2,
+    "prompt": "In the network $A\\to B\\to D,A\\to C\\to D,D\\to E$, which evidence sets d-separate $B$ and $C$?",
+    "options": [
+      "$\\{A,E\\}$",
+      "$\\{A,D\\}$",
+      "$\\{A\\}$",
+      "$\\{D\\}$"
+    ],
+    "answer": "C",
+    "format": "MSQ",
+    "solution": "Conditioning on $A$ closes the fork. Conditioning on $D$ or $E$ opens the collider. Only observing $A$ alone closes both trails among these choices.",
+    "pitfall": "Overlooking evidence downstream of the collider"
+  },
+  {
+    "id": "Mixed-019",
+    "topicCode": "P7",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A random batch has size $2$ or $6$ with equal probabilities. Given its size, each item fails independently with probability $0.5$. Find the variance of the number of failures.",
+    "options": [
+      "$1$",
+      "$1.5$",
+      "$2$",
+      "$4$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "The average conditional variance is $4/4=1$. The conditional means are $1$ and $3$ with variance $1$. Add the two components.",
+    "pitfall": "Replacing random size by its mean"
+  },
+  {
+    "id": "Mixed-020",
+    "topicCode": "M11",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Four equally likely binary inputs $(0,0),(0,1),(1,0),(1,1)$ have labels $0,1,1,0$. For a binary tree testing one coordinate at each node, which statements hold?",
+    "options": [
+      "Stopping whenever the best gain is zero prevents a perfect fit",
+      "Three leaves suffice for perfect classification",
+      "Both root tests have zero information gain",
+      "Four leaves suffice for perfect classification"
+    ],
+    "answer": "ACD",
+    "format": "MSQ",
+    "solution": "Either root test leaves two balanced children. Both children must split again, requiring four leaves. A strictly positive gain rule cannot start.",
+    "pitfall": "Assuming a useless first split precludes useful descendants"
+  },
+  {
+    "id": "Mixed-021",
+    "topicCode": "G6",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A sequence begins at $7$. Its successive increments are the consecutive odd numbers starting with $3$. Which term first exceeds $200$, counting the initial term as the first?",
+    "options": [],
+    "answer": "14",
+    "format": "NAT",
+    "solution": "The term at position $n$ is $7+(n^2-1)=n^2+6$. Positions $13$ and $14$ give $175$ and $202$ respectively.",
+    "pitfall": "Counting increments as terms"
+  },
+  {
+    "id": "Mixed-022",
+    "topicCode": "P20",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Four independent standard normals have sample mean $\\bar Z$. What is the variance of $\\sum_i(Z_i-\\bar Z)^2$?",
+    "options": [
+      "$2$",
+      "$3$",
+      "$6$",
+      "$8$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "The residual sum of squares is chi-squared with $3$ degrees of freedom. Its variance is twice that number.",
+    "pitfall": "Counting the fitted mean as free"
+  },
+  {
+    "id": "Mixed-023",
+    "topicCode": "G6",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Seats in a row are numbered $1$ to $12$. How many ways can four identical markers occupy distinct seats if at least two unmarked seats must lie between successive markers?",
+    "options": [],
+    "answer": "15",
+    "format": "NAT",
+    "solution": "Subtract $0,2,4,6$ from the four increasing seat numbers. The result is an ordinary choice of four distinct numbers from $1$ through $6$, giving $\\binom64=15$.",
+    "pitfall": "Reserving gaps at both ends"
+  },
+  {
+    "id": "Mixed-024",
+    "topicCode": "C6",
+    "level": 5,
+    "marks": 2,
+    "prompt": "For how many integer values of $a$ does $x^3-3x+a=0$ have three distinct real roots?",
+    "options": [],
+    "answer": "3",
+    "format": "NAT",
+    "solution": "The maximum and minimum are $a+2$ and $a-2$. Strict straddling requires $-2<a<2$, giving three integers.",
+    "pitfall": "Including repeated roots"
+  },
+  {
+    "id": "Mixed-025",
+    "topicCode": "L3",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Real square matrices satisfy $AB=I$ and $A^2=B$. Which follow?",
+    "options": [
+      "$A^3=I$",
+      "$B^2=A$",
+      "$A$ is invertible",
+      "$A=B$"
+    ],
+    "answer": "ABC",
+    "format": "MSQ",
+    "solution": "Cubing gives identity, so the fourth power equals A. A cyclic permutation of three coordinates differs from its square.",
+    "pitfall": "Assuming real matrices have only real eigenvalues"
+  },
+  {
+    "id": "Mixed-026",
+    "topicCode": "M6",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A model's log odds are affine in dose. Predicted probabilities at doses $1$ and $5$ are $1/5$ and $9/10$. What is the probability at dose $3$?",
+    "options": [
+      "$3/5$",
+      "$11/20$",
+      "$2/5$",
+      "$3/4$"
+    ],
+    "answer": "A",
+    "format": "MCQ",
+    "solution": "Midpoint odds are the geometric mean $\\sqrt{(1/4)9}=3/2$, giving probability $3/5$.",
+    "pitfall": "Averaging probabilities"
+  },
+  {
+    "id": "Mixed-027",
+    "topicCode": "D10",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Binary search on $31$ sorted distinct keys probes the midpoint and discards it on mismatch. Sum the probe counts over one successful query per key.",
+    "options": [],
+    "answer": "129",
+    "format": "NAT",
+    "solution": "The five levels contain $1$, $2$, $4$, $8$ and $16$ keys. Weighting by probe counts gives $1+4+12+32+80=129$.",
+    "pitfall": "Counting depth from zero"
+  },
+  {
+    "id": "Mixed-028",
+    "topicCode": "L3",
+    "level": 3,
+    "marks": 1,
+    "prompt": "If $A$ is real skew-symmetric of order $5$, which hold?",
+    "options": [
+      "$A^2=0$",
+      "$\\det A=0$",
+      "$x^TAx=0$ for all real vectors",
+      "The diagonal is zero"
+    ],
+    "answer": "BCD",
+    "format": "MSQ",
+    "solution": "Transposition negates the quadratic form and each diagonal entry. Odd order forces the determinant to equal its negative. A planar rotation through a right angle extended by zeros has nonzero square.",
+    "pitfall": "Confusing skew symmetry with nilpotence"
+  },
+  {
+    "id": "Mixed-029",
+    "topicCode": "A3",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A MAX root has three MIN children with terminal payoffs $(6,9,8),(4,12,7),(10,5,13)$ in traversal order. Using left-to-right alpha–beta search, how many leaves are evaluated?",
+    "options": [],
+    "answer": "6",
+    "format": "NAT",
+    "solution": "The first group needs $3$ leaves and sets alpha to $6$. The second stops after $4$, and the third after $10$ and $5$. Total visits are $3+1+2=6$.",
+    "pitfall": "Pruning before a bound is available"
+  },
+  {
+    "id": "Mixed-030",
+    "topicCode": "D11",
+    "level": 3,
+    "marks": 1,
+    "prompt": "Sort $6$, $2$, $5$, $1$, $4$, $3$ by adjacent inverted swaps. How many swaps are necessary?",
+    "options": [
+      "$12$",
+      "$9$",
+      "$10$",
+      "$11$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "The contributions are $5$, $1$, $3$, $0$, $1$ and $0$. Each swap removes exactly one inversion.",
+    "pitfall": "Counting only adjacent initial inversions"
+  },
+  {
+    "id": "Mixed-031",
+    "topicCode": "G1",
+    "level": 3,
+    "marks": 1,
+    "prompt": "Choose the completion that makes the sentence grammatical. “Neither the maps nor the survey report ___ available when the committee met yesterday.”",
+    "options": [
+      "was",
+      "were",
+      "has been",
+      "are"
+    ],
+    "answer": "A",
+    "format": "MCQ",
+    "solution": "The nearer subject is the singular report. The meeting took place yesterday, requiring the simple past singular verb “was”.",
+    "pitfall": "Matching the verb to the more distant plural noun"
+  },
+  {
+    "id": "Mixed-032",
+    "topicCode": "C3",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Let $f(0)=0$ and $f(x)=|x|^p\\cos(1/x)$ elsewhere. Which exponents give continuity at zero?",
+    "options": [
+      "$0.1$",
+      "$-1$",
+      "$1$",
+      "$0$"
+    ],
+    "answer": "AC",
+    "format": "MSQ",
+    "solution": "Every positive exponent squeezes the oscillation to zero. At reciprocal multiples of $2\\pi$ the cosine equals one, excluding all nonpositive exponents.",
+    "pitfall": "Assuming oscillation alone prevents continuity"
+  },
+  {
+    "id": "Mixed-033",
+    "topicCode": "D12",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Merge sorted lists of lengths $2$ and $3$ with all ten source interleavings equally likely. Find the expected number of front comparisons before a list empties.",
+    "options": [],
+    "answer": "3.5",
+    "format": "NAT",
+    "solution": "One string finishes after $2$ comparisons, three after $3$ and six after $4$. The weighted mean is $35/10$.",
+    "pitfall": "Using the worst case"
+  },
+  {
+    "id": "Mixed-034",
+    "topicCode": "M9",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Two normal classes have means $1$ and $5$, common variance $4$ and prior odds $e^2:1$ in that order. With equal error costs, at what input are their posterior probabilities equal?",
+    "options": [],
+    "answer": "5",
+    "format": "NAT",
+    "solution": "The log ratio is $2+((x-5)^2-(x-1)^2)/8=5-x$. It vanishes at $5$.",
+    "pitfall": "Ignoring unequal priors"
+  },
+  {
+    "id": "Mixed-035",
+    "topicCode": "G9",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Three boxes labelled tea, coffee and mixed contain one each of pure tea, pure coffee and a mixture. Every label is wrong. One leaf drawn from the box labelled mixed is tea. Which assignment is forced for the boxes labelled tea and coffee, respectively?",
+    "options": [
+      "Coffee and mixture",
+      "Tea and mixture",
+      "Mixture and tea",
+      "Mixture and coffee"
+    ],
+    "answer": "A",
+    "format": "MCQ",
+    "solution": "The box labelled mixed must contain pure tea. The box labelled coffee cannot contain coffee and must contain the mixture, leaving pure coffee for the tea label.",
+    "pitfall": "Allowing the mixed label to be accurate"
+  },
+  {
+    "id": "Mixed-036",
+    "topicCode": "B8",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Given exactly the dependencies implied by $A\\to B,BC\\to D,D\\to A$, which sets are candidate keys of $R(A,B,C,D)$?",
+    "options": [
+      "$BC$",
+      "$AC$",
+      "$AD$",
+      "$CD$"
+    ],
+    "answer": "ABD",
+    "format": "MSQ",
+    "solution": "C is mandatory. Together with A it yields B then D, with B it yields D then A, and with D it yields A then B. Each pair is minimal.",
+    "pitfall": "Omitting a required attribute"
+  },
+  {
+    "id": "Mixed-037",
+    "topicCode": "M8",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A classifier multiplies prior odds $1:3$ by a likelihood ratio of $6$ for a positive test. A duplicate column records exactly the same test. If both columns are treated as conditionally independent, by what factor are posterior odds inflated relative to using one column?",
+    "options": [],
+    "answer": "6",
+    "format": "NAT",
+    "solution": "One column gives odds $2$ and two give $12$. The redundant evidence contributes a spurious factor of $6$.",
+    "pitfall": "Comparing probabilities instead of odds"
+  },
+  {
+    "id": "Mixed-038",
+    "topicCode": "L10",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A square matrix is reduced to identity by two row exchanges, a row scaling by $5$ and additions of row multiples to other rows. What was its determinant?",
+    "options": [
+      "$-0.2$",
+      "$0.2$",
+      "$5$",
+      "$-5$"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "The sign changes cancel. The final determinant is five times the original, so the original was $1/5$.",
+    "pitfall": "Applying the scaling backwards"
+  },
+  {
+    "id": "Mixed-039",
+    "topicCode": "P25",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A goodness-of-fit test starts with $9$ categories. Three are combined into one and two independent model parameters are estimated from the grouped counts. What are the usual asymptotic degrees of freedom?",
+    "options": [
+      "$5$",
+      "$6$",
+      "$3$",
+      "$4$"
+    ],
+    "answer": "D",
+    "format": "MCQ",
+    "solution": "Seven categories remain. The total removes one degree and estimation removes two more, leaving $4$.",
+    "pitfall": "Subtracting three categories instead of two"
+  },
+  {
+    "id": "Mixed-040",
+    "topicCode": "B7",
+    "level": 3,
+    "marks": 1,
+    "prompt": "For $R(A,B,C,D,E)$ take $A\\to BC,C\\to D,BD\\to E$. How many attributes are in the closure of $BC$?",
+    "options": [],
+    "answer": "4",
+    "format": "NAT",
+    "solution": "C adds D, then BD adds E. No rule produces A, so four attributes are reached.",
+    "pitfall": "Using a rule in reverse"
+  },
+  {
+    "id": "Mixed-041",
+    "topicCode": "G3",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A town removed parking fees in June. Shop visits rose that month, but a new train service also opened in June. Which conclusion follows from these observations alone?",
+    "options": [
+      "Reinstating fees would restore the previous visit count",
+      "Free parking caused at least some of the increase",
+      "Visits rose during a month with both changes",
+      "The train service accounted for the entire increase"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "The timing establishes coincidence. Without a comparison isolating either change, its contribution and the result of reversing it are unknown.",
+    "pitfall": "Treating simultaneous events as proof of causation"
+  },
+  {
+    "id": "Mixed-042",
+    "topicCode": "C6",
+    "level": 3,
+    "marks": 1,
+    "prompt": "Find the largest value of $x^2(6-x)$ on $[1,5]$.",
+    "options": [],
+    "answer": "32",
+    "format": "NAT",
+    "solution": "The derivative is $3x(4-x)$. Values at $1$, $4$ and $5$ are $5$, $32$ and $25$.",
+    "pitfall": "Checking endpoints alone"
+  },
+  {
+    "id": "Mixed-043",
+    "topicCode": "P23",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A right-tailed test rejects for $Z>1.6$. Under a particular alternative $Z$ is normal with mean $2$ and variance $1$. Using $\\Phi(0.4)=0.6554$, find the type II error probability.",
+    "options": [
+      "$0.05$",
+      "$0.3446$",
+      "$0.4$",
+      "$0.6554$"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "Under the alternative the cutoff standardizes to $-0.4$. Its lower tail is $1-0.6554$.",
+    "pitfall": "Reporting power"
+  },
+  {
+    "id": "Mixed-044",
+    "topicCode": "D2",
+    "level": 3,
+    "marks": 1,
+    "prompt": "What does this Python loop print?\n`s = 0\nfor i in range(1, 6):\n    for j in range(i):\n        if j == 2:\n            break\n    else:\n        s += i\nprint(s)`",
+    "options": [
+      "$12$",
+      "$6$",
+      "$15$",
+      "$3$"
+    ],
+    "answer": "D",
+    "format": "MCQ",
+    "solution": "Only the iterations with upper limits $1$ and $2$ exhaust the inner loop normally. Their sum is $3$.",
+    "pitfall": "Executing else after a break"
+  },
+  {
+    "id": "Mixed-045",
+    "topicCode": "A2",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Directed edges are $S\\to A:4,S\\to B:1,B\\to A:1,A\\to T:4,B\\to T:8$. Use A-star with estimates $h(S)=0,h(A)=0,h(B)=5,h(T)=0$. Closed states never reopen and updates to them are ignored. By how much does the returned goal cost exceed the optimum?",
+    "options": [],
+    "answer": "2",
+    "format": "NAT",
+    "solution": "$A$ is closed at cost $4$ before $B$ is removed. Its cheaper route via $B$ is discarded. The goal costs $8$ instead of $1+1+4=6$.",
+    "pitfall": "Assuming admissibility alone suffices without reopening"
+  },
+  {
+    "id": "Mixed-046",
+    "topicCode": "M16",
+    "level": 4,
+    "marks": 2,
+    "prompt": "On a line, one cluster contains $0,8$ and another contains $9,12,15$. What is their average linkage distance using all cross-cluster absolute differences?",
+    "options": [],
+    "answer": "8",
+    "format": "NAT",
+    "solution": "All differences have the same sign, so the mean distance equals the difference of the means, $12-4=8$.",
+    "pitfall": "Using the nearest pair"
+  },
+  {
+    "id": "Mixed-047",
+    "topicCode": "L11",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A square matrix satisfies $A^2=2A+3I$. Which scalar can never be an eigenvalue?",
+    "options": [
+      "$2$",
+      "Every real scalar is possible",
+      "$3$",
+      "$-1$"
+    ],
+    "answer": "A",
+    "format": "MCQ",
+    "solution": "The polynomial factors as $(t-3)(t+1)$. Scalar matrices realize each root. The value $2$ fails the equation.",
+    "pitfall": "Reading coefficients as roots"
+  },
+  {
+    "id": "Mixed-048",
+    "topicCode": "G7",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A wheel of radius $35$ cm rolls without slipping along a straight path. A point on its rim starts at ground level. After the wheel travels $245\\pi$ cm, how high is that point above the ground in cm?",
+    "options": [],
+    "answer": "70",
+    "format": "NAT",
+    "solution": "Each turn covers $70\\pi$ cm. After $3.5$ turns the point is diametrically opposite its starting position relative to the axle, at height $70$ cm.",
+    "pitfall": "Reporting the axle height"
+  },
+  {
+    "id": "Mixed-049",
+    "topicCode": "L8",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Find the minimum of $3x^2+2xy+3y^2$ subject to $x+y=4$.",
+    "options": [],
+    "answer": "32",
+    "format": "NAT",
+    "solution": "Rewrite as $2(x+y)^2+(x-y)^2$. The difference vanishes at equal coordinates, giving $32$.",
+    "pitfall": "Minimizing without the constraint"
+  },
+  {
+    "id": "Mixed-050",
+    "topicCode": "M14",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A dense network maps $6$ inputs to $4$ hidden units, then to $3$ outputs. Each non-input unit has a bias. Removing one hidden unit deletes how many trainable parameters?",
+    "options": [],
+    "answer": "10",
+    "format": "NAT",
+    "solution": "The removed unit has $6$ incoming weights, one bias and $3$ outgoing weights. Output biases remain.",
+    "pitfall": "Removing output biases as well"
+  },
+  {
+    "id": "Mixed-051",
+    "topicCode": "A4",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A knowledge base contains $p\\lor q$, $p\\Rightarrow r$, $q\\Rightarrow s$ and $\\neg(r\\land s)$. Which statements follow in every model?",
+    "options": [
+      "$p\\Leftrightarrow s$",
+      "$p\\Leftrightarrow r$",
+      "$\\neg(p\\land q)$",
+      "$r\\lor s$"
+    ],
+    "answer": "BCD",
+    "format": "MSQ",
+    "solution": "At least one antecedent holds and both cannot. If $p$ holds then only $r$ holds among the consequents. Otherwise $q$ and $s$ hold and $r$ is false. Thus $p$ matches $r$ and opposes $s$.",
+    "pitfall": "Reversing an implication without using the other clauses"
+  },
+  {
+    "id": "Mixed-052",
+    "topicCode": "L5",
+    "level": 3,
+    "marks": 1,
+    "prompt": "Project $(4,1,3)$ orthogonally onto the plane $x-y+2z=0$. Find the sum of the projected coordinates.",
+    "options": [],
+    "answer": "5",
+    "format": "NAT",
+    "solution": "The normal has squared length $6$ and dot product $9$. Subtracting $1.5$ times the normal reduces the sum from $8$ by $3$.",
+    "pitfall": "Using a nonunit normal without normalization"
+  },
+  {
+    "id": "Mixed-053",
+    "topicCode": "B14",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A cube has three dimensions with $2$, $3$ and $4$ named levels respectively. Each also permits ALL. How many cuboids retain exactly two dimensions at named levels?",
+    "options": [],
+    "answer": "26",
+    "format": "NAT",
+    "solution": "The three choices give $2(3)+2(4)+3(4)=26$.",
+    "pitfall": "Including the fully detailed cuboids"
+  },
+  {
+    "id": "Mixed-054",
+    "topicCode": "P2",
+    "level": 3,
+    "marks": 1,
+    "prompt": "Two services have outage probabilities $0.3$ and $0.45$. Without independence, what is the smallest possible probability that exactly one fails?",
+    "options": [
+      "$0.15$",
+      "$0.48$",
+      "$0.75$",
+      "$0$"
+    ],
+    "answer": "A",
+    "format": "MCQ",
+    "solution": "Nest the smaller outage event inside the larger. Only the excess $0.45-0.30=0.15$ then remains unmatched.",
+    "pitfall": "Multiplying the probabilities"
+  },
+  {
+    "id": "Mixed-055",
+    "topicCode": "C4",
+    "level": 4,
+    "marks": 2,
+    "prompt": "An increasing differentiable function $f$ on the positive reals satisfies $f(x^2)=2f(x)$ and $f'(2)=3$. Which conclusions follow?",
+    "options": [
+      "$f'(1)=0$",
+      "$f(1)=0$",
+      "$f'(4)=3/2$",
+      "$f'(16)=3/8$"
+    ],
+    "answer": "BCD",
+    "format": "MSQ",
+    "solution": "Substitution gives $f(1)=2f(1)$. Differentiation gives $xf'(x^2)=f'(x)$, so successive slopes are $3/2$ and $3/8$. The example $6\\ln x$ has nonzero derivative at $1$.",
+    "pitfall": "Forgetting the inner derivative"
+  },
+  {
+    "id": "Mixed-056",
+    "topicCode": "G2",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A curator wrote, “The restoration was painstaking, yet the result was scarcely discernible.” What surprised the curator?",
+    "options": [
+      "Careless repairs produced a striking improvement",
+      "Very careful work produced little visible change",
+      "The cost exceeded the estimate",
+      "The damage could no longer be seen"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "Painstaking describes great care and scarcely discernible means barely perceptible. The contrast concerns effort and visible effect. Neither cost nor complete repair is asserted.",
+    "pitfall": "Reading scarcely as clearly"
+  },
+  {
+    "id": "Mixed-057",
+    "topicCode": "M12",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Each of $5$ unbiased estimators of a fixed target has variance $16$. Their arithmetic mean has variance $8$. If every pair has the same correlation, what is that correlation?",
+    "options": [
+      "$1/4$",
+      "$3/8$",
+      "$1/2$",
+      "$5/8$"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "There are $5$ diagonal and $20$ ordered off-diagonal terms. Thus $25(8)=16(5+20\\rho)$, giving $\\rho=3/8$.",
+    "pitfall": "Counting each covariance only once"
+  },
+  {
+    "id": "Mixed-058",
+    "topicCode": "D7",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A binary tree has $13$ leaves and $8$ nodes with one child. How many nodes are there altogether?",
+    "options": [],
+    "answer": "33",
+    "format": "NAT",
+    "solution": "The two-child count is one less than the leaf count, hence $12$. Add the leaves and unary nodes to obtain $33$.",
+    "pitfall": "Assuming the tree is full"
+  },
+  {
+    "id": "Mixed-059",
+    "topicCode": "B10",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A hashing directory has global depth $5$. Three buckets have local depths $2$, $3$ and $4$. All remaining buckets have local depth $5$. How many physical buckets exist?",
+    "options": [],
+    "answer": "21",
+    "format": "NAT",
+    "solution": "The shallow buckets consume $8+4+2=14$ of $32$ entries. The remaining $18$ each need one bucket. Add the original three.",
+    "pitfall": "Counting pointers as buckets"
+  },
+  {
+    "id": "Mixed-060",
+    "topicCode": "M15",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Three clusters have sizes $2$, $3$ and $6$ with respective centroids $0$, $5$ and $9$ on a line. What is the smallest increase in within-cluster sum of squares if two clusters merge and their mean is recomputed?",
+    "options": [],
+    "answer": "30",
+    "format": "NAT",
+    "solution": "Each pair adds $mn(a-b)^2/(m+n)$. In order of pairs first–second, second–third and first–third the costs are $30$, $32$ and $121.5$. Choose $30$.",
+    "pitfall": "Choosing the closest centroids without weighting"
+  },
+  {
+    "id": "Mixed-061",
+    "topicCode": "A7",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A binary chain $X\\to Y\\to Z$ has $P(X=1)=1/2$. For parent values $0$ and $1$ respectively, probabilities of child value $1$ are $(0.2,0.8)$ for $Y$ and $(0.1,0.9)$ for $Z$. Find $P(X=1\\mid Z=1)$.",
+    "options": [],
+    "answer": "0.74",
+    "format": "NAT",
+    "solution": "The likelihoods for root values $1$ and $0$ are $0.8(0.9)+0.2(0.1)=0.74$ and $0.26$. Equal priors give normalized probability $0.74$.",
+    "pitfall": "Using only paths with a positive intermediate state"
+  },
+  {
+    "id": "Mixed-062",
+    "topicCode": "B3",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Relations $R(A,B)$ and $S(B,C)$ have respectively $3$ and $4$ rows for one shared B value and $2$ and $5$ for another. There are no other rows. Find the natural join size.",
+    "options": [],
+    "answer": "22",
+    "format": "NAT",
+    "solution": "The two groups contribute $3(4)+2(5)=22$ distinct triples.",
+    "pitfall": "Multiplying the total sizes"
+  },
+  {
+    "id": "Mixed-063",
+    "topicCode": "G9",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A team of three is chosen from $A,B,C,D,E$. Exactly one of $A,B$ must serve. If $C$ serves then $D$ must serve. How many teams qualify?",
+    "options": [],
+    "answer": "4",
+    "format": "NAT",
+    "solution": "The remaining pair can be $C,D$ or $D,E$. The pair $C,E$ violates the implication. Two choices for the first member give $4$ teams.",
+    "pitfall": "Reading the implication in both directions"
+  },
+  {
+    "id": "Mixed-064",
+    "topicCode": "A7",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Eliminating $X$ multiplies dense factors over $(X,A,B),(X,B,C),(X,D)$. Cardinalities of $X,A,B,C,D$ are $3$, $2$, $4$, $2$ and $5$. How many entries are in the resulting dense factor after summation?",
+    "options": [],
+    "answer": "80",
+    "format": "NAT",
+    "solution": "The surviving scope is $A,B,C,D$, with $2(4)(2)(5)=80$ assignments. The shared variable occurs once.",
+    "pitfall": "Counting the intermediate product"
+  },
+  {
+    "id": "Mixed-065",
+    "topicCode": "P13",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A density is proportional to $x(2-x)$ on $(0,2)$ and zero elsewhere. Find its maximum value.",
+    "options": [
+      "$0.75$",
+      "$0.5$",
+      "$1.5$",
+      "$1$"
+    ],
+    "answer": "A",
+    "format": "MCQ",
+    "solution": "The integral of the quadratic is $4/3$. Its peak is $1$ at $x=1$, so the normalized peak is $3/4$.",
+    "pitfall": "Reporting the unscaled maximum"
+  },
+  {
+    "id": "Mixed-066",
+    "topicCode": "M3",
+    "level": 5,
+    "marks": 2,
+    "prompt": "An ordinary simple regression with intercept gives slope $2$ and residual sum of squares $18$. The centered predictor sum of squares is $6$. If predictor and response swap roles, what slope results?",
+    "options": [
+      "$2/7$",
+      "$4/7$",
+      "$1/2$",
+      "$2/3$"
+    ],
+    "answer": "A",
+    "format": "MCQ",
+    "solution": "The cross sum is $12$. Explained and residual sums are $24$ and $18$. The reverse slope is $12/(24+18)=2/7$.",
+    "pitfall": "Inverting a regression slope"
+  },
+  {
+    "id": "Mixed-067",
+    "topicCode": "B8",
+    "level": 4,
+    "marks": 2,
+    "prompt": "On $R(A,B,C)$ with complete basis $A\\to B$, which decompositions are lossless for every valid instance?",
+    "options": [
+      "AB and AC",
+      "AB and BC",
+      "AB, AC and BC",
+      "AC and BC"
+    ],
+    "answer": "AC",
+    "format": "MSQ",
+    "solution": "A determines AB so the first split reconstructs R. Adding a further projection cannot remove original rows. Neither B nor C determines a whole side of the other binary splits.",
+    "pitfall": "Assuming any shared column suffices"
+  },
+  {
+    "id": "Mixed-068",
+    "topicCode": "D1",
+    "level": 3,
+    "marks": 1,
+    "prompt": "What value is printed by this Python program?\n`a = [3, 1, 4, 1, 5]\nit = iter(a)\nx = next(it)\na[2] = 7\nprint(x + sum(u*v for u, v in zip(it, it)))`",
+    "options": [],
+    "answer": "15",
+    "format": "NAT",
+    "solution": "After consuming $3$, the iterator sees the updated list. Each pair consumes two successive entries, giving $(1,7)$ and $(1,5)$. The result is $3+7+5=15$.",
+    "pitfall": "Treating the two iterators as independent"
+  },
+  {
+    "id": "Mixed-069",
+    "topicCode": "B13",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A dense monthly snapshot table has one row per active store and product combination. All $12$ products are active throughout. Of $8$ stores, $2$ close after March. How many rows are stored for the calendar year?",
+    "options": [],
+    "answer": "936",
+    "format": "NAT",
+    "solution": "Eight stores contribute for three months and six for nine more. Multiplying $78$ store-months by $12$ gives $936$.",
+    "pitfall": "Applying final store count throughout"
+  },
+  {
+    "id": "Mixed-070",
+    "topicCode": "P3",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Two independent fair bits are recorded along with their XOR as a third bit. Which properties hold?",
+    "options": [
+      "Each bit has mean $0.5$",
+      "The sum of all three bits is even",
+      "Each pair is independent",
+      "The three are mutually independent"
+    ],
+    "answer": "ABC",
+    "format": "MSQ",
+    "solution": "The triples are $000$, $011$, $101$ and $110$. Each pair takes every value once, but any two determine the third.",
+    "pitfall": "Extending pairwise independence to the triple"
+  },
+  {
+    "id": "Mixed-071",
+    "topicCode": "M13",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A clinic has repeated visits per patient. It needs performance estimates for unseen patients. Which choices prevent patient overlap between training and validation in every split?",
+    "options": [
+      "Assign each patient to one fold",
+      "Leave one patient out at a time",
+      "Stratify individual visits only by outcome",
+      "Shuffle visits into equal folds"
+    ],
+    "answer": "AB",
+    "format": "MSQ",
+    "solution": "Keeping all visits from a person together ensures separation. Balancing outcomes or shuffling individual visits still permits the same patient on both sides.",
+    "pitfall": "Equating distinct records with distinct patients"
+  },
+  {
+    "id": "Mixed-072",
+    "topicCode": "C7",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A point on $y=x^2$ is closest to $(0,3)$. Find its squared distance.",
+    "options": [
+      "$3$",
+      "$2.75$",
+      "$2.5$",
+      "$2.25$"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "For $t=x^2$ minimize $t+(t-3)^2$. At $t=2.5$ the value is $2.75$.",
+    "pitfall": "Reporting the optimizing coordinate"
+  },
+  {
+    "id": "Mixed-073",
+    "topicCode": "A6",
+    "level": 3,
+    "marks": 1,
+    "prompt": "The only arrows in a Bayesian network are $A\\to C,B\\to C,C\\to D$. Which evidence sets d-separate $A$ and $B$?",
+    "options": [
+      "Both $\\{C\\}$ and $\\{D\\}$",
+      "Only the empty set",
+      "Only $\\{D\\}$",
+      "Only $\\{C\\}$"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "The unique trail is blocked by the unobserved collider. Observing it or its descendant activates the trail, so only empty evidence separates the parents.",
+    "pitfall": "Treating the common effect as a chain"
+  },
+  {
+    "id": "Mixed-074",
+    "topicCode": "L2",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Three independent vectors are replaced by their three pairwise sums. Over the reals, what is the new rank?",
+    "options": [
+      "$0$",
+      "$1$",
+      "$3$",
+      "$2$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "Adding two sums and subtracting the third yields twice their shared vector. Every original is recoverable, preserving rank $3$.",
+    "pitfall": "Assuming shared terms force dependence"
+  },
+  {
+    "id": "Mixed-075",
+    "topicCode": "C2",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Evaluate $\\lim_{x\\to0}(e^{2x}-\\cos x-2x)/x^2$.",
+    "options": [],
+    "answer": "2.5",
+    "format": "NAT",
+    "solution": "The exponential contributes $2$ and subtracting the cosine adds another half to the quadratic coefficient.",
+    "pitfall": "Missing the cosine sign"
+  },
+  {
+    "id": "Mixed-076",
+    "topicCode": "M6",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A binary model has logit $b+wx$. At $b=w=0$, use one gradient descent step of size $1$ on mean binary cross-entropy for $(x,y)=(1,0),(3,1),(5,1)$. What is the new weight $w$?",
+    "options": [
+      "$-7/6$",
+      "$7/6$",
+      "$7/2$",
+      "$1/6$"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "Initial probabilities are $1/2$. The mean gradient is $(1-3-5)/6=-7/6$. Subtracting it gives $7/6$.",
+    "pitfall": "Using the intercept gradient"
+  },
+  {
+    "id": "Mixed-077",
+    "topicCode": "B9",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Each $600$-byte page stores whole records in arrival order. Close a page permanently when the next record does not fit. The sizes $350$, $300$, $250$ repeat four times. How many pages are used?",
+    "options": [],
+    "answer": "8",
+    "format": "NAT",
+    "solution": "The first $350$ stands alone. Each $300$ pairs with $250$, leaving $50$ bytes. Every following $350$ therefore starts a fresh page. Four repetitions use $8$ pages.",
+    "pitfall": "Reordering for better packing"
+  },
+  {
+    "id": "Mixed-078",
+    "topicCode": "C1",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A function $f$ on the reals satisfies $2f(x)+f(1-x)=3x+6$ for every $x$. Find $f(4)$.",
+    "options": [],
+    "answer": "13",
+    "format": "NAT",
+    "solution": "At $4$ and $-3$ the equations are $2f(4)+f(-3)=18$ and $2f(-3)+f(4)=-3$. Twice the first minus the second gives $3f(4)=39$.",
+    "pitfall": "Assuming the reflected values are equal"
+  },
+  {
+    "id": "Mixed-079",
+    "topicCode": "D3",
+    "level": 5,
+    "marks": 2,
+    "prompt": "This Python function runs with an initially empty cache. How many distinct keys are stored at the end?\n`d = {}\ndef f(n):\n    if n < 2:\n        return n\n    if n not in d:\n        d[n] = f(n//2) + f(n//3)\n    return d[n]\nf(36)`",
+    "options": [],
+    "answer": "8",
+    "format": "NAT",
+    "solution": "The nonbase arguments are $36$, $18$, $12$, $9$, $6$, $4$, $3$ and $2$. Smaller arguments return without insertion.",
+    "pitfall": "Caching base cases"
+  },
+  {
+    "id": "Mixed-080",
+    "topicCode": "M13",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A search tries $7$ configurations inside each of $5$ outer folds using $4$ inner folds. The winner is retrained once per outer fold. How many fits are performed, excluding any subsequent deployment fit?",
+    "options": [],
+    "answer": "145",
+    "format": "NAT",
+    "solution": "Each outer fold needs $7(4)+1=29$ fits. Five repetitions use $145$.",
+    "pitfall": "Refitting only once overall"
+  },
+  {
+    "id": "Mixed-081",
+    "topicCode": "L15",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A square matrix has singular values $8$, $4$ and $1$. What is the smallest spectral norm of a perturbation that makes its rank at most one?",
+    "options": [
+      "$1$",
+      "$5$",
+      "$\\sqrt{17}$",
+      "$4$"
+    ],
+    "answer": "D",
+    "format": "MCQ",
+    "solution": "Truncating to rank one gives spectral error $4$. Every rank-one approximation annihilates some unit vector in the first two right singular directions, where the original norm is at least $4$.",
+    "pitfall": "Combining discarded energies"
+  },
+  {
+    "id": "Mixed-082",
+    "topicCode": "M10",
+    "level": 3,
+    "marks": 1,
+    "prompt": "The separating plane is $3x+4y=10$. The nearest samples on either side lie on $3x+4y=4$ and $3x+4y=16$. What is the full width between these parallel support planes?",
+    "options": [
+      "$12/25$",
+      "$6/5$",
+      "$12/5$",
+      "$12$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "The offsets differ by $12$ and the normal has length $5$. The perpendicular separation is $12/5$.",
+    "pitfall": "Reporting the half-width"
+  },
+  {
+    "id": "Mixed-083",
+    "topicCode": "G6",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A code uses the digits $1$ through $5$ once each. How many codes have an even final digit and a first digit larger than the final digit?",
+    "options": [],
+    "answer": "24",
+    "format": "NAT",
+    "solution": "Ending in $2$ leaves three larger first digits, and ending in $4$ leaves one. The middle digits have $3!$ orders, giving $(3+1)6=24$.",
+    "pitfall": "Assuming half the starts exceed either ending"
+  },
+  {
+    "id": "Mixed-084",
+    "topicCode": "D7",
+    "level": 5,
+    "marks": 2,
+    "prompt": "An ordered full binary tree has leaves at depths $2$ and $4$ only. Exactly two leaves have depth $2$. How many leaves have depth $4$?",
+    "options": [
+      "$10$",
+      "$8$",
+      "$6$",
+      "$12$"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "Four positions exist there. Two are internal and each has four leaf descendants two levels down, giving $8$.",
+    "pitfall": "Assuming every position branches"
+  },
+  {
+    "id": "Mixed-085",
+    "topicCode": "L5",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A real orthogonal projector of order $6$ has every diagonal entry equal to $0.5$. Find the sum of squares of all off-diagonal entries.",
+    "options": [],
+    "answer": "1.5",
+    "format": "NAT",
+    "solution": "Symmetry and idempotence give squared norm equal to trace $3$. Diagonal squares contribute $1.5$. The rest contribute $1.5$.",
+    "pitfall": "Counting only the upper triangle"
+  },
+  {
+    "id": "Mixed-086",
+    "topicCode": "C3",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A continuous function maps $[0,1]$ into itself. Which must hold?",
+    "options": [
+      "It attains a maximum",
+      "It is onto",
+      "It has a fixed point",
+      "Its fixed point is unique"
+    ],
+    "answer": "AC",
+    "format": "MSQ",
+    "solution": "The difference has opposite weak signs at the endpoints. Continuity gives a zero and compactness gives a maximum. Constant and identity maps refute the other claims.",
+    "pitfall": "Assuming strict contraction"
+  },
+  {
+    "id": "Mixed-087",
+    "topicCode": "A8",
+    "level": 3,
+    "marks": 1,
+    "prompt": "Five likelihood-weighted samples have weights $1,2,3,4,10$ in common units. A query holds in samples one, three and five. What is the self-normalized probability estimate?",
+    "options": [],
+    "answer": "0.7",
+    "format": "NAT",
+    "solution": "The matching weight is $1+3+10=14$ out of $20$, giving $0.7$.",
+    "pitfall": "Using the largest matching weight alone"
+  },
+  {
+    "id": "Mixed-088",
+    "topicCode": "B1",
+    "level": 3,
+    "marks": 1,
+    "prompt": "Each of $5$ labelled sensors belongs to exactly one of two labelled sites. Both sites must have sensors. How many assignments are valid?",
+    "options": [],
+    "answer": "30",
+    "format": "NAT",
+    "solution": "There are $2^5$ assignments. Two use only one site, leaving $30$.",
+    "pitfall": "Dividing by site permutations"
+  },
+  {
+    "id": "Mixed-089",
+    "topicCode": "D6",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A list has a prefix of $5$ nodes followed by a cycle of $7$. Two pointers start at the head and advance one and two links per round. In which positive round do they first meet?",
+    "options": [],
+    "answer": "7",
+    "format": "NAT",
+    "solution": "Both must reach the cycle and the extra distance must be a multiple of $7$. The first multiple at least $5$ is $7$.",
+    "pitfall": "Adding the prefix twice"
+  },
+  {
+    "id": "Mixed-090",
+    "topicCode": "A7",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Independent binary causes occur with probabilities $1/4$ and $1/3$. An alarm is on exactly when at least one occurs. Given the alarm is on, what is the probability that exactly one occurred?",
+    "options": [
+      "$5/12$",
+      "$3/4$",
+      "$5/6$",
+      "$1/6$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "The alarm has probability $1-(3/4)(2/3)=1/2$. Both causes occur with probability $1/12$. Removing this overlap and normalizing gives $5/6$.",
+    "pitfall": "Omitting normalization"
+  },
+  {
+    "id": "Mixed-091",
+    "topicCode": "G9",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Five talks $P,Q,R,S,T$ occupy consecutive slots. $P$ immediately precedes $R$, $T$ is last, and $S$ precedes $Q$. How many schedules are possible?",
+    "options": [],
+    "answer": "3",
+    "format": "NAT",
+    "solution": "Before $T$ there are three units. The pair can occupy any of three positions among them, and the remaining two talks have a forced order.",
+    "pitfall": "Letting the adjacent pair reverse"
+  },
+  {
+    "id": "Mixed-092",
+    "topicCode": "M3",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A least-squares line with intercept fits four points with means $\\bar x=3,\\bar y=7$, centered sums $S_{xx}=8,S_{xy}=12$. Add the point $(7,7)$. What is the new slope?",
+    "options": [
+      "$15/26$",
+      "$1$",
+      "$3/2$",
+      "$1/2$"
+    ],
+    "answer": "A",
+    "format": "MCQ",
+    "solution": "The cross sum remains $12$. The new predictor mean is $3.8$, so $S_{xx}$ becomes $8+4(0.8)^2+3.2^2=20.8$. The slope is $12/20.8=15/26$.",
+    "pitfall": "Using the old predictor mean"
+  },
+  {
+    "id": "Mixed-093",
+    "topicCode": "D9",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Three records have probabilities $0.5$, $0.3$ and $0.2$ and inspection costs $5$, $1$ and $1$. A scan stops on the requested record. Find the minimum expected cost over fixed orders.",
+    "options": [],
+    "answer": "4.2",
+    "format": "NAT",
+    "solution": "Descending probability per unit cost places the second, third and first records in order. The cost is $0.3+0.2(2)+0.5(7)=4.2$.",
+    "pitfall": "Ordering by frequency alone"
+  },
+  {
+    "id": "Mixed-094",
+    "topicCode": "G5",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A tank is filled by a pipe in $6$ hours and emptied by a drain in $10$ hours at constant rates. Both run for $3$ hours from empty. The drain is then closed. How many more minutes are needed to fill the tank?",
+    "options": [],
+    "answer": "288",
+    "format": "NAT",
+    "solution": "The net fraction filled is $3(1/6-1/10)=1/5$. Filling the remaining $4/5$ needs $6(4/5)$ hours or $288$ minutes.",
+    "pitfall": "Continuing to subtract drainage"
+  },
+  {
+    "id": "Mixed-095",
+    "topicCode": "B12",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Values are standardized using the population mean and positive standard deviation. Every input is replaced by $7-3x$ before refitting. What happens to each standardized value $z$?",
+    "options": [
+      "$7-3z$",
+      "$z$",
+      "$-z$",
+      "$3z$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "Centering cancels $7$ and multiplies deviations by $-3$. Standard deviation triples, leaving the sign reversed.",
+    "pitfall": "Using signed standard deviation"
+  },
+  {
+    "id": "Mixed-096",
+    "topicCode": "D1",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Which statements hold after this Python code?\n`a = [1, 2]\nb = a\na += [3]\na = a * 2`",
+    "options": [
+      "The two names still reference the same list",
+      "The length of a is $6$",
+      "The length of b is $3$",
+      "Their first entries are equal"
+    ],
+    "answer": "BCD",
+    "format": "MSQ",
+    "solution": "In-place extension affects both names. Multiplication then creates a new list for a, leaving b with the three original entries after extension.",
+    "pitfall": "Treating both assignments as in-place"
+  },
+  {
+    "id": "Mixed-097",
+    "topicCode": "P4",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A fair die is rolled twice independently. Given that the product is divisible by $5$, what is the probability that the sum exceeds $8$?",
+    "options": [
+      "$\\frac6{11}$",
+      "$\\frac5{36}$",
+      "$\\frac5{11}$",
+      "$\\frac12$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "At least one roll is $5$, leaving $11$ ordered pairs. The other roll must be $4$, $5$ or $6$. Counting the double five once gives $5$ successes.",
+    "pitfall": "Counting a double twice"
+  },
+  {
+    "id": "Mixed-098",
+    "topicCode": "D11",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Which algorithms can reverse equal keys under the specified ascending implementation?",
+    "options": [
+      "Merge sort preferring the right run on ties",
+      "Bubble sort swapping strictly inverted pairs",
+      "Insertion sort shifting only larger keys",
+      "Selection sort swapping the leftmost minimum into place"
+    ],
+    "answer": "AD",
+    "format": "MSQ",
+    "solution": "A later minimum can swap past two tied larger keys and reverse them. Taking a right tie first also reverses input order. The strict local moves preserve ties.",
+    "pitfall": "Assuming all comparisons preserve stability"
+  },
+  {
+    "id": "Mixed-099",
+    "topicCode": "B5",
+    "level": 5,
+    "marks": 2,
+    "prompt": "T contains values $2$, $2$, $3$, $5$ and $5$ in column x. What single number does the query return?\n`SELECT COUNT(*)\nFROM T a JOIN T b\n  ON a.x < b.x`",
+    "options": [],
+    "answer": "8",
+    "format": "NAT",
+    "solution": "The smaller $2$s each match three larger rows and the $3$ matches both $5$s. This gives $6+2=8$.",
+    "pitfall": "Counting equal pairs"
+  },
+  {
+    "id": "Mixed-100",
+    "topicCode": "A2",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Two frontier nodes have path cost and estimated remaining cost pairs $(4,9)$ and $(10,2)$. A search minimizes $g+wh$ with $w>0$. Which weights strictly prefer the first node?",
+    "options": [
+      "$4/5$",
+      "$1$",
+      "$6/7$",
+      "$1/2$"
+    ],
+    "answer": "AD",
+    "format": "MSQ",
+    "solution": "The inequality $4+9w<10+2w$ reduces to $w<6/7$. Equality gives a tie and larger weights prefer the second node.",
+    "pitfall": "Treating a tie as a strict preference"
+  },
+  {
+    "id": "Mixed-101",
+    "topicCode": "P15",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A point is uniform on $0<y<x<1$. Given $Y<0.5$, find $18E[X\\mid Y<0.5]$.",
+    "options": [],
+    "answer": "11",
+    "format": "NAT",
+    "solution": "The strip height is $\\min(x,1/2)$. Its integral is $3/8$ and its first moment is $1/24+3/16=11/48$. The ratio is $11/18$.",
+    "pitfall": "Using a rectangular region"
+  },
+  {
+    "id": "Mixed-102",
+    "topicCode": "D3",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Count calls including the initial call in this Python computation.\n`def g(n):\n    if n < 3:\n        return 1\n    return g(n//2) + g(n-3)\ng(12)`",
+    "options": [],
+    "answer": "19",
+    "format": "NAT",
+    "solution": "With base count $1$ the counts for $3$, $4$, $6$, $9$ and $12$ are $3$, $3$, $7$, $11$ and $19$. Each internal call adds one besides its two children.",
+    "pitfall": "Counting just leaves"
+  },
+  {
+    "id": "Mixed-103",
+    "topicCode": "C5",
+    "level": 4,
+    "marks": 2,
+    "prompt": "The quadratic Taylor polynomial of $f$ about $2$ is $5-3(x-2)+4(x-2)^2$. What is the coefficient of $t^2$ in the Taylor polynomial of $f(2+t+t^2)$ about zero?",
+    "options": [],
+    "answer": "1",
+    "format": "NAT",
+    "solution": "Substitute $x-2=t+t^2$. The linear term supplies $-3t^2$ and the square supplies $4t^2$. The resulting coefficient is $1$.",
+    "pitfall": "Keeping only the quadratic term"
+  },
+  {
+    "id": "Mixed-104",
+    "topicCode": "D15",
+    "level": 5,
+    "marks": 2,
+    "prompt": "An undirected graph has exactly the edges AB, AC, BD, BE, CE and CF. Which BFS orders from A are possible with arbitrary neighbour order and marking on enqueue?",
+    "options": [
+      "A C B E D F",
+      "A B C E D F",
+      "A C B F E D",
+      "A B C D F E"
+    ],
+    "answer": "BC",
+    "format": "MSQ",
+    "solution": "If B comes first then D and E enter before F. If C comes first then E and F enter before D. Either order within the first pair works.",
+    "pitfall": "Permuting a whole level freely"
+  },
+  {
+    "id": "Mixed-105",
+    "topicCode": "G4",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A factory's morning and evening shifts produce items in the ratio $3:2$. Their rejection rates are $4\\%$ and $9\\%$. If $180$ items are rejected in total, how many were made on the evening shift?",
+    "options": [],
+    "answer": "1200",
+    "format": "NAT",
+    "solution": "The rejection fraction is $(3(0.04)+2(0.09))/5=0.06$. Production is $3000$ and the evening share is $2/5$, giving $1200$.",
+    "pitfall": "Averaging percentages without weights"
+  },
+  {
+    "id": "Mixed-106",
+    "topicCode": "C7",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A machine costs $96$ per day plus the square of its daily output. For positive integer output, how many units minimize cost per unit?",
+    "options": [
+      "$9$",
+      "$8$",
+      "$10$",
+      "$12$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "The function $96/x+x$ decreases then increases around $\\sqrt{96}$. At $9$ it exceeds $19.66$ and at $10$ it is $19.6$.",
+    "pitfall": "Minimizing total cost"
+  },
+  {
+    "id": "Mixed-107",
+    "topicCode": "A1",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Directed arcs with costs are $S\\to A:6,S\\to B:2,B\\to A:1,A\\to T:4,B\\to T:9,S\\to T:8$. Uniform-cost search tests goals on removal. How many times does the best recorded cost of $T$ strictly decrease after its first discovery?",
+    "options": [],
+    "answer": "1",
+    "format": "NAT",
+    "solution": "The initial $8$ survives the route through $B$ costing $11$. The route through $B,A$ costs $7$, the only improvement.",
+    "pitfall": "Counting a rejected route"
+  },
+  {
+    "id": "Mixed-108",
+    "topicCode": "B15",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A daily report stores distinct visitor counts of $50$, $60$ and $70$. Exactly $20$ visitors appeared on all three days and $30$ appeared on exactly two days. How many unique visitors appeared?",
+    "options": [],
+    "answer": "110",
+    "format": "NAT",
+    "solution": "The total $180$ includes two extra appearances for each triple visitor and one for each double visitor. Subtract $40$ and $30$ to get $110$.",
+    "pitfall": "Subtracting the triple overlap only once"
+  },
+  {
+    "id": "Mixed-109",
+    "topicCode": "P6",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A fair coin is tossed independently until the first head or the fourth toss, whichever comes first. Let $N$ be the number of tosses. Find $64\\operatorname{Var}(N)$.",
+    "options": [],
+    "answer": "71",
+    "format": "NAT",
+    "solution": "The probabilities for $1$ through $4$ tosses are $4/8,2/8,1/8,1/8$. Thus $E[N]=15/8$ and $E[N^2]=37/8$. Subtract the squared mean and multiply by $64$.",
+    "pitfall": "Requiring a head on the final toss"
+  },
+  {
+    "id": "Mixed-110",
+    "topicCode": "G5",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A trader offers a discount of $20\\%$ on a marked price and earns $12\\%$ on cost. What percentage of the cost is the markup before discount?",
+    "options": [],
+    "answer": "40",
+    "format": "NAT",
+    "solution": "Selling for $112$ after a discount requires a marked price of $112/0.8=140$. The excess over cost is $40$ percent.",
+    "pitfall": "Adding the discount and profit percentages"
+  },
+  {
+    "id": "Mixed-111",
+    "topicCode": "P1",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A shift needs $4$ of $6$ engineers and $2$ of $5$ testers. Two particular engineers refuse to work together. How many teams are possible?",
+    "options": [],
+    "answer": "90",
+    "format": "NAT",
+    "solution": "Of $15$ engineering groups, $6$ contain both rivals. Each remaining group pairs with $10$ tester pairs.",
+    "pitfall": "Removing only one team"
+  },
+  {
+    "id": "Mixed-112",
+    "topicCode": "C4",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Let $f(x)=x|x-2|$. Which statements hold?",
+    "options": [
+      "It has a local maximum at $1$",
+      "It is differentiable at $2$",
+      "It is differentiable at $0$",
+      "Its left derivative at $2$ is negative"
+    ],
+    "answer": "ACD",
+    "format": "MSQ",
+    "solution": "Below $2$ the derivative is $2-2x$, changing from positive to negative at $1$. At $2$ the slopes are $-2$ and $2$.",
+    "pitfall": "Placing the corner at zero"
+  },
+  {
+    "id": "Mixed-113",
+    "topicCode": "A1",
+    "level": 4,
+    "marks": 2,
+    "prompt": "In a full binary tree a goal is the last node at depth $4$ in left-to-right order. Iterative deepening performs depth-limited preorder searches with limits $0$ through $4$. How many node visits occur including repeats and the goal?",
+    "options": [],
+    "answer": "57",
+    "format": "NAT",
+    "solution": "Visit counts are $1,3,7,15,31$ as the last goal causes no early savings. Their sum is $57$.",
+    "pitfall": "Counting only the deepest iteration"
+  },
+  {
+    "id": "Mixed-114",
+    "topicCode": "D13",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Randomized quicksort chooses uniform pivots independently in each active range. On $10$ distinct keys, what is the probability that the minimum and maximum are directly compared?",
+    "options": [
+      "$0.5$",
+      "$0.1$",
+      "$0.8$",
+      "$0.2$"
+    ],
+    "answer": "D",
+    "format": "MCQ",
+    "solution": "Any interior pivot separates the endpoints. Exactly two of the ten possible first pivots compare them.",
+    "pitfall": "Including later pivots after separation"
+  },
+  {
+    "id": "Mixed-115",
+    "topicCode": "B4",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A domain contains $6$ elements. Unary predicates R and S have $4$ and $3$ members respectively with $2$ in common. How many ordered pairs satisfy $(R(x)\\to S(y))\\land x\\ne y$?",
+    "options": [],
+    "answer": "20",
+    "format": "NAT",
+    "solution": "Two nonmembers of R allow six choices each. Four members allow three each. Remove the two diagonal nonmembers and the two common members to get $20$.",
+    "pitfall": "Removing every diagonal pair"
+  },
+  {
+    "id": "Mixed-116",
+    "topicCode": "M11",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A node contains $6$ positives and $4$ negatives. A split leaves $4$ positives alone and sends all remaining records right. What is the decrease in sample-weighted Gini impurity?",
+    "options": [
+      "$2/9$",
+      "$16/75$",
+      "$12/25$",
+      "$4/9$"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "Parent impurity is $12/25$. Only the right child contributes, with weighted impurity $(6/10)(4/9)=4/15$. Subtraction gives $16/75$.",
+    "pitfall": "Averaging children equally"
+  },
+  {
+    "id": "Mixed-117",
+    "topicCode": "A1",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A queue starts with $S$. Its ordered successors are $A,B,C$. Their respective successor lists are $(D,E),(E,F),(D,G)$. All other lists are empty. Mark states when enqueued. How many states remain queued immediately after removing $E$ in breadth-first search?",
+    "options": [],
+    "answer": "2",
+    "format": "NAT",
+    "solution": "After all depth-one states the queue is $D,E,F,G$. Removing $D$ and $E$ leaves $F,G$.",
+    "pitfall": "Inserting repeated states"
+  },
+  {
+    "id": "Mixed-118",
+    "topicCode": "L9",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A consistent system of $7$ equations in $10$ unknowns has a coefficient matrix with three independent rows spanning all rows. How many free parameters describe its solutions?",
+    "options": [],
+    "answer": "7",
+    "format": "NAT",
+    "solution": "The row rank is $3$. Subtracting this from $10$ gives the number of free columns.",
+    "pitfall": "Subtracting all equations"
+  },
+  {
+    "id": "Mixed-119",
+    "topicCode": "C7",
+    "level": 5,
+    "marks": 2,
+    "prompt": "For $x>0$ minimize $\\max(12/x,3x,x+1)$.",
+    "options": [
+      "$6$",
+      "$4$",
+      "$12$",
+      "$3$"
+    ],
+    "answer": "A",
+    "format": "MCQ",
+    "solution": "The first two terms multiply to $36$ so their maximum is at least $6$. At $2$ both equal $6$ and the third equals $3$.",
+    "pitfall": "Balancing the wrong terms"
+  },
+  {
+    "id": "Mixed-120",
+    "topicCode": "A2",
+    "level": 5,
+    "marks": 2,
+    "prompt": "On a nonnegative-cost graph, $h$ and $k$ are nonnegative consistent heuristics vanishing at the goal. Which combinations always remain consistent?",
+    "options": [
+      "$\\min(h,k)$",
+      "$\\max(h,k)$",
+      "$(h+2k)/3$",
+      "$h+k$"
+    ],
+    "answer": "ABC",
+    "format": "MSQ",
+    "solution": "Taking either minimum or maximum preserves the inequalities because the edge cost is shared. A convex average preserves it too. Adding two exact unit estimates across a unit edge violates it.",
+    "pitfall": "Assuming admissible estimates can always be added"
+  },
+  {
+    "id": "Mixed-121",
+    "topicCode": "P19",
+    "level": 4,
+    "marks": 2,
+    "prompt": "For independent standard normal variables $Z,U,V$, which expressions have a Student distribution with two degrees of freedom?",
+    "options": [
+      "$Z/\\sqrt{U^2+V^2}$",
+      "$Z/\\sqrt{(U^2+V^2)/2}$",
+      "$U/\\sqrt{(Z^2+V^2)/2}$",
+      "$Z/\\sqrt{(Z^2+V^2)/2}$"
+    ],
+    "answer": "BC",
+    "format": "MSQ",
+    "solution": "Any one normal can be divided by the root mean square of the other two. Omitting the divisor changes the scale. Reusing the numerator in the denominator bounds the ratio.",
+    "pitfall": "Ignoring dependence"
+  },
+  {
+    "id": "Mixed-122",
+    "topicCode": "L8",
+    "level": 4,
+    "marks": 2,
+    "prompt": "For which values of $a$ is $x^2+2axy+4y^2$ positive definite?",
+    "options": [
+      "$-1.5$",
+      "$0$",
+      "$2$",
+      "$-3$"
+    ],
+    "answer": "AB",
+    "format": "MSQ",
+    "solution": "The form is $(x+ay)^2+(4-a^2)y^2$. Strict positivity requires $|a|<2$.",
+    "pitfall": "Including a zero determinant"
+  },
+  {
+    "id": "Mixed-123",
+    "topicCode": "G10",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A walker faces east, turns clockwise through $135^\\circ$, then anticlockwise through $270^\\circ$ and finally clockwise through $45^\\circ$. Which way is the walker facing?",
+    "options": [
+      "Northwest",
+      "South",
+      "West",
+      "North"
+    ],
+    "answer": "D",
+    "format": "MCQ",
+    "solution": "The net turn is $270-135-45=90$ degrees anticlockwise from east. This gives north.",
+    "pitfall": "Reversing the sign of the final turn"
+  },
+  {
+    "id": "Mixed-124",
+    "topicCode": "A8",
+    "level": 5,
+    "marks": 2,
+    "prompt": "In a Gibbs update a binary node has prior probability $0.3$ of being $1$. Given node values $1$ and $0$ respectively, likelihoods of the two observed, conditionally independent children are $(0.8,0.5)$ and $(0.2,0.4)$. What is the probability of sampling $1$?",
+    "options": [
+      "$15/22$",
+      "$3/10$",
+      "$7/22$",
+      "$5/6$"
+    ],
+    "answer": "A",
+    "format": "MCQ",
+    "solution": "Weights are $0.3(0.8)(0.5)=0.12$ and $0.7(0.2)(0.4)=0.056$. Normalizing gives $120/176=15/22$.",
+    "pitfall": "Dropping the node prior"
+  },
+  {
+    "id": "Mixed-125",
+    "topicCode": "P24",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A sample of $10$ differences has mean $3$ and sum of squared deviations from its mean $90$. An additional pair has difference $3$. By what percentage does the squared paired $t$ statistic for zero mean increase relative to its old value? Round to two decimal places.",
+    "options": [],
+    "answer": "22.22",
+    "format": "NAT",
+    "solution": "The extra value leaves the mean and centered sum unchanged. The squared statistic is proportional to $n(n-1)$, so its ratio becomes $110/90$. The increase is $100(2/9)$ percent, or $22.22$ percent.",
+    "pitfall": "Updating the sample size without updating the variance"
+  },
+  {
+    "id": "Mixed-126",
+    "topicCode": "B12",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Min–max scaling maps an original value $14$ to $0.25$ and $30$ to $0.75$. Which original value maps to $1$?",
+    "options": [
+      "$34$",
+      "$46$",
+      "$38$",
+      "$32$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "A scaled change of $0.5$ spans $16$ units. Another $0.25$ adds $8$ to $30$, giving $38$.",
+    "pitfall": "Treating the larger given value as the maximum"
+  },
+  {
+    "id": "Mixed-127",
+    "topicCode": "A4",
+    "level": 3,
+    "marks": 1,
+    "prompt": "How many assignments to $p,q,r,s$ satisfy $(p\\Rightarrow q)\\land(q\\Rightarrow r)\\land(r\\Rightarrow s)$?",
+    "options": [],
+    "answer": "5",
+    "format": "NAT",
+    "solution": "Once a variable is true all later ones must be true. The number of initial false values can be $0$ through $4$.",
+    "pitfall": "Counting implications independently"
+  },
+  {
+    "id": "Mixed-128",
+    "topicCode": "B3",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A set relation $R(A,B)$ has $12$ rows and $5$ distinct A values. Divide by a unary relation containing three distinct B values. What is the maximum possible quotient size?",
+    "options": [
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "For $k$ qualifying values at least $3k+5-k$ rows are needed. Thus at most $3$ qualify. Three complete triples and three rows split across two incomplete values attain it.",
+    "pitfall": "Ignoring the required projection size"
+  },
+  {
+    "id": "Mixed-129",
+    "topicCode": "G4",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A shop sells small and large packs at ₹$40$ and ₹$70$ respectively. It sells $150$ packs in all. After refunding the full price of $10$ small packs, it retains ₹$7700$. How many large packs were originally sold?",
+    "options": [],
+    "answer": "70",
+    "format": "NAT",
+    "solution": "Gross revenue was $7700+400=8100$. All small packs would bring $6000$. The surplus $2100$ comes from a premium of $30$ per large pack, giving $70$.",
+    "pitfall": "Mixing net revenue with gross volume"
+  },
+  {
+    "id": "Mixed-130",
+    "topicCode": "M2",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A detector flags $80$ of $100$ genuine faults and $20$ of $900$ healthy units. On a new line the fault rate is $10$ times the healthy-unit false alarm rate, with both conditional detection rates unchanged. What fraction of flags indicate faults?",
+    "options": [
+      "$8/9$",
+      "$4/5$",
+      "$2/9$",
+      "$72/79$"
+    ],
+    "answer": "D",
+    "format": "MCQ",
+    "solution": "The false alarm rate is $1/45$, so prevalence is $2/9$. True and false flag probabilities are $72/405$ and $7/405$. Normalize by their sum.",
+    "pitfall": "Keeping the original prevalence"
+  },
+  {
+    "id": "Mixed-131",
+    "topicCode": "A3",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A MAX root has two MIN children. Each MIN node has two MAX children with leaf pairs, respectively $((2,7),(8,1))$ and $((5,6),(9,10))$. In left-to-right alpha–beta search with initially infinite bounds, how many terminal evaluations are saved relative to exhaustive search?",
+    "options": [],
+    "answer": "3",
+    "format": "NAT",
+    "solution": "The first pair returns $7$, so seeing $8$ skips $1$. The left subtree returns $7$. The next pair returns $6$, causing the right MIN node to skip both $9$ and $10$. Three leaves are saved.",
+    "pitfall": "Failing to pass bounds across siblings"
+  },
+  {
+    "id": "Mixed-132",
+    "topicCode": "G7",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A rectangular courtyard has perimeter $60$ metres and diagonal $22$ metres. A uniform path one metre wide runs inside all four edges. What area in square metres remains uncovered?",
+    "options": [],
+    "answer": "152",
+    "format": "NAT",
+    "solution": "The sides sum to $30$ and their squares sum to $484$, so their product is $208$. The inner area is $208-2(30)+4=152$.",
+    "pitfall": "Subtracting corner squares twice"
+  },
+  {
+    "id": "Mixed-133",
+    "topicCode": "B9",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A page holds $2048$ bytes including a $48$-byte header. Records occupy $96$ bytes plus a $4$-byte slot each without spanning. How many pages are needed for $421$ records at maximum packing?",
+    "options": [],
+    "answer": "22",
+    "format": "NAT",
+    "solution": "Usable bytes are $2000$ so each page holds $20$ records. Twenty-one pages hold $420$, leaving one more record.",
+    "pitfall": "Ignoring the final partial page"
+  },
+  {
+    "id": "Mixed-134",
+    "topicCode": "L11",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A real matrix of order $3$ has trace $6$, determinant $6$ and eigenvalue $1$. Find the trace of its fourth power.",
+    "options": [],
+    "answer": "98",
+    "format": "NAT",
+    "solution": "The other eigenvalues sum to $5$ and multiply to $6$, so they are $2$ and $3$. Their fourth powers together with $1$ sum to $98$.",
+    "pitfall": "Raising the trace to the fourth power"
+  },
+  {
+    "id": "Mixed-135",
+    "topicCode": "C3",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A function equals $ax+2$ for $x<2$ and $x^2-a$ otherwise. Which value makes it continuous?",
+    "options": [
+      "$-\\frac23$",
+      "$2$",
+      "$1$",
+      "$\\frac23$"
+    ],
+    "answer": "D",
+    "format": "MCQ",
+    "solution": "The two values must satisfy $2a+2=4-a$, giving $3a=2$.",
+    "pitfall": "Ignoring the parameter on the right"
+  },
+  {
+    "id": "Mixed-136",
+    "topicCode": "D8",
+    "level": 5,
+    "marks": 2,
+    "prompt": "In a $30$-slot table a probe sequence visits $(7+is)\\bmod30$ for successive nonnegative integers $i$. How many choices $1\\le s<30$ visit exactly ten distinct slots?",
+    "options": [
+      "$8$",
+      "$10$",
+      "$4$",
+      "$3$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "The period is $30/\\gcd(30,s)$. The common divisor must be $3$, giving steps $3$, $9$, $21$ and $27$.",
+    "pitfall": "Counting every multiple of three"
+  },
+  {
+    "id": "Mixed-137",
+    "topicCode": "C5",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A function analytic near zero satisfies $f(0)=1$ and $(1-x)f'(x)=3f(x)+x$. Find the fourth derivative at zero.",
+    "options": [],
+    "answer": "390",
+    "format": "NAT",
+    "solution": "Write $f(x)=\\sum a_n x^n$. Matching terms gives $a_1=3$, $2a_2=4a_1+1=13$, $3a_3=5a_2$ and $4a_4=6a_3$. Thus $24a_4=390$.",
+    "pitfall": "Reporting the coefficient as the derivative"
+  },
+  {
+    "id": "Mixed-138",
+    "topicCode": "D5",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Jobs of lengths $7$, $4$ and $5$ enter a FIFO queue together in that order. Each turn runs at most $3$ units before unfinished jobs rejoin the rear. With no overhead, when does the second job finish?",
+    "options": [
+      "$16$",
+      "$12$",
+      "$13$",
+      "$10$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "After time $9$ the residuals are $4$, $1$ and $2$. The first job uses three more units before the second finishes at $13$.",
+    "pitfall": "Skipping a returning job"
+  },
+  {
+    "id": "Mixed-139",
+    "topicCode": "M14",
+    "level": 4,
+    "marks": 2,
+    "prompt": "For $h(x)=2\\max(0,x-1)-3\\max(0,x-4)+\\max(0,x-7)$, how many distinct real inputs satisfy $h(x)=4$?",
+    "options": [],
+    "answer": "2",
+    "format": "NAT",
+    "solution": "The output rises from $0$ to $6$ between $1$ and $4$, then falls to $3$ at $7$ and stays there. It crosses $4$ at $3$ and $6$.",
+    "pitfall": "Extending the middle segment indefinitely"
+  },
+  {
+    "id": "Mixed-140",
+    "topicCode": "P22",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A normal-mean interval with known variance uses multiplier $2$ and sample size $64$. A new interval uses multiplier $2.5$. What minimum sample size halves the original width or better?",
+    "options": [],
+    "answer": "400",
+    "format": "NAT",
+    "solution": "Require $2.5/\\sqrt n\\le1/8$, so $\\sqrt n\\ge20$.",
+    "pitfall": "Changing only the sample size"
+  },
+  {
+    "id": "Mixed-141",
+    "topicCode": "L12",
+    "level": 5,
+    "marks": 2,
+    "prompt": "An invertible matrix $A$ has determinant $7$. For column vectors $u,v$ of matching size, $v^TA^{-1}u=3$. Find $\\det(A-2uv^T)$.",
+    "options": [],
+    "answer": "-35",
+    "format": "NAT",
+    "solution": "A rank-one update to identity has determinant one plus its trace increment. Hence the result is $7(1-2\\cdot3)=-35$.",
+    "pitfall": "Dropping the negative multiplier"
+  },
+  {
+    "id": "Mixed-142",
+    "topicCode": "P10",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A ticket is uniform on the integers $1$ through $60$. Given that it is divisible by $4$ or $6$, find the probability it is divisible by both.",
+    "options": [],
+    "answer": "0.25",
+    "format": "NAT",
+    "solution": "There are $15$ multiples of $4$, $10$ of $6$ and $5$ of $12$. The required fraction is $5/(15+10-5)$.",
+    "pitfall": "Using all tickets as the denominator"
+  },
+  {
+    "id": "Mixed-143",
+    "topicCode": "D4",
+    "level": 3,
+    "marks": 1,
+    "prompt": "An empty stack receives $1$ through $6$ in order, with pops interleaved. What minimum capacity permits output $3$, $2$, $5$, $6$, $4$, $1$?",
+    "options": [],
+    "answer": "3",
+    "format": "NAT",
+    "solution": "Push through $3$, pop twice, push $4$ and $5$, pop, push $6$ and empty the stack. The first pop requires three slots and three suffice.",
+    "pitfall": "Counting all arrivals"
+  },
+  {
+    "id": "Mixed-144",
+    "topicCode": "C2",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Evaluate $\\lim_{x\\to0}(\\tan x-\\sin x)/x^3$.",
+    "options": [
+      "$0$",
+      "$0.5$",
+      "$\\frac16$",
+      "$1$"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "The ratio factors into $\\sin x/x$, $(1-\\cos x)/x^2$ and $1/\\cos x$. Their limits multiply to one half.",
+    "pitfall": "Cancelling only leading terms"
+  },
+  {
+    "id": "Mixed-145",
+    "topicCode": "B6",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A table initially contains keys $1$ and $2$. Its nullable parent column references the same table with immediate checking. Which single-row inserts of (key, parent) succeed independently?",
+    "options": [
+      "$(3,4)$",
+      "$(2,1)$",
+      "$(3,1)$",
+      "$(3,3)$"
+    ],
+    "answer": "CD",
+    "format": "MSQ",
+    "solution": "A new key may reference itself or an existing key. A duplicate key violates uniqueness and $4$ has no matching parent.",
+    "pitfall": "Forbidding self-reference"
+  },
+  {
+    "id": "Mixed-146",
+    "topicCode": "P18",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A jointly normal pair has means $2$ and $5$, standard deviations $3$ and $4$, and correlation $0.5$. Find $E[Y\\mid X=8]$, taking $X$ first.",
+    "options": [],
+    "answer": "9",
+    "format": "NAT",
+    "solution": "The observation is two standard deviations above its mean. The conditional shift for $Y$ is $2(0.5)(4)=4$, giving $9$.",
+    "pitfall": "Swapping the standard deviations"
+  },
+  {
+    "id": "Mixed-147",
+    "topicCode": "B7",
+    "level": 4,
+    "marks": 2,
+    "prompt": "On $R(A,B,C,D)$ a complete dependency basis is $A\\to B,B\\to A,C\\to D,D\\to C$. How many superkeys exist?",
+    "options": [
+      "$12$",
+      "$8$",
+      "$4$",
+      "$9$"
+    ],
+    "answer": "D",
+    "format": "MCQ",
+    "solution": "A superkey needs at least one attribute from each pair. Each pair offers three nonempty choices, giving $9$.",
+    "pitfall": "Counting only minimal keys"
+  },
+  {
+    "id": "Mixed-148",
+    "topicCode": "G4",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A bus route carried $400$ passengers daily at a fare of ₹$30$. After a fare increase, passenger count dropped by $15\\%$ and daily revenue rose by $2\\%$. What is the new fare in rupees?",
+    "options": [],
+    "answer": "36",
+    "format": "NAT",
+    "solution": "Daily revenue becomes $12000(1.02)=12240$ and count becomes $340$. Dividing gives $36$ rupees.",
+    "pitfall": "Applying the revenue change directly to the fare"
+  },
+  {
+    "id": "Mixed-149",
+    "topicCode": "B2",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A relation on three binary attributes has exactly $5$ distinct rows. Which are guaranteed?",
+    "options": [
+      "No two rows agree on two columns",
+      "No pair of columns is a key for this instance",
+      "Every pair projection has size $4$",
+      "Each column uses both values"
+    ],
+    "answer": "BD",
+    "format": "MSQ",
+    "solution": "A constant column permits only $4$ rows. Any pair has at most $4$ values so must repeat. Five rows can occupy just three pair values with multiplicities $2$, $2$ and $1$.",
+    "pitfall": "Assuming full pair coverage"
+  },
+  {
+    "id": "Mixed-150",
+    "topicCode": "L1",
+    "level": 3,
+    "marks": 1,
+    "prompt": "In $\\mathbb R^8$, two subspaces have dimensions $5$ and $6$. Their sum has dimension $7$. Find the dimension of their intersection.",
+    "options": [],
+    "answer": "4",
+    "format": "NAT",
+    "solution": "The sum counts common directions twice before subtraction. The overlap is $5+6-7=4$.",
+    "pitfall": "Using ambient dimension"
+  },
+  {
+    "id": "Mixed-151",
+    "topicCode": "A5",
+    "level": 3,
+    "marks": 1,
+    "prompt": "On a nonempty domain, which sentence negates “Every applicant has at least one reviewer who approved them”? Use $R(y,x)$ for reviewer $y$ approving applicant $x$, with variables ranging over the respective groups.",
+    "options": [
+      "$\\exists y\\,\\forall x\\,\\neg R(y,x)$",
+      "$\\forall y\\,\\forall x\\,\\neg R(y,x)$",
+      "$\\forall x\\,\\exists y\\,\\neg R(y,x)$",
+      "$\\exists x\\,\\forall y\\,\\neg R(y,x)$"
+    ],
+    "answer": "D",
+    "format": "MCQ",
+    "solution": "Negating $\\forall x\\,\\exists y\\,R(y,x)$ gives an applicant for whom no reviewer approved the application. The witness is an applicant, not a reviewer.",
+    "pitfall": "Switching the witness group"
+  },
+  {
+    "id": "Mixed-152",
+    "topicCode": "D14",
+    "level": 4,
+    "marks": 2,
+    "prompt": "An undirected simple graph has $9$ vertices and exactly $3$ connected components. What is the maximum possible edge count?",
+    "options": [],
+    "answer": "21",
+    "format": "NAT",
+    "solution": "Make each component complete. Moving a vertex from a smaller nonsingleton to a larger component increases edges. Sizes $7$, $1$ and $1$ give $21$.",
+    "pitfall": "Balancing the components"
+  },
+  {
+    "id": "Mixed-153",
+    "topicCode": "L7",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A projector $P$ of order $9$ has rank $4$. Find $\\det(I+2P)$.",
+    "options": [
+      "$729$",
+      "$16$",
+      "$243$",
+      "$81$"
+    ],
+    "answer": "D",
+    "format": "MCQ",
+    "solution": "The four image directions get multiplier $3$, the five kernel directions multiplier $1$. Their product is $81$.",
+    "pitfall": "Using nullity in the exponent"
+  },
+  {
+    "id": "Mixed-154",
+    "topicCode": "P17",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Three independent lifetimes are exponential with rates $1$, $2$ and $3$ per hour. What is the probability that the rate-$3$ device fails second?",
+    "options": [
+      "$\\frac3{10}$",
+      "$\\frac7{20}$",
+      "$\\frac14$",
+      "$\\frac12$"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "By memorylessness the two possible orders contribute $(1/6)(3/5)+(2/6)(3/4)=7/20$.",
+    "pitfall": "Using original rates without removing the first failure"
+  },
+  {
+    "id": "Mixed-155",
+    "topicCode": "G10",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A solid cuboid of unit cubes measures $4\\times5\\times7$. All exterior faces are painted except the two opposite $4\\times5$ faces. How many unit cubes have exactly one painted face?",
+    "options": [],
+    "answer": "70",
+    "format": "NAT",
+    "solution": "In each layer exclude the corners from the painted perimeter. That leaves $2(4-2)+2(5-2)=10$ cubes. All $7$ layers contribute, giving $70$.",
+    "pitfall": "Excluding the end layers"
+  },
+  {
+    "id": "Mixed-156",
+    "topicCode": "L1",
+    "level": 4,
+    "marks": 2,
+    "prompt": "In the space of real polynomials of degree at most $6$, find the dimension of those divisible by $(x-1)^2(x+2)$.",
+    "options": [],
+    "answer": "4",
+    "format": "NAT",
+    "solution": "The quotient is arbitrary of degree at most $3$, with four coefficients. Multiplication by the fixed polynomial is injective.",
+    "pitfall": "Counting degree instead of coefficients"
+  },
+  {
+    "id": "Mixed-157",
+    "topicCode": "C7",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A rectangular pen against a wall needs fencing on three sides. With $44$ metres available, find the maximum area in square metres.",
+    "options": [],
+    "answer": "242",
+    "format": "NAT",
+    "solution": "For width $w$ the area is $w(44-2w)$. Its peak occurs at $11$, giving $242$.",
+    "pitfall": "Fencing the wall"
+  },
+  {
+    "id": "Mixed-158",
+    "topicCode": "P9",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Three standardized variables have common pairwise correlation $r$. Which values are possible?",
+    "options": [
+      "$0.8$",
+      "$1$",
+      "$-0.5$",
+      "$-0.75$"
+    ],
+    "answer": "ABC",
+    "format": "MSQ",
+    "solution": "The correlation matrix has eigenvalues $1+2r,1-r,1-r$. Nonnegativity gives $-1/2\\le r\\le1$. Every such matrix is realizable by a linear transform of standard normal variables.",
+    "pitfall": "Excluding singular covariance matrices"
+  },
+  {
+    "id": "Mixed-159",
+    "topicCode": "C2",
+    "level": 3,
+    "marks": 1,
+    "prompt": "Find $\\lim_{n\\to\\infty}n\\ln((n+7)/(n+2))$.",
+    "options": [],
+    "answer": "5",
+    "format": "NAT",
+    "solution": "The increment is $5/(n+2)$. The logarithm divided by this increment tends to one, giving $5$.",
+    "pitfall": "Taking the logarithm limit first"
+  },
+  {
+    "id": "Mixed-160",
+    "topicCode": "P8",
+    "level": 3,
+    "marks": 1,
+    "prompt": "Ten scores have mean $12$ and population variance $9$. A score of $18$ is replaced by $8$. Find the new population variance.",
+    "options": [],
+    "answer": "6",
+    "format": "NAT",
+    "solution": "The original square sum is $10(9+144)=1530$. It becomes $1270$. The new mean is $11$, so variance is $127-121=6$.",
+    "pitfall": "Keeping the old mean"
+  },
+  {
+    "id": "Mixed-161",
+    "topicCode": "C5",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Find $120$ times the coefficient of $x^5$ in $\\ln(1+x+x^2)$ about zero.",
+    "options": [],
+    "answer": "24",
+    "format": "NAT",
+    "solution": "Use $\\ln(1-x^3)-\\ln(1-x)$. Only the second term contributes at degree $5$, giving $120/5=24$.",
+    "pitfall": "Ignoring the subtraction sign"
+  },
+  {
+    "id": "Mixed-162",
+    "topicCode": "P11",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Eight independent fair tosses produce exactly three heads. What is the probability that all heads form one consecutive block?",
+    "options": [
+      "$\\frac3{128}$",
+      "$\\frac1{56}$",
+      "$\\frac18$",
+      "$\\frac3{28}$"
+    ],
+    "answer": "D",
+    "format": "MCQ",
+    "solution": "There are $6$ possible starts among $\\binom83=56$ equally likely sets of head positions. Reduce $6/56$.",
+    "pitfall": "Ignoring conditioning"
+  },
+  {
+    "id": "Mixed-163",
+    "topicCode": "D16",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Directed edges have costs SA $3$, SB $1$, BA $2$, AT $4$, BT $6$ and ST $8$. How many distinct shortest paths lead from S to T?",
+    "options": [],
+    "answer": "3",
+    "format": "NAT",
+    "solution": "The minimum cost $7$ is achieved via A, via B and via B then A. The direct edge costs $8$.",
+    "pitfall": "Discarding equal-cost predecessors"
+  },
+  {
+    "id": "Mixed-164",
+    "topicCode": "B6",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A table with $6$ distinct primary keys has a second non-null column restricted to three values. Each value must appear exactly twice. How many assignments are possible?",
+    "options": [],
+    "answer": "90",
+    "format": "NAT",
+    "solution": "Choose two of six for the first value and two of four for the next. The rest are fixed, giving $15(6)=90$.",
+    "pitfall": "Treating the rows as identical"
+  },
+  {
+    "id": "Mixed-165",
+    "topicCode": "G8",
+    "level": 3,
+    "marks": 1,
+    "prompt": "The mean of $12$ readings is $35$. The first $7$ average $32$ and the last $6$ average $39$. What is the seventh reading?",
+    "options": [],
+    "answer": "38",
+    "format": "NAT",
+    "solution": "The group sums add to $224+234=458$. The actual sum is $420$, so the extra copy of the seventh reading is $38$.",
+    "pitfall": "Treating the two groups as disjoint"
+  },
+  {
+    "id": "Mixed-166",
+    "topicCode": "A4",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Over four Boolean variables, how many assignments satisfy $(a\\lor b)\\land(\\neg b\\lor c)\\land(\\neg c\\lor d)\\land(\\neg d\\lor a)$?",
+    "options": [],
+    "answer": "4",
+    "format": "NAT",
+    "solution": "If $a$ is false the chain from $b$ forces $a$, a contradiction. With $a$ true only $b\\Rightarrow c\\Rightarrow d$ remains, with $4$ possible truth sequences.",
+    "pitfall": "Treating the first clause as exclusive"
+  },
+  {
+    "id": "Mixed-167",
+    "topicCode": "C5",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Which polynomials agree with $\\sin x$ through degree three at zero?",
+    "options": [
+      "$x-x^3/3$",
+      "$x-x^3/6$",
+      "$x+x^3/6$",
+      "$x-x^3/6+x^4$"
+    ],
+    "answer": "BD",
+    "format": "MSQ",
+    "solution": "The coefficients through degree three are $0,1,0,-1/6$. Higher powers do not affect these derivatives.",
+    "pitfall": "Demanding identical higher terms"
+  },
+  {
+    "id": "Mixed-168",
+    "topicCode": "B5",
+    "level": 3,
+    "marks": 1,
+    "prompt": "Column x contains $1$, $1$, $2$ and NULL. What is returned under SQL semantics?\n`SELECT COUNT(DISTINCT x)\n     + COUNT(x) FROM T`",
+    "options": [
+      "$4$",
+      "$6$",
+      "$7$",
+      "$5$"
+    ],
+    "answer": "D",
+    "format": "MCQ",
+    "solution": "There are two distinct non-null values and three non-null occurrences, giving $5$.",
+    "pitfall": "Treating NULL as a distinct counted value"
+  },
+  {
+    "id": "Mixed-169",
+    "topicCode": "G5",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Two workers together finish a job in $12$ days. After working together for $4$ days, the faster worker alone completes it in $12$ more days. How many days would the slower worker need alone for the whole job?",
+    "options": [],
+    "answer": "36",
+    "format": "NAT",
+    "solution": "Two thirds remain after $4$ days. The faster rate is $(2/3)/12=1/18$ per day. Subtracting from $1/12$ gives $1/36$ per day.",
+    "pitfall": "Subtracting completion times"
+  },
+  {
+    "id": "Mixed-170",
+    "topicCode": "C4",
+    "level": 3,
+    "marks": 1,
+    "prompt": "For $f(x)=\\ln(1+x^2)$, find the slope of the inverse of its positive branch at $\\ln 5$.",
+    "options": [],
+    "answer": "1.25",
+    "format": "NAT",
+    "solution": "At $x=2$ the derivative is $4/5$. Its reciprocal gives the inverse slope.",
+    "pitfall": "Differentiating at the output"
+  },
+  {
+    "id": "Mixed-171",
+    "topicCode": "A5",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A relation on a nonempty set is symmetric and transitive. Which additional conditions individually guarantee reflexivity?",
+    "options": [
+      "Every element has an incoming edge",
+      "At least one edge exists",
+      "The relation is antisymmetric",
+      "Every element has an outgoing edge"
+    ],
+    "answer": "AD",
+    "format": "MSQ",
+    "solution": "An incident edge gives its reverse by symmetry and then a loop by transitivity. A single loop on a two-element set satisfies the last two conditions but leaves one element uncovered.",
+    "pitfall": "Assuming all elements participate"
+  },
+  {
+    "id": "Mixed-172",
+    "topicCode": "L4",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A block matrix has top blocks $2I,I$ and bottom blocks $3I,4I$, with identity blocks of order $3$. Find its determinant.",
+    "options": [],
+    "answer": "125",
+    "format": "NAT",
+    "solution": "Subtract $1.5$ times the upper block row from the lower. The diagonal blocks become $2I$ and $2.5I$, giving $5^3$.",
+    "pitfall": "Ignoring block size"
+  },
+  {
+    "id": "Mixed-173",
+    "topicCode": "G7",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A circle is inscribed in a right triangle whose hypotenuse is $25$ cm and area is $150$ square cm. What is its radius in cm?",
+    "options": [],
+    "answer": "5",
+    "format": "NAT",
+    "solution": "The legs have product $300$ and squared sum $625$. Their sum is $\\sqrt{1225}=35$. The semiperimeter is $30$, so the radius is $150/30=5$.",
+    "pitfall": "Dividing by the full perimeter"
+  },
+  {
+    "id": "Mixed-174",
+    "topicCode": "P12",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Independent hourly counts have Poisson means $2$ and $3$. Given a combined count of $5$, find the probability that the first count is $2$.",
+    "options": [],
+    "answer": "0.3456",
+    "format": "NAT",
+    "solution": "The conditional count is binomial with $5$ trials and success probability $2/5$. Thus $\\binom52(0.4)^2(0.6)^3=0.3456$.",
+    "pitfall": "Using the unconditional count"
+  },
+  {
+    "id": "Mixed-175",
+    "topicCode": "L13",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A map $T$ sends a real vector space of dimension $9$ onto a space of dimension $5$. A subspace $W$ of the domain has dimension $7$. What is the smallest possible dimension of $T(W)$?",
+    "options": [
+      "$5$",
+      "$3$",
+      "$2$",
+      "$4$"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "The kernel has dimension $4$. At most four of the seven independent directions can disappear. Choosing $W$ to contain the entire kernel attains the bound $7-4=3$.",
+    "pitfall": "Subtracting the image dimension instead of the kernel dimension"
+  },
+  {
+    "id": "Mixed-176",
+    "topicCode": "M4",
+    "level": 4,
+    "marks": 2,
+    "prompt": "An intercept-free regression has columns $u,v,u+2v$, where $u,v$ are independent vectors. Which predictions are identical for every least-squares minimizer at the indicated new rows?",
+    "options": [
+      "$(2,-1,0)$",
+      "$(1,1,3)$",
+      "$(0,2,1)$",
+      "$(1,0,1)$"
+    ],
+    "answer": "ABD",
+    "format": "MSQ",
+    "solution": "All minimizers differ by multiples of $(1,2,-1)$. A row gives a unique prediction exactly when its dot product with this direction vanishes.",
+    "pitfall": "Assuming every new prediction is unique"
+  },
+  {
+    "id": "Mixed-177",
+    "topicCode": "L13",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A linear map on $\\mathbb R^7$ has rank $5$. Which ranks can its square attain?",
+    "options": [
+      "$5$",
+      "$2$",
+      "$4$",
+      "$3$"
+    ],
+    "answer": "ACD",
+    "format": "MSQ",
+    "solution": "The second application loses at most two dimensions. Two nilpotent chains of length two, one such chain plus a zero block, or two zero blocks realize losses of $2$, $1$ or $0$ respectively. Fill remaining dimensions with identity.",
+    "pitfall": "Assuming rank must fall"
+  },
+  {
+    "id": "Mixed-178",
+    "topicCode": "A2",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A directed chain $S\\to U\\to V\\to T$ has successive costs $3$, $4$ and $2$. With $h(S)=8,h(V)=2,h(T)=0$, which values of $h(U)$ give consistency?",
+    "options": [
+      "$7$",
+      "$5$",
+      "$4$",
+      "$6$"
+    ],
+    "answer": "BD",
+    "format": "MSQ",
+    "solution": "Consistency requires $8\\le3+h(U)$ and $h(U)\\le4+2$. The final arc satisfies equality. Thus the interval is $[5,6]$.",
+    "pitfall": "Checking only outgoing arcs"
+  },
+  {
+    "id": "Mixed-179",
+    "topicCode": "B11",
+    "level": 3,
+    "marks": 1,
+    "prompt": "A signed two’s-complement field must store every integer from $-700$ to $900$. What is the smallest width in bits?",
+    "options": [],
+    "answer": "11",
+    "format": "NAT",
+    "solution": "Ten bits end at $511$. Eleven bits cover $-1024$ through $1023$, meeting both bounds.",
+    "pitfall": "Using an unsigned range"
+  },
+  {
+    "id": "Mixed-180",
+    "topicCode": "L14",
+    "level": 3,
+    "marks": 1,
+    "prompt": "In $A=LU$ with unit lower triangular $L$, the first row of $A$ is $(2,3)$ and the second is $(6,11)$. Find the last pivot of $U$.",
+    "options": [],
+    "answer": "2",
+    "format": "NAT",
+    "solution": "The multiplier is $3$. The remaining pivot is $11-3(3)=2$.",
+    "pitfall": "Using the original diagonal"
+  },
+  {
+    "id": "Mixed-181",
+    "topicCode": "M2",
+    "level": 4,
+    "marks": 2,
+    "prompt": "An alert costs $3$ if the item is healthy. Missing a defective item costs $12$. Correct decisions cost zero. Which calibrated defect probabilities strictly favor issuing an alert?",
+    "options": [
+      "$0.20$",
+      "$0.15$",
+      "$0.75$",
+      "$0.21$"
+    ],
+    "answer": "CD",
+    "format": "MSQ",
+    "solution": "An alert costs $3(1-p)$ in expectation and silence costs $12p$. An alert is strictly better for $p>0.2$, excluding equality.",
+    "pitfall": "Including the tie"
+  },
+  {
+    "id": "Mixed-182",
+    "topicCode": "G8",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Five distinct positive integers have median $8$ and mean $10$. What is the greatest possible largest integer?",
+    "options": [],
+    "answer": "30",
+    "format": "NAT",
+    "solution": "The total is $50$. The smallest possible first four entries are $1,2,8,9$, leaving $30$, which satisfies the order.",
+    "pitfall": "Repeating the median"
+  },
+  {
+    "id": "Mixed-183",
+    "topicCode": "P5",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A factory was chosen uniformly from three factories and a randomly drawn unit from it failed. Their failure rates are $1\\%$, $3\\%$ and $6\\%$. A second, conditionally independent unit from the same factory is tested. Find its failure probability as a percentage.",
+    "options": [],
+    "answer": "4.6",
+    "format": "NAT",
+    "solution": "The posterior weights are $0.1$, $0.3$ and $0.6$. Weighting the rates gives $0.1+0.9+3.6=4.6$ percent.",
+    "pitfall": "Reusing equal prior weights"
+  },
+  {
+    "id": "Mixed-184",
+    "topicCode": "A8",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Evidence has probability $0.04$. Independent prior samples are rejected unless they match it. How many draws are expected before and including the tenth accepted draw?",
+    "options": [],
+    "answer": "250",
+    "format": "NAT",
+    "solution": "Each accepted draw needs a geometric waiting time with mean $1/0.04=25$. Ten such waits average $250$ draws.",
+    "pitfall": "Counting rejected draws alone"
+  },
+  {
+    "id": "Mixed-185",
+    "topicCode": "C1",
+    "level": 4,
+    "marks": 2,
+    "prompt": "An increasing affine map satisfies $f(f(x))=9x+8$. Find $f(5)$.",
+    "options": [],
+    "answer": "17",
+    "format": "NAT",
+    "solution": "The positive slope is $3$. The intercept satisfies $4b=8$, so the value is $17$.",
+    "pitfall": "Choosing the negative slope"
+  },
+  {
+    "id": "Mixed-186",
+    "topicCode": "M18",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A centered cloud in three dimensions has covariance trace $18$ and determinant $24$. Its largest eigenvalue is $12$. What is the smallest mean squared Euclidean reconstruction error with two principal components, using covariance normalized by sample size?",
+    "options": [
+      "$6$",
+      "$3+\\sqrt7$",
+      "$3-\\sqrt7$",
+      "$2$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "The remaining values sum to $6$ and multiply to $2$. They solve $t^2-6t+2=0$. The discarded variance is $3-\\sqrt7$.",
+    "pitfall": "Discarding both smaller components"
+  },
+  {
+    "id": "Mixed-187",
+    "topicCode": "B15",
+    "level": 5,
+    "marks": 2,
+    "prompt": "For each disjoint group we store count, mean and population variance. Which overall measures can be recovered for arbitrary nonempty groups?",
+    "options": [
+      "Population variance",
+      "Mean",
+      "Sum of squared observations",
+      "Median"
+    ],
+    "answer": "ABC",
+    "format": "MSQ",
+    "solution": "A group contributes $n\\mu$ and $n(v+\\mu^2)$ to the two raw sums. These recover mean and variance. The triples $(-1,-1,2)$ and $(-2,1,1)$ agree on summaries but differ in median.",
+    "pitfall": "Averaging variances without between-group variation"
+  },
+  {
+    "id": "Mixed-188",
+    "topicCode": "D4",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Which outputs can an initially empty stack produce from inputs A B C D E in order with interleaved pushes and pops?",
+    "options": [
+      "E D C B A",
+      "C A B E D",
+      "D B C A E",
+      "B D C E A"
+    ],
+    "answer": "AD",
+    "format": "MSQ",
+    "solution": "After C arrives first in output, B blocks A. After D arrives first, C blocks B. The reverse order is feasible, as is popping B before pushing C and D and then popping D and C.",
+    "pitfall": "Ignoring buried entries"
+  },
+  {
+    "id": "Mixed-189",
+    "topicCode": "P21",
+    "level": 3,
+    "marks": 1,
+    "prompt": "Independent packets have mean weight $50$ and standard deviation $6$ grams. For $144$ packets use the normal approximation and $\\Phi(2)=0.9772$. Estimate the probability their total exceeds $7344$ grams.",
+    "options": [],
+    "answer": "0.0228",
+    "format": "NAT",
+    "solution": "The mean is $7200$ and standard deviation $72$. The threshold is two standard deviations above the mean, leaving $1-0.9772$.",
+    "pitfall": "Adding standard deviations"
+  },
+  {
+    "id": "Mixed-190",
+    "topicCode": "G6",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Seven distinct books include three poetry books. How many linear arrangements have exactly one adjacent pair of poetry books, with the third separated from the pair?",
+    "options": [],
+    "answer": "2880",
+    "format": "NAT",
+    "solution": "Four other books give $4!$ orders and $5$ gaps. Choose the pair gap in $5$ ways and the single gap in $4$ ways. Assign poetry titles in $3!$ ways, giving $24(5)(4)(6)=2880$.",
+    "pitfall": "Counting three consecutive poetry books"
+  },
+  {
+    "id": "Mixed-191",
+    "topicCode": "P14",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A variable has CDF zero below $0$, $(1+x)/4$ for $0\\le x<2$, and $1$ thereafter. Which statements hold?",
+    "options": [
+      "There is mass $0.25$ at $2$",
+      "There is mass $0.25$ at $0$",
+      "The mean is $0.5$",
+      "The median is $1$"
+    ],
+    "answer": "ABD",
+    "format": "MSQ",
+    "solution": "Each jump is $0.25$. The continuous half is uniform between the jumps. Symmetry gives mean $1$ and the CDF crosses $0.5$ at $1$.",
+    "pitfall": "Dropping endpoint mass"
+  },
+  {
+    "id": "Mixed-192",
+    "topicCode": "D14",
+    "level": 5,
+    "marks": 2,
+    "prompt": "How many edges must be removed from the complete graph on $8$ vertices to make it bipartite with as few removals as possible?",
+    "options": [],
+    "answer": "12",
+    "format": "NAT",
+    "solution": "Of $28$ edges at most $4(4)=16$ can cross a bipartition. Keeping all such edges attains the bound.",
+    "pitfall": "Removing just one triangle"
+  },
+  {
+    "id": "Mixed-193",
+    "topicCode": "M15",
+    "level": 3,
+    "marks": 1,
+    "prompt": "One-dimensional points $0,2,4,11,13$ start with centers $0$ and $6$. After one nearest-center assignment and mean update, how many points change clusters at the next assignment?",
+    "options": [],
+    "answer": "1",
+    "format": "NAT",
+    "solution": "The initial boundary is $3$. Updated centers are $1$ and $28/3$, so the boundary becomes $31/6$. Only $4$ crosses it.",
+    "pitfall": "Updating a center during assignment"
+  },
+  {
+    "id": "Mixed-194",
+    "topicCode": "B5",
+    "level": 4,
+    "marks": 2,
+    "prompt": "In T, x contains $1$, $2$, $2$ and NULL. How many rows survive?\n`SELECT * FROM T\nWHERE x NOT IN (1, NULL)`",
+    "options": [
+      "$1$",
+      "$3$",
+      "$0$",
+      "$2$"
+    ],
+    "answer": "C",
+    "format": "MCQ",
+    "solution": "For $1$ the condition is false. For all other rows it is unknown because of the NULL comparison. WHERE retains only true rows.",
+    "pitfall": "Treating unknown as true"
+  },
+  {
+    "id": "Mixed-195",
+    "topicCode": "G3",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A policy says “Only registered visitors may enter the archive. Every registered visitor may enter the lobby.” Which situation contradicts the policy? Assume permissions are enforced.",
+    "options": [
+      "An unregistered visitor enters the lobby",
+      "An unregistered visitor enters the archive",
+      "A registered visitor chooses to stay outside",
+      "A registered visitor is denied archive access"
+    ],
+    "answer": "B",
+    "format": "MCQ",
+    "solution": "Archive entry requires registration. Registration guarantees lobby permission alone, and the policy leaves unregistered lobby access open. Permission never compels entry.",
+    "pitfall": "Reading “only” as a guarantee"
+  },
+  {
+    "id": "Mixed-196",
+    "topicCode": "L2",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A list of $6$ vectors spans a space of dimension $4$. How many unordered pairs of positions can be removed while retaining the span, at most?",
+    "options": [
+      "$15$",
+      "$12$",
+      "$6$",
+      "$8$"
+    ],
+    "answer": "A",
+    "format": "MCQ",
+    "solution": "Take vectors $(1,t,t^2,t^3)$ at six distinct values. Every four are independent by the Vandermonde determinant. Thus all $15$ pairs work.",
+    "pitfall": "Assuming only one chosen basis survives"
+  },
+  {
+    "id": "Mixed-197",
+    "topicCode": "D8",
+    "level": 3,
+    "marks": 1,
+    "prompt": "Insert $21$, $32$, $10$ and $43$ into an empty $11$-slot table by linear probing from $k\\bmod11$. How many probes are made in total, counting empty slots?",
+    "options": [],
+    "answer": "10",
+    "format": "NAT",
+    "solution": "All keys hash to $10$. With wraparound the probe counts are $1$ through $4$, totalling $10$.",
+    "pitfall": "Ignoring the final empty slot"
+  },
+  {
+    "id": "Mixed-198",
+    "topicCode": "C4",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A differentiable function satisfies $f(x+y)=f(x)f(y)$, $f(0)=1$ and $f'(0)=-3$. Find $f''(0)$.",
+    "options": [],
+    "answer": "9",
+    "format": "NAT",
+    "solution": "Setting the second argument to zero after differentiation gives $f'=-3f$. Differentiate again to get $9f$.",
+    "pitfall": "Assuming the second derivative is unspecified"
+  },
+  {
+    "id": "Mixed-199",
+    "topicCode": "M5",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Two identical columns $u$ with $u^\\top u=5$ predict $y=6u$. Minimize $\\|y-Xw\\|^2+2\\|w\\|^2$. What is either coefficient at the optimum?",
+    "options": [],
+    "answer": "2.5",
+    "format": "NAT",
+    "solution": "Writing each coefficient as $a$ gives $5(6-2a)^2+4a^2$. Its derivative is $48a-120$, so $a=2.5$.",
+    "pitfall": "Splitting the unpenalized fit equally"
+  },
+  {
+    "id": "Mixed-200",
+    "topicCode": "A3",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A MAX player chooses between a sure payoff $4$ and a MIN node with leaves $x+2,10-x$. For how many integers $x$ is the second choice strictly better?",
+    "options": [],
+    "answer": "3",
+    "format": "NAT",
+    "solution": "Require $x+2>4$ and $10-x>4$, hence $2<x<6$. Only $3$, $4$ and $5$ qualify.",
+    "pitfall": "Allowing a tie"
+  }
+]

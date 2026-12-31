@@ -133,16 +133,17 @@
     "skill": "Exclusive choice",
     "level": 4,
     "marks": 2,
-    "prompt": "Exactly one of $P,Q$ is true and $R$ has the same truth value as $P$. Which formula must be true?",
+    "prompt": "Exactly one of $P,Q$ is true. The truth value of $R$ equals that of $P$. Which formulas hold in every assignment that meets both constraints?",
     "options": [
       "$Q\\leftrightarrow R$",
       "$Q\\leftrightarrow\\neg R$",
       "$P\\to Q$",
-      "$Q\\land R$"
+      "$R\\lor \\neg Q$"
     ],
     "answer": "B",
-    "solution": "Since R equals P and Q is opposite to P, Q equals the negation of R. A true P rules out $P\\to Q$.",
-    "pitfall": "Treating exactly one as at least one"
+    "solution": "The possible triples $(P,Q,R)$ are $(1,0,1)$ and $(0,1,0)$, with $1$ denoting true. In both, $Q$ and $R$ are opposites. The first triple refutes $P\\to Q$ and the second refutes $R\\lor\\neg Q$.",
+    "pitfall": "Treating exactly one as at least one",
+    "format": "MSQ"
   },
   {
     "id": "A4-11",

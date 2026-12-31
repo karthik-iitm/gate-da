@@ -16,9 +16,10 @@ Project credits
 
 ## What's available
 
-[Practice](https://karthik-iitm.github.io/gate-da/#Practice) includes **1,905 questions**.
+[Practice](https://karthik-iitm.github.io/gate-da/#Practice) includes **2,105 questions**.
 
 - **1,710 originals** cover all eight subjects. Each of the 114 topics has 15 questions across five difficulty levels.
+- **200 [Mixed Practice questions](https://karthik-iitm.github.io/gate-da/#Practice-mixed)** span all eight subjects at Medium, Hard and Challenge levels. Identify the subject and concept yourself. Hints remain available, with filters and subject and topic labels hidden.
 - **195 [previous-year questions](https://karthik-iitm.github.io/gate-da/#PYQs)** cover the 2024, 2025 and 2026 GATE DA papers. Filter by year or topic. Selected diagrams and tables have been redrawn for readability. Open the original layout to compare them with the paper.
 
 | Subject | Originals |
@@ -38,8 +39,8 @@ Project credits
 
 Use the sidebar on desktop or the menu on your phone. The site uses the Emerald theme and starts in your device’s preferred light or dark mode. Use the sun or moon button at the top right to switch modes. This browser remembers your choice.
 
-1. **Choose a topic.** Search the Syllabus or filter Practice by subject, topic, difficulty or format. Choose Originals or Past papers to narrow the list.
-2. **Try a question.** Pick one option for MCQ, select every correct option for MSQ or enter a number for NAT. Choose **Check answer** to see the result and worked solution. Jump between questions using the numbered palette.
+1. **Choose a topic.** Search the Syllabus or filter Practice by subject, topic, difficulty or format. Choose Originals or PYQs to narrow the list.
+2. **Try a question.** Pick one option for MCQ, select all correct options for MSQ (one or more) or enter a number for NAT. Choose **Check answer** to see the result and worked solution. Jump between questions using the numbered palette.
 3. **Review and retry.** Choose **Save** to add a question to Bookmarks. Incorrect answers stay in Mistakes even after a successful retry.
 4. **Track progress.** Resume from the Dashboard and review topic performance in Analytics. A correct retry counts as solved. Hints are available in Practice, PYQs and untimed mock practice. Opening a hint before your first answer check excludes that question from first-try accuracy. Hints on retries leave the original result intact. Mark topics complete in the Syllabus as you finish them.
 5. **Take a mock.** Open Mock papers and choose Practice or Exam. The first 10 questions cover General Aptitude. The remaining 55 mix technical subjects.

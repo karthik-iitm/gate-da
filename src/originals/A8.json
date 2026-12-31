@@ -149,7 +149,7 @@
     "skill": "Estimator precision",
     "level": 4,
     "marks": 2,
-    "prompt": "An independent Monte Carlo estimate of an event probability $0<p<1$ averages binary indicators. By what factor must the sample count be multiplied to reduce the standard deviation of this estimate to one third of its original value?",
+    "prompt": "Estimate an event probability $0<p<1$ by averaging the indicators from independent trials with the same success probability. By what factor must you multiply the number of trials to reduce the standard deviation of the estimate to one third of its current value?",
     "options": [
       "$3$",
       "$27$",
@@ -176,7 +176,7 @@
     "skill": "Importance support",
     "level": 4,
     "marks": 2,
-    "prompt": "A target distribution on a finite state space gives positive probability to every state. An independent importance sampler uses a proposal assigning zero probability to one state and positive probability to every other state. Which statements hold?",
+    "prompt": "A target distribution assigns positive probability to every state of a finite space. An importance sampler draws independently from a proposal that excludes exactly one state. Each draw receives weight equal to the target probability divided by the proposal probability. Which statements hold?",
     "options": [
       "Rescaling all sampled weights by the same positive constant repairs the mismatch.",
       "More draws alone remove the support mismatch.",
@@ -192,16 +192,17 @@
     "skill": "Reducible Gibbs chains",
     "level": 5,
     "marks": 2,
-    "prompt": "A binary pair $(X,Y)$ has probability $1/2$ each on $(0,0)$ and $(1,1)$ and zero elsewhere. Starting at $(0,0)$, a sampler alternately resamples one coordinate from its full conditional. What is the limiting fraction of visits with $X=1$?",
+    "prompt": "A pair $(X,Y)$ takes values $(0,0)$ and $(1,1)$ with probability $1/2$ each. Starting at $(0,0)$, a Gibbs sampler updates $X$ given $Y$, then $Y$ given the new $X$, and repeats. Which statements are true?",
     "options": [
-      "$0$",
-      "$\\dfrac{1}{4}$",
-      "$\\dfrac{1}{2}$",
-      "$1$"
+      "The fraction of visits with $X=1$ converges to $0$.",
+      "The target is the unique stationary distribution of the chain observed after full sweeps.",
+      "Starting from $(1,1)$ would yield the same limiting sample mean of $X$.",
+      "Randomly choosing which coordinate to update at each step would allow the sampler to reach $(1,1)$."
     ],
     "answer": "A",
-    "solution": "Given either coordinate is zero, the other must also be zero. No single update can leave the starting state, so the empirical fraction remains zero.",
-    "pitfall": "A stationary target alone does not guarantee convergence from every starting point"
+    "solution": "The two coordinates must agree. Updating either coordinate alone therefore leaves both supported states fixed. Starting at $(0,0)$ gives an average of $0$, whereas starting at $(1,1)$ gives $1$. A point mass on either state is stationary, and changing the update order cannot connect them.",
+    "pitfall": "A stationary target alone does not guarantee convergence from every starting point",
+    "format": "MSQ"
   },
   {
     "id": "A8-14",

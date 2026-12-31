@@ -236,10 +236,10 @@
     "skill": "Collider combinations",
     "level": 5,
     "marks": 2,
-    "prompt": "How many subsets of $\\{B,C,D,F\\}$ make A and E d-connected in the network shown?",
+    "prompt": "Choose a subset of $\\{B,C,D,F\\}$ as the observed variables. No other variable is observed. For how many such subsets are A and E d-connected in the graph?",
     "options": [],
     "answer": "3",
-    "solution": "B and D are colliders while C is a noncollider. D must be observed and C must not be observed. At least one of B and its descendant F must be observed. This gives three choices.",
+    "solution": "On the path from A to E, C is a noncollider and must remain unobserved. Both colliders must be activated. D must be observed, while B can be activated by observing B itself or its descendant F. The three sets are $\\{B,D\\}$, $\\{D,F\\}$ and $\\{B,D,F\\}$.",
     "pitfall": "Activating one collider but leaving the other closed",
     "figure": {
       "path": "illustrations/A6-14.svg",
@@ -251,7 +251,7 @@
     "skill": "Faithfulness",
     "level": 5,
     "marks": 2,
-    "prompt": "Three binary variables factorize according to the network shown. No faithfulness assumption is imposed. Which statements are possible for at least one strictly positive joint distribution?",
+    "prompt": "The three binary variables have a strictly positive joint distribution that factors according to the graph. Extra independences are allowed. Consider each statement separately. Which can hold for some choice of the probability tables?",
     "options": [
       "A and B become dependent given C.",
       "A and B are independent given C.",

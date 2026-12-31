@@ -144,7 +144,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Removing zeros",
-    "prompt": "A counter with $X\\sim\\operatorname{Pois}(2)$ records only intervals containing at least one arrival. What is the variance of the count in a recorded interval? Write $q=1-e^{-2}$.",
+    "prompt": "The number of arrivals $X$ in a fixed time interval has a Poisson distribution with mean $2$. A counter saves an interval only if $X\\ge1$. What is the variance of $X$ conditional on the interval being saved? Write $q=1-e^{-2}$.",
     "options": [
       "$\\dfrac2q$",
       "$\\dfrac6q-\\dfrac4{q^2}$",

@@ -106,7 +106,7 @@
     "skill": "Bipartite graphs",
     "level": 3,
     "marks": 2,
-    "prompt": "Which single edge can be added to the undirected graph shown while preserving bipartiteness? Each option joins previously nonadjacent vertices.",
+    "prompt": "Which edges could be added to the undirected graph shown without destroying bipartiteness? Add just the edge being tested to the original graph in each case.",
     "options": [
       "BC",
       "DE",
@@ -119,7 +119,8 @@
     "figure": {
       "path": "illustrations/D14-07.svg",
       "description": "Undirected graph on A through F. Edges: A–B, B–D, D–F, F–E, E–C, C–A."
-    }
+    },
+    "format": "MSQ"
   },
   {
     "id": "D14-08",

@@ -184,7 +184,7 @@
       "At least one coefficient $a_i$ is zero."
     ],
     "answer": "A",
-    "solution": "For a relation with coefficient sum $s$, comparing coordinates gives $c_i=sa_i$. A nonzero relation needs $s\\ne0$ and hence $\\sum a_i=1$. Conversely use $c_i=a_i$. For the converse, $\\sum a_i(v_i-w)=w-w=0$ and at least one coefficient is nonzero.",
+    "solution": "Suppose $\\sum_i c_i(v_i-w)=0$ and put $s=\\sum_i c_i$. Comparing basis coefficients in $\\sum_i c_i v_i=sw$ gives $c_i=sa_i$. For a nonzero relation, $s$ cannot vanish. Summing the coefficients and dividing by $s$ gives $\\sum_i a_i=1$. Conversely, if this sum is one, taking $c_i=a_i$ gives a nonzero relation since $\\sum_i a_i(v_i-w)=w-w=0$.",
     "pitfall": "Treating translation as a linear isomorphism"
   },
   {

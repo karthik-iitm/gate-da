@@ -98,7 +98,7 @@
       "$48$"
     ],
     "answer": "D",
-    "solution": "The five units have $4!$ circular orders. Either member of the pair may come first clockwise, so there are $2(4!)=48$ arrangements.",
+    "solution": "Treat the two designated people as one block, leaving five units. Fix the block to remove rotations and order the other four people clockwise in $4!$ ways. Either member of the block can be first clockwise. Since reflections count separately, the result is $2(4!)=48$.",
     "pitfall": "Fixing the pair’s internal order"
   },
   {

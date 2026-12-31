@@ -145,7 +145,7 @@
     "skill": "Partition boundaries",
     "level": 4,
     "marks": 2,
-    "prompt": "A Hoare-style partition returns an index $j$ and promises that the inclusive subarrays $[l,j]$ and $[j+1,r]$ are correctly ordered relative to each other, with $l\\le j<r$. It makes no promise that a particular key is fixed. Which two intervals should be sorted recursively?",
+    "prompt": "An in-place partition on indices $l$ through $r$ returns $j$ with $l\\le j<r$. It guarantees $a[u]\\le a[v]$ whenever $l\\le u\\le j<v\\le r$. It does not guarantee that the pivot is in its final position. Which pair of inclusive recursive calls ensures both a correct sort and strict progress?",
     "options": [
       "$[l,j-1]$ and $[j+1,r]$",
       "$[l,j]$ and $[j,r]$",
@@ -204,7 +204,7 @@
     "skill": "Median of three",
     "level": 5,
     "marks": 2,
-    "prompt": "From $9$ distinct keys, choose three uniformly without replacement and use their median as pivot. What is the probability that the pivot has rank $5$? Round to three decimal places.",
+    "prompt": "Select a uniformly random three-element subset of nine distinct keys and take its median as the pivot. Number the original keys from $1$ (smallest) to $9$ (largest). What is the probability that the pivot has rank $5$? Round to three decimal places.",
     "options": [],
     "answer": "0.190",
     "solution": "Choose one key from the four below rank $5$ and one from the four above. There are $4\\cdot4=16$ favourable triples out of $\\binom93=84$. The probability $4/21$ rounds to $0.190$.",

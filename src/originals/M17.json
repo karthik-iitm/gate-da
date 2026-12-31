@@ -15,15 +15,15 @@
     "level": 1,
     "marks": 1,
     "skill": "Motivation",
-    "prompt": "Which can be benefits of dimensionality reduction?",
+    "prompt": "A team replaces each high-dimensional observation with a shorter vector. Which outcomes are possible benefits of dimensionality reduction?",
     "options": [
-      "Guaranteed perfect prediction",
+      "A guarantee of lower test error for every classification task",
       "Lower storage per encoded sample",
       "Visualization in two dimensions",
       "Removal of irrelevant variation"
     ],
     "answer": "BCD",
-    "solution": "Fewer coordinates can reduce storage and support plotting. Discarded directions can be noise or predictive signal, so perfect prediction is not guaranteed.",
+    "solution": "A shorter vector can require less storage and a two-coordinate representation can be plotted. Some discarded directions may contain only noise, but they can also carry class information. Reducing the dimension does not guarantee lower test error.",
     "pitfall": "Assuming all discarded components are irrelevant"
   },
   {
@@ -31,15 +31,15 @@
     "level": 1,
     "marks": 1,
     "skill": "Feature extraction",
-    "prompt": "Which operation creates a new feature by combining original coordinates?",
+    "prompt": "A dataset contains several numerical features. Which operation constructs a feature whose value depends on more than one of the original coordinates?",
     "options": [
-      "Keep only column $1$",
-      "Drop column $2$",
-      "Replace two coordinates by their sum",
-      "Remove a duplicate row"
+      "Keep the feature with the largest sample variance.",
+      "Scale each column by its own standard deviation.",
+      "Use the sum of the first two coordinates as a feature.",
+      "Replace each entry with its rank within its column."
     ],
     "answer": "C",
-    "solution": "A sum uses information from two coordinates to construct a new variable. Dropping columns is selection and removing rows changes sample count.",
+    "solution": "Two observations with the same first coordinate can have different sums because the second coordinate also contributes. Each of the other procedures retains or transforms a single coordinate at a time once fitted.",
     "pitfall": "Confusing feature selection and extraction"
   },
   {
@@ -117,7 +117,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Orthonormal codes",
-    "prompt": "For $U$ with orthonormal columns and code $z=U^Tx$, which statements are true?",
+    "prompt": "Let $U\\in\\mathbb R^{d\\times k}$ have orthonormal columns, with $1\\le k\\le d$. For $x\\in\\mathbb R^d$, set $z=U^Tx$. Which statements hold for every such $U$ and $x$? Use Euclidean distances and norms.",
     "options": [
       "$UU^T=I$ for every such $U$",
       "$U^T(x-Uz)=0$",

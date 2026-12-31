@@ -133,7 +133,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Minimax cost",
-    "prompt": "Find the minimum over real $x$ of $\\max\\{(x-1)^2,4(x-7)^2\\}$.",
+    "prompt": "Choose a real number $x$ to minimize the larger of two costs, $(x-1)^2$ and $4(x-7)^2$. What is the minimum possible value of this larger cost?",
     "options": [],
     "answer": "16",
     "solution": "Moving into $[1,7]$ improves both costs from outside. Inside, the first rises and the second falls, so balance their square roots: $x-1=2(7-x)$. At $x=5$ both costs are $16$.",

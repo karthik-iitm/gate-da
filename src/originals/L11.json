@@ -149,7 +149,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Polynomial annihilator",
-    "prompt": "A real square matrix $A$ satisfies $A^2-5A+6I=0$. Which statements must be true?",
+    "prompt": "Let $A$ be a real square matrix satisfying $A^2-5A+6I=0$. Which statements must be true for every such $A$?",
     "options": [
       "It is singular.",
       "It is symmetric.",
@@ -158,7 +158,8 @@
     ],
     "answer": "C",
     "solution": "Its minimal polynomial divides $(t-2)(t-3)$, which has distinct real roots. A scalar $2I$ needs only one root. A triangular matrix with diagonal $2$,$3$ and a nonzero upper entry need not be symmetric.",
-    "pitfall": "Assuming every annihilator root occurs"
+    "pitfall": "Assuming every annihilator root occurs",
+    "format": "MSQ"
   },
   {
     "id": "L11-12",

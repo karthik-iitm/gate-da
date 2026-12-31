@@ -50,7 +50,7 @@ Run `python3 tests/check_calculus.py` with SymPy installed to check the format m
 
 ## Linear Algebra
 
-Run `python3 tests/check_linear_algebra.py` with NumPy and SciPy installed to check L1–L15 for distinct prompts, five difficulty levels, one question of each format per level 75 numerical answer keys and 150 reviewed option keys. The option keys are regression checks. They do not independently establish mathematical correctness.
+Run `python3 tests/check_linear_algebra.py` with NumPy and SciPy installed to check L1–L15 for distinct prompts, five difficulty levels, one numerical, one single-answer and one multiple-answer key per level, 75 numerical answer keys and 150 reviewed option keys. The option keys are regression checks. They do not independently establish mathematical correctness.
 
 ## Single-file review export
 
@@ -58,7 +58,7 @@ Every build regenerates `review/GATE-DA-Complete-Question-Bank-Gemini-Review.jso
 
 ## Machine Learning
 
-Run `python3 tests/check_ml.py` with NumPy and SciPy installed. It checks M1–M18 for 270 distinct prompts, one MCQ, MSQ and NAT per difficulty level in each topic, and all 90 numerical answer keys. The browser grading check exercises the saved keys separately from mathematical verification.
+Run `python3 tests/check_ml.py` with NumPy and SciPy installed. It checks M1–M18 for 270 distinct prompts, one single-answer key, one multiple-answer key and one numerical key per difficulty level in each topic, and all 90 numerical answer keys. The browser grading check exercises the saved keys separately from mathematical verification.
 
 ## Bank checks and hints
 
@@ -67,3 +67,5 @@ Keep hints in `src/hints.json` keyed by stable question ID, including the mock I
 Run `npm run review:json` followed by `node tests/bank.mjs` to validate the combined export, including hint coverage, solution presence, option structure, numerical ranges and KaTeX syntax. Run `python3 tests/check_papers.py` for the mock and past-paper calculation checks. Run the subject checks listed above after content changes.
 
 For the browser check, serve the built site at http://127.0.0.1:3000/ or set `SITE_URL` to your preview base URL. Run `python3 tests/browser/hints.py` with Python Playwright and Chromium installed. The test uses an isolated browser session.
+
+An original with exactly one correct option defaults to MCQ. Set `"format": "MSQ"` on an original when students should assess each option independently even though exactly one is true. Both the app and review export use `src/originalFormat.js`. Run `npm run review:json` before `node tests/originals.mjs` to check format agreement.

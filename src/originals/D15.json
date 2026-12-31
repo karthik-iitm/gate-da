@@ -224,7 +224,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Traversal ambiguity",
-    "prompt": "Consider the unweighted, undirected graph shown. Allow any neighbour order. How many distinct BFS discovery sequences starting at A include every vertex of this graph?",
+    "prompt": "Run breadth-first search from A in the undirected graph shown. Mark a vertex when it first enters the queue. Each vertex’s neighbours can be listed in any order. How many distinct sequences of first discoveries are possible, including A itself?",
     "options": [
       "$4$",
       "$2$",

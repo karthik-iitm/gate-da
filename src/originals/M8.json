@@ -15,15 +15,15 @@
     "level": 1,
     "marks": 1,
     "skill": "Factorization",
-    "prompt": "Which assumption permits the usual Naive Bayes likelihood product?",
+    "prompt": "In a Naive Bayes classifier with at least three features, which assumption justifies writing the class-conditional joint distribution as a product of the individual class-conditional distributions?",
     "options": [
-      "The features are mutually independent conditional on the class.",
-      "The features are marginally independent.",
-      "All features have identical means.",
-      "All classes have equal prior probabilities."
+      "The features are mutually independent given the class.",
+      "The features are mutually independent before conditioning on the class.",
+      "Each pair of features has zero covariance within each class.",
+      "Each feature has the same marginal distribution in every class."
     ],
     "answer": "A",
-    "solution": "For a fixed class the joint likelihood factors into individual feature likelihoods. Marginal independence alone cannot ensure this.",
+    "solution": "The product is the definition of mutual conditional independence. Zero covariance alone does not imply independence. Independence before conditioning can disappear within a class, and equal marginals say nothing about how features vary together.",
     "pitfall": "Dropping the conditioning variable"
   },
   {
@@ -47,12 +47,12 @@
     "level": 2,
     "marks": 1,
     "skill": "Log scores",
-    "prompt": "For positive priors and likelihoods, which preserve the predicted class under a fixed tie rule?",
+    "prompt": "A classifier chooses the class with the highest posterior probability. Assume positive priors and likelihoods and a fixed rule for breaking ties. Which changes always preserve the prediction?",
     "options": [
-      "Drop unequal priors in every case",
-      "Drop the common evidence denominator",
-      "Maximize log of the joint score",
-      "Add the same constant to one class only"
+      "Ignore the priors even when the classes have unequal priors.",
+      "Compare the joint scores without dividing by the common evidence.",
+      "Compare the logarithms of the joint scores.",
+      "Add a positive constant to just one class’s score."
     ],
     "answer": "BC",
     "solution": "Log is increasing and evidence is positive and common. Unequal prior weights or a class-specific shift can change ordering.",
@@ -203,12 +203,12 @@
     "level": 5,
     "marks": 2,
     "skill": "Smoothing limit",
-    "prompt": "Two multinomial classes use a common finite vocabulary. For a fixed document, as the common symmetric additive smoothing parameter tends to infinity with fixed positive unequal priors, which class eventually wins?",
+    "prompt": "A multinomial Naive Bayes classifier uses two classes, a common finite vocabulary and fixed positive, unequal class priors. The training counts and test document are fixed. As the same positive smoothing count added to each word in each class grows without bound, which class eventually wins?",
     "options": [
       "Neither, always a tie.",
       "The smaller-prior class",
       "The larger-prior class",
-      "The class with more tokens"
+      "The class with the larger total training word count, regardless of prior"
     ],
     "answer": "C",
     "solution": "Every token probability tends to the reciprocal vocabulary size. The document likelihood ratio tends to $1$, leaving the unequal prior odds to decide.",

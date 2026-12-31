@@ -162,7 +162,7 @@
     "skill": "Partition boundary",
     "prompt": "The Python list $a$ contains one or more integers. Let $p$ be its original first value. Which statements must be true after the loop for every permitted input?\n`p = a[0]\ni = 0\nfor j in range(1, len(a)):\n    if a[j] < p:\n        i += 1\n        a[i], a[j] = a[j], a[i]`",
     "options": [
-      "The pivot is at index $i$.",
+      "The original first element ends up at index $i$.",
       "Indices $1$ through $i$ contain only values below $p$.",
       "All indices greater than $i$ contain values at least $p$.",
       "The relative order of values below $p$ is preserved."

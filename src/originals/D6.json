@@ -133,7 +133,7 @@
     "skill": "Shared suffix",
     "level": 3,
     "marks": 2,
-    "prompt": "Two singly linked lists share the nodes U and V. A reference $p$ points to U. Set the next field of U to a fresh node X whose next field is null. Leave all other references unchanged. Which statements are true?",
+    "prompt": "Two singly linked lists share nodes U and V as shown. Change the next pointer of U to a new node X whose next pointer is null. Leave all other pointers unchanged. Which statements are true after this single update?",
     "options": [
       "The list starting at Head $1$ now has three reachable nodes.",
       "The two heads still lead to a common node.",
@@ -230,7 +230,7 @@
     "prompt": "The loop reverses a singly linked list of at least three distinct nodes. Initially head points to the first node and the last next field is None. A chain starting at None is empty. Which statements hold after every completed iteration, including the last?\n`prev = None\ncur = head\nwhile cur is not None:\n    nxt = cur.next\n    cur.next = prev\n    prev, cur = cur, nxt`",
     "options": [
       "The two chains starting at prev and cur together contain each original node exactly once.",
-      "The nodes starting at cur appear in reverse order relative to the input.",
+      "After every iteration, the chain starting at cur contains the remaining nodes in reverse input order.",
       "The chain starting at head contains all processed nodes in reverse order.",
       "The chains starting at prev and cur are disjoint."
     ],

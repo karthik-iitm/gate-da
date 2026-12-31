@@ -74,7 +74,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Coefficient",
-    "prompt": "A predictor has coefficient $\\ln3$. Holding other inputs fixed, increasing it by one multiplies what by $3$?",
+    "prompt": "In a binary logistic regression, the input $x$ appears only as a linear term with coefficient $\\ln 3$ in the logit. If $x$ increases by one unit and all other inputs stay fixed, which quantity for the positive class is multiplied by $3$?",
     "options": [
       "Odds",
       "Prediction error",
@@ -117,7 +117,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Convexity",
-    "prompt": "For binary logistic negative log likelihood with finite parameters and design $X$, which statements are true?",
+    "prompt": "Consider the unregularized negative log likelihood for binary logistic regression with design matrix $X$. Include any intercept column in $X$ and evaluate derivatives at finite parameter values. Which statements hold?",
     "options": [
       "Full column rank gives a positive definite Hessian.",
       "A gradient of zero implies a global maximum in general.",
@@ -149,16 +149,17 @@
     "level": 4,
     "marks": 2,
     "skill": "Complete separation",
-    "prompt": "A binary logistic regression uses the two observations $(x,y)=(-1,0),(1,1)$ and a logit $wx$ with no intercept or penalty. How does the total negative log likelihood behave as $w\\to+\\infty$?",
+    "prompt": "Logistic regression with logit $wx$ is fitted to $(-1,0)$ and $(1,1)$, where each pair is an input and a class label. There is no intercept or penalty. Which statements about the total negative log likelihood $L(w)$ are true?",
     "options": [
-      "It reaches zero at $w=1$.",
-      "It approaches zero but remains positive for every finite $w$.",
-      "It stays constant.",
-      "It approaches positive infinity."
+      "$L(w)$ has a minimum at a finite positive $w$.",
+      "$L(w)$ approaches zero as $w\\to+\\infty$.",
+      "The derivative of $L$ is zero at $w=0$.",
+      "For $w>0$, zero classification error implies $L(w)=0$."
     ],
     "answer": "B",
-    "solution": "Both correct-label probabilities equal $\\sigma(w)$. Total loss is $2\\ln(1+e^{-w})$, positive at finite slopes and tending to zero.",
-    "pitfall": "Stopping when classification error vanishes"
+    "solution": "Both correct-label probabilities equal $\\sigma(w)$, so $L(w)=2\\ln(1+e^{-w})$. The loss is positive at every finite $w$ and tends to zero as $w$ grows. Its derivative is $-2/(1+e^w)$, which is $-1$ at zero. A positive slope classifies both points correctly, even though neither correct-label probability equals one.",
+    "pitfall": "Stopping when classification error vanishes",
+    "format": "MSQ"
   },
   {
     "id": "M6-12",

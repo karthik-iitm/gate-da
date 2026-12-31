@@ -63,7 +63,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Translation",
-    "prompt": "With nonconstant inputs, add $5$ to all responses and refit OLS with intercept. What stays unchanged?",
+    "prompt": "Fit a simple linear regression by ordinary least squares (OLS) with an intercept to observations with at least two distinct input values. Add $5$ to every response and refit on the same inputs. Which quantities stay unchanged?",
     "options": [
       "Residuals",
       "Slope",

@@ -117,7 +117,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Infinite limits",
-    "prompt": "Which tend to positive infinity as $x\\to0^+$?",
+    "prompt": "Which of these expressions tend to $+\\infty$ as $x$ approaches $0$ through positive values?",
     "options": [
       "$x\\ln x$",
       "$1/x^2$",

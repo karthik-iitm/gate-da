@@ -9,9 +9,10 @@ for topic in range(1, 8):
     rows = json.loads(path.read_text())
     for level in range(1, 6):
         formats = sorted('NAT' if not q['options'] else
-                         'MCQ' if len(q['answer']) == 1 else 'MSQ'
+                         q.get('format') or ('MCQ' if len(q['answer']) == 1 else 'MSQ')
                          for q in rows if q['level'] == level)
-        assert formats == ['MCQ', 'MSQ', 'NAT']
+        first = 'MSQ' if (topic, level) == (3, 5) else 'MCQ'
+        assert formats == [first, 'MSQ', 'NAT']
     bank.update({q['id']: q for q in rows})
 assert len({q['prompt'] for q in bank.values()}) == 105
 

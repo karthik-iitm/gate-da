@@ -231,7 +231,7 @@
     "skill": "Rehashing",
     "level": 5,
     "marks": 2,
-    "prompt": "A separate-chaining table starts empty with $4$ buckets. Immediately before an insertion that would make its load factor exceed $1$, it doubles the bucket count and rehashes every existing key exactly once. Insert $33$ distinct keys, with no deletions. Which statements are true?",
+    "prompt": "A hash table with separate chaining starts empty with $4$ buckets. The load factor is the number of keys divided by the number of buckets. Immediately before an insertion that would raise this ratio above $1$, double the bucket count and rehash each existing key once. Insert $33$ distinct keys with no deletions. Which statements are true?",
     "options": [
       "The first key is rehashed exactly three times.",
       "The existing keys undergo $60$ rehash operations in total.",

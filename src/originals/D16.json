@@ -220,7 +220,7 @@
     "skill": "Negative cycles",
     "level": 5,
     "marks": 2,
-    "prompt": "From source A in the directed graph shown, which vertices have walk costs from A unbounded below? Repeated vertices are allowed.",
+    "prompt": "In the directed graph shown, a walk may repeat vertices and edges. Its cost is the sum of the weights of all edge traversals. For which destinations can a walk starting at A have arbitrarily negative cost?",
     "options": [
       "B, D and E only",
       "A, B, D, E and F",

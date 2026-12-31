@@ -47,7 +47,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Thresholds",
-    "prompt": "A fixed score predicts positive at or above a threshold. Which counts cannot increase when the threshold rises?",
+    "prompt": "A binary classifier assigns a fixed score to each member of a labelled test set. It predicts positive when the score is at least the threshold. As the threshold rises on this same set, which counts cannot increase?",
     "options": [
       "True negatives",
       "False positives",

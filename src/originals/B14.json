@@ -78,7 +78,7 @@
     "skill": "Strictness and coverage",
     "level": 2,
     "marks": 1,
-    "prompt": "Assume each child must have exactly one parent at the next level. Which situations violate this rule?",
+    "prompt": "Each product must be assigned to exactly one category. A category may contain any number of products. Which situations violate these constraints?",
     "options": [
       "A product has no category.",
       "Two products share one category.",
@@ -94,12 +94,12 @@
     "skill": "Calendar ambiguity",
     "level": 3,
     "marks": 2,
-    "prompt": "A report groups transactions from multiple years by month number alone. Which revision yields distinct chronological month groups?",
+    "prompt": "A sales report groups transactions by month number, combining sales made in the same month of different years. Which grouping keeps each calendar month of each year separate?",
     "options": [
       "Group by month name alone.",
       "Group by year and month number.",
-      "Group by quarter alone.",
-      "Group by day of month alone."
+      "Group by year and quarter.",
+      "Group by quarter and month number."
     ],
     "answer": "B",
     "solution": "The year separates repeated month numbers. A month name alone merges January across years, and a quarter is coarser.",
@@ -164,7 +164,7 @@
     "skill": "Recoverability",
     "level": 4,
     "marks": 2,
-    "prompt": "Only yearly revenue totals by region are stored. No distribution assumptions or additional records are available. Which outputs are always obtainable?",
+    "prompt": "Each sale belongs to exactly one year and one region. The only stored data are total sales amounts for each year–region pair. Which quantities can always be recovered exactly?",
     "options": [
       "Yearly totals across regions",
       "Monthly totals for each region",
@@ -182,10 +182,10 @@
     "marks": 2,
     "prompt": "A store moved from North to South in July. A report must attribute each sale to the region valid when it occurred. Which mapping is appropriate?",
     "options": [
-      "Use the earliest region for every sale.",
-      "Join every sale to all historical regions.",
-      "Match the store and sale date to a dated membership interval.",
-      "Use the current region for every sale."
+      "Join all sales to the first region recorded for that store.",
+      "Join each sale to every region the store occupied that year.",
+      "Join by store and the membership interval covering the sale date.",
+      "Join every sale to the store’s region at the end of the reporting year."
     ],
     "answer": "C",
     "solution": "A dated mapping selects the applicable parent for each event. A fixed mapping rewrites one period, and joining every version duplicates revenue.",

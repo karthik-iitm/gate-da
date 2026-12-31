@@ -10,10 +10,10 @@
       "marks": 1,
       "level": 3,
       "format": "MCQ",
-      "prompt": "In formal written English, choose the verb that agrees with the nearer subject and fits the past tense. Neither the principal investigator nor the two assistants ___ available when the auditors arrived.",
+      "prompt": "Choose the verb that completes this sentence in formal written English. The sentence describes the situation at the moment of the auditors’ arrival.\n\n“Neither the principal investigator nor the two assistants ___ available when the auditors arrived.”",
       "options": [
         "were",
-        "is",
+        "have been",
         "was",
         "has been"
       ],
@@ -461,7 +461,7 @@
       "marks": 1,
       "level": 3,
       "format": "MCQ",
-      "prompt": "Two canonical margin planes are $3x+4y-7=\\pm1$. Find the full distance between them.",
+      "prompt": "In a two-dimensional feature space the two margin lines of a linear support vector machine satisfy $3x+4y-7=1$ and $3x+4y-7=-1$. What is the perpendicular distance between these lines?",
       "options": [
         "$2$",
         "$0.4$",
@@ -469,7 +469,7 @@
         "$0.2$"
       ],
       "answer": "B",
-      "solution": "The two planes have the same normal $(3,4)$ of length $5$. Their right sides after moving the constant are $8$ and $6$. The perpendicular distance is $|8-6|/5=0.4$.",
+      "solution": "The lines have a common normal $(3,4)$ of length $5$. Writing the equations with left side $3x+4y$ gives right sides $8$ and $6$. The full width is $|8-6|/5=0.4$. The value $0.2$ is the distance from the decision boundary to just one margin.",
       "pitfall": "Measuring just one side"
     },
     {
@@ -565,7 +565,7 @@
       "marks": 2,
       "level": 4,
       "format": "MCQ",
-      "prompt": "A rejection sampler independently proposes complete states from the prior. Evidence occurs with probability $0.02$. How many proposals are needed in expectation to obtain $50$ accepted states?",
+      "prompt": "A rejection sampler proposes independent complete assignments from the prior and accepts an assignment exactly when it agrees with the evidence. The evidence has prior probability $0.02$. What is the expected total number of proposals, including accepted ones, needed to obtain $50$ acceptances?",
       "options": [
         "$1000$",
         "$50$",
@@ -717,10 +717,10 @@
       "marks": 2,
       "level": 4,
       "format": "NAT",
-      "prompt": "A randomly chosen coin is fair with probability $0.6$ and double-headed otherwise. The same coin is tossed three times and shows three heads. What is the conditional probability of a tail on the fourth toss? Round to three decimals.",
+      "prompt": "A box contains fair and double-headed coins. A random selection gives a fair coin with probability $0.6$ and a double-headed coin otherwise. Given the selected coin, successive tosses are independent. The first three tosses all show heads. What is the probability that the fourth toss of the same coin shows tails? Round to three decimal places.",
       "options": [],
       "answer": "0.079",
-      "solution": "The fair-coin posterior is $(0.6/8)/(0.6/8+0.4)=3/19$. Multiply by one half to obtain $3/38$, rounding to $0.079$.",
+      "solution": "If the coin is fair, three heads have likelihood $1/8$. For the double-headed coin the likelihood is $1$. The posterior probability of a fair coin is $$\\frac{0.6/8}{0.6/8+0.4}=\\frac{3}{19}.$$Only that coin can produce a tail. Multiplying by $1/2$ gives $3/38\\approx0.079$.",
       "pitfall": "Choosing a new coin for each toss"
     },
     {
@@ -809,7 +809,7 @@
       "marks": 2,
       "level": 4,
       "format": "MCQ",
-      "prompt": "A fair coin is tossed $6$ times. Conditional on exactly $3$ heads, what is the probability that no two heads are consecutive?",
+      "prompt": "A fair coin is tossed independently $6$ times. Given that exactly three tosses show heads, what is the probability that no two heads are consecutive?",
       "options": [
         "$0.2$",
         "$0.3$",
@@ -971,9 +971,9 @@
       "marks": 2,
       "level": 4,
       "format": "MSQ",
-      "prompt": "A binary Gaussian LDA model has equal priors, common covariance with rows $(2,1),(1,2)$ and means $(0,0)^T,(3,0)^T$. Which statements hold?",
+      "prompt": "A two-class Gaussian LDA model has equal class priors and means $\\mu_1=(0,0)^T$ and $\\mu_2=(3,0)^T$. The common covariance matrix is $$\\Sigma=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}.$$Which statements about the decision boundary and predictions are correct?",
       "options": [
-        "A normal vector is $(2,-1)^T$.",
+        "A normal vector to the decision boundary is $(2,-1)^T$.",
         "The point $(2,2)$ is assigned to the zero-mean class.",
         "The second coordinate is irrelevant.",
         "The boundary passes through $(1.5,0)$."

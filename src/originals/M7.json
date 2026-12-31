@@ -31,7 +31,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Nearest rule",
-    "prompt": "Training inputs are $0$, $4$ and $10$ with labels A, B and C. Which label does $1$-NN give input $6$?",
+    "prompt": "Three training points at $0$, $4$ and $10$ on the real line have labels A, B and C respectively. Using absolute distance, which label does a one-nearest-neighbour classifier assign to $6$?",
     "options": [
       "A",
       "C",
@@ -106,10 +106,10 @@
     "level": 3,
     "marks": 2,
     "skill": "Metric invariance",
-    "prompt": "Apply the same transformation to all training and query points. Which preserve all Euclidean neighbour orderings?",
+    "prompt": "Apply the same transformation to all training points and the query in the Euclidean plane. Which transformations preserve the entire distance ranking, including ties, for every dataset?",
     "options": [
       "Orthogonal rotation",
-      "Scaling only one coordinate in a plane",
+      "Doubling the first coordinate only",
       "Translation",
       "Uniform positive scaling"
     ],

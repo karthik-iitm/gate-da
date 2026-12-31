@@ -74,15 +74,15 @@
     "level": 2,
     "marks": 1,
     "skill": "Zero pivot",
-    "prompt": "At the first step of elimination on an invertible matrix, the leading entry is zero. What always works to obtain a first pivot?",
+    "prompt": "An invertible square matrix has a zero in its top-left position. Which operation is guaranteed to produce a nonzero first pivot without changing the order of the columns?",
     "options": [
-      "Swap with a row nonzero in column $1$",
-      "Scale the first row",
-      "Skip the first column",
-      "Declare singularity"
+      "Exchange the first row with a row having a nonzero first entry.",
+      "Multiply the first row by a nonzero scalar.",
+      "Subtract the first row from a lower row with a nonzero first entry.",
+      "Exchange the first row with the last row, regardless of its first entry."
     ],
     "answer": "A",
-    "solution": "Invertibility excludes a zero column. A row swap brings a nonzero entry to the top.",
+    "solution": "The first column of an invertible matrix cannot be zero. Some lower row therefore has a nonzero entry in that column. Moving that row to the top works. Scaling the first row or modifying only a lower row leaves the top-left zero unchanged. The last row need not be the row required.",
     "pitfall": "Assuming a zero pivot proves singularity"
   },
   {
@@ -133,7 +133,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Pivot columns",
-    "prompt": "If $R$ is the RREF of $A$, which claims hold?",
+    "prompt": "Let $A$ be a real rectangular matrix and $R$ its reduced row echelon form. Which statements hold for every such $A$?",
     "options": [
       "The nonzero rows of $R$ form a row basis of $A$.",
       "The original rows at the nonzero row indices of $R$ always form a row basis of $A$.",

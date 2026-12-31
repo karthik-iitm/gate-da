@@ -211,7 +211,7 @@
     "skill": "Clustered access",
     "level": 5,
     "marks": 2,
-    "prompt": "A range returns $100$ records. Each data page holds at most $10$ records. Ignore index I/O and count distinct data pages. Which claims hold?",
+    "prompt": "A range query selects $100$ distinct records stored without replication or spanning. Each data page can hold ten records. Count only distinct data pages containing selected records. Ignore index access. Which claims hold?",
     "options": [
       "At least $10$ pages are needed.",
       "A clustered index guarantees exactly $10$ pages for every such range.",

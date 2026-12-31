@@ -129,7 +129,7 @@
     "skill": "Monotonicity",
     "level": 3,
     "marks": 2,
-    "prompt": "Assume nonnegative edge costs, a consistent heuristic and zero heuristic at each goal. Which claims follow?",
+    "prompt": "Let $g$ denote the cost along the current path from the start and $h$ a consistent heuristic that is zero at every goal. Edge costs are nonnegative. Which statements must hold?",
     "options": [
       "Every path to the goal has equal cost.",
       "The heuristic itself must decrease on every edge.",
@@ -145,7 +145,7 @@
     "skill": "Dominance",
     "level": 4,
     "marks": 2,
-    "prompt": "On a fixed search tree two admissible heuristics satisfy $h_2\\ge h_1$ everywhere. Let $S_i$ contain nodes with $g+h_i<C^*$, where $C^*$ is the optimal solution cost. Which relation necessarily holds?",
+    "prompt": "On a fixed search tree, $g(v)$ is the path cost to node $v$ and $C^*$ is the optimal goal cost. Two admissible heuristics satisfy $h_2(v)\\ge h_1(v)$ at every node. Define $$S_i=\\{v:g(v)+h_i(v)<C^*\\}.$$Which relation is guaranteed?",
     "options": [
       "$S_2\\subseteq S_1$",
       "$S_1=S_2$",
@@ -164,7 +164,7 @@
     "prompt": "For goal F, the heuristic estimates before scaling are $(10,6,8,4,2,0)$ in alphabetical order. Multiply every estimate by the same nonnegative factor. What is the largest factor giving consistency on every edge?",
     "options": [],
     "answer": "0.5",
-    "solution": "Divide each edge cost by its unscaled drop. In the listed order AB, AC, BD, CE, DF, EF the bounds are $0.75,2,1,0.5,0.75,1$. CE is tight, so the largest factor is $0.5$.",
+    "solution": "If the scale factor is $k$, consistency on edge $u\\to v$ requires $k(h(u)-h(v))\\le c(u,v)$. Only positive drops bound $k$ from above. For AB, AC, BD, CE, DF and EF respectively the bounds are $0.75,2,1,0.5,0.75,1$. The smallest is $0.5$ on CE, so any larger factor fails there.",
     "pitfall": "Checking only the start estimate",
     "figure": {
       "path": "illustrations/A2-11.svg",

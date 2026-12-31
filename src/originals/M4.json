@@ -79,7 +79,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Prediction vector",
-    "prompt": "For row $(1,2,-1,4)$ and coefficients $(3,1,5,2)^T$, compute the fitted value.",
+    "prompt": "A linear regression model has design row $(1,2,-1,4)$ and corresponding coefficient vector $(3,1,5,2)^T$. The first entry of the row accounts for the intercept. What is the fitted response?",
     "options": [],
     "answer": "8",
     "solution": "Each entry of the design row multiplies its corresponding coefficient. The fitted value is $1(3)+2(1)+(-1)(5)+4(2)=8$.",

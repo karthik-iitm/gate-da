@@ -141,7 +141,7 @@
       "$-x^Tz$"
     ],
     "answer": "AC",
-    "solution": "The first two are inner products of vectors or their outer products. The negative dot product has negative diagonal somewhere. Two distinct points give a distance matrix with eigenvalues of opposite signs.",
+    "solution": "The dot product is a kernel. Its square is also a kernel because $(x^Tz)^2$ equals the inner product of the flattened matrices $xx^T$ and $zz^T$. The negative dot product has a negative diagonal entry for any nonzero input. For two distinct points at distance $r$, the squared-distance matrix is $$\\begin{pmatrix}0&r^2\\\\r^2&0\\end{pmatrix}.$$Its eigenvalues are $r^2$ and $-r^2$, so it is not positive semidefinite.",
     "pitfall": "Confusing a distance with a kernel"
   },
   {

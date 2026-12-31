@@ -16,13 +16,14 @@ for topic in range(1, 11):
     for i, q in enumerate(rows):
         assert q["id"] == f"G{topic}-{i+1:02}" and q["level"] == 1+i//3
         questions[topic,i+1] = q
-        kind = "NAT" if not q["options"] else "MSQ" if len(q["answer"])>1 else "MCQ"
+        kind = q.get("format") or ("NAT" if not q["options"] else "MSQ" if len(q["answer"])>1 else "MCQ")
         kinds[kind] += 1
-        assert kind == ("MCQ", "MCQ" if topic <= 3 else "NAT", "MSQ")[i%3]
+        expected = ("MCQ", "MCQ" if topic <= 3 else "NAT", "MSQ")[i%3]
+        assert kind == ("MSQ" if q["id"] in {"G3-08", "G3-10", "G8-13"} else expected)
         if "figure" in q:
             assert q["figure"]["description"]
             ElementTree.parse(Path("public") / q["figure"]["path"])
-assert kinds == {"MCQ":65, "NAT":35, "MSQ":50}
+assert kinds == {"MCQ":62, "NAT":35, "MSQ":53}
 
 
 def labels(topic, n):

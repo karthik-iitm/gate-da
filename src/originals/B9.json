@@ -165,10 +165,10 @@
       "Deleting a middle row while keeping every nonfinal page packed",
       "Changing the smallest key to a new maximum",
       "Inserting a new smallest key into a full first page",
-      "Reading the minimum key"
+      "Replacing a non-key field by another value of the same length in a fixed-length record"
     ],
     "answer": "ABC",
-    "solution": "Insertion may propagate displaced records. A changed key can need relocation and a packed deletion may pull records forward. A read alone leaves positions unchanged.",
+    "solution": "Insertion can displace a record into the next page. A change of key can move a record from the start to the end, and a packed deletion can pull records forward. An equal-length update to a non-key field can be made in place without disturbing order or page capacity.",
     "pitfall": "Ignoring packing requirements"
   },
   {

@@ -200,7 +200,7 @@
     "skill": "Folded cylinder",
     "level": 5,
     "marks": 2,
-    "prompt": "A rectangular sheet $12$ cm by $18$ cm can be rolled without overlap into two cylinders. What is the ratio of the volume with circumference $18$ cm to that with circumference $12$ cm?",
+    "prompt": "A thin rectangular sheet measures $12$ cm by $18$ cm. Joining either pair of opposite edges without overlap forms the curved surface of a right circular cylinder. What is the ratio of the volume with circumference $18$ cm to the volume with circumference $12$ cm?",
     "options": [
       "$\\dfrac{2}{3}$",
       "$1$",
@@ -208,7 +208,7 @@
       "$\\dfrac{9}{4}$"
     ],
     "answer": "C",
-    "solution": "Volume is proportional to circumference squared times height. The ratio is $(18/12)^2(12/18)=3/2$.",
+    "solution": "For circumference $C$ and height $h$, the radius is $C/(2\\pi)$ and the volume is $C^2h/(4\\pi)$. The two heights are $12$ cm and $18$ cm respectively. The ratio is $(18/12)^2(12/18)=3/2$.",
     "pitfall": "Holding the height fixed"
   },
   {

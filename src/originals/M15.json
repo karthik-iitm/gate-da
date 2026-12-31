@@ -106,7 +106,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Invariances",
-    "prompt": "Which transforms preserve the set of globally optimal $k$-means assignments for every Euclidean dataset?",
+    "prompt": "For a fixed number of nonempty clusters, which transformations always preserve the set of globally optimal Euclidean $k$-means assignments? Apply the same transformation to every data point.",
     "options": [
       "Uniform positive scaling",
       "Translation",
@@ -114,7 +114,7 @@
       "Orthogonal transformation"
     ],
     "answer": "ABD",
-    "solution": "Distances are preserved or uniformly scaled in the first three cases. Unequal axis scaling can switch the preferred split of a rectangle from horizontal to vertical.",
+    "solution": "Translation and orthogonal transformations preserve all distances to the corresponding centroids. Uniform scaling by $c>0$ multiplies every candidate objective by $c^2$, preserving ties and rankings. Scaling just one axis can change the answer. For the four corners of a square with $k=2$, horizontal and vertical splits tie. Stretching the square horizontally favours grouping the left pair and the right pair.",
     "pitfall": "Assuming feature scales never matter"
   },
   {
@@ -203,7 +203,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Adding a point",
-    "prompt": "A cluster contains $n>1$ points with mean $\\mu$. A point $x$ is added and the center updated. What is the increase in optimal within-cluster squared error?",
+    "prompt": "A cluster of $n>1$ points in Euclidean space has centroid $\\mu$. Add a new point $x$ to this cluster and recompute the centroid without reassigning any existing points. By how much does the sum of squared distances to the centroid increase?",
     "options": [
       "$\\frac1{n+1}\\Vert x-\\mu\\Vert^2$",
       "$\\Vert x-\\mu\\Vert^2$",

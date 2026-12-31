@@ -90,7 +90,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Tail approximation",
-    "prompt": "For $100$ i.i.d. continuous lifetimes with mean $10$ and variance $25$, estimate $P(\\bar X>11)$ by the CLT. Use $\\Phi(2)=0.97725$.",
+    "prompt": "For $100$ i.i.d. continuous lifetimes with mean $10$ and variance $25$, estimate $P(\\bar X>11)$ by the CLT. Use $\\Phi(2)=0.97725$. Give your estimate to five decimal places.",
     "options": [],
     "answer": "0.02275",
     "solution": "The standard error is $5/10=0.5$, so $11$ is two standard errors above $10$. The normal upper tail is $1-0.97725=0.02275$.",

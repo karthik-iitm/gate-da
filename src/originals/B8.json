@@ -4,12 +4,12 @@
     "skill": "Atomic values",
     "level": 1,
     "marks": 1,
-    "prompt": "A row stores a list of phone numbers in a field intended to hold one phone number. Under the classical atomic-domain convention, which normal form is already violated?",
+    "prompt": "In a database that treats individual phone numbers as atomic values, one field stores a list of numbers for each customer. Which is the earliest normal form whose requirements this design fails?",
     "options": [
-      "Only second normal form",
-      "Only BCNF",
+      "Second normal form",
+      "Boyce–Codd normal form",
       "First normal form",
-      "Only third normal form"
+      "Third normal form"
     ],
     "answer": "C",
     "solution": "A list is not one phone number. Storing individual phone values in separate related rows restores the intended atomic domain.",
@@ -20,7 +20,7 @@
     "skill": "Prime attributes",
     "level": 1,
     "marks": 1,
-    "prompt": "A schema has precisely two candidate keys AB and BC. How many distinct prime attributes are there?",
+    "prompt": "The only candidate keys of a relation are the attribute sets $\\{A,B\\}$ and $\\{B,C\\}$. How many distinct prime attributes does it have?",
     "options": [],
     "answer": "3",
     "solution": "An attribute is prime if it appears in any candidate key. The union is ABC, so B counts once.",
@@ -36,7 +36,7 @@
       "There are no nontrivial functional dependencies.",
       "Every nontrivial functional dependency has a superkey determinant.",
       "Every determinant of a nontrivial functional dependency is a candidate key.",
-      "Every attribute is prime."
+      "Every attribute belongs to at least one candidate key."
     ],
     "answer": "ABC",
     "solution": "BCNF requires the left side of each nontrivial functional dependency to be a superkey. Candidate keys qualify. If there are no nontrivial dependencies, the rule holds vacuously. For a counterexample to the prime-attribute claim, take $R(A,B,C)$ with $AB\\to C$ and $C\\to B$. Its keys are $AB$ and $AC$, yet $C$ does not determine $A$.",
@@ -47,7 +47,7 @@
     "skill": "Partial dependency",
     "level": 2,
     "marks": 1,
-    "prompt": "An atomic enrolment relation has only key (student, course). The nonprime attribute studentName depends on student alone. What is its highest normal form?",
+    "prompt": "An enrolment table in first normal form has just one candidate key, (student, course). The nonprime attribute studentName depends on student alone. What is the highest normal form the table satisfies?",
     "options": [
       "3NF",
       "1NF",
@@ -74,7 +74,7 @@
     "skill": "Transitive dependency",
     "level": 2,
     "marks": 1,
-    "prompt": "An atomic schema $R(A,B,C)$ has only $A\\to B$ and $B\\to C$ as generators. Which statements hold?",
+    "prompt": "For $R(A,B,C)$ in first normal form, all functional dependencies follow from $A\\to B$ and $B\\to C$. Which statements hold?",
     "options": [
       "R is in second normal form.",
       "R is in third normal form.",
@@ -94,7 +94,7 @@
     "skill": "Third normal form",
     "level": 3,
     "marks": 2,
-    "prompt": "On an atomic schema $R(A,B,C)$ the dependencies are $AB\\to C$ and $C\\to B$. What is the highest normal form among those listed?",
+    "prompt": "For $R(A,B,C)$ in first normal form, take $AB\\to C$ and $C\\to B$ as a complete basis for the functional dependencies. What is the highest normal form among those listed?",
     "options": [
       "1NF",
       "BCNF",
@@ -125,7 +125,7 @@
     "skill": "Preservation",
     "level": 3,
     "marks": 2,
-    "prompt": "Let $R(A,B,C)$ have dependencies $A\\to B$ and $B\\to C$. For the split into AB and AC, which claims hold?",
+    "prompt": "Consider the decomposition of $R(A,B,C)$ into $R_1(A,B)$ and $R_2(A,C)$. Assume exactly the functional dependencies implied by $A\\to B$ and $B\\to C$. Which claims hold?",
     "options": [
       "The rule $B\\to C$ is preserved by the projected dependencies.",
       "The projection on AC satisfies $A\\to C$.",
@@ -145,7 +145,7 @@
     "skill": "BCNF decomposition",
     "level": 4,
     "marks": 2,
-    "prompt": "For $R(A,B,C,D)$ with $A\\to B$, $B\\to C$ and $C\\to D$, which decomposition is lossless, dependency preserving and entirely in BCNF?",
+    "prompt": "Let $A\\to B$, $B\\to C$ and $C\\to D$ be a complete basis for the functional dependencies of $R(A,B,C,D)$. Which decomposition is lossless, preserves the dependencies and has every component in BCNF?",
     "options": [
       "ABC, CD",
       "AB, AC, AD",
@@ -176,7 +176,7 @@
     "skill": "Projected rules",
     "level": 4,
     "marks": 2,
-    "prompt": "Let $R(A,B,C,D)$ have $A\\to B,B\\to C,C\\to D$. Which dependencies hold in the projection on ACD?",
+    "prompt": "On $R(A,B,C,D)$ the given dependencies are $A\\to B$, $B\\to C$ and $C\\to D$. Which dependencies must hold after projecting onto $A,C,D$?",
     "options": [
       "$A\\to D$",
       "$C\\to D$",
@@ -196,16 +196,17 @@
     "skill": "Lossy witness",
     "level": 5,
     "marks": 2,
-    "prompt": "Let $R(A,B,C)$ satisfy $A\\to B$. A spurious tuple is a row of $\\pi_{A,B}(R)\\bowtie\\pi_{B,C}(R)$ that did not occur in $R$. Which condition on $R$ guarantees at least one spurious tuple?",
+    "prompt": "Let $R(A,B,C)$ satisfy $A\\to B$. For a fixed value $b$, consider only the rows with $B=b$. Which situations guarantee that $\\pi_{A,B}(R)\\bowtie\\pi_{B,C}(R)$ contains a new row with $B=b$?",
     "options": [
-      "Each B determines A.",
-      "Each B occurs once.",
-      "Two distinct A values with the same B each occur with just one C and these C values differ.",
-      "Each B determines C."
+      "Two rows have distinct $A$ values and the same $C$ value.",
+      "Exactly two rows occur, with the same $A$ and different $C$ values.",
+      "Exactly two rows occur, with different $A$ values and different $C$ values.",
+      "Four rows occur, with exactly two distinct values each of $A$ and $C$."
     ],
     "answer": "C",
-    "solution": "The shared B recombines the two A values with both C values, creating missing cross-pairs. Either one-sided uniqueness would prevent this.",
-    "pitfall": "Mistaking repeated B alone for a violation"
+    "solution": "For fixed $b$, the join combines every distinct $A$ with every distinct $C$. With two distinct values on each side, there are four possible rows. If only two were present, the other two are new. If all four were present, none is new. One fixed $A$ or one fixed $C$ also gives no new combination, so the first two conditions cannot guarantee one.",
+    "pitfall": "Mistaking repeated B alone for a violation",
+    "format": "MSQ"
   },
   {
     "id": "B8-14",
@@ -223,7 +224,7 @@
     "skill": "Preservation tradeoff",
     "level": 5,
     "marks": 2,
-    "prompt": "Let $R(A,B,C)$ have $AB\\to C$ and $C\\to B$. Consider the decomposition into AC and BC. Which statements hold?",
+    "prompt": "Let $AB\\to C$ and $C\\to B$ be a complete basis for the functional dependencies of $R(A,B,C)$. Consider its decomposition into $AC$ and $BC$. Which statements hold?",
     "options": [
       "The decomposition is lossless.",
       "Every component is in BCNF.",

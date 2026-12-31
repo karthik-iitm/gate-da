@@ -141,16 +141,17 @@
     "level": 4,
     "marks": 2,
     "skill": "Direct sums",
-    "prompt": "Let $U,W$ be subspaces of a finite-dimensional real space $V$. Which condition guarantees $V=U\\oplus W$ in every case?",
+    "prompt": "Let $U$ and $W$ be subspaces of a finite-dimensional real vector space $V$. Which conditions, each considered on its own, guarantee $V=U\\oplus W$?",
     "options": [
-      "$\\dim U+\\dim W=\\dim V$",
-      "$U+W=V$",
-      "Each $v\\in V$ has a unique expression $u+w$ with $u\\in U,w\\in W$.",
-      "$U\\cap W=\\{0\\}$"
+      "$\\dim U+\\dim W=\\dim V$.",
+      "Every vector in $V$ can be written as $u+w$ with $u\\in U$ and $w\\in W$.",
+      "Every vector in $V$ can be written in exactly one way as $u+w$ with $u\\in U$ and $w\\in W$.",
+      "The zero vector has a unique representation as $u+w$ with $u\\in U$ and $w\\in W$."
     ],
     "answer": "C",
     "solution": "Existence means $U+W=V$. Uniqueness excludes a nonzero $v$ in the intersection because $v+0=0+v$. Dimensions alone fail for coincident lines in a plane. Spanning alone fails for $U=W=V\\ne\\{0\\}$. Trivial intersection alone fails for two zero subspaces of a nonzero space.",
-    "pitfall": "Ignoring uniqueness"
+    "pitfall": "Ignoring uniqueness",
+    "format": "MSQ"
   },
   {
     "id": "L1-11",

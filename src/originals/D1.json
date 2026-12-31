@@ -90,16 +90,17 @@
     "level": 3,
     "marks": 2,
     "skill": "Scope",
-    "prompt": "In Python $3$, what happens when the program runs?\n`x = 7\ndef f():\n    x = x + 1\n    return x\n\nprint(f())`",
+    "prompt": "Consider this Python $3$ program. Which statements about the call to $f$ are true?\n`x = 7\ndef f():\n    x = x + 1\n    return x\n\nprint(f())`",
     "options": [
-      "It prints $8$.",
-      "It prints $7$.",
-      "It prints None.",
-      "It raises UnboundLocalError."
+      "The addition reads the module-level value of $x$.",
+      "The assignment changes the module-level value of $x$.",
+      "The function reaches the return statement.",
+      "Evaluating the right side of the assignment raises UnboundLocalError."
     ],
     "answer": "D",
-    "solution": "Assignment makes x local throughout f. The right side reads that local before its first binding, so the call raises UnboundLocalError.",
-    "pitfall": "Reading a shadowed global name"
+    "solution": "Because the body assigns to $x$, Python treats it as a local variable throughout the function. Evaluating $x+1$ reads that local before it has a value. The assignment and the return never complete, and the global $x$ remains $7$.",
+    "pitfall": "Reading a shadowed global name",
+    "format": "MSQ"
   },
   {
     "id": "D1-08",

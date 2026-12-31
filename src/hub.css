@@ -846,3 +846,11 @@ article.bad strong {
   .optionText .listingBody code { padding-left: 6px; }
   .native pre { padding: 10px; font-size: 13px; }
 }
+.bankOverview .mixedNote {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--green);
+  background: var(--tint);
+  color: var(--ink);
+  line-height: 1.6;
+}
