@@ -33,9 +33,9 @@
     "marks": 1,
     "prompt": "Which expressions equal $0.125$?",
     "options": [
-      "$1/8$",
+      "$\\dfrac{1}{8}$",
       "$12.5\\%$",
-      "$1/80$",
+      "$\\dfrac{1}{80}$",
       "$2^{-3}$"
     ],
     "answer": "ABD",
@@ -47,7 +47,7 @@
     "skill": "Estimation",
     "level": 2,
     "marks": 1,
-    "prompt": "Which value is closest to $(49.8\\times 20.2)/5.01$?",
+    "prompt": "Which value is closest to the following expression?$$\\frac{49.8\\times20.2}{5.01}$$",
     "options": [
       "$20$",
       "$100$",
@@ -117,7 +117,7 @@
     "skill": "Comparing ratios",
     "level": 3,
     "marks": 2,
-    "prompt": "A mixture contains positive amounts of milk and water in ratio $3:2$. Which operations increase the fraction of milk? Apply them independently.",
+    "prompt": "A vessel contains milk and water in the volume ratio $3:2$. Assume volumes add. Which changes increase the fraction of milk? Start from the original mixture each time and assume every quantity added or removed is positive.",
     "options": [
       "Remove some water only.",
       "Remove a representative portion and replace it with the same volume of water.",
@@ -133,12 +133,12 @@
     "skill": "Combined work",
     "level": 4,
     "marks": 2,
-    "prompt": "A can finish a job alone in $12$ hours and B in $18$ hours. They work together for $4$ hours. B then leaves. How many more hours does A need at the same rate?",
+    "prompt": "Working alone at constant rates, A can complete a job in $12$ hours and B in $18$ hours. Their rates add when they work together. They work together for $4$ hours. B then leaves. How many more hours does A need at the same rate?",
     "options": [
       "$8$",
       "$4$",
-      "$16/3$",
-      "$20/3$"
+      "$\\dfrac{16}{3}$",
+      "$\\dfrac{20}{3}$"
     ],
     "answer": "C",
     "solution": "Together they complete $4(1/12+1/18)=5/9$. A needs $12(4/9)=16/3$ more hours.",

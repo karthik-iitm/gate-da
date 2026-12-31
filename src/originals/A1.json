@@ -4,7 +4,7 @@
     "skill": "Frontier discipline",
     "level": 1,
     "marks": 1,
-    "prompt": "Which frontier operation gives breadth-first tree search when children are appended at the rear?",
+    "prompt": "A tree search starts with just the root on its frontier. Every new child is appended at the rear. Which removal rule implements breadth-first search?",
     "options": [
       "Remove the oldest entry",
       "Remove a random entry",
@@ -31,11 +31,11 @@
     "skill": "Search objectives",
     "level": 1,
     "marks": 1,
-    "prompt": "In a finite graph with a reachable goal, BFS marks states on discovery. Which guarantees hold?",
+    "prompt": "Breadth-first search (BFS) runs on a finite graph with a reachable goal. It marks vertices on discovery and stops at the first goal it discovers. What does this guarantee?",
     "options": [
       "A goal will be found.",
       "Every state is expanded before termination.",
-      "The first goal found uses the fewest edges.",
+      "The path returned has the fewest edges among all paths from the start to any goal.",
       "The cheapest goal is found for arbitrary positive costs."
     ],
     "answer": "AC",
@@ -78,7 +78,7 @@
     "skill": "Uniform cost",
     "level": 2,
     "marks": 1,
-    "prompt": "Uniform-cost graph search starts at A, always removing the state with minimum tentative path cost and updating cheaper frontier paths. Which statements hold?",
+    "prompt": "Run uniform-cost graph search from A to F on the directed graph shown. At each step remove the frontier vertex with the lowest known path cost. Update a frontier vertex if a cheaper route is found, and test for the goal on removal. Which statements hold?",
     "options": [
       "The optimal cost to F is $6$.",
       "B is removed with cost $5$.",
@@ -129,7 +129,7 @@
     "skill": "Infinite spaces",
     "level": 3,
     "marks": 2,
-    "prompt": "Consider tree search with finite branching, a goal at finite depth and all edge costs at least a fixed $\\epsilon>0$. Which algorithms are guaranteed to find a goal?",
+    "prompt": "Consider a possibly infinite search tree with finite branching, a goal at finite depth and all edge costs at least a fixed $\\epsilon>0$. Which algorithms are guaranteed to find a goal?",
     "options": [
       "Unbounded depth-first search",
       "Iterative deepening with successive depth limits",
@@ -176,7 +176,7 @@
     "skill": "Depth-limited search",
     "level": 4,
     "marks": 2,
-    "prompt": "A depth-limited DFS checks for a goal before applying the cutoff. It never expands a node at the limit. Which claims hold for a finitely branching tree?",
+    "prompt": "A depth-limited depth-first search (DFS) checks for a goal before applying the cutoff. It never expands a node at the limit. Which claims hold for a finitely branching tree?",
     "options": [
       "A finite nonnegative limit ensures termination.",
       "A cutoff proves that no goal exists deeper.",
@@ -219,7 +219,7 @@
     "skill": "Depth budget",
     "level": 5,
     "marks": 2,
-    "prompt": "Depth-limited DFS from A tests for F on entry, uses alphabetical order and a limit of three edges. A global visited set marks each vertex on entry, even at the cutoff, and never reopens it. Which statements hold?",
+    "prompt": "A depth-limited depth-first search starts at A and tests for F on entry to each vertex. It considers outgoing neighbours alphabetically and explores at most three edges per path. A global visited set marks each vertex on entry, even at the depth limit. No marked vertex is revisited. Which statements hold?",
     "options": [
       "The first visit to E is at depth $3$.",
       "Allowing a revisit at a strictly smaller depth suffices here.",

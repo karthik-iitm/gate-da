@@ -47,10 +47,10 @@
     "skill": "Infinite series",
     "level": 2,
     "marks": 1,
-    "prompt": "What is the sum of the infinite geometric series $\\displaystyle 3+\\frac32+\\frac34+\\frac38+\\cdots$?",
+    "prompt": "What is the sum of the infinite geometric series?$$3+\\frac32+\\frac34+\\frac38+\\cdots$$",
     "options": [
       "$12$",
-      "$9/2$",
+      "$\\dfrac{9}{2}$",
       "$9$",
       "$6$"
     ],
@@ -90,7 +90,7 @@
     "skill": "Circular seating",
     "level": 3,
     "marks": 2,
-    "prompt": "Six distinct people sit around a circular table. Rotations are identical but reflections are distinct. Two designated people must sit together. How many arrangements are possible?",
+    "prompt": "Six distinct people sit around a circular table. Rotations are identical but reflections are distinct. Two designated people must sit next to each other. How many arrangements are possible?",
     "options": [
       "$240$",
       "$120$",
@@ -106,7 +106,7 @@
     "skill": "Telescoping",
     "level": 3,
     "marks": 2,
-    "prompt": "Evaluate $\\displaystyle 110\\sum_{k=1}^{10}\\frac{1}{k(k+1)}$.",
+    "prompt": "Evaluate the following finite sum, including the factor outside the summation.$$110\\sum_{k=1}^{10}\\frac{1}{k(k+1)}$$",
     "options": [],
     "answer": "100",
     "solution": "The term equals $1/k-1/(k+1)$. Only $1-1/11$ survives, so multiplication by $110$ gives $100$.",
@@ -192,10 +192,10 @@
     "skill": "Weighted series",
     "level": 5,
     "marks": 2,
-    "prompt": "What is the exact value of $\\displaystyle \\sum_{n=1}^{\\infty}\\frac{3n}{2^n}$?",
+    "prompt": "What is the exact value of the following series?$$\\sum_{n=1}^{\\infty}\\frac{3n}{2^n}$$",
     "options": [],
     "answer": "6",
-    "solution": "For $S=\\sum_{n\\ge1}n/2^n$, the difference $S-S/2$ is $\\sum_{n\\ge1}2^{-n}=1$. Thus $S=2$ and the requested sum is $6$.",
+    "solution": "Let $S=\\sum_{n=1}^{\\infty}n/2^n$. This series converges because the ratio of successive terms tends to $1/2$. Shifting the terms of $S/2$ by one position gives$$S-\\frac S2=\\frac12+\\frac14+\\frac18+\\cdots=1.$$Thus $S=2$ and the requested sum is $3S=6$.",
     "pitfall": "Applying the geometric formula directly to changing numerators"
   },
   {

@@ -12,7 +12,7 @@
       "$AB$"
     ],
     "answer": "B",
-    "solution": "Start with A, add B and then C. No rule introduces D.",
+    "solution": "Begin with $A^+=\\{A\\}$. Using $A\\to B$ adds $B$. Now $B\\to C$ adds $C$. No dependency supplies $D$, so the closure is $\\{A,B,C\\}$.",
     "pitfall": "Stopping after one rule",
     "figure": {
       "path": "illustrations/B7-01.svg",
@@ -78,7 +78,7 @@
     "skill": "Instance evidence",
     "level": 2,
     "marks": 1,
-    "prompt": "Which dependencies are satisfied by the shown instance?",
+    "prompt": "Which functional dependencies hold in the displayed relation instance? Evaluate only the given rows.",
     "options": [
       "$C\\to B$",
       "$B\\to A$",
@@ -200,7 +200,7 @@
     "skill": "Coupled cycles",
     "level": 5,
     "marks": 2,
-    "prompt": "On $R(A,B,C,D)$ let $AB\\to C$, $C\\to A$, $C\\to D$ and $D\\to B$ be the full generating set. How many candidate keys exist?",
+    "prompt": "On $R(A,B,C,D)$ assume exactly the dependencies implied by the following set.$$AB\\to C,\\quad C\\to A,\\quad C\\to D,\\quad D\\to B$$How many candidate keys does $R$ have?",
     "options": [],
     "answer": "3",
     "solution": "C alone covers all. Without C, A must be supplied and B must be supplied or derived from D. AB and AD both work, giving three keys.",

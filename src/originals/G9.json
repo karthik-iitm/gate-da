@@ -31,15 +31,15 @@
     "skill": "Class inclusion",
     "level": 1,
     "marks": 1,
-    "prompt": "All orchids in a garden are labelled. Some plants in the garden are orchids. Which conclusions follow?",
+    "prompt": "Every orchid in a garden is labelled. At least one plant in the garden is an orchid and at least one plant is unlabelled. Which conclusions follow?",
     "options": [
-      "At least one orchid exists.",
-      "No orchid in the garden is unlabelled.",
+      "If a plant in the garden is unlabelled, it cannot be an orchid.",
+      "At least one plant in the garden is not an orchid.",
       "Every labelled plant is an orchid.",
       "Some plants are labelled."
     ],
     "answer": "ABD",
-    "solution": "The given orchid is both a plant and labelled. The universal rule excludes unlabelled orchids while permitting labels on other species.",
+    "solution": "At least one orchid exists, and every orchid is labelled. The unlabelled plant cannot be an orchid, so at least one plant is not an orchid. The rule allows other species to carry labels too.",
     "pitfall": "Converting a one-way inclusion into equality"
   },
   {
@@ -90,7 +90,7 @@
     "skill": "Seating order",
     "level": 3,
     "marks": 2,
-    "prompt": "Four people P, Q, R and S sit in a row. P is immediately left of Q. R is somewhere left of P. S is not at either end. Who sits second from the left?",
+    "prompt": "Four people P, Q, R and S each occupy one of four consecutive seats in a row. P is immediately to the left of Q. R is somewhere to the left of P. S is not at either end. Who sits second from the left?",
     "options": [
       "Q",
       "P",
@@ -117,7 +117,7 @@
     "skill": "Truth conditions",
     "level": 3,
     "marks": 2,
-    "prompt": "Exactly one of three boxes A, B and C contains a token. Exactly one inscription is true. A says “The token is in B.” B says “The token is not in B.” C says “The token is in A.” Which claims follow?",
+    "prompt": "Exactly one of three boxes A, B and C contains a token. Exactly one inscription is true. A says “The token is in B.” B says “The token is not in B.” C says “The token is in A.” Which claims about the possible locations and the inscriptions are correct?",
     "options": [
       "C’s inscription is true.",
       "B could contain the token.",

@@ -1,3 +1,4 @@
+import {pyqFigure} from '../src/pyqFigure.js'
 import {readFileSync,writeFileSync,readdirSync,mkdirSync,renameSync,watch,existsSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
@@ -27,11 +28,12 @@ function generate(){
     const q={id,source:'PYQ',year,number:n,format,marks,level,prompt,options,answer,solution,pitfall,
       relatedTopics:secondary.map(t=>({code:t,topic:topics[t][0]}))}
     if(hasFigure){
-      const file=id+(['2025-Q10','2025-Q44'].includes(id)?'-chart.svg':'-fig.webp')
+      const {file}=pyqFigure(id)
       if(!existsSync('public/pyq/'+file)) throw Error(file)
       q.figure={description:descriptions[id]??null,
         requiresVisualCheck:!descriptions[id]||['2024-Q2','2024-Q9','2024-Q42','2024-Q53','2025-Q8','2026-Q3'].includes(id),
-        url:'https://karthik-iitm.github.io/gate-da/pyq/'+file}
+        url:'https://karthik-iitm.github.io/gate-da/pyq/'+file,
+        originalLayoutUrl:'https://karthik-iitm.github.io/gate-da/pyq/'+id+'.webp'}
     }
     add(q,code)
   }

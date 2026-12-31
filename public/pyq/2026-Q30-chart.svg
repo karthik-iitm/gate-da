@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600" fill="#193f39">
+<defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0 0L5 2.5 0 5Z" fill="#193f39"/></marker></defs>
+<line x1="180" y1="24" x2="61.0" y2="104.0" stroke="#193f39" stroke-width="2"/>
+<line x1="61" y1="104" x2="23.0" y2="204.0" stroke="#193f39" stroke-width="2"/>
+<rect x="5.5" y="189.0" width="35" height="30" fill="#ffebbe" stroke="#729791" rx="4"/>
+<text x="23" y="209.1" font-size="15">8</text>
+<rect x="13.5" y="153.5" width="19" height="21" fill="white" stroke="#729791" rx="4"/>
+<text x="23" y="168.76" font-size="14">1</text>
+<line x1="61" y1="104" x2="61.0" y2="204.0" stroke="#193f39" stroke-width="2"/>
+<rect x="43.5" y="189.0" width="35" height="30" fill="#ffebbe" stroke="#729791" rx="4"/>
+<text x="61" y="209.1" font-size="15">6</text>
+<rect x="51.5" y="153.5" width="19" height="21" fill="white" stroke="#729791" rx="4"/>
+<text x="61" y="168.76" font-size="14">2</text>
+<line x1="61" y1="104" x2="99.0" y2="204.0" stroke="#193f39" stroke-width="2"/>
+<rect x="81.5" y="189.0" width="35" height="30" fill="#ffebbe" stroke="#729791" rx="4"/>
+<text x="99" y="209.1" font-size="15">−1</text>
+<rect x="89.5" y="153.5" width="19" height="21" fill="white" stroke="#729791" rx="4"/>
+<text x="99" y="168.76" font-size="14">3</text>
+<rect x="34.0" y="88.5" width="54" height="31" fill="#c9efe3" stroke="#729791" rx="8"/>
+<text x="61" y="109.1" font-size="15">MIN</text>
+<rect x="109.5" y="53.0" width="22" height="22" fill="white" stroke="#729791" rx="4"/>
+<text x="120.5" y="69.1" font-size="15">1</text>
+<line x1="180" y1="24" x2="180.0" y2="104.0" stroke="#193f39" stroke-width="2"/>
+<line x1="180" y1="104" x2="142.0" y2="204.0" stroke="#193f39" stroke-width="2"/>
+<rect x="124.5" y="189.0" width="35" height="30" fill="#ffebbe" stroke="#729791" rx="4"/>
+<text x="142" y="209.1" font-size="15">1</text>
+<rect x="132.5" y="153.5" width="19" height="21" fill="white" stroke="#729791" rx="4"/>
+<text x="142" y="168.76" font-size="14">1</text>
+<line x1="180" y1="104" x2="180.0" y2="204.0" stroke="#193f39" stroke-width="2"/>
+<rect x="162.5" y="189.0" width="35" height="30" fill="#ffebbe" stroke="#729791" rx="4"/>
+<text x="180" y="209.1" font-size="15">5</text>
+<rect x="170.5" y="153.5" width="19" height="21" fill="white" stroke="#729791" rx="4"/>
+<text x="180" y="168.76" font-size="14">2</text>
+<line x1="180" y1="104" x2="218.0" y2="204.0" stroke="#193f39" stroke-width="2"/>
+<rect x="200.5" y="189.0" width="35" height="30" fill="#ffebbe" stroke="#729791" rx="4"/>
+<text x="218" y="209.1" font-size="15">7</text>
+<rect x="208.5" y="153.5" width="19" height="21" fill="white" stroke="#729791" rx="4"/>
+<text x="218" y="168.76" font-size="14">3</text>
+<rect x="153.0" y="88.5" width="54" height="31" fill="#c9efe3" stroke="#729791" rx="8"/>
+<text x="180" y="109.1" font-size="15">MIN</text>
+<rect x="169.0" y="53.0" width="22" height="22" fill="white" stroke="#729791" rx="4"/>
+<text x="180.0" y="69.1" font-size="15">2</text>
+<line x1="180" y1="24" x2="299.0" y2="104.0" stroke="#193f39" stroke-width="2"/>
+<line x1="299" y1="104" x2="261.0" y2="204.0" stroke="#193f39" stroke-width="2"/>
+<rect x="243.5" y="189.0" width="35" height="30" fill="#ffebbe" stroke="#729791" rx="4"/>
+<text x="261" y="209.1" font-size="15">−4</text>
+<rect x="251.5" y="153.5" width="19" height="21" fill="white" stroke="#729791" rx="4"/>
+<text x="261" y="168.76" font-size="14">1</text>
+<line x1="299" y1="104" x2="299.0" y2="204.0" stroke="#193f39" stroke-width="2"/>
+<rect x="281.5" y="189.0" width="35" height="30" fill="#ffebbe" stroke="#729791" rx="4"/>
+<text x="299" y="209.1" font-size="15">−3</text>
+<rect x="289.5" y="153.5" width="19" height="21" fill="white" stroke="#729791" rx="4"/>
+<text x="299" y="168.76" font-size="14">2</text>
+<line x1="299" y1="104" x2="337.0" y2="204.0" stroke="#193f39" stroke-width="2"/>
+<rect x="319.5" y="189.0" width="35" height="30" fill="#ffebbe" stroke="#729791" rx="4"/>
+<text x="337" y="209.1" font-size="15">−12</text>
+<rect x="327.5" y="153.5" width="19" height="21" fill="white" stroke="#729791" rx="4"/>
+<text x="337" y="168.76" font-size="14">3</text>
+<rect x="272.0" y="88.5" width="54" height="31" fill="#c9efe3" stroke="#729791" rx="8"/>
+<text x="299" y="109.1" font-size="15">MIN</text>
+<rect x="228.5" y="53.0" width="22" height="22" fill="white" stroke="#729791" rx="4"/>
+<text x="239.5" y="69.1" font-size="15">3</text>
+<rect x="150.0" y="8.0" width="60" height="32" fill="#e0edff" stroke="#729791" rx="6"/>
+<text x="180" y="29.78" font-size="17">MAX</text>
+</svg>

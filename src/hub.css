@@ -830,3 +830,19 @@ article.bad strong {
 .listing .function, .listing .builtin { color: #93dbff; }
 .listing .string { color: #9be6c1; }
 .listing .comment { color: #aec8cd; }
+
+.shortCode {
+  font-size: 0.9em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-variant-ligatures: none;
+}
+@media (max-width: 540px) {
+  .listingBody { font-size: 13px; }
+  .lineNumbers { padding-inline: 7px; }
+  .listingBody code { padding-right: 6px; }
+  .optionText .listingBody { font-size: 12px; }
+  .optionText .lineNumbers { display: none; }
+  .optionText .listingBody code { padding-left: 6px; }
+  .native pre { padding: 10px; font-size: 13px; }
+}

@@ -4,7 +4,7 @@
     "skill": "Articles",
     "level": 1,
     "marks": 1,
-    "prompt": "Choose the article for a first mention in standard English. “We waited for ___ hour outside the station.”",
+    "prompt": "Choose the indefinite article that completes the sentence in standard English. “We waited for ___ hour outside the station.”",
     "options": [
       "an",
       "the",
@@ -20,7 +20,7 @@
     "skill": "Agreement",
     "level": 1,
     "marks": 1,
-    "prompt": "Complete the sentence. “The box of spare keys ___ on the shelf every morning.”",
+    "prompt": "Choose the verb form that completes the sentence in the simple present. “The box of spare keys ___ on the shelf every morning.”",
     "options": [
       "sits",
       "have sat",
@@ -100,7 +100,7 @@
     "skill": "Past sequence",
     "level": 3,
     "marks": 2,
-    "prompt": "A guard reached the gate at noon. Choose the form that explicitly places the departure before that past arrival. “By the time the guard arrived, the van ___.”",
+    "prompt": "The guard reached the gate at noon. Which verb form explicitly places the van’s departure before that past arrival?\n“By the time the guard arrived, the van ___.”",
     "options": [
       "will leave",
       "had left",
@@ -156,7 +156,7 @@
       "Having checked the wiring, the pin seemed loose."
     ],
     "answer": "B",
-    "solution": "The subject immediately following the introductory participle must be the person checking the wiring. Only the version with the technician as subject does this.",
+    "solution": "The opening phrase describes the person doing the checking. That person should be the grammatical subject of the main clause. Only the version with the technician as subject does this.",
     "pitfall": "Letting a nearby object stand in for the subject"
   },
   {
@@ -212,7 +212,7 @@
     "skill": "Inversion",
     "level": 5,
     "marks": 2,
-    "prompt": "Which sentence uses standard inversion after a fronted negative adverbial?",
+    "prompt": "Which sentence uses the correct word order after “rarely” is placed at the beginning for emphasis?",
     "options": [
       "Rarely has faced the panel such a choice.",
       "Rarely has the panel faced such a choice.",

@@ -4,7 +4,7 @@
     "skill": "Marginalization",
     "level": 1,
     "marks": 1,
-    "prompt": "A normalized joint table for discrete X and Y is available. Which operation gives the marginal mass $P(X=x)$?",
+    "prompt": "A normalized joint table for discrete variables $X$ and $Y$ is available. Which operation gives the marginal mass $P(X=x)$?",
     "options": [
       "Divide each entry by $P(x)$",
       "Sum $P(x,y)$ over all y",
@@ -74,7 +74,7 @@
     "skill": "Elimination order",
     "level": 2,
     "marks": 1,
-    "prompt": "For a fixed query and evidence of positive probability, consider exact sum-product elimination of all hidden variables in different orders. Which quantities can differ between orders?",
+    "prompt": "Consider exact sum-product variable elimination on a finite discrete Bayesian network. Keep the query and the evidence fixed, with positive evidence probability. Which quantities can change when the order of hidden-variable elimination changes?",
     "options": [
       "The number of arithmetic operations",
       "The normalized answer in exact arithmetic",
@@ -143,10 +143,10 @@
     "marks": 2,
     "prompt": "A binary hypothesis has prior odds $P(H=1)/P(H=0)=1/4$. Two observed findings are conditionally independent given H. Their likelihood ratios in favour of $H=1$ are $3$ and $4$. What is the posterior probability of $H=1$?",
     "options": [
-      "$1/2$",
-      "$1/4$",
+      "$\\dfrac{1}{2}$",
+      "$\\dfrac{1}{4}$",
       "$3$",
-      "$3/4$"
+      "$\\dfrac{3}{4}$"
     ],
     "answer": "D",
     "solution": "Conditional independence lets the likelihood ratios multiply. Posterior odds are $(1/4)3(4)=3$, giving probability $3/(1+3)=3/4$.",
@@ -223,7 +223,7 @@
     "skill": "Evidence likelihood",
     "level": 5,
     "marks": 2,
-    "prompt": "A binary chain has $P(A=1)=0.5$. In parent order $0,1$, the probabilities of $B=1$ are $(0.2,0.8)$ and of $C=1$ given B are $(0.1,0.9)$. Which statements hold?",
+    "prompt": "All three variables in the chain are binary, with $P(A=1)=0.5$. The probabilities of $B=1$ for $A=0$ and $A=1$ are $0.2$ and $0.8$, respectively. The probabilities of $C=1$ for $B=0$ and $B=1$ are $0.1$ and $0.9$, respectively. Which statements hold?",
     "options": [
       "$P(A=1,C=1)=0.37$",
       "$P(C=1)=0.5$",

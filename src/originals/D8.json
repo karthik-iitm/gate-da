@@ -78,7 +78,7 @@
     "skill": "Unsuccessful search",
     "level": 2,
     "marks": 1,
-    "prompt": "The table shown uses linear probing with $h(k)=k\\bmod 7$. A dash denotes a never-used slot. No deletions have occurred. Which slots are inspected when searching for absent key $23$, including the stopping slot? The top row shows indices. Probing advances one slot at a time, wrapping from the last slot to the first.",
+    "prompt": "The table shown uses linear probing with $h(k)=k\\bmod 7$. A dash denotes a never-used slot. No deletions have occurred. Which of the listed slots are inspected when searching for absent key $23$, including the stopping slot? The top row shows indices. Probing advances one slot at a time, wrapping from the last slot to the first.",
     "options": [
       "Slot $1$.",
       "Slot $2$.",
@@ -176,7 +176,7 @@
     "skill": "Probe costs",
     "level": 4,
     "marks": 2,
-    "prompt": "Dashes indicate never-used slots. The table shown uses linear probing with $h(k)=k\\bmod 8$. There have been no deletions. Count each slot inspected, including the last one. Which statements are true? The top row shows indices. Probing advances one slot at a time, wrapping from the last slot to the first.",
+    "prompt": "Dashes indicate never-used slots. The table shown uses linear probing with $h(k)=k\\bmod 8$. There have been no deletions. Count each slot inspected, including the last one. Evaluate each operation independently on the original table. Which statements are true? The top row shows indices. Probing advances one slot at a time, wrapping from the last slot to the first.",
     "options": [
       "A lookup of $11$ takes $3$ probes.",
       "Inserting the absent key $15$ places it in slot $2$.",

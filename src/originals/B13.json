@@ -51,7 +51,7 @@
     "skill": "Snowflake",
     "level": 2,
     "marks": 1,
-    "prompt": "The Store dimension now points to a separate City table, which points to Region. Product still links directly to Sales. What has this change introduced?",
+    "prompt": "In a sales star schema, the Store dimension now points to a separate City table, which points to Region. Product still links directly to Sales. What has this change introduced?",
     "options": [
       "A mandatory change of fact grain",
       "A second fact table",
@@ -164,7 +164,7 @@
     "skill": "History joins",
     "level": 4,
     "marks": 2,
-    "prompt": "Customer versions use half-open validity intervals $[s,e)$. When joining by customer ID and event time, which statements about matching versions are true?",
+    "prompt": "Each customer may have several versions in a dimension table. Each version has a validity interval $[s,e)$, including its start and excluding its end. Events are matched to versions by customer ID and event time. Which statements are true?",
     "options": [
       "Nonoverlap guarantees at most one match.",
       "Joining only on customer ID is sufficient for a multiversion customer.",

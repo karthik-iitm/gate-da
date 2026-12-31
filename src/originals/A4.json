@@ -20,7 +20,7 @@
     "skill": "Truth table size",
     "level": 1,
     "marks": 1,
-    "prompt": "A formula uses four independent propositional variables. How many rows are needed for a complete truth table?",
+    "prompt": "A propositional formula contains four distinct Boolean variables. How many rows are needed for a truth table listing every assignment exactly once?",
     "options": [],
     "answer": "16",
     "solution": "The independent assignments number $2^4=16$. Repeated occurrences of a variable use the same value.",
@@ -98,7 +98,7 @@
       "$\\neg P\\lor Q\\lor R$"
     ],
     "answer": "C",
-    "solution": "Distribute $\\neg P$ over the conjunction. When P holds both Q and R must hold, so a single disjunction allowing either is too weak.",
+    "solution": "First express the implication as $\\neg P\\lor(Q\\land R)$. Distribute the disjunction over the conjunction to obtain $$(\\neg P\\lor Q)\\land(\\neg P\\lor R).$$ When $P$ is true, both $Q$ and $R$ are required.",
     "pitfall": "Dropping one required conclusion"
   },
   {
@@ -203,12 +203,12 @@
     "skill": "Forgetting a variable",
     "level": 5,
     "marks": 2,
-    "prompt": "Let $F=(P\\lor Q)\\land(\\neg P\\lor R)$. Define $G(Q,R)$ to be true if at least one setting of P makes F true. Which statements hold?",
+    "prompt": "Let $F=(P\\lor Q)\\land(\\neg P\\lor R)$. Define $G(Q,R)$ to be true exactly when at least one choice of $P$ makes $F$ true. Which statements hold?",
     "options": [
-      "When Q and R are true, both choices of P satisfy F.",
-      "F entails G.",
+      "When $Q$ and $R$ are both true, either choice of $P$ satisfies $F$.",
+      "$F$ entails $G$.",
       "$G$ is equivalent to $Q\\lor R$.",
-      "G entails F for every value of P."
+      "$G$ entails $F$ for every value of $P$."
     ],
     "answer": "ABC",
     "solution": "Setting P false leaves Q and setting P true leaves R. Their disjunction is G. Every model of F satisfies G. With only Q true among Q and R, choosing P true makes F false even though G holds.",

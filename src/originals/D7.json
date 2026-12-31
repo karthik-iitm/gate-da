@@ -153,7 +153,7 @@
     "skill": "BST insertion orders",
     "level": 4,
     "marks": 2,
-    "prompt": "Start with an empty binary search tree. Insert the five distinct keys shown, one at a time without rebalancing. How many insertion orders produce exactly this tree?",
+    "prompt": "Start with an empty binary search tree. Insert the five keys from the target tree one at a time, without rebalancing. How many insertion orders produce exactly this tree?",
     "options": [
       "$4$",
       "$6$",

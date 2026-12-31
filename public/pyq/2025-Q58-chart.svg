@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 165" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600" fill="#193f39">
+<defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0 0L5 2.5 0 5Z" fill="#193f39"/></marker></defs>
+<line x1="39" y1="33" x2="114.0" y2="33.0" stroke="#193f39" stroke-width="2"/>
+<line x1="133" y1="33" x2="208.0" y2="33.0" stroke="#193f39" stroke-width="2"/>
+<line x1="227" y1="33" x2="302.0" y2="33.0" stroke="#193f39" stroke-width="2"/>
+<line x1="39" y1="133" x2="114.0" y2="133.0" stroke="#193f39" stroke-width="2"/>
+<line x1="133" y1="133" x2="208.0" y2="133.0" stroke="#193f39" stroke-width="2"/>
+<line x1="227" y1="133" x2="302.0" y2="133.0" stroke="#193f39" stroke-width="2"/>
+<line x1="39" y1="33" x2="119.98670983341015" y2="119.15607429086187" stroke="#193f39" stroke-width="2"/>
+<line x1="133" y1="133" x2="213.98670983341015" y2="46.843925709138134" stroke="#193f39" stroke-width="2"/>
+<line x1="227" y1="33" x2="307.98670983341015" y2="119.15607429086187" stroke="#193f39" stroke-width="2"/>
+<rect x="21.0" y="15.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="39" y="38.78" font-size="17">a</text>
+<rect x="115.0" y="15.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="133" y="38.78" font-size="17">b</text>
+<rect x="209.0" y="15.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="227" y="38.78" font-size="17">c</text>
+<rect x="303.0" y="15.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="321" y="38.78" font-size="17">d</text>
+<rect x="21.0" y="115.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="39" y="138.78" font-size="17">e</text>
+<rect x="115.0" y="115.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="133" y="138.78" font-size="17">f</text>
+<rect x="209.0" y="115.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="227" y="138.78" font-size="17">g</text>
+<rect x="303.0" y="115.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="321" y="138.78" font-size="17">h</text>
+</svg>

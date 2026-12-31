@@ -219,7 +219,7 @@
     "skill": "Skipping merges",
     "level": 5,
     "marks": 2,
-    "prompt": "A stable merge sort on $n=2^k$ entries with $k\\ge1$ sorts both contiguous halves recursively, then skips the merge if the last left key is at most the first right key. Otherwise it uses a stable linear merge. Which statements hold?",
+    "prompt": "A stable merge sort on $n=2^k$ entries with $k\\ge1$ sorts both contiguous halves recursively, then skips the merge if the last left key is at most the first right key. Otherwise it uses a stable linear merge. Splitting a range takes constant time and does not copy any elements. Which statements hold?",
     "options": [
       "On nondecreasing input exactly $n-1$ boundary tests occur.",
       "Skipping on equality can destroy stability.",

@@ -141,7 +141,7 @@
       "$\\exists x\\forall y(P(x)\\to P(y))$"
     ],
     "answer": "C",
-    "solution": "The biconditional forces the chosen element to satisfy P and forbids any other. The pairwise implication alone permits no witnesses, and the two existential variables need not be distinct.",
+    "solution": "The biconditional makes $P(y)$ true precisely for $y=x$. Taking $y=x$ gives existence, and every other $y$ must fail $P$. The pairwise implication alone allows an empty extension of $P$. Two existential variables may coincide or denote different witnesses. The implication $P(x)\\to P(y)$ can hold vacuously for a witness with $P(x)$ false.",
     "pitfall": "Expressing at most one instead of exactly one"
   },
   {
@@ -176,7 +176,7 @@
     "skill": "Smallest model",
     "level": 5,
     "marks": 2,
-    "prompt": "A nonempty finite domain has an irreflexive relation R. Every element has at least one outgoing edge and $R(x,y)$ implies $\\neg R(y,x)$. What is the smallest possible domain size?",
+    "prompt": "Let $R$ be an irreflexive binary relation on a nonempty finite domain. Every element has at least one outgoing edge and $R(x,y)$ implies $\\neg R(y,x)$. What is the smallest possible domain size?",
     "options": [
       "$4$",
       "$1$",
@@ -205,10 +205,10 @@
     "marks": 2,
     "prompt": "Consider $\\forall x\\exists y\\forall z\\exists w\\,R(x,y,z,w)$ in ordinary first-order logic. Which statements are correct about standard Skolemization in this quantifier order?",
     "options": [
-      "The witness for y may be represented by $f(x)$.",
-      "A single constant always suffices for y.",
+      "The witness for $y$ may be represented by $f(x)$.",
+      "A single constant always suffices for $y$.",
       "The transformed sentence preserves satisfiability in the expanded signature.",
-      "The witness for w may be represented by $g(x,z)$."
+      "The witness for $w$ may be represented by $g(x,z)$."
     ],
     "answer": "ACD",
     "solution": "The first witness can depend on x. The second may depend on x and z, with the earlier choice already determined by x. Expanding a model by witness functions preserves satisfiability. Requiring $y=x$ on a two-element domain shows why a constant is insufficient.",

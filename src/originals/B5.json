@@ -39,7 +39,7 @@
     "skill": "Null comparisons",
     "level": 1,
     "marks": 1,
-    "prompt": "In a WHERE clause on nullable integer x, which predicates accept a row where x is NULL?",
+    "prompt": "In a SQL WHERE clause on a nullable integer column $x$, which predicates accept a row where x is NULL?",
     "options": [
       "$x=x$",
       "$x\\ \\text{IS NOT NULL}$",
@@ -78,7 +78,7 @@
     "prompt": "Column k in R contains $1,1,2,3$. In S it contains $1,1,1,2,4$. What does the query return?\n`SELECT COUNT(*)\nFROM R JOIN S\n  ON R.k = S.k`",
     "options": [],
     "answer": "7",
-    "solution": "The two ones each match three rows and the two values equal to $2$ form one pair. The count is $2(3)+1=7$.",
+    "solution": "Each row containing $1$ in R matches three rows in S. The two rows containing $2$, one in each table, contribute one more pair. The count is $2(3)+1=7$.",
     "pitfall": "Counting shared keys only"
   },
   {
@@ -102,7 +102,7 @@
     "skill": "Outer joins",
     "level": 3,
     "marks": 2,
-    "prompt": "R has one row per key $1,2,3$. S has the rows shown. What does the query return?\n`SELECT COUNT(*)\nFROM R LEFT JOIN S\n  ON R.k = S.k\n AND S.flag = 'Y'`",
+    "prompt": "The only rows of R have distinct keys $1,2,3$. S has the rows shown. What does the query return?\n`SELECT COUNT(*)\nFROM R LEFT JOIN S\n  ON R.k = S.k\n AND S.flag = 'Y'`",
     "options": [
       "$5$",
       "$3$",
@@ -173,7 +173,7 @@
     "skill": "Second largest",
     "level": 4,
     "marks": 2,
-    "prompt": "T.x contains $9,9,7,7,4,2$. What number does the outer query return?\n`SELECT COUNT(*) FROM T t\nWHERE 1 = (\n SELECT COUNT(DISTINCT u.x)\n FROM T u\n WHERE u.x > t.x\n)`",
+    "prompt": "T.x contains $9,9,7,7,4,2$. What value does the outer COUNT return?\n`SELECT COUNT(*) FROM T t\nWHERE 1 = (\n SELECT COUNT(DISTINCT u.x)\n FROM T u\n WHERE u.x > t.x\n)`",
     "options": [],
     "answer": "2",
     "solution": "Only $7$ has one distinct larger score, namely $9$. Both copies qualify because the outer count preserves duplicates.",

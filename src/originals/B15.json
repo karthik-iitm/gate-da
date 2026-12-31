@@ -31,7 +31,7 @@
     "skill": "Snapshot measures",
     "level": 1,
     "marks": 1,
-    "prompt": "End-of-day balances are recorded for distinct accounts in one currency. Which statements are true?",
+    "prompt": "For accounts held in the same currency, the bank records one balance per account at the end of each day. Which statements are true?",
     "options": [
       "A balance is typically semi-additive.",
       "The last snapshot gives the closing balance for that recorded day.",
@@ -74,7 +74,7 @@
     "skill": "Distributive measures",
     "level": 2,
     "marks": 1,
-    "prompt": "Which aggregates can be combined over arbitrary disjoint nonempty groups by applying the same aggregate to their numeric group results? Assume no NULLs.",
+    "prompt": "Partition a table into disjoint nonempty groups. The measure is numeric and never NULL. For which operations does applying the same operation to the group results always give the result for the whole table? Assume exact arithmetic.",
     "options": [
       "MIN",
       "AVG",
@@ -129,7 +129,7 @@
       "Mean"
     ],
     "answer": "BCD",
-    "solution": "The mean uses the first moment. RMS and variance use the second. For example, $(0,3,3)$ and $(1,1,4)$ share both sums but have different medians.",
+    "solution": "The mean uses the first moment. RMS and variance use the second. For example, $(0,3,3)$ and $(1,1,4)$ have the same count, sum and sum of squares but have different medians.",
     "pitfall": "Assuming two moments determine the distribution"
   },
   {

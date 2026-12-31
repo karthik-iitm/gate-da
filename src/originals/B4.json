@@ -35,7 +35,7 @@
     "skill": "Quantifier meanings",
     "level": 1,
     "marks": 1,
-    "prompt": "For a finite relation R, which statements hold in classical logic?",
+    "prompt": "A variable ranges over the tuples of a finite relation $R$, which may be empty. Which statements about existential and universal quantification over this range are correct in classical logic?",
     "options": [
       "A witness must be unique for an existential test.",
       "A single counterexample defeats a universal test.",
@@ -78,7 +78,7 @@
     "skill": "Safe ranges",
     "level": 2,
     "marks": 1,
-    "prompt": "Let R and S be finite unary relations on an infinite domain. Which predicates on free t always define finite result sets?",
+    "prompt": "Let $R$ and $S$ be finite unary relations with the same attribute $A$. The free variable $t$ ranges over all one-field tuples on an infinite domain. Which predicates always give a finite set of answers?",
     "options": [
       "$\\neg R(t)$",
       "$\\exists u(R(u)\\land t.A=u.A)$",
@@ -157,7 +157,7 @@
     "skill": "Unique witnesses",
     "level": 4,
     "marks": 2,
-    "prompt": "For each row t in R, require exactly one other row u with $u.B=t.B$. How many t qualify?",
+    "prompt": "For each row $t$ of $R$, the query requires exactly one other row $u$ with $u.B=t.B$. How many rows satisfy this requirement?",
     "options": [],
     "answer": "2",
     "solution": "A group of size two gives one other row per member. Only x has that size, contributing two rows.",
@@ -172,7 +172,7 @@
     "skill": "Domain independence",
     "level": 4,
     "marks": 2,
-    "prompt": "R and S are finite unary relations over a common nonempty domain. Which predicates on t give unchanged answers whenever only the ambient domain is enlarged?",
+    "prompt": "Let $R(A)$ and $S(A)$ be finite relations. Tuple variables $t$ and $u$ range over all one-field tuples on a nonempty domain. Which predicates on $t$ always give unchanged answers if the domain grows but the stored relations stay fixed?",
     "options": [
       "$R(t)\\land\\forall u\\,R(u)$",
       "$R(t)\\land\\neg S(t)$",
@@ -188,7 +188,7 @@
     "skill": "Nested witnesses",
     "level": 5,
     "marks": 2,
-    "prompt": "A relation lists directed edges. A query returns vertices x with some successor y such that every successor of y equals x. Vertices with no successors may serve as y. Which result is correct?",
+    "prompt": "The table lists all directed edges on the vertices $a,b,c,d$. A query returns a vertex $x$ if it has a successor $y$ such that every successor of $y$ equals $x$. Which vertices does the query return?",
     "options": [
       "a, b and c",
       "Only c",
@@ -208,7 +208,7 @@
     "skill": "Proper containment",
     "level": 5,
     "marks": 2,
-    "prompt": "The rows give sets of skills (each letter is one skill) per person. How many ordered pairs of people $(x,y)$ satisfy that every skill of x belongs to y and y has some skill absent from x?",
+    "prompt": "Each letter in the Skills column represents one skill. For example, PQ means that the person has both P and Q. How many ordered pairs of people $(x,y)$ have the property that $y$ has every skill of $x$ and at least one additional skill?",
     "options": [],
     "answer": "7",
     "solution": "Person a contributes four pairs. Each of b, c and e contributes one pair with d. The total is $7$.",

@@ -9,6 +9,18 @@ for (const q of questions) {
   assert(q.solution.trim() && q.pitfall.trim() && q.subject && q.topic, q.id)
   assert(!prompts.has(q.prompt.trim()), q.id)
   prompts.add(q.prompt.trim())
+  if (q.id === '2024-Q32') {
+    // Each deque operation needs a real line break, not a printed escape.
+    const operations = q.prompt.split('`')[1]
+    assert.equal(operations.split('\n').length, 7, q.id)
+    assert.doesNotMatch(operations, /\\n/, q.id)
+  }
+  if (q.source === 'PYQ' && q.figure?.url.endsWith('.svg')) {
+    assert(q.figure.description?.trim(), q.id)
+    const file = new URL(q.figure.url).pathname.split('/').pop()
+    const svg = readFileSync('public/pyq/' + file, 'utf8')
+    assert.match(svg, /<svg\b[^>]*\bviewBox=/, q.id)
+  }
   if(q.format==='NAT'){
     assert.equal(q.options.length,0,q.id)
     if(q.answer!=='MTA'){

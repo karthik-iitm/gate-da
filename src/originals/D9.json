@@ -106,7 +106,7 @@
     "skill": "Sentinel search",
     "level": 3,
     "marks": 2,
-    "prompt": "A list initially contains six integers. A program appends the target as a seventh entry and scans from the beginning until equality. If the target was originally absent, how many element-to-target comparisons occur, and what does the final index tell us?",
+    "prompt": "A program appends a copy of the search key to a six-element list as a sentinel. It scans from index $0$ until it finds the first equal value and stops at index $6$. How many key comparisons did it make, and was the key present in the original list?",
     "options": [
       "Seven comparisons, absent.",
       "Six comparisons, absent.",
@@ -133,7 +133,7 @@
     "skill": "Frequency ordering",
     "level": 3,
     "marks": 2,
-    "prompt": "Four distinct records A, B, C and D have request probabilities $0.4,0.3,0.2,0.1$ respectively. A scan always starts at the first record and stops at the requested one. Which claims are correct?",
+    "prompt": "Four distinct records A, B, C and D have request probabilities $0.4,0.3,0.2,0.1$ respectively. Each comparison has the same cost. A scan always starts at the first record and stops at the requested one. Which claims are correct?",
     "options": [
       "Reversing A B C D reduces the worst-case cost.",
       "A B C D costs $2$ comparisons on average.",

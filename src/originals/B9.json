@@ -133,7 +133,7 @@
     "skill": "Successful lookup",
     "level": 4,
     "marks": 2,
-    "prompt": "An unordered file has nine equally full pages. A uniformly chosen existing unique key is sought by scanning from the first page. What is the expected number of pages read?",
+    "prompt": "A heap file contains nine equally full pages of fixed-length records with unique keys. A query requests one of the stored keys uniformly at random. Starting from the first page, a scan stops on the matching page. What is the expected number of pages read?",
     "options": [
       "$9$",
       "$5$",
@@ -203,15 +203,15 @@
     "skill": "Mixed pages",
     "level": 5,
     "marks": 2,
-    "prompt": "Each page holds $1000$ usable bytes. A file contains ten $600$-byte records and ten $400$-byte records. No record spans pages. Which statements hold?",
+    "prompt": "Each page holds $1000$ usable bytes. A file contains ten $600$-byte records and ten $400$-byte records. No record spans pages. Next-fit packing starts on an empty page and permanently closes the current page whenever the next record does not fit. Which statements hold?",
     "options": [
-      "Fewer than ten pages are impossible.",
+      "No packing can use fewer than ten pages.",
       "Ten pages suffice if records may be reordered.",
       "Every order yields the same next-fit page count.",
       "Packing all large records first then all small ones by next-fit uses $15$ pages."
     ],
     "answer": "ABD",
-    "solution": "The byte total requires ten pages, attained by pairing sizes. Large records first use ten pages, the last also takes one small record, and nine small ones need five more. Alternating sizes uses ten.",
+    "solution": "The byte total requires ten pages, attained by pairing sizes. Placing the large records first uses ten pages. The last page can also hold one small record. The nine remaining small records need five more pages. Alternating sizes uses ten.",
     "pitfall": "Assuming byte totals always determine packing"
   }
 ]

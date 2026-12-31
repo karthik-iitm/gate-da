@@ -121,7 +121,7 @@
     "skill": "Discretization",
     "level": 3,
     "marks": 2,
-    "prompt": "A fixed binning rule replaces each continuous value by its ordered interval number. Which effects are possible?",
+    "prompt": "A continuous feature is discretized by replacing each value with its bin number. Bins are disjoint intervals numbered in increasing order from left to right. Which statements about this procedure are true?",
     "options": [
       "Different cut points can change frequencies.",
       "A smaller observation can receive a larger bin number than a larger observation when bins increase left to right.",
@@ -182,10 +182,10 @@
     "marks": 2,
     "prompt": "A population of ten records contains exactly two anomalies. Three records are sampled uniformly without replacement. What is the probability of missing both anomalies?",
     "options": [
-      "$7/15$",
-      "$64/125$",
-      "$8/15$",
-      "$1/5$"
+      "$\\dfrac{7}{15}$",
+      "$\\dfrac{64}{125}$",
+      "$\\dfrac{8}{15}$",
+      "$\\dfrac{1}{5}$"
     ],
     "answer": "A",
     "solution": "There are $\\binom83=56$ anomaly-free triples out of $\\binom{10}3=120$. Their ratio is $7/15$. Independent draws would give a different result.",
@@ -211,7 +211,7 @@
     "skill": "Compression guarantees",
     "level": 5,
     "marks": 2,
-    "prompt": "Consider lossless encoding of every possible binary string of length n, where $n>0$ is fixed and known to the decoder. Codeword boundaries are supplied separately. Which claims hold?",
+    "prompt": "Consider lossless encoding of every possible binary string of length n, where $n>0$ is fixed and known to the decoder. The empty string is an allowed codeword. Codeword lengths are supplied separately, and only the encoded bits count toward length. Which claims hold?",
     "options": [
       "Distinct inputs must have distinct codewords.",
       "Every input can be shortened by at least one bit simultaneously.",

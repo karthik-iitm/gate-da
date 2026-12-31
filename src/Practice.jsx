@@ -1,3 +1,5 @@
+import { pyqFigure } from "./pyqFigure";
+import descriptions from "../scripts/figures.json";
 import {
   Lightbulb,
   Layers,
@@ -117,6 +119,7 @@ export default function Practice({
     multi = meta ? meta.format === "MSQ" : !nat && answer.length > 1;
   const mta = answer === "MTA",
     graded = bank.filter((q) => q[5] !== "MTA").length;
+  const figure = meta?.year && meta.figure ? pyqFigure(id) : null;
   const source = import.meta.env.BASE_URL.replace(/\/$/, "") + "/pyq/" + id;
   const done = mta || r.correct !== undefined,
     valid = nat ? validNumber(value) : !!value;
@@ -172,15 +175,11 @@ export default function Practice({
               src={import.meta.env.BASE_URL.replace(/\/$/, "") + "/" + meta.figure.path}
               alt={meta.figure.description}
             />
-          ) : meta?.figure && (
+          ) : figure && (
             <img
-              className="diagram"
-              src={source + (["2025-Q10", "2025-Q44"].includes(id) ? "-chart.svg" : "-fig.webp")}
-              alt={
-                id === "2025-Q10"
-                  ? "5, 6, 7 and 8 patients occurred in 20, 40, 30 and 10 shifts respectively."
-                  : id === "2025-Q44" ? "Directed costs SA 4, SE 1, AB 2, BC 2, EC 2, CD 3, DG 3. Heuristics A 2, B 2, C 6, D 2, E 6, G 0." : "Figure for GATE DA " + id
-              }
+              className={figure.compact ? "originalDiagram" : "diagram"}
+              src={import.meta.env.BASE_URL.replace(/\/$/, "") + "/pyq/" + figure.file}
+              alt={descriptions[id] || "Figure for GATE DA " + id}
             />
           )}
         </div>
@@ -300,7 +299,7 @@ export default function Practice({
                 {meta && (
                   <>
                     <h3>Common mistake</h3>
-                    <Formula s={meta.pitfall} />.
+                    <Formula s={meta.pitfall} />{/[.!?]$/.test(meta.pitfall) ? "" : "."}
                     {meta.related.length > 0 && (
                       <>
                         <h3>Related topics</h3>

@@ -240,7 +240,7 @@
     "skill": "Edge failure",
     "level": 5,
     "marks": 2,
-    "prompt": "In this directed graph, let $d$ be the original minimum cost from A to F. After deleting exactly one edge, recompute the minimum cost $d'$. What is the largest possible value of $d'-d$ over all choices of the deleted edge?",
+    "prompt": "In this directed graph, let $d$ be the original minimum cost from A to F. After deleting exactly one directed edge, recompute the minimum cost $d'$. What is the largest possible value of $d'-d$ over all choices of the deleted edge?",
     "options": [],
     "answer": "5",
     "solution": "The unique cheapest route A–B–D–F costs $4$. Removing AB leaves A–C–E–F of cost $9$. Removing BD or DF allows A–B–C–E–F at cost $6$. Other deletions preserve cost $4$. The largest increase is $9-4=5$.",

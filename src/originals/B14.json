@@ -121,11 +121,11 @@
     "skill": "Safe summation",
     "level": 3,
     "marks": 2,
-    "prompt": "Each base sale is recorded exactly once. Which conditions together support a direct, unweighted roll-up of sales amounts without loss or duplication for arbitrary values?",
+    "prompt": "Every sale belongs to one child category. The warehouse sums child amounts into every linked parent, then sums parent totals. Which requirements are necessary for this unweighted calculation to recover the total for arbitrary sales amounts, regardless of which children have sales?",
     "options": [
       "Every parent has the same number of children.",
       "Each participating child has at least one parent.",
-      "Each child has at most one parent.",
+      "Each child contributing sales has at most one parent.",
       "Sales amounts are additive across children."
     ],
     "answer": "BCD",

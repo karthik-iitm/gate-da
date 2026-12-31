@@ -4,7 +4,7 @@
     "skill": "Bar heights",
     "level": 1,
     "marks": 1,
-    "prompt": "The chart gives daily parcel counts. Which day had the most parcels?",
+    "prompt": "The chart shows how many parcels a depot handled on each of four days. Which day had the most parcels?",
     "options": [
       "Tuesday",
       "Wednesday",
@@ -114,7 +114,7 @@
     "skill": "Growth rates",
     "level": 3,
     "marks": 2,
-    "prompt": "The graph shows enrolment at four successive year ends. Which interval has the greatest percentage increase?",
+    "prompt": "The graph shows enrolment at four successive year ends. Over which interval did enrolment increase by the greatest percentage of its value at the start of that interval?",
     "options": [
       "R to S",
       "All equal",
@@ -169,7 +169,7 @@
     "skill": "Weighted performance",
     "level": 4,
     "marks": 2,
-    "prompt": "The table shows two centres in each of two rounds. The pair in each cell is passes out of attempts. Which centre has the higher overall pass rate after pooling rounds?",
+    "prompt": "The table gives the number of passes out of the number of attempts at each centre in each round. Which centre has the higher pass rate when the results of both rounds are combined?",
     "options": [
       "Both have the same rate.",
       "The attempt counts are insufficient.",
@@ -204,7 +204,7 @@
     "skill": "Matrix of flows",
     "level": 4,
     "marks": 2,
-    "prompt": "The table counts journeys from each row station to each column station. Which statements hold?",
+    "prompt": "The table counts journeys from the station named in each row to the station named in each column. Which statements hold?",
     "options": [
       "The A to B and B to A counts are equal.",
       "C receives more journeys than it sends.",

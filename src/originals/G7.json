@@ -180,7 +180,7 @@
     "skill": "Tangent geometry",
     "level": 4,
     "marks": 2,
-    "prompt": "PA and PB touch a circle with centre O at A and B. The smaller angle AOB is $110$ degrees. Which statements follow?",
+    "prompt": "From a point $P$ outside a circle with centre $O$, draw tangents $PA$ and $PB$ touching the circle at $A$ and $B$, respectively. The smaller angle AOB is $110$ degrees. Which statements follow?",
     "options": [
       "Angle OPA is $55$ degrees.",
       "Angle APB is $70$ degrees.",
@@ -202,10 +202,10 @@
     "marks": 2,
     "prompt": "A rectangular sheet $12$ cm by $18$ cm can be rolled without overlap into two cylinders. What is the ratio of the volume with circumference $18$ cm to that with circumference $12$ cm?",
     "options": [
-      "$2/3$",
+      "$\\dfrac{2}{3}$",
       "$1$",
-      "$3/2$",
-      "$9/4$"
+      "$\\dfrac{3}{2}$",
+      "$\\dfrac{9}{4}$"
     ],
     "answer": "C",
     "solution": "Volume is proportional to circumference squared times height. The ratio is $(18/12)^2(12/18)=3/2$.",
@@ -235,7 +235,7 @@
       "It is a rectangle."
     ],
     "answer": "ABC",
-    "solution": "Each new side is half a parallel diagonal, giving equal and parallel opposite sides. The four corner triangles each have one quarter of their corresponding full triangle’s area. Those full triangles together cover the original twice, so half remains. The diagonals need not be perpendicular.",
+    "solution": "Label the original vertices $A,B,C,D$ in order. In each corner triangle the segment joining two midpoints is parallel to a diagonal and half as long. This gives two pairs of parallel opposite sides, but no right angle is guaranteed. The corner triangles at $A$ and $C$ together have one quarter of the original area, since diagonal $BD$ splits the original into their two parent triangles. The other two corners similarly account for one quarter. The central parallelogram occupies the remaining half.",
     "pitfall": "Assuming a special shape for the original",
     "figure": {
       "path": "illustrations/G7-15.svg",

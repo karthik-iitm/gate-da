@@ -47,7 +47,7 @@
     "skill": "Sparse index",
     "level": 2,
     "marks": 1,
-    "prompt": "A sorted file has one sparse index entry per data page containing its first key. The displayed entries map keys to pages. Which page should be checked for key $46$?",
+    "prompt": "A sorted file has distinct keys and a sparse index that records the first key of every page. The table shows the index. Which data page should be searched for key $46$?",
     "options": [
       "R",
       "Q",
@@ -168,7 +168,7 @@
     "skill": "Leaf splitting",
     "level": 4,
     "marks": 2,
-    "prompt": "A nonroot B+ leaf holds at most four keys. Inserting a distinct fifth key splits it into two leaves. The separator is a copy of the smallest key in the right leaf. Which claims hold?",
+    "prompt": "A nonroot B+ leaf holds at most four keys. Inserting a fifth distinct key splits it into two leaves. The separator is a copy of the smallest key in the right leaf. Which claims hold?",
     "options": [
       "All five data entries remain at leaf level.",
       "The copied key disappears from the right leaf.",

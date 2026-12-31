@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 655" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600" fill="#193f39">
+<defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0 0L5 2.5 0 5Z" fill="#193f39"/></marker></defs>
+<text x="180" y="23.78" font-size="17">Loan</text>
+<rect x="10.0" y="40.5" width="88" height="29" fill="#c9efe3" stroke="#729791" rx="3"/>
+<text x="54.0" y="60.1" font-size="15">loan_num</text>
+<rect x="100.0" y="40.5" width="151" height="29" fill="#c9efe3" stroke="#729791" rx="3"/>
+<text x="175.5" y="60.1" font-size="15">branch_name</text>
+<rect x="253.0" y="40.5" width="97" height="29" fill="#c9efe3" stroke="#729791" rx="3"/>
+<text x="301.5" y="60.1" font-size="15">amount</text>
+<rect x="10.0" y="71.5" width="88" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="54.0" y="91.1" font-size="15">L11</text>
+<rect x="100.0" y="71.5" width="151" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="175.5" y="91.1" font-size="15">Banjara Hills</text>
+<rect x="253.0" y="71.5" width="97" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="301.5" y="91.1" font-size="15">90000</text>
+<rect x="10.0" y="102.5" width="88" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="54.0" y="122.1" font-size="15">L14</text>
+<rect x="100.0" y="102.5" width="151" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="175.5" y="122.1" font-size="15">Kondapur</text>
+<rect x="253.0" y="102.5" width="97" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="301.5" y="122.1" font-size="15">50000</text>
+<rect x="10.0" y="133.5" width="88" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="54.0" y="153.1" font-size="15">L15</text>
+<rect x="100.0" y="133.5" width="151" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="175.5" y="153.1" font-size="15">SR Nagar</text>
+<rect x="253.0" y="133.5" width="97" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="301.5" y="153.1" font-size="15">40000</text>
+<rect x="10.0" y="164.5" width="88" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="54.0" y="184.1" font-size="15">L22</text>
+<rect x="100.0" y="164.5" width="151" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="175.5" y="184.1" font-size="15">SR Nagar</text>
+<rect x="253.0" y="164.5" width="97" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="301.5" y="184.1" font-size="15">25000</text>
+<rect x="10.0" y="195.5" width="88" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="54.0" y="215.1" font-size="15">L23</text>
+<rect x="100.0" y="195.5" width="151" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="175.5" y="215.1" font-size="15">Balanagar</text>
+<rect x="253.0" y="195.5" width="97" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="301.5" y="215.1" font-size="15">80000</text>
+<rect x="10.0" y="226.5" width="88" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="54.0" y="246.1" font-size="15">L25</text>
+<rect x="100.0" y="226.5" width="151" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="175.5" y="246.1" font-size="15">Kondapur</text>
+<rect x="253.0" y="226.5" width="97" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="301.5" y="246.1" font-size="15">70000</text>
+<rect x="10.0" y="257.5" width="88" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="54.0" y="277.1" font-size="15">L19</text>
+<rect x="100.0" y="257.5" width="151" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="175.5" y="277.1" font-size="15">SR Nagar</text>
+<rect x="253.0" y="257.5" width="97" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="301.5" y="277.1" font-size="15">65000</text>
+<text x="180" y="319.78" font-size="17">Borrower</text>
+<rect x="31.0" y="336.5" width="178" height="29" fill="#c9efe3" stroke="#729791" rx="3"/>
+<text x="120.0" y="356.1" font-size="15">customer_name</text>
+<rect x="211.0" y="336.5" width="118" height="29" fill="#c9efe3" stroke="#729791" rx="3"/>
+<text x="270.0" y="356.1" font-size="15">loan_num</text>
+<rect x="31.0" y="367.5" width="178" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="120.0" y="387.1" font-size="15">Anand</text>
+<rect x="211.0" y="367.5" width="118" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="270.0" y="387.1" font-size="15">L11</text>
+<rect x="31.0" y="398.5" width="178" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="120.0" y="418.1" font-size="15">Karteek</text>
+<rect x="211.0" y="398.5" width="118" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="270.0" y="418.1" font-size="15">L11</text>
+<rect x="31.0" y="429.5" width="178" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="120.0" y="449.1" font-size="15">Karteek</text>
+<rect x="211.0" y="429.5" width="118" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="270.0" y="449.1" font-size="15">L14</text>
+<rect x="31.0" y="460.5" width="178" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="120.0" y="480.1" font-size="15">Ankita</text>
+<rect x="211.0" y="460.5" width="118" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="270.0" y="480.1" font-size="15">L15</text>
+<rect x="31.0" y="491.5" width="178" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="120.0" y="511.1" font-size="15">Gopal</text>
+<rect x="211.0" y="491.5" width="118" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="270.0" y="511.1" font-size="15">L19</text>
+<rect x="31.0" y="522.5" width="178" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="120.0" y="542.1" font-size="15">Karteek</text>
+<rect x="211.0" y="522.5" width="118" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="270.0" y="542.1" font-size="15">L22</text>
+<rect x="31.0" y="553.5" width="178" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="120.0" y="573.1" font-size="15">Karteek</text>
+<rect x="211.0" y="553.5" width="118" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="270.0" y="573.1" font-size="15">L23</text>
+<rect x="31.0" y="584.5" width="178" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="120.0" y="604.1" font-size="15">Sunil</text>
+<rect x="211.0" y="584.5" width="118" height="29" fill="#e0edff" stroke="#729791" rx="3"/>
+<text x="270.0" y="604.1" font-size="15">L23</text>
+<rect x="31.0" y="615.5" width="178" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="120.0" y="635.1" font-size="15">Sunil</text>
+<rect x="211.0" y="615.5" width="118" height="29" fill="#f3f8fa" stroke="#729791" rx="3"/>
+<text x="270.0" y="635.1" font-size="15">L25</text>
+</svg>

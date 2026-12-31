@@ -59,7 +59,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Postfix order",
-    "prompt": "Evaluate the postfix expression shown. Each operator uses the two most recent operands. What is the final value?\n`9 4 - 2 * 3 +`",
+    "prompt": "Evaluate the postfix expression shown. For each binary operator, pop the right operand first and the left operand second, then push the result. What is the final value?\n`9 4 - 2 * 3 +`",
     "options": [
       "$7$",
       "$13$",
@@ -86,7 +86,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Legal prefixes",
-    "prompt": "An empty stack permits a push P or a pop R. Which operation strings run without underflow? The stack need not end empty.",
+    "prompt": "An initially empty stack supports push (P) and pop (R). Which operation strings can be executed without popping an empty stack? Items may remain at the end.",
     "options": [
       "`PPRR`",
       "`PRRP`",
@@ -161,7 +161,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Bounded permutations",
-    "prompt": "Five distinct items arrive in increasing order from $1$ to $5$. Between arrivals, any number of legal pops is allowed. Each item must pass through one initially empty stack of capacity two. How many different complete output permutations are possible?",
+    "prompt": "Five distinct items arrive in increasing order from $1$ to $5$. Pops may occur between successive pushes and after the final push. Each item must pass through one initially empty stack of capacity two. How many different complete output permutations are possible?",
     "options": [],
     "answer": "16",
     "solution": "The first push is forced. Whenever one item is held and input remains, either pop then push, or push then pop. Both return to height one, consume one new item and produce different next outputs. There are four independent choices and one forced final pop, giving $2^4=16$ distinct outputs.",

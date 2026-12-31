@@ -134,7 +134,7 @@
     "level": 3,
     "marks": 2,
     "skill": "DFS finish order",
-    "prompt": "Consider the unweighted, undirected graph shown. Run recursive DFS from A. Number returns from $1$ in the order calls finish. What number does the call for B receive? Scan neighbours in alphabetical order.",
+    "prompt": "Consider the unweighted, undirected graph shown. Run recursive DFS from A. Assign finishing numbers $1,2,\\ldots$ to vertices as their recursive calls return, starting with the first call to finish. What number does the call for B receive? Scan neighbours in alphabetical order.",
     "options": [],
     "answer": "6",
     "solution": "D returns first. From E the calls for C and then the F branch finish. The return order is D, C, G, F, E, B, A.",

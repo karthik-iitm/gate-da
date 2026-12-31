@@ -137,7 +137,7 @@
     "skill": "Invariants",
     "level": 3,
     "marks": 2,
-    "prompt": "This Python code runs on a nondecreasing list. Which properties hold at every loop test, including the final one?\n`lo = 0\nhi = len(a)\nwhile lo < hi:\n    m = (lo + hi) // 2\n    if a[m] < x:\n        lo = m + 1\n    else:\n        hi = m`",
+    "prompt": "Let $a$ be a nondecreasing list of integers and $x$ an integer target. Which properties hold at every test of the while condition, including the final test?\n`lo = 0\nhi = len(a)\nwhile lo < hi:\n    m = (lo + hi) // 2\n    if a[m] < x:\n        lo = m + 1\n    else:\n        hi = m`",
     "options": [
       "Every entry in the interval from lo up to but excluding hi equals $x$.",
       "All entries at indices at least hi are at least $x$.",
@@ -180,7 +180,7 @@
     "skill": "Interval counting",
     "level": 4,
     "marks": 2,
-    "prompt": "For a nondecreasing array of length $n$, define $L(t)$ as the first index with value at least $t$ and $U(t)$ as the first with value strictly above $t$. Both default to $n$. For $a<b$, which expressions always count the indicated entries?",
+    "prompt": "For a zero-indexed nondecreasing array of length $n$, define $L(t)$ as the first index with value at least $t$ and $U(t)$ as the first with value strictly above $t$. Both default to $n$. For $a<b$, which expressions always count the indicated entries?",
     "options": [
       "$U(a)-L(a)$ counts copies of $a$.",
       "$U(b)-U(a)$ counts values in $[a,b)$.",

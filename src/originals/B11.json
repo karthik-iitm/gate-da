@@ -20,7 +20,7 @@
     "skill": "Unsigned capacity",
     "level": 1,
     "marks": 1,
-    "prompt": "An unsigned field occupies $12$ bits with every pattern valid. How many distinct values can it represent?",
+    "prompt": "An unsigned integer field occupies $12$ bits with every pattern valid. How many distinct values can it represent?",
     "options": [],
     "answer": "4096",
     "solution": "The number of bit patterns is $2^{12}=4096$. The largest value is one less than this count.",
@@ -117,7 +117,7 @@
     "skill": "Conversions",
     "level": 3,
     "marks": 2,
-    "prompt": "Canonical decimal text uses no leading zeros for positive integers. Compare nonempty digit strings by ordinary lexicographic order. Which claims hold?",
+    "prompt": "Compare strings of decimal digits lexicographically, with digits ordered from $0$ to $9$. The canonical representation of a positive integer has no leading zeros. Which statements are true?",
     "options": [
       "Text $\\texttt{10}$ sorts before text $\\texttt{2}$.",
       "Canonical variable-width strings always preserve numeric order.",

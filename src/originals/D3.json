@@ -4,7 +4,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Base case",
-    "prompt": "What does this Python function return for the call shown?\n`def f(n):\n    if n <= 1:\n        return 2\n    return n + f(n-1)\nprint(f(4))`",
+    "prompt": "What integer does the following Python program print?\n`def f(n):\n    if n <= 1:\n        return 2\n    return n + f(n-1)\nprint(f(4))`",
     "options": [
       "$10$",
       "$14$",
@@ -74,7 +74,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Binary recursion",
-    "prompt": "For the call shown, which statements are true? Count only calls to this function.\n`def f(n):\n    if n == 0:\n        return 1\n    return f(n-1) + f(n-1)\nf(3)`",
+    "prompt": "Consider the call $f(3)$ shown below. Count only invocations of $f$, including the initial one. Which statements hold?\n`def f(n):\n    if n == 0:\n        return 1\n    return f(n-1) + f(n-1)\nf(3)`",
     "options": [
       "There are $8$ base calls.",
       "There are $7$ total calls.",
@@ -176,7 +176,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Nested calls",
-    "prompt": "What is the largest number of simultaneously active calls to this function during evaluation?\n`def f(n):\n    if n <= 1:\n        return 1\n    return f(f(n-1))\nf(6)`",
+    "prompt": "While evaluating $f(6)$, what is the greatest number of calls to $f$ simultaneously on the call stack? Include the initial call.\n`def f(n):\n    if n <= 1:\n        return 1\n    return f(f(n-1))\nf(6)`",
     "options": [
       "$6$",
       "$7$",

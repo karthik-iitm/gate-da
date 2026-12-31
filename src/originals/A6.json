@@ -79,7 +79,7 @@
     "skill": "Joint dimension",
     "level": 2,
     "marks": 1,
-    "prompt": "All variables in the network are binary. How many free parameters specify the whole joint distribution using unrestricted local conditional tables?",
+    "prompt": "All variables in this Bayesian network are binary. How many free probability parameters are needed across all local tables, assuming no parameter sharing?",
     "options": [],
     "answer": "9",
     "solution": "A needs $1$ parameter. B and C need $2$ apiece and D needs $4$, giving $1+2+2+4=9$.",
@@ -171,10 +171,10 @@
     "marks": 2,
     "prompt": "Independent fair binary causes A and B produce an alarm $C=A\\lor B$. Given that the alarm is on and A is absent, what is $P(B=1\\mid C=1,A=0)$?",
     "options": [
-      "$1/2$",
+      "$\\dfrac{1}{2}$",
       "$1$",
       "$0$",
-      "$2/3$"
+      "$\\dfrac{2}{3}$"
     ],
     "answer": "B",
     "solution": "With A absent the alarm equals B. The two observations leave only $(A,B)=(0,1)$. Conditioning on the alarm alone would instead give $2/3$.",
@@ -259,7 +259,7 @@
       "A and B are marginally dependent."
     ],
     "answer": "ABC",
-    "solution": "The roots always factorize. A constant conditional table makes C independent of the pair and preserves their independence. With fair roots, give C probability $0.9$ of being $1$ for equal inputs and $0.1$ otherwise. Observing C then favours matching inputs and couples the roots.",
+    "solution": "The roots have joint mass $P(A)P(B)$ after summing out C. A constant conditional probability $P(C=1\\mid A,B)=0.5$ makes C independent of the pair and leaves the roots independent given C. Alternatively, take independent fair roots and make this probability $0.9$ for equal inputs and $0.1$ for unequal inputs. Given $C=1$, the roots agree with probability $0.9$ although each is still fair. They are then dependent.",
     "pitfall": "Treating every arrow as a mandatory statistical effect",
     "figure": {
       "path": "illustrations/A6-15.svg",

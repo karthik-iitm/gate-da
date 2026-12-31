@@ -4,7 +4,7 @@
     "skill": "Participation",
     "level": 1,
     "marks": 1,
-    "prompt": "Every employee works in exactly one department. A department may have no employees. Which side has mandatory participation?",
+    "prompt": "In an employee–department relationship, each employee works in exactly one department. A department may have no employees. Which entity type must participate in the relationship?",
     "options": [
       "Both",
       "Department only",
@@ -47,7 +47,7 @@
     "skill": "Cardinality",
     "level": 2,
     "marks": 1,
-    "prompt": "The pair beside each entity gives the minimum and maximum links per instance. Which registration is legal under the diagram?",
+    "prompt": "The diagram gives the minimum and maximum number of enrolments allowed for each student and each course. Which situation is permitted?",
     "options": [
       "A course with no students",
       "A course with $31$ students",
@@ -67,7 +67,7 @@
     "skill": "Pair capacity",
     "level": 2,
     "marks": 1,
-    "prompt": "A club has $8$ members and $6$ activities. Each member may join at most $3$ distinct activities, and each activity accepts all members. What is the maximum number of membership links?",
+    "prompt": "A club has $8$ members and $6$ activities. Each member may join at most $3$ distinct activities, and no activity has a capacity limit. What is the maximum number of membership links?",
     "options": [],
     "answer": "24",
     "solution": "Each member contributes at most $3$ links. All can take the same three activities, attaining $8\\cdot3=24$.",
@@ -94,7 +94,7 @@
     "skill": "Mapping costs",
     "level": 3,
     "marks": 2,
-    "prompt": "Each order has exactly one buyer. Buyers may place many orders. Which mapping enforces the buyer assignment without a separate relationship table?",
+    "prompt": "Each order has exactly one buyer. Buyers may place many orders. Which mapping enforces exactly one buyer per order while allowing repeat buyers without a separate relationship table?",
     "options": [
       "A mandatory buyer foreign key in Orders",
       "An order foreign key in Buyers",
@@ -110,7 +110,7 @@
     "skill": "Participation bounds",
     "level": 3,
     "marks": 2,
-    "prompt": "Every project needs at least $3$ distinct engineers. Each of $10$ engineers can join at most $2$ projects. What is the largest possible number of projects?",
+    "prompt": "A pool of engineers may be shared across projects. Each project needs at least $3$ distinct engineers. Each of $10$ engineers can join at most $2$ projects. What is the largest possible number of projects?",
     "options": [],
     "answer": "6",
     "solution": "There are at most $20$ links, so at most $6$ projects. Split nine engineers into three triples and give each triple two projects.",
@@ -180,7 +180,7 @@
     "skill": "Projection ambiguity",
     "level": 5,
     "marks": 2,
-    "prompt": "A ternary relationship contains precisely the triples shown. Which additional triple appears when the three binary projections are naturally joined?",
+    "prompt": "The table lists every triple in a relationship between suppliers S, parts P and jobs J. Project the table onto SP, SJ and PJ. Which additional triple appears when these three projections are naturally joined?",
     "options": [
       "$(a,u,y)$",
       "$(a,v,x)$",

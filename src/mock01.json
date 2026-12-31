@@ -10,12 +10,12 @@
       "marks": 1,
       "level": 3,
       "format": "MCQ",
-      "prompt": "Choose the verb that completes this sentence correctly. Neither the principal investigator nor the two assistants ___ available when the auditors arrived.",
+      "prompt": "In formal written English, choose the verb that agrees with the nearer subject and fits the past tense. Neither the principal investigator nor the two assistants ___ available when the auditors arrived.",
       "options": [
         "were",
-        "is.",
+        "is",
         "was",
-        "has been."
+        "has been"
       ],
       "answer": "A",
       "solution": "With neither…nor, the verb agrees here with the nearer plural subject “assistants”. The arrival is in the past, so use “were”.",
@@ -137,7 +137,7 @@
         "$22.00$"
       ],
       "answer": "B",
-      "solution": "For $1000$ initial units, acceptable counts are $950$ and $1164$. The increase is $100(214/950)=22.53\\%$ rounded.",
+      "solution": "For $1{,}000$ initial units, the initial acceptable count is $950$. The new output is $1{,}200$, of which $1{,}200(0.97)=1{,}164$ are acceptable. The relative increase is $\\frac{214}{950}\\times100\\%\\approx22.53\\%$.",
       "pitfall": "Adding percentage points directly"
     },
     {
@@ -163,7 +163,7 @@
       "marks": 2,
       "level": 4,
       "format": "MCQ",
-      "prompt": "Two pumps together fill a tank in $6$ hours. The faster pump takes $5$ hours less than the slower one when working alone. How long does the slower pump take alone, in hours?",
+      "prompt": "Two pumps working at constant, additive rates together fill a tank in $6$ hours. The faster pump takes $5$ hours less than the slower one when working alone. How long does the slower pump take alone, in hours?",
       "options": [
         "$10$",
         "$18$",
@@ -340,7 +340,7 @@
       "marks": 1,
       "level": 3,
       "format": "MSQ",
-      "prompt": "In a connected simple undirected graph, breadth-first search from $s$ assigns levels by distance. Which of the following statements are true?",
+      "prompt": "In a connected simple undirected graph, breadth-first search from $s$ assigns levels by distance. Which statements hold for every such graph and starting vertex?",
       "options": [
         "Vertices at the same level can never be adjacent.",
         "Each nonroot vertex has a neighbour one level earlier.",
@@ -398,10 +398,10 @@
       "marks": 1,
       "level": 3,
       "format": "NAT",
-      "prompt": "A MAX root has three MIN children with terminal utilities $(4,9),(6,3),(5,7)$ respectively. Find its minimax value.",
+      "prompt": "A MAX root has three MIN children. Their terminal utilities for MAX are $(4,9)$, $(6,3)$ and $(5,7)$, respectively. What is the minimax value at the root?",
       "options": [],
       "answer": "5",
-      "solution": "The children return $4$, $3$ and $5$. Their maximum is $5$. Each MIN node chooses its smaller leaf. MAX then takes the best of these guaranteed utilities.",
+      "solution": "MIN chooses the smaller payoff in each pair, giving $4$, $3$ and $5$. MAX can choose among these three guaranteed payoffs and takes $\\max(4,3,5)=5$.",
       "pitfall": "Taking the largest leaf"
     },
     {
@@ -410,7 +410,7 @@
       "marks": 1,
       "level": 3,
       "format": "MCQ",
-      "prompt": "An ordinary binary search checks the middle key once per iteration on a sorted array of $100$ distinct keys. What is the worst number of iterations for a successful search?",
+      "prompt": "An ordinary binary search checks the middle key once per iteration on a sorted array of $100$ distinct keys. What is the maximum number of iterations for a successful search?",
       "options": [
         "$6$",
         "$7$",
@@ -676,10 +676,10 @@
       "marks": 2,
       "level": 4,
       "format": "NAT",
-      "prompt": "Alpha-beta search visits children left to right. A MAX root has three MIN children with leaf utilities $(3,8,4),(2,9,7),(5,4,6)$ respectively. How many leaves are evaluated with no reordering?",
+      "prompt": "Run alpha–beta search from a MAX root with initially unbounded limits. Its three MIN children have terminal payoffs $(3,8,4)$, $(2,9,7)$ and $(5,4,6)$ for MAX. Visit children and leaves in the listed order. How many leaves are evaluated?",
       "options": [],
       "answer": "7",
-      "solution": "The first subtree costs three leaves and sets alpha to $3$. The second cuts off after $2$. The final subtree stays above $3$, requiring three more leaves. Total $7$.",
+      "solution": "The first MIN node evaluates all three leaves and returns $3$, setting $\\alpha=3$. The second MIN node sees $2$ on its first leaf and can do no better than $2$ for MAX, so its other leaves are skipped. At the third node every value exceeds $3$, requiring all three leaves. The total is $3+1+3=7$.",
       "pitfall": "Counting internal nodes"
     },
     {
@@ -705,7 +705,7 @@
       "marks": 2,
       "level": 4,
       "format": "NAT",
-      "prompt": "The column $k$ contains $1,1,2$ and one NULL in table $R$, and $1,1,1,3$ and one NULL in table $S$. How many rows does this SQL query return under standard bag semantics?`SELECT R.k, S.k FROM R LEFT JOIN S ON R.k = S.k`",
+      "prompt": "The column $k$ contains $1,1,2$ and one NULL in table $R$, and $1,1,1,3$ and one NULL in table $S$. How many rows does this SQL query return under standard bag semantics?\n`SELECT R.k, S.k\nFROM R LEFT JOIN S\n  ON R.k = S.k`",
       "options": [],
       "answer": "8",
       "solution": "The two rows with $1$ produce six matches. The unmatched $2$ and NULL from R each contribute one row. NULL equality is unknown, so it does not create a match.",
@@ -729,7 +729,7 @@
       "marks": 2,
       "level": 4,
       "format": "MCQ",
-      "prompt": "The directed graph has only the following edges, with edge costs in parentheses. From $s$ there are edges to $a$ ($2$) and $b$ ($5$). From $a$ there is an edge to $t$ ($2$). From $b$ there are edges to $a$ ($-4$) and $t$ ($3$). Run Dijkstra’s algorithm from $s$, stopping when $t$ is finalized. Subtract the actual shortest-path distance from the distance returned for $t$. What is the result?",
+      "prompt": "The directed graph has only the following edges, with edge costs in parentheses. From $s$ there are edges to $a$ ($2$) and $b$ ($5$). From $a$ there is an edge to $t$ ($2$). From $b$ there are edges to $a$ ($-4$) and $t$ ($3$). Apply Dijkstra’s usual minimum-label rule without checking for negative weights or reopening finalized vertices. Start at $s$, stopping when $t$ is finalized. Subtract the actual shortest-path distance from the distance returned for $t$. What is the result?",
       "options": [
         "$2$",
         "$4$",
@@ -750,7 +750,7 @@
       "options": [
         "Each group’s median and count",
         "Each group’s mean without its count",
-        "The sum of the two means and the combined count.",
+        "The sum of the two means and the combined count",
         "Each group’s total and count"
       ],
       "answer": "D",
@@ -855,7 +855,7 @@
       "marks": 2,
       "level": 4,
       "format": "MSQ",
-      "prompt": "In $R(A,B,C)$ the only given dependencies are $AB\\to C,C\\to B$. Assume atomic values. Which of the following statements are true?",
+      "prompt": "In $R(A,B,C)$ assume exactly the dependencies implied by $AB\\to C,C\\to B$. Assume atomic values. Which of the following statements are true?",
       "options": [
         "Every attribute is prime.",
         "$AC$ is a candidate key.",
@@ -926,7 +926,7 @@
         "$2,4,3,1$"
       ],
       "answer": "CD",
-      "solution": "For $2$ first, push $1$ and $2$, pop $2$, push through $4$ and drain. For $3$ first, pop $3$ and $2$ before pushing $4$. After $3$, $2$ blocks $1$. After $4$, $3$ blocks $2$.",
+      "solution": "To output $2,4,3,1$, push $1,2$, pop $2$, push $3,4$, then empty the stack. To output $3,2,4,1$, push through $3$, pop twice, push $4$ and empty the stack. Starting with $4,2$ is impossible because $3$ blocks $2$. Starting with $3,1$ is impossible because $2$ blocks $1$.",
       "pitfall": "Allowing arbitrary removal from inside a stack"
     },
     {

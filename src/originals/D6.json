@@ -135,9 +135,9 @@
     "marks": 2,
     "prompt": "Two singly linked lists share the nodes U and V. A reference $p$ points to U. Set the next field of U to a fresh node X whose next field is null. Leave all other references unchanged. Which statements are true?",
     "options": [
-      "The first list now has three reachable nodes.",
+      "The list starting at Head $1$ now has three reachable nodes.",
       "The two heads still lead to a common node.",
-      "V is reachable from the second head.",
+      "V is reachable from Head $2$.",
       "X is reachable from both heads."
     ],
     "answer": "BD",
@@ -173,7 +173,7 @@
     "skill": "Cycle meeting",
     "level": 4,
     "marks": 2,
-    "prompt": "A list has $7$ nodes before the entry to a cycle of length $5$. Two pointers start at the head. Each round they move $1$ and $2$ links respectively before testing for equality. On which round do they first meet?",
+    "prompt": "A list has $7$ nodes before the entry to a cycle of length $5$. Two pointers start at the head. Each round they move $1$ and $2$ links respectively before testing for equality. Number the rounds starting at $1$. In which round do the pointers first coincide after moving?",
     "options": [],
     "answer": "10",
     "solution": "The slower pointer reaches the cycle at round $7$. After $t$ rounds the lead is $t$ links. Equality needs a multiple of $5$ with $t\\ge7$, first achieved at $10$.",
@@ -227,9 +227,9 @@
     "skill": "Reversal invariants",
     "level": 5,
     "marks": 2,
-    "prompt": "The loop reverses a singly linked list of at least three distinct nodes. Initially head points to the first node and the last next field is None. Which statements hold after every completed iteration, including the last?\n`prev = None\ncur = head\nwhile cur is not None:\n    nxt = cur.next\n    cur.next = prev\n    prev, cur = cur, nxt`",
+    "prompt": "The loop reverses a singly linked list of at least three distinct nodes. Initially head points to the first node and the last next field is None. A chain starting at None is empty. Which statements hold after every completed iteration, including the last?\n`prev = None\ncur = head\nwhile cur is not None:\n    nxt = cur.next\n    cur.next = prev\n    prev, cur = cur, nxt`",
     "options": [
-      "Together those chains contain every original node exactly once.",
+      "The two chains starting at prev and cur together contain each original node exactly once.",
       "The nodes starting at cur appear in reverse order relative to the input.",
       "The chain starting at head contains all processed nodes in reverse order.",
       "The chains starting at prev and cur are disjoint."

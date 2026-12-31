@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 209" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600" fill="#193f39">
+<defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0 0L5 2.5 0 5Z" fill="#193f39"/></marker></defs>
+<line x1="51" y1="26" x2="51.0" y2="178.0" stroke="#193f39" stroke-width="2"/>
+<rect x="4.0" y="7.0" width="94" height="38" fill="#c9efe3" stroke="#729791" rx="6"/>
+<text x="51" y="31.44" font-size="16">Year</text>
+<rect x="4.0" y="83.0" width="94" height="38" fill="#e0edff" stroke="#729791" rx="6"/>
+<text x="51" y="107.44" font-size="16">Month</text>
+<rect x="4.0" y="159.0" width="94" height="38" fill="#ffebbe" stroke="#729791" rx="6"/>
+<text x="51" y="183.44" font-size="16">Day</text>
+<line x1="156" y1="26" x2="156.0" y2="178.0" stroke="#193f39" stroke-width="2"/>
+<rect x="103.5" y="7.0" width="105" height="38" fill="#c9efe3" stroke="#729791" rx="6"/>
+<text x="156" y="31.44" font-size="16">Country</text>
+<rect x="103.5" y="83.0" width="105" height="38" fill="#e0edff" stroke="#729791" rx="6"/>
+<text x="156" y="107.44" font-size="16">State</text>
+<rect x="103.5" y="159.0" width="105" height="38" fill="#ffebbe" stroke="#729791" rx="6"/>
+<text x="156" y="183.44" font-size="16">City</text>
+<line x1="284" y1="26" x2="284.0" y2="178.0" stroke="#193f39" stroke-width="2"/>
+<rect x="213.5" y="7.0" width="141" height="38" fill="#c9efe3" stroke="#729791" rx="6"/>
+<text x="284" y="31.44" font-size="16">Item category</text>
+<rect x="213.5" y="83.0" width="141" height="38" fill="#e0edff" stroke="#729791" rx="6"/>
+<text x="284" y="107.44" font-size="16">Item type</text>
+<rect x="213.5" y="159.0" width="141" height="38" fill="#ffebbe" stroke="#729791" rx="6"/>
+<text x="284" y="183.44" font-size="16">Item</text>
+</svg>

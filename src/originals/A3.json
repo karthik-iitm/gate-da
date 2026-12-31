@@ -102,7 +102,7 @@
     "skill": "First cutoff",
     "level": 3,
     "marks": 2,
-    "prompt": "Alpha-beta searches the MAX-rooted tree left to right with initially unbounded limits. Which leaf is the first skipped? Number leaves from $1$ on the left.",
+    "prompt": "An alpha–beta search explores the MAX-rooted tree left to right with initially unbounded limits. Which leaf is the first skipped? Number leaves from $1$ on the left.",
     "options": [
       "$3$",
       "$6$",
@@ -122,7 +122,7 @@
     "skill": "Equality pruning",
     "level": 3,
     "marks": 2,
-    "prompt": "Run alpha-beta left to right on this MAX-rooted tree with an initially open window. Cut off whenever $\\alpha\\ge\\beta$. How many leaves are evaluated?",
+    "prompt": "Run alpha-beta left to right on this MAX-rooted tree with initial bounds $\\alpha=-\\infty$ and $\\beta=+\\infty$. Cut off whenever $\\alpha\\ge\\beta$. How many leaves are evaluated?",
     "options": [],
     "answer": "5",
     "solution": "The left subtree takes two evaluations and sets alpha to $4$. The middle subtree stops after its first $4$. Both right leaves are needed. Total $2+1+2=5$.",
@@ -196,7 +196,7 @@
     "skill": "Changing the opponent",
     "level": 5,
     "marks": 2,
-    "prompt": "At the MAX root the left and right actions lead to the two opponent nodes shown. Suppose the opponent now selects uniformly between its two replies. What is the increase in MAX’s optimal expected payoff relative to the original minimax guarantee?",
+    "prompt": "At the MAX root the left and right actions lead to the two opponent nodes shown. Suppose the opponent now selects uniformly between its two replies. What is the increase in MAX’s optimal expected payoff relative to the guarantee against a minimizing opponent?",
     "options": [
       "$7$",
       "$2$",
@@ -216,10 +216,10 @@
     "skill": "Random pruning",
     "level": 5,
     "marks": 2,
-    "prompt": "A MAX root has two MIN children. The left one is searched first and returns $6$. The right child’s four leaf utilities $2,5,8,9$ are visited in uniformly random order. With alpha-beta pruning, what is the expected number of right-side leaf evaluations? Round to three decimal places.",
+    "prompt": "A MAX root has two MIN children. The left one is searched first and returns $6$. The right child’s four leaf utilities $2,5,8,9$ are visited in uniformly random order. With standard alpha–beta pruning and initially unbounded root limits, what is the expected number of right-side leaf evaluations? Round to three decimal places.",
     "options": [],
     "answer": "1.667",
-    "solution": "A second leaf is needed with probability $2/4$. A third is needed only if both high leaves come first, with probability $(2/4)(1/3)$. A fourth is impossible. The mean is $1+1/2+1/6=5/3$.",
+    "solution": "The left branch sets $\\alpha=6$. On the right, the first value at most $6$ ends the search. One leaf is always examined. A second is needed if the first is high, with probability $2/4$. A third is needed if both high values come first, with probability $(2/4)(1/3)$. No fourth leaf is needed. The mean is $1+1/2+1/6=5/3\\approx1.667$.",
     "pitfall": "Averaging the best and worst orders"
   },
   {

@@ -200,7 +200,7 @@
     "skill": "Bubble passes",
     "level": 5,
     "marks": 2,
-    "prompt": "The shown array is bubble sorted by left-to-right passes. Each pass skips the suffix already fixed by earlier passes. The algorithm stops after a swap-free pass or after $n-1$ passes, whichever comes first. How many key comparisons occur?",
+    "prompt": "Bubble sort scans the array of $n$ keys shown from left to right, swapping adjacent inverted pairs. The first pass compares all adjacent pairs. Each subsequent pass makes one fewer comparison. The algorithm stops after a swap-free pass or after $n-1$ passes, whichever comes first. How many key comparisons occur?",
     "options": [
       "$18$",
       "$15$",

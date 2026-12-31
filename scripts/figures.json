@@ -1,7 +1,7 @@
 {
  "2024-Q2":"Three sectors in a central circle, four surrounding regions within a rectangle, and eight outer regions bounded by an ellipse.",
  "2024-Q5":"Vote shares A 40%, B 25%, C 20%, D 15%.",
- "2024-Q9":"Dice views (top,left,right): (5,4,1), (4,6,3), (2,6,5). Compare the four illustrated nets.",
+ "2024-Q9":"Dice views (top,left,right): (5,4,1), (4,6,3), (2,6,5). Each net has a vertical strip of four squares, with one extra square to the left of the top and another to the right of the bottom. Reading the left extra, strip top to bottom, then right extra: A 514623, B 514263, C 513246, D 514632.",
  "2024-Q42":"Single-linkage distance table and four candidate dendrograms. Inspect the figure for all values and merge heights.",
  "2024-Q43":"Inputs x1,x2,x3 feed respectively 3,2,2 first-layer units with weight 1. All three units connect to both second-layer units with weight 2, then to the output with weight 3. Direct network weights p,q,r.",
  "2024-Q51":"DAG edges P→Q, R→Q, Q→S, Q→V, S→U, V→T.",

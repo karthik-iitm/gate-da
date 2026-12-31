@@ -63,7 +63,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Rebinding",
-    "prompt": "In Python $3$, what integer is printed after both calls?\n`def bump(a):\n    a[0] += 1\n    a = [9]\n    return a[0]\n\nv = [2]\nbump(v)\nprint(bump(v) + v[0])`",
+    "prompt": "What integer does this Python $3$ program print?\n`def bump(a):\n    a[0] += 1\n    a = [9]\n    return a[0]\n\nv = [2]\nbump(v)\nprint(bump(v) + v[0])`",
     "options": [],
     "answer": "13",
     "solution": "Both calls increment the first entry of the caller’s list. Reassigning the local parameter to a new list leaves the caller’s reference intact. After the two increments the original list is $[4]$. The second call returns $9$ from its local list, giving $9+4=13$.",
@@ -203,7 +203,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Iterator state",
-    "prompt": "In Python $3$, after this code finishes, which expressions are true?\n`a = [1, 2, 3, 4]\nit = iter(a)\nx = next(it)\na.pop(0)\ny = next(it)\na.append(5)\nz = list(it)`",
+    "prompt": "In Python $3$, which expressions are true after the final assignment? Evaluate each expression independently.\n`a = [1, 2, 3, 4]\nit = iter(a)\nx = next(it)\na.pop(0)\ny = next(it)\na.append(5)\nz = list(it)`",
     "options": [
       "`x == 1`",
       "`y == 2`",

@@ -31,7 +31,7 @@
     "skill": "BCNF criteria",
     "level": 1,
     "marks": 1,
-    "prompt": "Which conditions individually guarantee BCNF for an atomic relation?",
+    "prompt": "For a relation schema in first normal form, which of the following conditions are individually sufficient to guarantee Boyce–Codd normal form (BCNF)?",
     "options": [
       "There are no nontrivial functional dependencies.",
       "Every nontrivial functional dependency has a superkey determinant.",
@@ -39,7 +39,7 @@
       "Every attribute is prime."
     ],
     "answer": "ABC",
-    "solution": "Candidate keys are superkeys and an empty set of violations satisfies BCNF. All-prime schemas can still have a non-key determinant, as with $AB\\to C,C\\to B$ on ABC.",
+    "solution": "BCNF requires the left side of each nontrivial functional dependency to be a superkey. Candidate keys qualify. If there are no nontrivial dependencies, the rule holds vacuously. For a counterexample to the prime-attribute claim, take $R(A,B,C)$ with $AB\\to C$ and $C\\to B$. Its keys are $AB$ and $AC$, yet $C$ does not determine $A$.",
     "pitfall": "Applying the prime exception to BCNF"
   },
   {
@@ -196,7 +196,7 @@
     "skill": "Lossy witness",
     "level": 5,
     "marks": 2,
-    "prompt": "Two relations AB and BC each satisfy all projected dependencies from $F=\\{A\\to B\\}$ on ABC. Which condition on an original instance guarantees that joining its projections introduces a spurious tuple?",
+    "prompt": "Let $R(A,B,C)$ satisfy $A\\to B$. A spurious tuple is a row of $\\pi_{A,B}(R)\\bowtie\\pi_{B,C}(R)$ that did not occur in $R$. Which condition on $R$ guarantees at least one spurious tuple?",
     "options": [
       "Each B determines A.",
       "Each B occurs once.",

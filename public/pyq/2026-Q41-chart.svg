@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 155" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600" fill="#193f39">
+<defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0 0L5 2.5 0 5Z" fill="#193f39"/></marker></defs>
+<line x1="180" y1="30" x2="57.0" y2="121.0" stroke="#193f39" stroke-width="2"/>
+<rect x="9.0" y="101.5" width="96" height="39" fill="#c9efe3" stroke="#729791" rx="6"/>
+<text x="57" y="126.78" font-size="17">1   |   5</text>
+<line x1="180" y1="30" x2="180.0" y2="121.0" stroke="#193f39" stroke-width="2"/>
+<rect x="132.0" y="101.5" width="96" height="39" fill="#c9efe3" stroke="#729791" rx="6"/>
+<text x="180" y="126.78" font-size="17">7   |   8</text>
+<line x1="180" y1="30" x2="303.0" y2="121.0" stroke="#193f39" stroke-width="2"/>
+<rect x="255.0" y="101.5" width="96" height="39" fill="#c9efe3" stroke="#729791" rx="6"/>
+<text x="303" y="126.78" font-size="17">9   |   12</text>
+<line x1="106" y1="121" x2="131.0" y2="121.0" stroke="#193f39" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="229" y1="121" x2="254.0" y2="121.0" stroke="#193f39" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="119.0" y="10.0" width="122" height="40" fill="#ffebbe" stroke="#729791" rx="6"/>
+<text x="180" y="35.78" font-size="17">5   |   8</text>
+</svg>

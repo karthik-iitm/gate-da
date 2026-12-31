@@ -20,7 +20,7 @@
     "skill": "Antonyms",
     "level": 1,
     "marks": 1,
-    "prompt": "“The committee reached a unanimous decision.” Which revision most directly contradicts “unanimous”?",
+    "prompt": "“The committee reached a unanimous decision.” Which statement directly contradicts this description of the vote?",
     "options": [
       "The decision was delayed.",
       "One committee member voted against the decision.",
@@ -76,7 +76,7 @@
       "shed"
     ],
     "answer": "D",
-    "solution": "“Shed light on” means make something easier to understand. The other choices refer to physical actions or form a different phrase.",
+    "solution": "“Shed light on” means to make something easier to understand. The other choices refer to physical actions or form a different phrase.",
     "pitfall": "Translating each word separately"
   },
   {
@@ -116,7 +116,7 @@
     "skill": "Analogy",
     "level": 3,
     "marks": 2,
-    "prompt": "Choose the pair with the same relation as “thermometer : temperature”.",
+    "prompt": "A thermometer is related to temperature in a particular way. Which pair has the same relationship, in the same order?",
     "options": [
       "Compass : map",
       "Clock : battery",

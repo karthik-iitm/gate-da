@@ -172,7 +172,7 @@
     "skill": "Recursion stack",
     "level": 4,
     "marks": 2,
-    "prompt": "Quicksort on distinct keys recursively sorts only the smaller partition and uses a loop for the larger one. The pivot is excluded, each frame takes constant space and the partition is in place. Which claims hold?",
+    "prompt": "Quicksort on distinct keys recursively sorts only the smaller partition and uses a loop for the larger one. Each call chooses a pivot in constant time and partitions in place, comparing each other key with the pivot once. Neither partition includes the pivot. Each stack frame uses constant space. Which claims hold?",
     "options": [
       "Worst-case stack space is $O(\\log n)$.",
       "Repeated extreme pivots can lead to quadratic comparisons.",
@@ -188,7 +188,7 @@
     "skill": "Pair comparison",
     "level": 5,
     "marks": 2,
-    "prompt": "Randomized quicksort picks a uniform independent pivot at every call on distinct keys and compares it once with every other key in that call. What is the probability that the keys of sorted ranks $3$ and $8$ are directly compared?",
+    "prompt": "On $n\\ge8$ distinct keys, randomized quicksort chooses a pivot uniformly at random in each nontrivial subarray, independently of previous choices, and compares it once with every other key in that call. What is the probability that the keys of one-based sorted ranks $3$ and $8$ are directly compared?",
     "options": [
       "$1/6$",
       "$1/3$",

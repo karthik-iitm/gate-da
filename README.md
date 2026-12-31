@@ -19,7 +19,7 @@ Project credits
 [Practice](https://karthik-iitm.github.io/gate-da/#Practice) includes **1,905 questions**.
 
 - **1,710 originals** cover all eight subjects. Each of the 114 topics has 15 questions across five difficulty levels.
-- **195 [previous-year questions](https://karthik-iitm.github.io/gate-da/#PYQs)** cover the 2024, 2025 and 2026 GATE DA papers. Filter by year or topic and open the original layout to compare a question with the paper.
+- **195 [previous-year questions](https://karthik-iitm.github.io/gate-da/#PYQs)** cover the 2024, 2025 and 2026 GATE DA papers. Filter by year or topic. Selected diagrams and tables have been redrawn for readability. Open the original layout to compare them with the paper.
 
 | Subject | Originals |
 |---|---:|

@@ -4,7 +4,7 @@
     "skill": "A-star priority",
     "level": 1,
     "marks": 1,
-    "prompt": "An A* frontier contains nodes with $(g,h)$ values A $(4,5)$, B $(7,1)$, C $(2,8)$ and D $(6,6)$. Which node is removed next?",
+    "prompt": "The frontier of an A* search has four nodes. Each pair gives the path cost so far and the estimated remaining cost, $(g,h)$. The pairs are $(4,5)$ for A, $(7,1)$ for B, $(2,8)$ for C and $(6,6)$ for D. Which node is removed next?",
     "options": [
       "D",
       "C",
@@ -47,7 +47,7 @@
     "skill": "Greedy choice",
     "level": 2,
     "marks": 1,
-    "prompt": "From A, greedy best-first search sees B with $h=2$ and C with $h=4$. A* sees the same two candidates and the edge costs shown. Which nodes do greedy search and A* respectively select next?",
+    "prompt": "After expanding A on the way to F, greedy best-first search sees B with $h=2$ and C with $h=4$. A* sees the same two candidates and the edge costs shown. Which nodes do greedy search and A* respectively select next?",
     "options": [
       "C and C",
       "B and B",
@@ -94,7 +94,7 @@
     "skill": "Consistency audit",
     "level": 3,
     "marks": 2,
-    "prompt": "For goal F take heuristic values $(5,4,2,2,1,0)$ in alphabetical vertex order. Which edge violates consistency?",
+    "prompt": "For goal F, the heuristic values are $(5,4,2,2,1,0)$ in alphabetical vertex order. Which edge violates consistency?",
     "options": [
       "AB",
       "DF",
@@ -161,7 +161,7 @@
     "skill": "Scaled heuristic",
     "level": 4,
     "marks": 2,
-    "prompt": "For goal F, estimates before scaling are $(10,6,8,4,2,0)$ in alphabetical order. Multiply every estimate by the same nonnegative factor. What is the largest factor giving consistency on every edge?",
+    "prompt": "For goal F, the heuristic estimates before scaling are $(10,6,8,4,2,0)$ in alphabetical order. Multiply every estimate by the same nonnegative factor. What is the largest factor giving consistency on every edge?",
     "options": [],
     "answer": "0.5",
     "solution": "Divide each edge cost by its unscaled drop. In the listed order AB, AC, BD, CE, DF, EF the bounds are $0.75,2,1,0.5,0.75,1$. CE is tight, so the largest factor is $0.5$.",
@@ -192,7 +192,7 @@
     "skill": "Inconsistent estimate",
     "level": 5,
     "marks": 2,
-    "prompt": "A* searches from A to F with estimates $(0,0,5,0,0,0)$ in alphabetical order. It improves open entries, never reopens closed vertices and tests the goal on removal. What cost does it return?",
+    "prompt": "A* searches from A to F with estimates $(0,0,5,0,0,0)$ in alphabetical order. When a cheaper path to a frontier vertex is found, the search updates its cost. It never reopens an expanded vertex and tests for the goal when removing a vertex from the frontier. What cost does it return?",
     "options": [
       "$11$",
       "$7$",
@@ -212,10 +212,10 @@
     "skill": "Weighted search",
     "level": 5,
     "marks": 2,
-    "prompt": "A finite search tree has an optimal solution cost of $24$. All path costs are nonnegative. Search removes the minimum $g+1.5h$ node and tests goals on removal. The heuristic is admissible and zero at goals. What is the smallest universal upper bound on the returned cost if ties may favour a goal?",
+    "prompt": "A finite search tree has an optimal solution cost of $24$. Every edge cost is nonnegative. The search removes a node minimizing $g+1.5h$, where $g$ is the cost so far and $h$ estimates the remaining cost. Goals are tested on removal. The heuristic is admissible and zero at goals. What is the smallest universal upper bound on the returned cost if ties may favour a goal?",
     "options": [],
     "answer": "36",
-    "solution": "An optimal prefix has $h\\le24-g$, hence priority at most $36-0.5g\\le36$. A goal of cost $36$ can tie a zero-cost optimal prefix whose estimate is $24$. Favouring that goal attains the bound.",
+    "solution": "Until a goal is removed, some frontier node lies on an optimal path. At that node $h\\le 24-g$, so its priority is at most $36-0.5g\\le36$. A goal has priority equal to its cost. For equality, let the root lead directly to a goal of cost $36$ and also via a zero-cost edge to a node with $h=24$ and a remaining cost of $24$. Both priorities are $36$, so the more expensive goal can be chosen first.",
     "pitfall": "Assuming admissibility guarantees exact optimality after weighting"
   },
   {

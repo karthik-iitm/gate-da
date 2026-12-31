@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600" fill="#193f39">
+<defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0 0L5 2.5 0 5Z" fill="#193f39"/></marker></defs>
+<line x1="108" y1="26" x2="165.50330053633942" y2="74.7180740655098" stroke="#193f39" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="252" y1="26" x2="194.49669946366058" y2="74.7180740655098" stroke="#193f39" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="180" y1="87" x2="122.49669946366058" y2="135.7180740655098" stroke="#193f39" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="180" y1="87" x2="237.50330053633942" y2="135.7180740655098" stroke="#193f39" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="108" y1="148" x2="108.0" y2="192.0" stroke="#193f39" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="252" y1="148" x2="252.0" y2="192.0" stroke="#193f39" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="90.0" y="8.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="108" y="31.78" font-size="17">P</text>
+<rect x="234.0" y="8.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="252" y="31.78" font-size="17">R</text>
+<rect x="162.0" y="69.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="180" y="92.78" font-size="17">Q</text>
+<rect x="90.0" y="130.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="108" y="153.78" font-size="17">S</text>
+<rect x="234.0" y="130.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="252" y="153.78" font-size="17">V</text>
+<rect x="90.0" y="193.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="108" y="216.78" font-size="17">U</text>
+<rect x="234.0" y="193.0" width="36" height="36" fill="#c9efe3" stroke="#729791" rx="18"/>
+<text x="252" y="216.78" font-size="17">T</text>
+</svg>

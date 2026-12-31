@@ -74,7 +74,7 @@
     "skill": "Possible keys",
     "level": 2,
     "marks": 1,
-    "prompt": "Which attribute sets uniquely identify rows in the displayed instance, regardless of future updates?",
+    "prompt": "Consider only the rows shown. Which sets of attributes distinguish every row from every other row in this instance? Here $AB$ denotes the pair of attributes $A$ and $B$, and similarly for the other pairs.",
     "options": [
       "$A$",
       "$AB$",
@@ -180,7 +180,7 @@
     "skill": "Reconstruction",
     "level": 5,
     "marks": 2,
-    "prompt": "The unary projections of $R(A,B)$ have sizes $3$ and $4$. The relation equals their Cartesian product. How many tuples may be deleted while keeping both projections unchanged, at most?",
+    "prompt": "The projections of $R(A,B)$ onto $A$ and $B$ contain $3$ and $4$ distinct values, respectively. Initially $R$ is their Cartesian product. What is the maximum number of tuples that can be deleted without changing either projection?",
     "options": [
       "$8$",
       "$6$",

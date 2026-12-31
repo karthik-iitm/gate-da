@@ -31,7 +31,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Loop exit",
-    "prompt": "Which statements hold when execution finishes?\n`x = 17\nn = 0\nwhile x > 2:\n    x //= 2\n    n += 1`",
+    "prompt": "Which statements describe the execution of this Python loop, including the test that ends it?\n`x = 17\nn = 0\nwhile x > 2:\n    x //= 2\n    n += 1`",
     "options": [
       "The final value of $x$ is $2$.",
       "The body runs $4$ times.",
@@ -74,7 +74,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Loop else",
-    "prompt": "Which statements are true after this search?\n`hits = []\nfor n in [3, 4, 5, 9]:\n    for d in [2, 3]:\n        if n % d == 0:\n            break\n    else:\n        hits.append(n)`",
+    "prompt": "After this Python code runs, which statements about the list $\\mathrm{hits}$ and the nested loops are true?\n`hits = []\nfor n in [3, 4, 5, 9]:\n    for d in [2, 3]:\n        if n % d == 0:\n            break\n    else:\n        hits.append(n)`",
     "options": [
       "The list contains $3$.",
       "The list contains $5$.",
@@ -203,7 +203,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Cancellation invariant",
-    "prompt": "Let $a$ be a nonempty list of integers. A strict majority value occurs more than half the time. Which statements about the final state hold for every such list?\n`k = 0\nfor x in a:\n    if k == 0:\n        c = x\n    k += 1 if x == c else -1`",
+    "prompt": "Let $a$ be any nonempty list of integers. A value is called a strict majority if it occurs in more than half of the positions. The list need not have one. Which statements about the final values of $c$ and $k$ always hold?\n`k = 0\nfor x in a:\n    if k == 0:\n        c = x\n    k += 1 if x == c else -1`",
     "options": [
       "$k$ has the same parity as the list length.",
       "If $k>0$, then $c$ occurs more than half the time.",

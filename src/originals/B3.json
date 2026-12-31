@@ -35,7 +35,7 @@
     "skill": "Set identities",
     "level": 1,
     "marks": 1,
-    "prompt": "For union-compatible relations R and S, which expressions always equal R?",
+    "prompt": "For union-compatible relations R and S, which expressions always equal R under set semantics?",
     "options": [
       "$(R-S)\\cup(R\\cap S)$",
       "$R\\cap R$",
@@ -82,7 +82,7 @@
     "skill": "Selection laws",
     "level": 2,
     "marks": 1,
-    "prompt": "For $R(A,B)$ and $S(B,C)$ let p test only A. Which expressions equal $\\sigma_p(R\\bowtie S)$ under set semantics?",
+    "prompt": "For $R(A,B)$ and $S(B,C)$ let $p$ be a two-valued predicate on $A$ alone. Which expressions equal $\\sigma_p(R\\bowtie S)$ under set semantics?",
     "options": [
       "$(R\\bowtie S)\\bowtie(\\sigma_p R)$",
       "$(R\\bowtie S)-\\sigma_{\\neg p}(R\\bowtie S)$",
@@ -98,7 +98,7 @@
     "skill": "Division",
     "level": 3,
     "marks": 2,
-    "prompt": "The displayed relation records completed courses. Divide it by the unary course relation containing X and Y. Which students remain?",
+    "prompt": "The displayed relation records completed courses. Divide it by a unary relation with attribute Course and exactly two tuples, X and Y. Which students remain?",
     "options": [
       "a, b and c",
       "Only a",
@@ -133,7 +133,7 @@
     "skill": "Projection laws",
     "level": 3,
     "marks": 2,
-    "prompt": "For $R(A,B)$ and $S(A,B)$, which operations always commute with projection onto A under set semantics? For a binary operation project both inputs.",
+    "prompt": "For $R(A,B)$ and $S(A,B)$, which operations always commute with projection onto A under set semantics? For a binary operation, project both inputs when applying the projection first.",
     "options": [
       "Intersection",
       "Selection on A alone",
@@ -192,7 +192,7 @@
     "skill": "Relational comparison",
     "level": 5,
     "marks": 2,
-    "prompt": "For $R(A,B)$ and $S(A,B)$, which condition is necessary and sufficient for $\\pi_A(R-S)$ to differ from $\\pi_A(R)-\\pi_A(S)$?",
+    "prompt": "Let $R(A,B)$ and $S(A,B)$ be relations under set semantics. When do the following two expressions give different results? Choose the necessary and sufficient condition.$$ \\pi_A(R-S)\\quad\\text{and}\\quad \\pi_A(R)-\\pi_A(S) $$",
     "options": [
       "S is nonempty.",
       "The relations have a common tuple.",
