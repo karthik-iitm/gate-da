@@ -12,7 +12,7 @@
       "She must be seen before four."
     ],
     "answer": "B",
-    "solution": "Translate each policy into a condition and its consequence. A requirement can exclude someone who fails it without promising a benefit to everyone who satisfies it.\n\nOne in the afternoon is after the issue deadline. Later consultations serve existing holders and do not extend token distribution.",
+    "solution": "One in the afternoon is after the issue deadline. Later consultations serve existing holders and do not extend token distribution.",
     "pitfall": "Confusing two deadlines"
   },
   {
@@ -44,7 +44,7 @@
       "The planetarium costs extra on Sundays."
     ],
     "answer": "CD",
-    "solution": "Translate each policy into a condition and its consequence. A requirement can exclude someone who fails it without promising a benefit to everyone who satisfies it.\n\nThe admission waiver covers the museum. The separate ticket rule applies every day, including Sundays. Weekday closures are never stated.",
+    "solution": "The admission waiver covers the museum. The separate ticket rule applies every day, including Sundays. Weekday closures are never stated.",
     "pitfall": "Extending a rule beyond its scope"
   },
   {
@@ -60,7 +60,7 @@
       "An expected visual benefit and a valued practical benefit"
     ],
     "answer": "D",
-    "solution": "Distinguish the author’s claim from examples used to support it. A conclusion that extends the claim to other groups, other times or every possible case needs evidence of that wider scope.\n\nThe council anticipated an improvement in appearance. Passengers emphasized comfort. The passage contrasts how the two groups valued the same change.",
+    "solution": "The council anticipated an improvement in appearance. Passengers emphasized comfort. The passage contrasts how the two groups valued the same change.",
     "pitfall": "Reversing the intended benefit and the one passengers highlighted"
   },
   {
@@ -76,7 +76,7 @@
       "R Q P S"
     ],
     "answer": "A",
-    "solution": "Each reference to a result or an object creates a dependency on the event that produced it. Chaining these dependencies fixes the order even without explicit dates.\n\nArrival supplies the form, signing creates the signed form, mailing permits a receipt and the receipt comes last.",
+    "solution": "Arrival supplies the form, signing creates the signed form, mailing permits a receipt and the receipt comes last.",
     "pitfall": "Ignoring the change in the form’s state"
   },
   {
@@ -92,7 +92,7 @@
       "A qualifying application can still be rejected."
     ],
     "answer": "CD",
-    "solution": "Translate each policy into a condition and its consequence. A requirement can exclude someone who fails it without promising a benefit to everyone who satisfies it.\n\nBoth conditions are required to enter consideration. Neither one alone nor their combination promises an award.",
+    "solution": "Both conditions are required to enter consideration. Neither one alone nor their combination promises an award.",
     "pitfall": "Mistaking necessary conditions for sufficient ones"
   },
   {
@@ -108,7 +108,7 @@
       "Comparing stations solely by the time passengers take to reach them"
     ],
     "answer": "C",
-    "solution": "Distinguish the author’s claim from examples used to support it. A conclusion that extends the claim to other groups, other times or every possible case needs evidence of that wider scope.\n\nThe example explains why access time matters. “As well as” explicitly retains rail times and adds a broader measure.",
+    "solution": "The example explains why access time matters. “As well as” explicitly retains rail times and adds a broader measure.",
     "pitfall": "Replacing the recommendation with an inferred policy"
   },
   {
@@ -124,7 +124,7 @@
       "The figures do not isolate the effect of the longer hours."
     ],
     "answer": "D",
-    "solution": "Ask whether the same observations could arise under two different explanations. If so, the observations alone cannot establish which explanation caused the result.\n\nBoth changes happened together. There is no comparison showing what would have happened with just one change, so neither a causal share nor the outcome without the closure is determined. One person can make several visits, so a count of visits is also different from a count of visitors.",
+    "solution": "Both changes happened together. There is no comparison showing what would have happened with just one change, so neither a causal share nor the outcome without the closure is determined. One person can make several visits, so a count of visits is also different from a count of visitors.",
     "pitfall": "Attributing the change to a single cause",
     "format": "MSQ"
   },
@@ -141,7 +141,7 @@
       "R precedes S."
     ],
     "answer": "ABC",
-    "solution": "Each reference to a result or an object creates a dependency on the event that produced it. Chaining these dependencies fixes the order even without explicit dates.\n\nThe chronology is leak, photograph, repair, test. The test therefore cannot precede the photograph.",
+    "solution": "The chronology is leak, photograph, repair, test. The test therefore cannot precede the photograph.",
     "pitfall": "Treating presentation order as event order"
   },
   {
@@ -157,7 +157,7 @@
       "A majority of residents who use bicycles want more midday bicycles."
     ],
     "answer": "B",
-    "solution": "Ask whether the same observations could arise under two different explanations. If so, the observations alone cannot establish which explanation caused the result.\n\nThe sample excludes people who were absent at noon. The survey also gives no guarantee that the respondents represent all noon users. Being observed at noon tells us nothing about whether someone also rides at other times.",
+    "solution": "The sample excludes people who were absent at noon. The survey also gives no guarantee that the respondents represent all noon users. Being observed at noon tells us nothing about whether someone also rides at other times.",
     "pitfall": "Generalizing beyond the sample",
     "format": "MSQ"
   },
@@ -174,7 +174,7 @@
       "S R Q P"
     ],
     "answer": "B",
-    "solution": "Each reference to a result or an object creates a dependency on the event that produced it. Chaining these dependencies fixes the order even without explicit dates.\n\nThe former ferry service sets the baseline. Its closure creates the delay, which creates a storage need. The storehouse then addresses that need.",
+    "solution": "The former ferry service sets the baseline. Its closure creates the delay, which creates a storage need. The storehouse then addresses that need.",
     "pitfall": "Pairing a pronoun with a later cause"
   },
   {
@@ -190,7 +190,7 @@
       "An editorial check guarantees external review."
     ],
     "answer": "AB",
-    "solution": "Translate each policy into a condition and its consequence. A requirement can exclude someone who fails it without promising a benefit to everyone who satisfies it.\n\nExternal review requires a prior check. The explicitly described early declines show that checking alone is insufficient and that decline can occur without review.",
+    "solution": "External review requires a prior check. The explicitly described early declines show that checking alone is insufficient and that decline can occur without review.",
     "pitfall": "Reversing a prerequisite"
   },
   {
@@ -222,7 +222,7 @@
       "How passenger preferences at the same fare differ between peak and off-peak trains"
     ],
     "answer": "B",
-    "solution": "Ask whether the same observations could arise under two different explanations. If so, the observations alone cannot establish which explanation caused the result.\n\nTicket revenue depends on fares and the number sold at each fare. The original survey only compares options at equal prices. A premium could cause passengers to switch carriages or stop buying tickets. Refitting costs matter for profit, while the claim concerns revenue.",
+    "solution": "Ticket revenue depends on fares and the number sold at each fare. The original survey only compares options at equal prices. A premium could cause passengers to switch carriages or stop buying tickets. Refitting costs matter for profit, while the claim concerns revenue.",
     "pitfall": "Treating stated preference as paid demand"
   },
   {
@@ -238,7 +238,7 @@
       "A legible letter dated $1890$ in the archive was digitized."
     ],
     "answer": "ACD",
-    "solution": "Translate each policy into a condition and its consequence. A requirement can exclude someone who fails it without promising a benefit to everyone who satisfies it.\n\nLegible dated letters before $1900$ are covered. An undigitized one in that range must therefore fail legibility. Some undated letters were included, but the passage gives no universal condition on everything digitized.",
+    "solution": "Legible dated letters before $1900$ are covered. An undigitized one in that range must therefore fail legibility. Some undated letters were included, but the passage gives no universal condition on everything digitized.",
     "pitfall": "Treating a sufficient condition as necessary"
   }
 ]

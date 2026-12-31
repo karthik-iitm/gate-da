@@ -12,7 +12,7 @@
       "$AB$"
     ],
     "answer": "B",
-    "solution": "Starting with $X$, add the right side of a dependency whenever its entire left side is already known. Repeat until nothing changes. The resulting closure contains exactly what is forced by agreement on $X$.\n\nBegin with $A^+=\\{A\\}$. Using $A\\to B$ adds $B$. Now $B\\to C$ adds $C$. No dependency supplies $D$, so the closure is $\\{A,B,C\\}$.",
+    "solution": "Begin with $A^+=\\{A\\}$. Using $A\\to B$ adds $B$. Now $B\\to C$ adds $C$. No dependency supplies $D$, so the closure is $\\{A,B,C\\}$.",
     "pitfall": "Stopping after one rule",
     "figure": {
       "path": "illustrations/B7-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "In $R(A,B,C)$ the only given dependency is $A\\to BC$. How many superkeys exist?",
     "options": [],
     "answer": "4",
-    "solution": "Starting with $X$, add the right side of a dependency whenever its entire left side is already known. Repeat until nothing changes. The resulting closure contains exactly what is forced by agreement on $X$.\n\nA cannot be derived and alone determines everything. Either of B and C may be included independently, giving $2^2=4$.",
+    "solution": "A cannot be derived and alone determines everything. Either of B and C may be included independently, giving $2^2=4$.",
     "pitfall": "Counting only minimal keys"
   },
   {
@@ -43,7 +43,7 @@
       "$A\\to C$"
     ],
     "answer": "ACD",
-    "solution": "Starting with $X$, add the right side of a dependency whenever its entire left side is already known. Repeat until nothing changes. The resulting closure contains exactly what is forced by agreement on $X$.\n\nTransitivity gives C from A. Adding C cannot remove B. The rule $AB\\to A$ is reflexive. Starting at B cannot produce A.",
+    "solution": "Transitivity gives C from A. Adding C cannot remove B. The rule $AB\\to A$ is reflexive. Starting at B cannot produce A.",
     "pitfall": "Reversing an implication"
   },
   {
@@ -59,7 +59,7 @@
       "$AC$"
     ],
     "answer": "D",
-    "solution": "Starting with $X$, add the right side of a dependency whenever its entire left side is already known. Repeat until nothing changes. The resulting closure contains exactly what is forced by agreement on $X$.\n\nA and C are necessary and together derive B and D. Adding D makes a nonminimal superkey.",
+    "solution": "A and C are necessary and together derive B and D. Adding D makes a nonminimal superkey.",
     "pitfall": "Accepting a redundant attribute"
   },
   {
@@ -70,7 +70,7 @@
     "prompt": "Given only $A\\to B$, $B\\to A$ and $B\\to C$ on $R(A,B,C,D)$, how many candidate keys exist?",
     "options": [],
     "answer": "2",
-    "solution": "Starting with $X$, add the right side of a dependency whenever its entire left side is already known. Repeat until nothing changes. The resulting closure contains exactly what is forced by agreement on $X$.\n\nEither A or B complements D and yields all attributes. Neither C nor D can start the cycle. The keys are AD and BD.",
+    "solution": "Either A or B complements D and yields all attributes. Neither C nor D can start the cycle. The keys are AD and BD.",
     "pitfall": "Combining both equivalent determinants"
   },
   {
@@ -86,7 +86,7 @@
       "$A\\to B$"
     ],
     "answer": "CD",
-    "solution": "Starting with $X$, add the right side of a dependency whenever its entire left side is already known. Repeat until nothing changes. The resulting closure contains exactly what is forced by agreement on $X$.\n\nThe repeated A agrees on B, so AC also determines B. Value y occurs with different A values, and p occurs with different B values.",
+    "solution": "The repeated A agrees on B, so AC also determines B. Value y occurs with different A values, and p occurs with different B values.",
     "pitfall": "Inferring rules from distinct rows alone",
     "figure": {
       "path": "illustrations/B7-06.svg",
@@ -106,7 +106,7 @@
       "A only"
     ],
     "answer": "A",
-    "solution": "Starting with $X$, add the right side of a dependency whenever its entire left side is already known. Repeat until nothing changes. The resulting closure contains exactly what is forced by agreement on $X$.\n\nA gives B and then C, so the first determinant can be reduced to A. B alone triggers no rule.",
+    "solution": "A gives B and then C, so the first determinant can be reduced to A. B alone triggers no rule.",
     "pitfall": "Removing both attributes at once"
   },
   {
@@ -117,7 +117,7 @@
     "prompt": "On $R(A,B,C,D,E,F,G)$ take $AB\\to C$, $C\\to D$, $AD\\to E$, $E\\to B$ and $FG\\to A$. How many attributes belong to $(AC)^+$?",
     "options": [],
     "answer": "5",
-    "solution": "Starting with $X$, add the right side of a dependency whenever its entire left side is already known. Repeat until nothing changes. The resulting closure contains exactly what is forced by agreement on $X$.\n\nC gives D, then AD gives E and E gives B. Neither F nor G can be derived. The result is ABCDE.",
+    "solution": "C gives D, then AD gives E and E gives B. Neither F nor G can be derived. The result is ABCDE.",
     "pitfall": "Applying a composite rule with one input"
   },
   {
@@ -133,7 +133,7 @@
       "$BD$"
     ],
     "answer": "BCD",
-    "solution": "An attribute absent from every dependency’s right side cannot be acquired later. Include such attributes first, then complete the closure. A candidate key must lose full coverage whenever any one of its attributes is removed.\n\nOne member from each pair is necessary and sufficient. AB cannot reach C or D. BC also works although it is not listed.",
+    "solution": "One member from each pair is necessary and sufficient. AB cannot reach C or D. BC also works although it is not listed.",
     "pitfall": "Counting only one representative per equivalence class"
   },
   {
@@ -149,7 +149,7 @@
       "Any of the three works."
     ],
     "answer": "C",
-    "solution": "Starting with $X$, add the right side of a dependency whenever its entire left side is already known. Repeat until nothing changes. The resulting closure contains exactly what is forced by agreement on $X$.\n\nTransitivity recovers the direct A to C rule. Without A to B, B cannot be reached from A. Without B to C, B derives nothing new.",
+    "solution": "Transitivity recovers the direct A to C rule. Without A to B, B cannot be reached from A. Without B to C, B derives nothing new.",
     "pitfall": "Using the removed rule in its own proof"
   },
   {
@@ -160,7 +160,7 @@
     "prompt": "The only candidate keys of a six-attribute relation $R(A,B,C,D,E,F)$ are AB and BC. How many superkeys are there?",
     "options": [],
     "answer": "24",
-    "solution": "An attribute absent from every dependency’s right side cannot be acquired later. Include such attributes first, then complete the closure. A candidate key must lose full coverage whenever any one of its attributes is removed.\n\nEach key belongs to $16$ supersets. The $8$ supersets of ABC were counted twice. Hence $16+16-8=24$.",
+    "solution": "Each key belongs to $16$ supersets. The $8$ supersets of ABC were counted twice. Hence $16+16-8=24$.",
     "pitfall": "Double counting shared supersets"
   },
   {
@@ -176,7 +176,7 @@
       "The rule $B\\to C$ follows from $A\\to BC$ alone."
     ],
     "answer": "ABC",
-    "solution": "Starting with $X$, add the right side of a dependency whenever its entire left side is already known. Repeat until nothing changes. The resulting closure contains exactly what is forced by agreement on $X$.\n\nSplitting yields a repeated rule and a transitive consequence. The remaining chain is irredundant. Starting from B alone cannot activate a rule requiring A.",
+    "solution": "Splitting yields a repeated rule and a transitive consequence. The remaining chain is irredundant. Starting from B alone cannot activate a rule requiring A.",
     "pitfall": "Confusing common right sides with implication"
   },
   {
@@ -192,7 +192,7 @@
       "$BD$"
     ],
     "answer": "B",
-    "solution": "An attribute absent from every dependency’s right side cannot be acquired later. Include such attributes first, then complete the closure. A candidate key must lose full coverage whenever any one of its attributes is removed.\n\nFrom $BC$, obtain $D$, then $E$, then $A$. Neither $B$ nor $C$ alone suffices. The closure of $BD$ is just $BD$. Although $AC$ and $DE$ determine the entire relation, each contains a smaller key, $A$ and $E$ respectively.",
+    "solution": "From $BC$, obtain $D$, then $E$, then $A$. Neither $B$ nor $C$ alone suffices. The closure of $BD$ is just $BD$. Although $AC$ and $DE$ determine the entire relation, each contains a smaller key, $A$ and $E$ respectively.",
     "pitfall": "Stopping once coverage is shown",
     "format": "MSQ"
   },
@@ -204,7 +204,7 @@
     "prompt": "On $R(A,B,C,D)$ assume exactly the dependencies implied by the following set.$$AB\\to C,\\quad C\\to A,\\quad C\\to D,\\quad D\\to B$$How many candidate keys does $R$ have?",
     "options": [],
     "answer": "3",
-    "solution": "An attribute absent from every dependency’s right side cannot be acquired later. Include such attributes first, then complete the closure. A candidate key must lose full coverage whenever any one of its attributes is removed.\n\nC alone covers all. Without C, A must be supplied and B must be supplied or derived from D. AB and AD both work, giving three keys.",
+    "solution": "C alone covers all. Without C, A must be supplied and B must be supplied or derived from D. AB and AD both work, giving three keys.",
     "pitfall": "Missing an indirect source of B"
   },
   {
@@ -220,7 +220,7 @@
       "AD is a candidate key."
     ],
     "answer": "BCD",
-    "solution": "Starting with $X$, add the right side of a dependency whenever its entire left side is already known. Repeat until nothing changes. The resulting closure contains exactly what is forced by agreement on $X$.\n\nA is never generated. With A, either C or D starts a chain yielding all attributes. A one-row instance satisfies every rule without repeating A.",
+    "solution": "The right-hand sides contain no $A$, so no closure can acquire $A$ unless it starts there. Starting from $AC$, use $C\\to D\\to B$. Starting from $AD$, obtain $B$ and then use $AB\\to C$. Both sets reach every attribute and neither can lose its second member because $A^+=\\{A\\}$.\n\nA dependency restricts tuples that agree on its left side. It cannot force duplicate values to exist. A one-row instance satisfies every stated dependency.",
     "pitfall": "Treating absence of a dependency as a required violation"
   }
 ]

@@ -7,7 +7,7 @@
     "prompt": "Find the squared length of the orthogonal projection of $(3,4,5)$ onto the $xy$ plane.",
     "options": [],
     "answer": "25",
-    "solution": "An orthogonal projection splits $x$ into a fitted part $p$ in the target space and a residual $x-p$ perpendicular to it. Along a single direction $u$, solving $u^T(x-cu)=0$ gives $c=u^Tx/(u^Tu)$.\n\nDiscard the last component. The remaining squared length is $9+16=25$.",
+    "solution": "Discard the last component. The remaining squared length is $9+16=25$.",
     "pitfall": "Computing the residual length"
   },
   {
@@ -23,7 +23,7 @@
       "$P^T=P$"
     ],
     "answer": "BCD",
-    "solution": "An orthogonal projection splits $x$ into a fitted part $p$ in the target space and a residual $x-p$ perpendicular to it. Along a single direction $u$, solving $u^T(x-cu)=0$ gives $c=u^Tx/(u^Tu)$.\n\nIn an orthonormal basis adapted to the subspace the diagonal consists of zeros and ones. A zero entry rules out universal invertibility.",
+    "solution": "In an orthonormal basis adapted to the subspace the diagonal consists of zeros and ones. A zero entry rules out universal invertibility.",
     "pitfall": "Confusing a projector with an orthogonal matrix"
   },
   {
@@ -39,7 +39,7 @@
       "$I-uu^T/(u^Tu)$"
     ],
     "answer": "C",
-    "solution": "An orthogonal projection splits $x$ into a fitted part $p$ in the target space and a residual $x-p$ perpendicular to it. Along a single direction $u$, solving $u^T(x-cu)=0$ gives $c=u^Tx/(u^Tu)$.\n\nThe projected vector is $u$ times the coefficient $u^Tx/(u^Tu)$. This works at any scale.",
+    "solution": "The projected vector is $u$ times the coefficient $u^Tx/(u^Tu)$. This works at any scale.",
     "pitfall": "Assuming a unit direction"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "Find the first coordinate of the closest point to $(2,4,9)$ on the line through $(1,1,1)$ and zero.",
     "options": [],
     "answer": "5",
-    "solution": "An orthogonal projection splits $x$ into a fitted part $p$ in the target space and a residual $x-p$ perpendicular to it. Along a single direction $u$, solving $u^T(x-cu)=0$ gives $c=u^Tx/(u^Tu)$.\n\nEvery point on the line is $(t,t,t)$. At the closest point, the residual is perpendicular to $(1,1,1)$, so $(2-t)+(4-t)+(9-t)=0$. Thus $t=5$ is the first coordinate.",
+    "solution": "Every point on the line is $(t,t,t)$. At the closest point, the residual is perpendicular to $(1,1,1)$, so $(2-t)+(4-t)+(9-t)=0$. Thus $t=5$ is the first coordinate.",
     "pitfall": "Using the sum"
   },
   {
@@ -66,7 +66,7 @@
       "$U$"
     ],
     "answer": "A",
-    "solution": "An orthogonal projection splits $x$ into a fitted part $p$ in the target space and a residual $x-p$ perpendicular to it. Along a single direction $u$, solving $u^T(x-cu)=0$ gives $c=u^Tx/(u^Tu)$.\n\nAny residual component along $U$ could be added to $p$ to reduce distance. Thus all such components vanish.",
+    "solution": "Any residual component along $U$ could be added to $p$ to reduce distance. Thus all such components vanish.",
     "pitfall": "Confusing fit with residual"
   },
   {
@@ -82,7 +82,7 @@
       "$P(x-p)=0$"
     ],
     "answer": "AD",
-    "solution": "An orthogonal projection splits $x$ into a fitted part $p$ in the target space and a residual $x-p$ perpendicular to it. Along a single direction $u$, solving $u^T(x-cu)=0$ gives $c=u^Tx/(u^Tu)$.\n\nThe residual is orthogonal to $p$ and projects to zero. Pythagoras gives contraction. A vector outside the range changes. For nonzero $x$ in the range, the residual vanishes while the fit does not.",
+    "solution": "The residual is orthogonal to $p$ and projects to zero. Pythagoras gives contraction. A vector outside the range changes. For nonzero $x$ in the range, the residual vanishes while the fit does not.",
     "pitfall": "Assuming lengths are preserved"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "What is the squared Euclidean distance from the point $(3,0,0)$ to the plane $x+2y+2z=0$?",
     "options": [],
     "answer": "1",
-    "solution": "An orthogonal projection splits $x$ into a fitted part $p$ in the target space and a residual $x-p$ perpendicular to it. Along a single direction $u$, solving $u^T(x-cu)=0$ gives $c=u^Tx/(u^Tu)$.\n\nThe plane passes through the origin with normal $n=(1,2,2)$. The length of the projection of $(3,0,0)$ onto the unit normal is $3/\\sqrt{1+4+4}=1$. Its square is $1$.",
+    "solution": "The plane passes through the origin with normal $n=(1,2,2)$. The length of the projection of $(3,0,0)$ onto the unit normal is $3/\\sqrt{1+4+4}=1$. Its square is $1$.",
     "pitfall": "Skipping normalization"
   },
   {
@@ -109,7 +109,7 @@
       "$Q$ projects orthogonally onto the same subspace as $P$."
     ],
     "answer": "ABC",
-    "solution": "An orthogonal projection splits $x$ into a fitted part $p$ in the target space and a residual $x-p$ perpendicular to it. Along a single direction $u$, solving $u^T(x-cu)=0$ gives $c=u^Tx/(u^Tu)$.\n\nThe complement has dimension $3$. Its projector has three unit eigenvalues and kills the original plane.",
+    "solution": "The complement has dimension $3$. Its projector has three unit eigenvalues and kills the original plane.",
     "pitfall": "Reusing the original dimension"
   },
   {
@@ -125,7 +125,7 @@
       "$A^TA$"
     ],
     "answer": "B",
-    "solution": "An orthogonal projection splits $x$ into a fitted part $p$ in the target space and a residual $x-p$ perpendicular to it. Along a single direction $u$, solving $u^T(x-cu)=0$ gives $c=u^Tx/(u^Tu)$.\n\nSolving $A^T(x-Ac)=0$ gives $c=(A^TA)^{-1}A^Tx$. Multiply by $A$ to obtain the fit.",
+    "solution": "The residual $x-Ac$ must be perpendicular to every column of $A$. Thus $A^T(x-Ac)=0$, or $A^TAc=A^Tx$. Solving gives the coordinates $c=(A^TA)^{-1}A^Tx$. The projected vector is $Ac=A(A^TA)^{-1}A^Tx$.",
     "pitfall": "Returning coefficients instead of fitted values"
   },
   {
@@ -141,7 +141,7 @@
       "$P-Q$"
     ],
     "answer": "BC",
-    "solution": "A projection fixes its image and kills its kernel. An orthogonal projection has perpendicular image and kernel, so in an adapted orthonormal basis it has a one for each retained direction and zeros elsewhere. Its trace counts the retained directions.\n\nUse a common orthonormal eigenbasis. Products, union and complement-products map binary pairs to binary outputs. The sum gives $2$ on shared unit directions. Setting $P=0,Q=I$ gives $-I$, which is not idempotent.",
+    "solution": "Commuting symmetric matrices admit a common orthonormal eigenbasis. In each direction the two projectors have eigenvalues $p,q\\in\\{0,1\\}$. The expression $(1-p)q$ picks out $(0,1)$ alone, while $p+q-pq=1-(1-p)(1-q)$ picks out every pair except $(0,0)$. Both matrices are diagonal with only zeros and ones in this basis.\n\nTaking $P=Q=I$ makes the sum $2I$. Taking $P=0,Q=I$ makes the difference $-I$. Neither result equals its square.",
     "pitfall": "Double counting the intersection"
   },
   {
@@ -157,7 +157,7 @@
       "$1/4$"
     ],
     "answer": "D",
-    "solution": "A projection fixes its image and kills its kernel. An orthogonal projection has perpendicular image and kernel, so in an adapted orthonormal basis it has a one for each retained direction and zeros elsewhere. Its trace counts the retained directions.\n\nCycle the first vector to the end inside the trace. The result is $(u^Tv)(v^Tu)$. For unit vectors each factor is $\\cos 60^\\circ=1/2$, giving $1/4$.",
+    "solution": "Cycle the first vector to the end inside the trace. The result is $(u^Tv)(v^Tu)$. For unit vectors each factor is $\\cos 60^\\circ=1/2$, giving $1/4$.",
     "pitfall": "Taking one cosine factor"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "Orthogonal projectors $P,Q$ have ranks $7$ and $3$ with $\\operatorname{im}Q\\subseteq\\operatorname{im}P$. Find $\\Vert P-Q\\Vert_F^2$.",
     "options": [],
     "answer": "4",
-    "solution": "A projection fixes its image and kills its kernel. An orthogonal projection has perpendicular image and kernel, so in an adapted orthonormal basis it has a one for each retained direction and zeros elsewhere. Its trace counts the retained directions.\n\nNested spaces give $PQ=QP=Q$. Thus the difference is an orthogonal projector with squared Frobenius norm equal to trace $7-3=4$.",
+    "solution": "Nested spaces give $PQ=QP=Q$. Thus the difference is an orthogonal projector with squared Frobenius norm equal to trace $7-3=4$.",
     "pitfall": "Treating nested spaces as perpendicular"
   },
   {
@@ -184,7 +184,7 @@
       "$\\cos^kt$"
     ],
     "answer": "C",
-    "solution": "A projection fixes its image and kills its kernel. An orthogonal projection has perpendicular image and kernel, so in an adapted orthonormal basis it has a one for each retained direction and zeros elsewhere. Its trace counts the retained directions.\n\nChoose unit directions $u,v$ with $u^Tv=\\cos t$. Since $P=uu^T$ and $Q=vv^T$, the $2k$ factors yield $2k-1$ inner products. Thus $(PQ)^k=(\\cos t)^{2k-1}uv^T$. The outer product has spectral norm $1$, giving the stated power.",
+    "solution": "Choose unit directions $u,v$ with $u^Tv=\\cos t$. Since $P=uu^T$ and $Q=vv^T$, the $2k$ factors yield $2k-1$ inner products. Thus $(PQ)^k=(\\cos t)^{2k-1}uv^T$. The outer product has spectral norm $1$, giving the stated power.",
     "pitfall": "Using spectral radius as operator norm"
   },
   {
@@ -200,7 +200,7 @@
       "Every eigenvalue of $D$ lies in $[-1,1]$."
     ],
     "answer": "CD",
-    "solution": "A projection fixes its image and kills its kernel. An orthogonal projection has perpendicular image and kernel, so in an adapted orthonormal basis it has a one for each retained direction and zeros elsewhere. Its trace counts the retained directions.\n\nEach unit-vector quadratic form is a difference of squared projected lengths in $[0,1]$. Symmetry gives the spectral bound and trace equals rank difference. Take $P=0,Q=I$ for negative values. The same example gives $(-I)^2=I\\ne-I$.",
+    "solution": "Each unit-vector quadratic form is a difference of squared projected lengths in $[0,1]$. Symmetry gives the spectral bound and trace equals rank difference. Take $P=0,Q=I$ for negative values. The same example gives $(-I)^2=I\\ne-I$.",
     "pitfall": "Assuming differences preserve positivity"
   },
   {
@@ -211,7 +211,7 @@
     "prompt": "For $H=I_6-J/6$ where $J$ is all ones, let $D=\\operatorname{diag}(1,2,3,4,5,9)$. Find $\\operatorname{tr}(HDH)$.",
     "options": [],
     "answer": "20",
-    "solution": "A projection fixes its image and kills its kernel. An orthogonal projection has perpendicular image and kernel, so in an adapted orthonormal basis it has a one for each retained direction and zeros elsewhere. Its trace counts the retained directions.\n\nCyclic trace and $H^2=H$ give $\\operatorname{tr}(DH)$. Each diagonal weight is $5/6$, multiplying the sum $24$ to give $20$. Here $H^2=H$ follows from $J^2=6J$.",
+    "solution": "Cyclic trace and $H^2=H$ give $\\operatorname{tr}(DH)$. Each diagonal weight is $5/6$, multiplying the sum $24$ to give $20$. Here $H^2=H$ follows from $J^2=6J$.",
     "pitfall": "Squaring each diagonal weight"
   }
 ]

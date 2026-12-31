@@ -12,7 +12,7 @@
       "Number of parameters"
     ],
     "answer": "A",
-    "solution": "For a fresh independent response at a fixed input, squared prediction risk separates into noise variance, squared bias of the average fitted prediction and variance across training sets. The cross terms vanish because the centered fluctuations have mean zero.\n\nHold the query fixed and repeat training. Spread around the mean prediction measures variance.",
+    "solution": "Hold the query fixed and repeat training. Spread around the mean prediction measures variance.",
     "pitfall": "Varying the query instead of training data"
   },
   {
@@ -28,7 +28,7 @@
       "Falling training error and rising test error as complexity grows can indicate overfitting."
     ],
     "answer": "BD",
-    "solution": "For a fresh independent response at a fixed input, squared prediction risk separates into noise variance, squared bias of the average fitted prediction and variance across training sets. The cross terms vanish because the centered fluctuations have mean zero.\n\nA flexible fit can capture sample noise, improving training results but worsening unseen performance. Both linear and nonlinear families can do this.",
+    "solution": "A flexible fit can capture sample noise, improving training results but worsening unseen performance. Both linear and nonlinear families can do this.",
     "pitfall": "Using training error alone"
   },
   {
@@ -39,7 +39,7 @@
     "prompt": "At a fixed input, mean prediction over training sets is $7$ and the true regression function is $10$. Find signed bias defined as mean prediction minus truth.",
     "options": [],
     "answer": "-3",
-    "solution": "For a fresh independent response at a fixed input, squared prediction risk separates into noise variance, squared bias of the average fitted prediction and variance across training sets. The cross terms vanish because the centered fluctuations have mean zero.\n\nSubtract the target mean from the expected prediction, $7-10=-3$.",
+    "solution": "Subtract the target mean from the expected prediction, $7-10=-3$.",
     "pitfall": "Squaring a signed bias"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "At one input, bias is $-2$, prediction variance is $3$ and independent test noise has variance $5$. Compute expected squared prediction error.",
     "options": [],
     "answer": "12",
-    "solution": "For a fresh independent response at a fixed input, squared prediction risk separates into noise variance, squared bias of the average fitted prediction and variance across training sets. The cross terms vanish because the centered fluctuations have mean zero.\n\nSquared bias contributes $4$. Add prediction variance $3$ and noise $5$ to get $12$.",
+    "solution": "Squared bias contributes $4$. Add prediction variance $3$ and noise $5$ to get $12$.",
     "pitfall": "Adding signed bias"
   },
   {
@@ -66,7 +66,7 @@
       "$\\sqrt7$"
     ],
     "answer": "A",
-    "solution": "For a fresh independent response at a fixed input, squared prediction risk separates into noise variance, squared bias of the average fitted prediction and variance across training sets. The cross terms vanish because the centered fluctuations have mean zero.\n\nThe conditional mean removes estimation error but fresh noise still contributes its variance $7$.",
+    "solution": "The conditional mean removes estimation error but fresh noise still contributes its variance $7$.",
     "pitfall": "Predicting the mean instead of evaluating a random response"
   },
   {
@@ -82,7 +82,7 @@
       "Expected error must vanish."
     ],
     "answer": "ABC",
-    "solution": "For a fresh independent response at a fixed input, squared prediction risk separates into noise variance, squared bias of the average fitted prediction and variance across training sets. The cross terms vanish because the centered fluctuations have mean zero.\n\nThere is no training-set variability. The fixed offset from the conditional mean gives nonzero squared bias, even without noise.",
+    "solution": "There is no training-set variability. The fixed offset from the conditional mean gives nonzero squared bias, even without noise.",
     "pitfall": "Equating stability with correctness"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "Across training sets, predictions are $3$ or $9$ with equal probability. Find their population variance.",
     "options": [],
     "answer": "9",
-    "solution": "For a fresh independent response at a fixed input, squared prediction risk separates into noise variance, squared bias of the average fitted prediction and variance across training sets. The cross terms vanish because the centered fluctuations have mean zero.\n\nThe mean is $6$. Both deviations have magnitude $3$ so the mean squared deviation is $9$.",
+    "solution": "The mean is $6$. Both deviations have magnitude $3$ so the mean squared deviation is $9$.",
     "pitfall": "Applying a sample correction"
   },
   {
@@ -109,7 +109,7 @@
       "A by $1$"
     ],
     "answer": "D",
-    "solution": "For a fresh independent response at a fixed input, squared prediction risk separates into noise variance, squared bias of the average fitted prediction and variance across training sets. The cross terms vanish because the centered fluctuations have mean zero.\n\nIgnoring common noise, A costs $4+3=7$ and B costs $1+7=8$. The difference is one.",
+    "solution": "Ignoring common noise, A costs $4+3=7$ and B costs $1+7=8$. The difference is one.",
     "pitfall": "Choosing the smaller bias alone"
   },
   {
@@ -125,7 +125,7 @@
       "Bias stays $b$."
     ],
     "answer": "CD",
-    "solution": "Expanding the squared centered blend gives $a^2V_1+b^2V_2+2ab\\,\\operatorname{Cov}(X_1,X_2)$. Shared fluctuations survive averaging. For a weighted average substitute $b=1-a$ before minimizing.\n\nLinearity preserves the mean and independence gives $4v/16$. Averaging predictions cannot change noise in the same test response.",
+    "solution": "Linearity preserves the mean and independence gives $4v/16$. Averaging predictions cannot change noise in the same test response.",
     "pitfall": "Assuming every error term averages away"
   },
   {
@@ -157,7 +157,7 @@
       "Prediction variance must increase strictly when the model class expands."
     ],
     "answer": "AC",
-    "solution": "For a fresh independent response at a fixed input, squared prediction risk separates into noise variance, squared bias of the average fitted prediction and variance across training sets. The cross terms vanish because the centered fluctuations have mean zero.\n\nEvery old fit stays feasible. Adding noisy variables can increase test risk. Redundant features may leave predictions unchanged, and a wider linear model may still miss curvature.",
+    "solution": "Every old fit stays feasible. Adding noisy variables can increase test risk. Redundant features may leave predictions unchanged, and a wider linear model may still miss curvature.",
     "pitfall": "Assuming strict monotonicity of statistical error terms"
   },
   {
@@ -184,7 +184,7 @@
       "$3/11$"
     ],
     "answer": "B",
-    "solution": "Expanding the squared centered blend gives $a^2V_1+b^2V_2+2ab\\,\\operatorname{Cov}(X_1,X_2)$. Shared fluctuations survive averaging. For a weighted average substitute $b=1-a$ before minimizing.\n\nExpand $4w^2+9(1-w)^2+2w(1-w)$ to $11w^2-16w+9$. Its minimum is at $8/11$. Indeed, the derivative is $22w-16$ and the second derivative is positive.",
+    "solution": "Expand $4w^2+9(1-w)^2+2w(1-w)$ to $11w^2-16w+9$. Its minimum is at $8/11$. Indeed, the derivative is $22w-16$ and the second derivative is positive.",
     "pitfall": "Using inverse variances despite correlation"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "An unbiased scalar estimator $T$ has variance $9$ for a true value $4$. Find $a$ minimizing the MSE of $aT$ at this value.",
     "options": [],
     "answer": "0.64",
-    "solution": "Shrinking a response by $a$ multiplies variance by $a^2$ but changes its mean from $4$ to $4a$. Thus the bias is $4a-4$, whose square must be included along with the reduced variance.\n\nThe risk is $9a^2+16(a-1)^2$. Differentiating gives $50a-32=0$ and the quadratic is strictly convex.",
+    "solution": "The scaled estimator has mean $4a$ and variance $9a^2$. Its bias is $4a-4$, so its MSE is $9a^2+16(a-1)^2$. The derivative is $50a-32$, which vanishes at $a=32/50=0.64$. The second derivative is $50>0$, confirming the minimum.",
     "pitfall": "Restricting attention to unbiased estimators"
   },
   {
@@ -211,7 +211,7 @@
       "Independence is necessary for zero covariance."
     ],
     "answer": "AB",
-    "solution": "For a fresh independent response at a fixed input, squared prediction risk separates into noise variance, squared bias of the average fitted prediction and variance across training sets. The cross terms vanish because the centered fluctuations have mean zero.\n\nExpanding $(T-f-\\epsilon)^2$ gives squared bias, both variances and minus twice the covariance. Dependence need not imply correlation, as with symmetric bounded noise and its square.",
+    "solution": "Assuming finite second moments, the cross term in the squared error is $-2E[(T-f)\\epsilon]=-2\\operatorname{Cov}(T,\\epsilon)$ since $E[\\epsilon]=0$. Thus the risk is $$(E[T]-f)^2+\\operatorname{Var}(T)+\\operatorname{Var}(\\epsilon)-2\\operatorname{Cov}(T,\\epsilon).$$Positive covariance reduces this expression when the other terms stay fixed. Zero covariance removes the cross term. For instance, if $\\epsilon$ is uniform on $[-1,1]$ and $T=\\epsilon^2$, symmetry makes the third moment zero even though $T$ is determined by the noise.",
     "pitfall": "Assuming training and test residuals behave identically"
   }
 ]

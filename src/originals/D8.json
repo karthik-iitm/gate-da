@@ -12,7 +12,7 @@
       "$2$"
     ],
     "answer": "B",
-    "solution": "A hash value gives the first bucket to examine. Two distinct keys can share that bucket. Counting keys per bucket measures occupancy, while counting colliding pairs in a bucket of size $k$ gives $\\binom k2$.\n\nDividing $47$ by $11$ gives $47=4\\cdot11+3$. The hash function uses the remainder, so the home slot is $3$.",
+    "solution": "Dividing $47$ by $11$ gives $47=4\\cdot11+3$. The hash function uses the remainder, so the home slot is $3$.",
     "pitfall": "Using the quotient as the hash value"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A table with $12$ buckets uses separate chaining and contains $30$ distinct keys. What is its load factor, defined as the mean number of keys per bucket?",
     "options": [],
     "answer": "2.5",
-    "solution": "A hash value gives the first bucket to examine. Two distinct keys can share that bucket. Counting keys per bucket measures occupancy, while counting colliding pairs in a bucket of size $k$ gives $\\binom k2$.\n\nEach key belongs to one chain. Dividing the total by the number of buckets gives $30/12=2.5$. Chaining allows more keys than buckets.",
+    "solution": "Each key belongs to one chain. Dividing the total by the number of buckets gives $30/12=2.5$. Chaining allows more keys than buckets.",
     "pitfall": "Assuming load factor cannot exceed one"
   },
   {
@@ -39,7 +39,7 @@
       "$33$"
     ],
     "answer": "AD",
-    "solution": "A hash value gives the first bucket to examine. Two distinct keys can share that bucket. Counting keys per bucket measures occupancy, while counting colliding pairs in a bucket of size $k$ gives $\\binom k2$.\n\nThe home bucket of $19$ is $5$. Keys $12$ and $33$ leave remainder $5$, while $14$ and $21$ both leave remainder $0$.",
+    "solution": "The home bucket of $19$ is $5$. Keys $12$ and $33$ leave remainder $5$, while $14$ and $21$ both leave remainder $0$.",
     "pitfall": "Comparing the last decimal digits"
   },
   {
@@ -55,7 +55,7 @@
       "$2$"
     ],
     "answer": "A",
-    "solution": "A hash value gives the first bucket to examine. Two distinct keys can share that bucket. Counting keys per bucket measures occupancy, while counting colliding pairs in a bucket of size $k$ gives $\\binom k2$.\n\nThe home position is $5$. Slots $5$, $6$ and $0$ are occupied, so the first available slot is $1$.",
+    "solution": "The home position is $5$. Slots $5$, $6$ and $0$ are occupied, so the first available slot is $1$.",
     "pitfall": "Stopping at the array boundary",
     "figure": {
       "path": "illustrations/D8-04.svg",
@@ -70,7 +70,7 @@
     "prompt": "Keys $2,7,4,12,17,9$ are inserted in that order into an empty table with $h(k)=k\\bmod 5$. Each new key goes at the front of its chain. How many key comparisons does a successful lookup of $7$ make when scanning from the front?",
     "options": [],
     "answer": "3",
-    "solution": "A hash value gives the first bucket to examine. Two distinct keys can share that bucket. Counting keys per bucket measures occupancy, while counting colliding pairs in a bucket of size $k$ gives $\\binom k2$.\n\nThe keys mapping to bucket $2$ arrive as $2$, $7$, $12$ and $17$. The final chain reads $17$, $12$, $7$, $2$. The third comparison succeeds.",
+    "solution": "The keys mapping to bucket $2$ arrive as $2$, $7$, $12$ and $17$. The final chain reads $17$, $12$, $7$, $2$. The third comparison succeeds.",
     "pitfall": "Scanning in insertion order"
   },
   {
@@ -86,7 +86,7 @@
       "Slot $6$."
     ],
     "answer": "BC",
-    "solution": "Start probing at offset zero and wrap indices modulo the capacity. A never-used cell ends an unsuccessful search. A deletion marker cannot end it because an earlier insertion may have passed that cell.\n\nThe search starts at $2$ and sees $9$, $16$ and $4$. The first never-used slot is $5$. It must be inspected, but slot $6$ is never reached. Slot $1$ precedes the home position and is never examined.",
+    "solution": "The search starts at $2$ and sees $9$, $16$ and $4$. The first never-used slot is $5$. It must be inspected, but slot $6$ is never reached. Slot $1$ precedes the home position and is never examined.",
     "pitfall": "Omitting the final empty slot",
     "figure": {
       "path": "illustrations/D8-06.svg",
@@ -106,7 +106,7 @@
       "$5$"
     ],
     "answer": "C",
-    "solution": "Start probing at offset zero and wrap indices modulo the capacity. A never-used cell ends an unsuccessful search. A deletion marker cannot end it because an earlier insertion may have passed that cell.\n\nThe home position is $1$. The search inspects slots $1$, $2$, $3$ and $4$. The deleted marker at $2$ preserves the path to later keys.",
+    "solution": "The home position is $1$. The search inspects slots $1$, $2$, $3$ and $4$. The deleted marker at $2$ preserves the path to later keys.",
     "pitfall": "Treating a deleted slot as never used",
     "figure": {
       "path": "illustrations/D8-07.svg",
@@ -121,7 +121,7 @@
     "prompt": "An initially empty table of size $11$ uses probes $(k+i^2)\\bmod 11$ starting at $i=0$. Insert $10,21,32,43$ in order, stopping at the first empty slot for each key. Which slot receives $43$? Give its index.",
     "options": [],
     "answer": "8",
-    "solution": "Start probing at offset zero and wrap indices modulo the capacity. A never-used cell ends an unsuccessful search. A deletion marker cannot end it because an earlier insertion may have passed that cell.\n\nThe offsets are $0,1,4,9$. Adding these to $10$ modulo $11$ gives slots $10,0,3,8$ in order. The fourth key takes slot $8$.",
+    "solution": "The offsets are $0,1,4,9$. Adding these to $10$ modulo $11$ gives slots $10,0,3,8$ in order. The fourth key takes slot $8$.",
     "pitfall": "Adding squared steps cumulatively"
   },
   {
@@ -137,7 +137,7 @@
       "$11$"
     ],
     "answer": "ACD",
-    "solution": "Start probing at offset zero and wrap indices modulo the capacity. A never-used cell ends an unsuccessful search. A deletion marker cannot end it because an earlier insertion may have passed that cell.\n\nThe period is $12/\\gcd(s,12)$. Steps $5$, $7$ and $11$ are coprime to $12$. Step $6$ alternates between just two positions.",
+    "solution": "The period is $12/\\gcd(s,12)$. Steps $5$, $7$ and $11$ are coprime to $12$. Step $6$ alternates between just two positions.",
     "pitfall": "Assuming any nonzero step suffices"
   },
   {
@@ -153,7 +153,7 @@
       "$8,15,2,9$"
     ],
     "answer": "D",
-    "solution": "Start probing at offset zero and wrap indices modulo the capacity. A never-used cell ends an unsuccessful search. A deletion marker cannot end it because an earlier insertion may have passed that cell.\n\nKey $8$ must precede $15$. The latter takes slot $2$ before key $2$ can reach slot $3$. Key $9$ then skips slots $2$ and $3$. The other options put either $2$ or $15$ in a different slot.",
+    "solution": "Key $8$ must precede $15$. The latter takes slot $2$ before key $2$ can reach slot $3$. Key $9$ then skips slots $2$ and $3$. The other options put either $2$ or $15$ in a different slot.",
     "pitfall": "Assuming a key always occupies its home slot",
     "figure": {
       "path": "illustrations/D8-10.svg",
@@ -168,7 +168,7 @@
     "prompt": "Ten distinct keys are independently hashed uniformly into five buckets using separate chaining. Let $X$ count unordered pairs of keys that share a bucket. What is $\\mathbb E[X]$?",
     "options": [],
     "answer": "9",
-    "solution": "A hash value gives the first bucket to examine. Two distinct keys can share that bucket. Counting keys per bucket measures occupancy, while counting colliding pairs in a bucket of size $k$ gives $\\binom k2$.\n\nThere are $\\binom{10}{2}=45$ unordered pairs. A fixed pair shares a bucket with probability $1/5$. Summing the expectations gives $45/5=9$.",
+    "solution": "There are $\\binom{10}{2}=45$ unordered pairs. A fixed pair shares a bucket with probability $1/5$. Summing the expectations gives $45/5=9$.",
     "pitfall": "Counting all but one key per occupied bucket"
   },
   {
@@ -184,7 +184,7 @@
       "An unsuccessful lookup of $30$ takes $4$ probes."
     ],
     "answer": "BC",
-    "solution": "Start probing at offset zero and wrap indices modulo the capacity. A never-used cell ends an unsuccessful search. A deletion marker cannot end it because an earlier insertion may have passed that cell.\n\nFrom slot $6$ the search visits $6$, $7$, $0$, $1$ and, if needed, $2$. Thus $22$ takes four probes and $30$ takes five. Key $11$ is at $4$ after starting at $3$. Key $15$ starts at $7$ and reaches the empty slot $2$.",
+    "solution": "From slot $6$ the search visits $6$, $7$, $0$, $1$ and, if needed, $2$. Thus $22$ takes four probes and $30$ takes five. Key $11$ is at $4$ after starting at $3$. Key $15$ starts at $7$ and reaches the empty slot $2$.",
     "pitfall": "Treating the wraparound cluster as two independent runs",
     "figure": {
       "path": "illustrations/D8-12.svg",
@@ -204,7 +204,7 @@
       "$8$"
     ],
     "answer": "C",
-    "solution": "Start probing at offset zero and wrap indices modulo the capacity. A never-used cell ends an unsuccessful search. A deletion marker cannot end it because an earlier insertion may have passed that cell.\n\nKey $1$ must precede $8$ and key $3$ must precede $10$. Neither pair can interfere with the other. Choosing two of four positions for the first pair fixes both internal orders, giving $\\binom42=6$.",
+    "solution": "Key $1$ must precede $8$ and key $3$ must precede $10$. Neither pair can interfere with the other. Choosing two of four positions for the first pair fixes both internal orders, giving $\\binom42=6$.",
     "pitfall": "Counting only orders in which each pair arrives consecutively",
     "figure": {
       "path": "illustrations/D8-13.svg",
@@ -219,7 +219,7 @@
     "prompt": "An unsuccessful linear-probing search with wraparound starts at a uniformly random slot of the table shown. Dashes are never-used slots. Count every inspected slot, including the terminating empty one. What is the expected probe count? Give an exact decimal. The top row shows indices. Probing advances one slot at a time, wrapping from the last slot to the first.",
     "options": [],
     "answer": "2.625",
-    "solution": "Start probing at offset zero and wrap indices modulo the capacity. A never-used cell ends an unsuccessful search. A deletion marker cannot end it because an earlier insertion may have passed that cell.\n\nThe wraparound run $6,7,0,1$ contributes $5+4+3+2=14$ probes across its four starting slots. The run $3,4$ contributes $3+2=5$. The two empty starts contribute $2$. The mean is $21/8=2.625$.",
+    "solution": "The wraparound run $6,7,0,1$ contributes $5+4+3+2=14$ probes across its four starting slots. The run $3,4$ contributes $3+2=5$. The two empty starts contribute $2$. The mean is $21/8=2.625$.",
     "pitfall": "Forgetting the cost of a search starting at an empty slot",
     "figure": {
       "path": "illustrations/D8-14.svg",
@@ -239,7 +239,7 @@
       "The final table has $64$ buckets."
     ],
     "answer": "BCD",
-    "solution": "Start probing at offset zero and wrap indices modulo the capacity. A never-used cell ends an unsuccessful search. A deletion marker cannot end it because an earlier insertion may have passed that cell.\n\nThe four expansions occur with $4$, $8$, $16$ and $32$ resident keys. They give $64$ buckets and $4+8+16+32=60$ repeated placements. The first key participates in all four expansions. Adding $33$ initial placements gives $93$.",
+    "solution": "The four expansions occur with $4$, $8$, $16$ and $32$ resident keys. They give $64$ buckets and $4+8+16+32=60$ repeated placements. The first key participates in all four expansions. Adding $33$ initial placements gives $93$.",
     "pitfall": "Expanding when the load factor merely reaches one"
   }
 ]

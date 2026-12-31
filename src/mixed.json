@@ -25,7 +25,7 @@
     "options": [],
     "answer": "17",
     "format": "NAT",
-    "solution": "In a full tree of branching factor $b$, the root contributes $b^0=1$ and depth $d$ contributes $b^d$. Counting search paths can include several occurrences of a state. A visited set or depth bound can remove some of those occurrences.\n\nThere are $\\binom73=35$ paths. Exactly $\\binom31\\binom42=18$ pass through the obstacle, leaving $17$.",
+    "solution": "There are $\\binom73=35$ paths. Exactly $\\binom31\\binom42=18$ pass through the obstacle, leaving $17$.",
     "pitfall": "Counting distinct end states"
   },
   {
@@ -37,7 +37,7 @@
     "options": [],
     "answer": "2",
     "format": "NAT",
-    "solution": "Fix one candidate outcome and evaluate every statement under that same assumption. A single conflict with the required number of truths or with an assigned role eliminates the whole case.\n\nChitra did not win, so exactly one other claim holds. If Dev wins none does. If Arun or Bela wins, Dev must avoid last and hence finish third. The other runner finishes last, giving $2$ orders.",
+    "solution": "Chitra did not win, so exactly one other claim holds. If Dev wins none does. If Arun or Bela wins, Dev must avoid last and hence finish third. The other runner finishes last, giving $2$ orders.",
     "pitfall": "Counting a Dev victory as satisfying two claims"
   },
   {
@@ -54,7 +54,7 @@
     ],
     "answer": "ABC",
     "format": "MSQ",
-    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nThe column space has dimension $4$ and its complement dimension $2$. Projection gives a unique coefficient vector by independence. Every vector in the complement can occur as a residual.",
+    "solution": "The column space has dimension $4$ and its complement dimension $2$. Projection gives a unique coefficient vector by independence. Every vector in the complement can occur as a residual.",
     "pitfall": "Confusing uniqueness and exact fit"
   },
   {
@@ -66,7 +66,7 @@
     "options": [],
     "answer": "2",
     "format": "NAT",
-    "solution": "A binary relation is a table with one cell per ordered pair. A total function chooses exactly one output in each row. Surjectivity additionally requires every output column to be used, while symmetry links transposed cells.\n\nThree arrows must hit three distinct destinations. With loops forbidden the only possibilities are the two orientations of a three-cycle.",
+    "solution": "Three arrows must hit three distinct destinations. With loops forbidden the only possibilities are the two orientations of a three-cycle.",
     "pitfall": "Counting functions with repeated images"
   },
   {
@@ -83,7 +83,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "A path ending with edge $(u,v)$ costs its prefix plus $w(u,v)$. Thus $d(u)+w(u,v)$ is a candidate for $d(v)$. A smaller candidate improves the distance and an equal candidate can supply another shortest route.\n\nGoing through A reduces the cost to B to $-1$. Continuing to T gives $3$, beating both two-edge routes.",
+    "solution": "Going through A reduces the cost to B to $-1$. Continuing to T gives $3$, beating both two-edge routes.",
     "pitfall": "Finalizing B too early"
   },
   {
@@ -95,7 +95,7 @@
     "options": [],
     "answer": "10",
     "format": "NAT",
-    "solution": "Integer translation passes straight through a floor. The fractional part contributes nothing until twice that fraction reaches one, so there are two cases per unit interval.\n\nWriting $x=k+t$ with $0\\le t<1$ gives $3k+\\lfloor 2t\\rfloor$. Each integer $k$ from $0$ through $9$ yields only $3k$ and $3k+1$, missing one value per interval.",
+    "solution": "Write $x=k+t$ with $k\\in\\{0,\\ldots,9\\}$ and $0\\le t<1$. The output is $3k+\\lfloor2t\\rfloor$. Below $t=1/2$ it is $3k$ and from $t=1/2$ onward it is $3k+1$. Each of the ten blocks misses exactly its last value $3k+2$. The missing integers are $2,5,\\ldots,29$, a total of $10$.",
     "pitfall": "Assuming every intermediate output occurs"
   },
   {
@@ -107,7 +107,7 @@
     "options": [],
     "answer": "6",
     "format": "NAT",
-    "solution": "The determinant measures signed volume. A repeated direction collapses the volume, interchanging directions reverses its sign and scaling one direction scales the volume once. For a two-dimensional matrix the signed area is $ad-bc$.\n\nThe original determinant is $1-6=-5$ and the image determinant is $32-2=30$. The absolute ratio is $6$. Triangles scale by the same factor.",
+    "solution": "The original determinant is $1-6=-5$ and the image determinant is $32-2=30$. The absolute ratio is $6$. Triangles scale by the same factor.",
     "pitfall": "Keeping the sign of the orientation change"
   },
   {
@@ -119,7 +119,7 @@
     "options": [],
     "answer": "7",
     "format": "NAT",
-    "solution": "Centering subtracts the feature means, making the centered rows sum to zero. Their covariance is symmetric, so it admits perpendicular unit eigenvectors. Each eigenvalue measures the spread along its corresponding principal axis.\n\nOne independent dependency among $8$ rows leaves rank $7$. The Gram matrix preserves that rank and is positive semidefinite.",
+    "solution": "One independent dependency among $8$ rows leaves rank $7$. The Gram matrix preserves that rank and is positive semidefinite.",
     "pitfall": "Counting all feature directions"
   },
   {
@@ -136,7 +136,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "Each retained singular direction contributes $\\sigma_i^2$ to squared Frobenius energy. For a truncated SVD the omitted squares add to squared Frobenius error, while the largest omitted singular value gives spectral error.\n\nThe optimal truncation discards $4$ and $2$, giving squared error $16+4=20$.",
+    "solution": "Rank one keeps only the largest singular value, $9$. The two omitted singular directions are orthogonal, so their squared contributions add. The minimum squared Frobenius error is $4^2+2^2=20$.",
     "pitfall": "Using spectral error"
   },
   {
@@ -182,7 +182,7 @@
     "options": [],
     "answer": "0.3125",
     "format": "NAT",
-    "solution": "For uniform points in a region, the constant density cancels in a probability ratio. The numerator is the area satisfying the event and the denominator is the area of the entire sampling region.\n\nFor gap above $t$ the two corner triangles have total area $(20-t)^2$. The desired fraction is $(225-100)/400$.",
+    "solution": "Plot the two arrival times as a point in a square of area $20^2=400$. For a gap greater than $t$, either arrival can be earlier, giving two corner triangles with legs $20-t$. Together they have area $(20-t)^2$. Subtracting the region beyond $10$ from the region beyond $5$ gives probability $(15^2-10^2)/400=125/400=0.3125$. The boundary lines have probability zero.",
     "pitfall": "Treating the gap as uniform"
   },
   {
@@ -199,7 +199,7 @@
     ],
     "answer": "AD",
     "format": "MSQ",
-    "solution": "On a complex eigenvector, length preservation forces $|\\lambda|=1$. For a real matrix the nonreal eigenvalues occur in conjugate pairs. Each pair contributes product one and sum $2\\cos\\theta$ for some angle $\\theta$.\n\nConjugate pairs multiply to one, so a negative real eigenvalue is required. Negative identity lacks positive eigenvalues. A single coordinate reflection has trace $3$.",
+    "solution": "Conjugate pairs multiply to one, so a negative real eigenvalue is required. Negative identity lacks positive eigenvalues. A single coordinate reflection has trace $3$.",
     "pitfall": "Inferring trace sign from determinant"
   },
   {
@@ -245,7 +245,7 @@
     "options": [],
     "answer": "7",
     "format": "NAT",
-    "solution": "For squared error plus $\\lambda\\|w\\|^2$, differentiating gives $(X^TX+\\lambda I)w=X^Ty$. In a direction with Gram eigenvalue $d>0$, replacing $d$ by $d+\\lambda$ scales the unpenalized coefficient by $d/(d+\\lambda)$.\n\nThe factors are $3/6$ and $9/12$, giving coefficients $4$ and $3$. Their sum is $7$.",
+    "solution": "Orthogonality makes $X^TX$ diagonal. In a direction of squared length $d$, ridge replaces the least-squares denominator $d$ by $d+3$, leaving the numerator unchanged. Thus the two coefficients are $8(3/6)=4$ and $4(9/12)=3$. Their sum is $7$.",
     "pitfall": "Applying equal shrinkage factors"
   },
   {
@@ -262,7 +262,7 @@
     ],
     "answer": "C",
     "format": "MSQ",
-    "solution": "A path is blocked by an observed noncollider or a collider with neither itself nor any descendant observed. Independence by d-separation requires every path to be blocked. An open path permits dependence but particular probability choices can still cancel it.\n\nConditioning on $A$ closes the fork. Conditioning on $D$ or $E$ opens the collider. Only observing $A$ alone closes both trails among these choices.",
+    "solution": "Conditioning on $A$ closes the fork. Conditioning on $D$ or $E$ opens the collider. Only observing $A$ alone closes both trails among these choices.",
     "pitfall": "Overlooking evidence downstream of the collider"
   },
   {
@@ -279,7 +279,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "Write the variable as its group mean plus a deviation. The deviation averages to zero within every group, so the cross term vanishes. This separates variation inside groups from variation of group means.\n\nThe average conditional variance is $4/4=1$. The conditional means are $1$ and $3$ with variance $1$. Add the two components.",
+    "solution": "The average conditional variance is $4/4=1$. The conditional means are $1$ and $3$ with variance $1$. Add the two components.",
     "pitfall": "Replacing random size by its mean"
   },
   {
@@ -296,7 +296,7 @@
     ],
     "answer": "ACD",
     "format": "MSQ",
-    "solution": "A split sends a random training example to each child with probability equal to that child’s sample fraction. This is why post-split impurity is a weighted average. A pure child contributes zero Gini impurity and zero entropy.\n\nEither root test leaves two balanced children. Both children must split again, requiring four leaves. A strictly positive gain rule cannot start.",
+    "solution": "Either root test leaves two balanced children. Both children must split again, requiring four leaves. A strictly positive gain rule cannot start.",
     "pitfall": "Assuming a useless first split precludes useful descendants"
   },
   {
@@ -308,7 +308,7 @@
     "options": [],
     "answer": "14",
     "format": "NAT",
-    "solution": "The term in position $n$ equals the initial term plus the first $n-1$ increments. Constant increments contribute $(n-1)d$, while consecutive odd increments can be summed by the difference of successive squares.\n\nThe term at position $n$ is $7+(n^2-1)=n^2+6$. Positions $13$ and $14$ give $175$ and $202$ respectively.",
+    "solution": "The term at position $n$ is $7+(n^2-1)=n^2+6$. Positions $13$ and $14$ give $175$ and $202$ respectively.",
     "pitfall": "Counting increments as terms"
   },
   {
@@ -325,7 +325,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "Each independent standard normal square contributes one degree of freedom, mean one and variance two. An orthogonal change of coordinates preserves the standard normal law, so counting independent retained directions gives the degrees of freedom.\n\nThe residual sum of squares is chi-squared with $3$ degrees of freedom. Its variance is twice that number.",
+    "solution": "The residual sum of squares is chi-squared with $3$ degrees of freedom. Its variance is twice that number.",
     "pitfall": "Counting the fitted mean as free"
   },
   {
@@ -337,7 +337,7 @@
     "options": [],
     "answer": "15",
     "format": "NAT",
-    "solution": "Mandatory separation uses space that cannot be freely assigned. Reserve the gaps first, or place the separating objects and choose the spaces around them. Both exterior spaces count when an end position is permitted.\n\nSubtract $0,2,4,6$ from the four increasing seat numbers. The result is an ordinary choice of four distinct numbers from $1$ through $6$, giving $\\binom64=15$.",
+    "solution": "Subtract $0,2,4,6$ from the four increasing seat numbers. The result is an ordinary choice of four distinct numbers from $1$ through $6$, giving $\\binom64=15$.",
     "pitfall": "Reserving gaps at both ends"
   },
   {
@@ -349,7 +349,7 @@
     "options": [],
     "answer": "3",
     "format": "NAT",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nThe local maximum and local minimum are $a+2$ and $a-2$. Strict straddling requires $-2<a<2$, giving three integers.",
+    "solution": "For $f(x)=x^3-3x+a$, the derivative $3(x^2-1)$ changes from positive to negative at $-1$ and back to positive at $1$. To cross the axis on all three monotone branches, the maximum $a+2$ must be positive and the minimum $a-2$ negative. Equality at either extreme gives a repeated root. Thus $-2<a<2$, leaving the $3$ integers $-1,0,1$.",
     "pitfall": "Including repeated roots"
   },
   {
@@ -366,7 +366,7 @@
     ],
     "answer": "ABC",
     "format": "MSQ",
-    "solution": "In $AB$ each entry pairs a row of $A$ with a column of $B$. As maps, $B$ acts first. Transposition and inversion reverse this order, so exchanging factors requires a separate justification.\n\nCubing gives identity, so the fourth power equals A. A cyclic permutation of three coordinates differs from its square.",
+    "solution": "Cubing gives identity, so the fourth power equals A. A cyclic permutation of three coordinates differs from its square.",
     "pitfall": "Assuming real matrices have only real eigenvalues"
   },
   {
@@ -383,7 +383,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "For score $s$, the sigmoid gives $p=e^s/(1+e^s)$ and $1-p=1/(1+e^s)$. Dividing gives odds $e^s$. Adding a constant to the score therefore multiplies the odds by a fixed factor.\n\nMidpoint odds are the geometric mean $\\sqrt{(1/4)9}=3/2$, giving probability $3/5$.",
+    "solution": "Dose $3$ is halfway between $1$ and $5$, so its log odds are the average of the endpoint log odds. Exponentiating gives the geometric mean of the odds, $\\sqrt{(1/4)(9)}=3/2$. Odds of three to two give probability $3/(3+2)=3/5$.",
     "pitfall": "Averaging probabilities"
   },
   {
@@ -395,7 +395,7 @@
     "options": [],
     "answer": "129",
     "format": "NAT",
-    "solution": "A midpoint comparison can finish one key and send smaller and larger keys to separate subtrees. Thus at most $1,2,4,\\ldots$ keys can finish at successive depths, for total capacity $2^h-1$ in $h$ comparisons.\n\nThe five levels contain $1$, $2$, $4$, $8$ and $16$ keys. Weighting by probe counts gives $1+4+12+32+80=129$.",
+    "solution": "The five levels contain $1$, $2$, $4$, $8$ and $16$ keys. Weighting by probe counts gives $1+4+12+32+80=129$.",
     "pitfall": "Counting depth from zero"
   },
   {
@@ -412,7 +412,7 @@
     ],
     "answer": "BCD",
     "format": "MSQ",
-    "solution": "In $AB$ each entry pairs a row of $A$ with a column of $B$. As maps, $B$ acts first. Transposition and inversion reverse this order, so exchanging factors requires a separate justification.\n\nTransposition negates the quadratic form and each diagonal entry. Odd order forces the determinant to equal its negative. A planar rotation through a right angle extended by zeros has nonzero square.",
+    "solution": "Transposition negates the quadratic form and each diagonal entry. Odd order forces the determinant to equal its negative. A planar rotation through a right angle extended by zeros has nonzero square.",
     "pitfall": "Confusing skew symmetry with nilpotence"
   },
   {
@@ -424,7 +424,7 @@
     "options": [],
     "answer": "6",
     "format": "NAT",
-    "solution": "An explored child gives MAX a lower bound and MIN an upper bound. Once a MIN branch is already no better than an alternative secured by MAX, exploring more children can only keep or lower its value. The symmetric argument applies at MAX.\n\nThe first group needs $3$ leaves and sets alpha to $6$. The second stops after $4$, and the third after $10$ and $5$. Total visits are $3+1+2=6$.",
+    "solution": "The first group needs $3$ leaves and sets alpha to $6$. The second stops after $4$, and the third after $10$ and $5$. Total visits are $3+1+2=6$.",
     "pitfall": "Pruning before a bound is available"
   },
   {
@@ -441,7 +441,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "An inversion is a larger key before a smaller one. Swapping an inverted adjacent pair changes no other pair’s order, removing exactly one inversion. A comparison that finds an ordered pair still costs time even though no exchange occurs.\n\nThe contributions are $5$, $1$, $3$, $0$, $1$ and $0$. Each swap removes exactly one inversion.",
+    "solution": "The contributions are $5$, $1$, $3$, $0$, $1$ and $0$. Each swap removes exactly one inversion.",
     "pitfall": "Counting only adjacent initial inversions"
   },
   {
@@ -458,7 +458,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "Identify the word or phrase that controls agreement. Temporarily removing descriptions between the subject and verb makes the number of the subject easier to hear.\n\nThe nearer subject is the singular report. The meeting took place yesterday, requiring the simple past singular verb “was”.",
+    "solution": "The nearer subject is the singular report. The meeting took place yesterday, requiring the simple past singular verb “was”.",
     "pitfall": "Matching the verb to the more distant plural noun"
   },
   {
@@ -475,7 +475,7 @@
     ],
     "answer": "AC",
     "format": "MSQ",
-    "solution": "At a junction $c$ there are three quantities to compare, namely the left limit, the right limit and the assigned value $f(c)$. The branch containing the endpoint determines only the last one. Nearby inputs on either side determine the limits.\n\nEvery positive exponent squeezes the oscillation to zero. At reciprocal multiples of $2\\pi$ the cosine equals one, excluding all nonpositive exponents.",
+    "solution": "Every positive exponent squeezes the oscillation to zero. At reciprocal multiples of $2\\pi$ the cosine equals one, excluding all nonpositive exponents.",
     "pitfall": "Assuming oscillation alone prevents continuity"
   },
   {
@@ -516,7 +516,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "Fix one candidate outcome and evaluate every statement under that same assumption. A single conflict with the required number of truths or with an assigned role eliminates the whole case.\n\nThe box labelled mixed must contain pure tea. The box labelled coffee cannot contain coffee and must contain the mixture, leaving pure coffee for the tea label.",
+    "solution": "The box labelled mixed must contain pure tea. The box labelled coffee cannot contain coffee and must contain the mixture, leaving pure coffee for the tea label.",
     "pitfall": "Allowing the mixed label to be accurate"
   },
   {
@@ -533,7 +533,7 @@
     ],
     "answer": "ABD",
     "format": "MSQ",
-    "solution": "For a nontrivial dependency $X\\to A$, BCNF requires $X$ to be a superkey. Third normal form also accepts a prime $A$, meaning it belongs to some candidate key. A partial dependency uses only part of a candidate key.\n\nC is mandatory. Together with A it yields B then D, with B it yields D then A, and with D it yields A then B. Each pair is minimal.",
+    "solution": "C is mandatory. Together with A it yields B then D, with B it yields D then A, and with D it yields A then B. Each pair is minimal.",
     "pitfall": "Omitting a required attribute"
   },
   {
@@ -545,7 +545,7 @@
     "options": [],
     "answer": "6",
     "format": "NAT",
-    "solution": "Conditional independence factors the likelihood within each class. The unnormalized class weight is $P(c)\\prod_j P(x_j\\mid c)$ for discrete features. The same normalizing sum divides every weight, so it cancels in class odds.\n\nOne column gives odds $2$ and two give $12$. The redundant evidence contributes a spurious factor of $6$.",
+    "solution": "One column gives odds $2$ and two give $12$. The redundant evidence contributes a spurious factor of $6$.",
     "pitfall": "Comparing probabilities instead of odds"
   },
   {
@@ -562,7 +562,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "Invertible row operations preserve rank and column relations. A row addition preserves determinant, a swap reverses its sign and scaling a row scales the determinant by that factor.\n\nThe sign changes cancel. The final determinant is five times the original, so the original was $1/5$.",
+    "solution": "The sign changes cancel. The final determinant is five times the original, so the original was $1/5$.",
     "pitfall": "Applying the scaling backwards"
   },
   {
@@ -591,7 +591,7 @@
     "options": [],
     "answer": "4",
     "format": "NAT",
-    "solution": "Starting with $X$, add the right side of a dependency whenever its entire left side is already known. Repeat until nothing changes. The resulting closure contains exactly what is forced by agreement on $X$.\n\nC adds D, then BD adds E. No rule produces A, so four attributes are reached.",
+    "solution": "Start with $\\{B,C\\}$. The rule $C\\to D$ supplies $D$, so both attributes needed for $BD\\to E$ are now present. This adds $E$. No dependency produces $A$, so the closure stops at $\\{B,C,D,E\\}$ with size $4$.",
     "pitfall": "Using a rule in reverse"
   },
   {
@@ -608,7 +608,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "Ask whether the same observations could arise under two different explanations. If so, the observations alone cannot establish which explanation caused the result.\n\nThe timing establishes coincidence. Without a comparison isolating either change, its contribution and the result of reversing it are unknown.",
+    "solution": "The timing establishes coincidence. Without a comparison isolating either change, its contribution and the result of reversing it are unknown.",
     "pitfall": "Treating simultaneous events as proof of causation"
   },
   {
@@ -620,7 +620,7 @@
     "options": [],
     "answer": "32",
     "format": "NAT",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nThe derivative is $3x(4-x)$. Values at $1$, $4$ and $5$ are $5$, $32$ and $25$.",
+    "solution": "Differentiating $6x^2-x^3$ gives $3x(4-x)$. The only stationary input in $[1,5]$ is $4$. Compare $f(1)=5$, $f(4)=16(2)=32$ and $f(5)=25$. The largest value is $32$.",
     "pitfall": "Checking endpoints alone"
   },
   {
@@ -654,7 +654,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "Trace control flow before updating totals. A skipped iteration proceeds to the next item. A break exits only the innermost enclosing loop and prevents that loop’s else clause from executing.\n\nOnly the iterations with upper limits $1$ and $2$ exhaust the inner loop normally. Their sum is $3$.",
+    "solution": "Only the iterations with upper limits $1$ and $2$ exhaust the inner loop normally. Their sum is $3$.",
     "pitfall": "Executing else after a break"
   },
   {
@@ -666,7 +666,7 @@
     "options": [],
     "answer": "2",
     "format": "NAT",
-    "solution": "A* compares the cost already incurred $g$ plus estimated cost remaining $h$. Greedy search compares $h$ alone. When a second path reaches a stored state, its remaining estimate stays the same but its path cost can improve.\n\n$A$ is closed at cost $4$ before $B$ is removed. Its cheaper route via $B$ is discarded. The goal costs $8$ instead of $1+1+4=6$.",
+    "solution": "The initial priorities are $4+0=4$ for A and $1+5=6$ for B. Closing A first gives T a tentative cost of $8$. When B expands, its cost-$2$ route to A is ignored and its direct route to T costs $9$. The search thus returns $8$. The path S–B–A–T costs $1+1+4=6$, so the excess is $8-6=2$.",
     "pitfall": "Assuming admissibility alone suffices without reopening"
   },
   {
@@ -678,7 +678,7 @@
     "options": [],
     "answer": "8",
     "format": "NAT",
-    "solution": "Form the list of distances with one endpoint in each cluster. Single linkage uses its minimum, complete linkage its maximum and average linkage its mean. Merging clusters concatenates lists, so their sizes matter for an average.\n\nAll differences have the same sign, so the mean distance equals the difference of the means, $12-4=8$.",
+    "solution": "All differences have the same sign, so the mean distance equals the difference of the means, $12-4=8$.",
     "pitfall": "Using the nearest pair"
   },
   {
@@ -695,7 +695,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nThe polynomial factors as $(t-3)(t+1)$. Scalar matrices realize each root. The value $2$ fails the equation.",
+    "solution": "The polynomial factors as $(t-3)(t+1)$. Scalar matrices realize each root. The value $2$ fails the equation.",
     "pitfall": "Reading coefficients as roots"
   },
   {
@@ -707,7 +707,7 @@
     "options": [],
     "answer": "70",
     "format": "NAT",
-    "solution": "One complete turn spans a circumference $2\\pi r$. For a cylinder this is the width of the unrolled curved surface. The circular end instead has area $\\pi r^2$.\n\nEach turn covers $70\\pi$ cm. After $3.5$ turns the point is diametrically opposite its starting position relative to the axle, at height $70$ cm.",
+    "solution": "Each turn covers $70\\pi$ cm. After $3.5$ turns the point is diametrically opposite its starting position relative to the axle, at height $70$ cm.",
     "pitfall": "Reporting the axle height"
   },
   {
@@ -731,7 +731,7 @@
     "options": [],
     "answer": "10",
     "format": "NAT",
-    "solution": "Each connection uses a weight and each biased output unit adds one intercept. When several connections share a parameter it is counted once, but a change affects every use, so the derivative sums contributions from all those paths.\n\nThe removed unit has $6$ incoming weights, one bias and $3$ outgoing weights. Output biases remain.",
+    "solution": "Deleting the hidden unit removes one weight from each of the six inputs, its own bias and one connection to each of the three outputs. The output biases stay in place. The parameter count drops by $6+1+3=10$.",
     "pitfall": "Removing output biases as well"
   },
   {
@@ -748,7 +748,7 @@
     ],
     "answer": "BCD",
     "format": "MSQ",
-    "solution": "The only way $P\\to Q$ fails is $P$ true with $Q$ false. Thus the rule is equivalent to $\\neg P\\lor Q$. To disprove an entailment, find one assignment satisfying all premises while falsifying the conclusion.\n\nAt least one antecedent holds and both cannot. If $p$ holds then only $r$ holds among the consequents. Otherwise $q$ and $s$ hold and $r$ is false. Thus $p$ matches $r$ and opposes $s$.",
+    "solution": "At least one antecedent holds and both cannot. If $p$ holds then only $r$ holds among the consequents. Otherwise $q$ and $s$ hold and $r$ is false. Thus $p$ matches $r$ and opposes $s$.",
     "pitfall": "Reversing an implication without using the other clauses"
   },
   {
@@ -760,7 +760,7 @@
     "options": [],
     "answer": "5",
     "format": "NAT",
-    "solution": "An orthogonal projection splits $x$ into a fitted part $p$ in the target space and a residual $x-p$ perpendicular to it. Along a single direction $u$, solving $u^T(x-cu)=0$ gives $c=u^Tx/(u^Tu)$.\n\nThe normal has squared length $6$ and dot product $9$. Subtracting $1.5$ times the normal reduces the sum from $8$ by $3$.",
+    "solution": "The normal is $n=(1,-1,2)$. With $v=(4,1,3)$, we have $v^Tn=9$ and $n^Tn=6$. Subtract the component along $n$ to obtain $v-(9/6)n=(2.5,2.5,0)$. Its coordinates sum to $5$.",
     "pitfall": "Using a nonunit normal without normalization"
   },
   {
@@ -772,7 +772,7 @@
     "options": [],
     "answer": "26",
     "format": "NAT",
-    "solution": "A detailed grouping keeps more coordinates of the original fact. Rolling up replaces some coordinates by coarser levels or ALL. Once two facts merge into a subtotal, their individual contributions cannot generally be recovered from that subtotal.\n\nThe three choices give $2(3)+2(4)+3(4)=26$.",
+    "solution": "Exactly one dimension must be at ALL. If it is the first, there are $3(4)$ named pairs. If it is the second or third there are $2(4)$ or $2(3)$ pairs. These disjoint cases give $12+8+6=26$ cuboids.",
     "pitfall": "Including the fully detailed cuboids"
   },
   {
@@ -789,7 +789,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "A point in both events contributes twice to $P(A)+P(B)$, once to the union and zero to the event that exactly one occurs. The overlap cannot exceed the smaller event, and the union cannot exceed one.\n\nNest the smaller outage event inside the larger. Only the excess $0.45-0.30=0.15$ then remains unmatched.",
+    "solution": "Nest the smaller outage event inside the larger. Only the excess $0.45-0.30=0.15$ then remains unmatched.",
     "pitfall": "Multiplying the probabilities"
   },
   {
@@ -806,7 +806,7 @@
     ],
     "answer": "BCD",
     "format": "MSQ",
-    "solution": "Each occurrence of the input contributes to the rate of change. In a product these contributions add, while in a composition the rates multiply and the outer derivative is evaluated at the inner output.\n\nSubstitution gives $f(1)=2f(1)$. Differentiation gives $xf'(x^2)=f'(x)$, so successive slopes are $3/2$ and $3/8$. The example $6\\ln x$ has nonzero derivative at $1$.",
+    "solution": "Substitution gives $f(1)=2f(1)$. Differentiation gives $xf'(x^2)=f'(x)$, so successive slopes are $3/2$ and $3/8$. The example $6\\ln x$ has nonzero derivative at $1$.",
     "pitfall": "Forgetting the inner derivative"
   },
   {
@@ -823,7 +823,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "Separate the observable clue from the description inferred from it. A suitable word accounts for the clue without adding a judgement about motives or circumstances the sentence never mentions.\n\nPainstaking describes great care and scarcely discernible means barely perceptible. The contrast concerns effort and visible effect. Neither cost nor complete repair is asserted.",
+    "solution": "Painstaking describes great care and scarcely discernible means barely perceptible. The contrast concerns effort and visible effect. Neither cost nor complete repair is asserted.",
     "pitfall": "Reading scarcely as clearly"
   },
   {
@@ -840,7 +840,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "Expanding the squared centered blend gives $a^2V_1+b^2V_2+2ab\\,\\operatorname{Cov}(X_1,X_2)$. Shared fluctuations survive averaging. For a weighted average substitute $b=1-a$ before minimizing.\n\nThere are $5$ diagonal and $20$ ordered off-diagonal terms. Thus $25(8)=16(5+20\\rho)$, giving $\\rho=3/8$.",
+    "solution": "There are $5$ diagonal and $20$ ordered off-diagonal terms. Thus $25(8)=16(5+20\\rho)$, giving $\\rho=3/8$.",
     "pitfall": "Counting each covariance only once"
   },
   {
@@ -852,7 +852,7 @@
     "options": [],
     "answer": "33",
     "format": "NAT",
-    "solution": "Every nonroot node has exactly one parent. Thus a tree on $n$ nodes has $n-1$ parent-child edges, and counting child links over all nodes must give the same total. Grouping nodes by depth gives a second way to count them.\n\nThe two-child count is one less than the leaf count, hence $12$. Add the leaves and unary nodes to obtain $33$.",
+    "solution": "The two-child count is one less than the leaf count, hence $12$. Add the leaves and unary nodes to obtain $33$.",
     "pitfall": "Assuming the tree is full"
   },
   {
@@ -864,7 +864,7 @@
     "options": [],
     "answer": "21",
     "format": "NAT",
-    "solution": "Hashing uses a key to choose a bucket. It need not place nearby keys together. Ordered indexes preserve key order, so after finding a lower bound a scan can continue through adjacent keys until the upper bound.\n\nThe shallow buckets consume $8+4+2=14$ of $32$ entries. The remaining $18$ each need one bucket. Add the original three.",
+    "solution": "There are $2^5=32$ directory entries. A bucket at local depth $d$ fixes $d$ bits, so $2^{5-d}$ entries point to it. The shallow buckets therefore use $8+4+2=14$ entries. Each of the other $18$ entries has its own bucket. Including the three shared buckets gives $18+3=21$.",
     "pitfall": "Counting pointers as buckets"
   },
   {
@@ -876,7 +876,7 @@
     "options": [],
     "answer": "30",
     "format": "NAT",
-    "solution": "For any candidate center $c$, the sum of squared distances equals the sum about the cluster mean plus $n\\|c-\\bar x\\|^2$. The cross terms cancel because deviations sum to zero. A medoid has the extra restriction of being an observed point.\n\nEach pair adds $mn(a-b)^2/(m+n)$. In order of pairs first–second, second–third and first–third the costs are $30$, $32$ and $121.5$. Choose $30$.",
+    "solution": "Each pair adds $mn(a-b)^2/(m+n)$. In order of pairs first–second, second–third and first–third the costs are $30$, $32$ and $121.5$. Choose $30$.",
     "pitfall": "Choosing the closest centroids without weighting"
   },
   {
@@ -888,7 +888,7 @@
     "options": [],
     "answer": "0.74",
     "format": "NAT",
-    "solution": "The joint mass of an assignment is the product of its local conditional probabilities. Fix observed values, add over alternatives for hidden variables and divide by the total mass of the evidence to obtain a conditional probability.\n\nThe likelihoods for root values $1$ and $0$ are $0.8(0.9)+0.2(0.1)=0.74$ and $0.26$. Equal priors give normalized probability $0.74$.",
+    "solution": "The likelihoods for root values $1$ and $0$ are $0.8(0.9)+0.2(0.1)=0.74$ and $0.26$. Equal priors give normalized probability $0.74$.",
     "pitfall": "Using only paths with a positive intermediate state"
   },
   {
@@ -900,7 +900,7 @@
     "options": [],
     "answer": "22",
     "format": "NAT",
-    "solution": "Group rows by all shared attributes. Within one group every matching left row pairs with every matching right row. Groups with different shared values never pair, so multiply sizes inside groups and sum across groups.\n\nThe two groups contribute $3(4)+2(5)=22$ distinct triples.",
+    "solution": "The join requires agreement on B, so rows from the two B groups cannot mix. In the first group each of the three R rows matches four S rows. In the second each of two matches five. The total is $3(4)+2(5)=22$.",
     "pitfall": "Multiplying the total sizes"
   },
   {
@@ -912,7 +912,7 @@
     "options": [],
     "answer": "4",
     "format": "NAT",
-    "solution": "A rule $P\\to Q$ rules out $P$ together with $\\neg Q$. It allows $Q$ without $P$. Following the rule forward or taking its contrapositive preserves exactly that distinction.\n\nThe remaining pair can be $C,D$ or $D,E$. The pair $C,E$ violates the implication. Two choices for the first member give $4$ teams.",
+    "solution": "The remaining pair can be $C,D$ or $D,E$. The pair $C,E$ violates the implication. Two choices for the first member give $4$ teams.",
     "pitfall": "Reading the implication in both directions"
   },
   {
@@ -924,7 +924,7 @@
     "options": [],
     "answer": "80",
     "format": "NAT",
-    "solution": "A factor has one entry per assignment to the variables in its scope. Multiplication takes the union of scopes, counting a shared variable once. Summing out a variable removes its dimension only after the relevant factors have been combined.\n\nThe surviving scope is $A,B,C,D$, with $2(4)(2)(5)=80$ assignments. The shared variable occurs once.",
+    "solution": "The surviving scope is $A,B,C,D$, with $2(4)(2)(5)=80$ assignments. The shared variable occurs once.",
     "pitfall": "Counting the intermediate product"
   },
   {
@@ -941,7 +941,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "Probability measures area. On a short interval of width $\\Delta x$ the mass is approximately $f(x)\\Delta x$ at a continuity point. Integrating gives the exact mass, so a density height alone need not be below one.\n\nThe integral of the quadratic is $4/3$. Its peak is $1$ at $x=1$, so the normalized peak is $3/4$.",
+    "solution": "The integral of the quadratic is $4/3$. Its peak is $1$ at $x=1$, so the normalized peak is $3/4$.",
     "pitfall": "Reporting the unscaled maximum"
   },
   {
@@ -958,7 +958,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "A line with intercept has prediction $a+bx$. At the least-squares optimum the residuals sum to zero, since otherwise shifting the line would reduce loss. Thus $\\bar y=a+b\\bar x$, which links the fitted line to the data totals.\n\nThe cross sum is $12$. Explained and residual sums are $24$ and $18$. The reverse slope is $12/(24+18)=2/7$.",
+    "solution": "The cross sum is $12$. Explained and residual sums are $24$ and $18$. The reverse slope is $12/(24+18)=2/7$.",
     "pitfall": "Inverting a regression slope"
   },
   {
@@ -975,7 +975,7 @@
     ],
     "answer": "AC",
     "format": "MSQ",
-    "solution": "In a binary decomposition the shared attributes are the join key. If they determine one whole side, that side cannot introduce alternative matches and the join is lossless. Preservation separately asks whether the projected rules imply the original dependencies.\n\nA determines AB so the first split reconstructs R. Adding a further projection cannot remove original rows. Neither B nor C determines a whole side of the other binary splits.",
+    "solution": "A determines AB so the first split reconstructs R. Adding a further projection cannot remove original rows. Neither B nor C determines a whole side of the other binary splits.",
     "pitfall": "Assuming any shared column suffices"
   },
   {
@@ -987,7 +987,7 @@
     "options": [],
     "answer": "15",
     "format": "NAT",
-    "solution": "An iterator owns a cursor. Each successful request consumes one element, so two references to the same iterator advance one shared cursor. A fresh iteration over a list would start with a separate cursor.\n\nAfter consuming $3$, the iterator sees the updated list. Each pair consumes two successive entries, giving $(1,7)$ and $(1,5)$. The result is $3+7+5=15$.",
+    "solution": "After consuming $3$, the iterator sees the updated list. Each pair consumes two successive entries, giving $(1,7)$ and $(1,5)$. The result is $3+7+5=15$.",
     "pitfall": "Treating the two iterators as independent"
   },
   {
@@ -999,7 +999,7 @@
     "options": [],
     "answer": "936",
     "format": "NAT",
-    "solution": "State what one fact row represents before following any link. If a single event matches multiple dimension rows the join can repeat its measure. A unique matching version or explicit allocation keeps the total meaningful.\n\nEight stores contribute for three months and six for nine more. Multiplying $78$ store-months by $12$ gives $936$.",
+    "solution": "Eight stores contribute for three months and six for nine more. Multiplying $78$ store-months by $12$ gives $936$.",
     "pitfall": "Applying final store count throughout"
   },
   {
@@ -1016,7 +1016,7 @@
     ],
     "answer": "ABC",
     "format": "MSQ",
-    "solution": "Pairwise checks only constrain two events at a time. Mutual independence also requires $P(A\\cap B\\cap C)=P(A)P(B)P(C)$ for every triple, and analogous identities for larger subsets.\n\nThe triples are $000$, $011$, $101$ and $110$. Each pair takes every value once, but any two determine the third.",
+    "solution": "The triples are $000$, $011$, $101$ and $110$. Each pair takes every value once, but any two determine the third.",
     "pitfall": "Extending pairwise independence to the triple"
   },
   {
@@ -1033,7 +1033,7 @@
     ],
     "answer": "AB",
     "format": "MSQ",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nKeeping all visits from a person together ensures separation. Balancing outcomes or shuffling individual visits still permits the same patient on both sides.",
+    "solution": "Keeping all visits from a person together ensures separation. Balancing outcomes or shuffling individual visits still permits the same patient on both sides.",
     "pitfall": "Equating distinct records with distinct patients"
   },
   {
@@ -1067,7 +1067,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "A path is blocked by an observed noncollider or a collider with neither itself nor any descendant observed. Independence by d-separation requires every path to be blocked. An open path permits dependence but particular probability choices can still cancel it.\n\nThe unique trail is blocked by the unobserved collider. Observing it or its descendant activates the trail, so only empty evidence separates the parents.",
+    "solution": "The unique trail is blocked by the unobserved collider. Observing it or its descendant activates the trail, so only empty evidence separates the parents.",
     "pitfall": "Treating the common effect as a chain"
   },
   {
@@ -1084,7 +1084,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "Write $\\sum_i c_i v_i=0$ with unknown scalars. Independence means every coefficient is forced to zero. One relation with any nonzero coefficient suffices for dependence, since it expresses that vector through the others.\n\nAdding two sums and subtracting the third yields twice their shared vector. Every original is recoverable, preserving rank $3$.",
+    "solution": "Adding two sums and subtracting the third yields twice their shared vector. Every original is recoverable, preserving rank $3$.",
     "pitfall": "Assuming shared terms force dependence"
   },
   {
@@ -1096,7 +1096,7 @@
     "options": [],
     "answer": "2.5",
     "format": "NAT",
-    "solution": "Near zero the expansions $\\ln(1+u)=u-u^2/2+O(u^3)$ and $e^u=1+u+u^2/2+O(u^3)$ keep track of cancellation. For positive bases a variable exponent can be brought down by taking a logarithm.\n\nThe exponential contributes $2$ and subtracting the cosine adds another half to the quadratic coefficient.",
+    "solution": "Near zero, $e^{2x}=1+2x+2x^2+O(x^3)$ and $\\cos x=1-x^2/2+O(x^4)$. Subtracting $\\cos x$ and $2x$ cancels the constant and linear terms. The quadratic term is $(2+1/2)x^2$, so division by $x^2$ gives limit $5/2=2.5$.",
     "pitfall": "Missing the cosine sign"
   },
   {
@@ -1125,7 +1125,7 @@
     "options": [],
     "answer": "8",
     "format": "NAT",
-    "solution": "For unspanned storage subtract fixed page overhead first. Divide the remaining bytes by the record footprint, including per-record overhead, and round down for capacity. Round up when converting total records to pages because a partial page still takes a page.\n\nThe first $350$ stands alone. Each $300$ pairs with $250$, leaving $50$ bytes. Every following $350$ therefore starts a fresh page. Four repetitions use $8$ pages.",
+    "solution": "The first $350$ stands alone. Each $300$ pairs with $250$, leaving $50$ bytes. Every following $350$ therefore starts a fresh page. Four repetitions use $8$ pages.",
     "pitfall": "Reordering for better packing"
   },
   {
@@ -1137,7 +1137,7 @@
     "options": [],
     "answer": "13",
     "format": "NAT",
-    "solution": "Compare an input with its transformed value. A repeated transformation can return to the original input, in which case the resulting equations involve the same unknowns.\n\nAt $4$ and $-3$ the equations are $2f(4)+f(-3)=18$ and $2f(-3)+f(4)=-3$. Twice the first minus the second gives $3f(4)=39$.",
+    "solution": "Evaluating at $4$ and $-3$ gives $2f(4)+f(-3)=18$ and $f(4)+2f(-3)=-3$. Subtracting the second equation from twice the first eliminates $f(-3)$ and leaves $3f(4)=36+3=39$. Thus $f(4)=13$.",
     "pitfall": "Assuming the reflected values are equal"
   },
   {
@@ -1149,7 +1149,7 @@
     "options": [],
     "answer": "8",
     "format": "NAT",
-    "solution": "A call tree has one node per invocation, including leaves that immediately return. Count the current node once and then add its child counts. Repeated arguments still create separate nodes unless a cached result prevents expansion.\n\nThe nonbase arguments are $36$, $18$, $12$, $9$, $6$, $4$, $3$ and $2$. Smaller arguments return without insertion.",
+    "solution": "Starting at $36$ gives $18$ and $12$. Expanding these gives $9,6$ and $6,4$, so $6$ is shared. The next new nonbase arguments are $3$ and $2$. Both of these call only base cases, which return before the insertion. The distinct keys are $\\{36,18,12,9,6,4,3,2\\}$, for a total of $8$.",
     "pitfall": "Caching base cases"
   },
   {
@@ -1161,7 +1161,7 @@
     "options": [],
     "answer": "145",
     "format": "NAT",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nEach outer fold needs $7(4)+1=29$ fits. Five repetitions use $145$.",
+    "solution": "For one outer split, every configuration is trained once for each inner validation fold. That costs $7(4)=28$ fits. Refitting the winner adds one. Repeating the process for all five outer splits costs $5(28+1)=145$ fits.",
     "pitfall": "Refitting only once overall"
   },
   {
@@ -1178,7 +1178,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "Each retained singular direction contributes $\\sigma_i^2$ to squared Frobenius energy. For a truncated SVD the omitted squares add to squared Frobenius error, while the largest omitted singular value gives spectral error.\n\nTruncating to rank one gives spectral error $4$. Every rank-one approximation annihilates some unit vector in the span of the first two right singular vectors, where the original norm is at least $4$.",
+    "solution": "Truncating to rank one gives spectral error $4$. Every rank-one approximation annihilates some unit vector in the span of the first two right singular vectors, where the original norm is at least $4$.",
     "pitfall": "Combining discarded energies"
   },
   {
@@ -1195,7 +1195,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "For labels $\\pm1$, multiplying the score by $y$ makes a correct strict prediction positive. The signed geometric margin divides that product by $\\|w\\|$. Under canonical scaling the two margin planes have scores $-1$ and $1$.\n\nThe offsets differ by $12$ and the normal has length $5$. The perpendicular separation is $12/5$.",
+    "solution": "The offsets differ by $12$ and the normal has length $5$. The perpendicular separation is $12/5$.",
     "pitfall": "Reporting the half-width"
   },
   {
@@ -1207,7 +1207,7 @@
     "options": [],
     "answer": "24",
     "format": "NAT",
-    "solution": "Distinguish outcomes by their final arrangement. Choices for separate stages multiply, disjoint cases add and exchanging indistinguishable copies creates no new arrangement. Restrictions on a particular slot are easiest to impose before filling the rest.\n\nEnding in $2$ leaves three larger first digits, and ending in $4$ leaves one. The middle digits have $3!$ orders, giving $(3+1)6=24$.",
+    "solution": "Ending in $2$ leaves three larger first digits, and ending in $4$ leaves one. The middle digits have $3!$ orders, giving $(3+1)6=24$.",
     "pitfall": "Assuming half the starts exceed either ending"
   },
   {
@@ -1224,7 +1224,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "Every nonroot node has exactly one parent. Thus a tree on $n$ nodes has $n-1$ parent-child edges, and counting child links over all nodes must give the same total. Grouping nodes by depth gives a second way to count them.\n\nFour positions exist there. Two are internal and each has four leaf descendants two levels down, giving $8$.",
+    "solution": "Four positions exist there. Two are internal and each has four leaf descendants two levels down, giving $8$.",
     "pitfall": "Assuming every position branches"
   },
   {
@@ -1236,7 +1236,7 @@
     "options": [],
     "answer": "1.5",
     "format": "NAT",
-    "solution": "A projection fixes its image and kills its kernel. An orthogonal projection has perpendicular image and kernel, so in an adapted orthonormal basis it has a one for each retained direction and zeros elsewhere. Its trace counts the retained directions.\n\nSymmetry and idempotence give squared norm equal to trace $3$. Diagonal squares contribute $1.5$. The rest contribute $1.5$.",
+    "solution": "Symmetry and idempotence give squared norm equal to trace $3$. Diagonal squares contribute $1.5$. The rest contribute $1.5$.",
     "pitfall": "Counting only the upper triangle"
   },
   {
@@ -1253,7 +1253,7 @@
     ],
     "answer": "AC",
     "format": "MSQ",
-    "solution": "An equality $f(x)=g(x)$ is a zero of $h=f-g$. If $h$ is continuous and changes sign between the endpoints, the intermediate value theorem guarantees a crossing. Equality at an included endpoint already supplies a solution.\n\nThe difference has opposite weak signs at the endpoints. Continuity gives a zero and compactness gives a maximum. Constant and identity maps refute the other claims.",
+    "solution": "The difference has opposite weak signs at the endpoints. Continuity gives a zero and compactness gives a maximum. Constant and identity maps refute the other claims.",
     "pitfall": "Assuming strict contraction"
   },
   {
@@ -1265,7 +1265,7 @@
     "options": [],
     "answer": "0.7",
     "format": "NAT",
-    "solution": "A sample of weight $w$ represents $w$ units of mass. A successful sample adds that mass to the numerator and denominator, while a failure adds it only to the denominator. Scaling every weight equally leaves the ratio unchanged.\n\nThe matching weight is $1+3+10=14$ out of $20$, giving $0.7$.",
+    "solution": "Only samples one, three and five satisfy the query. Their weights sum to $1+3+10=14$. All five contribute to the normalizer $1+2+3+4+10=20$, giving $14/20=0.7$. Counting matching samples alone would give equal weight to unequal samples.",
     "pitfall": "Using the largest matching weight alone"
   },
   {
@@ -1277,7 +1277,7 @@
     "options": [],
     "answer": "30",
     "format": "NAT",
-    "solution": "Represent each relationship instance as a link between role holders. Minimum participation gives a lower bound on links and maximum cardinality gives an upper bound. Each link uses capacity at both ends, so both bounds must hold simultaneously.\n\nThere are $2^5$ assignments. Two use only one site, leaving $30$.",
+    "solution": "Each of the five labelled items has two site choices, giving $2^5=32$ assignments. Of these, one sends everything to the first site and one sends everything to the second. Removing both leaves $30$.",
     "pitfall": "Dividing by site permutations"
   },
   {
@@ -1289,7 +1289,7 @@
     "options": [],
     "answer": "7",
     "format": "NAT",
-    "solution": "Track each cursor by the number of links it has followed. Equal speeds preserve a gap along a shared path, while unequal speeds change it by the speed difference. On a cycle only the gap modulo the cycle length matters.\n\nBoth must reach the cycle and the extra distance must be a multiple of $7$. The first multiple at least $5$ is $7$.",
+    "solution": "Both must reach the cycle and the extra distance must be a multiple of $7$. The first multiple at least $5$ is $7$.",
     "pitfall": "Adding the prefix twice"
   },
   {
@@ -1306,7 +1306,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "The joint mass of an assignment is the product of its local conditional probabilities. Fix observed values, add over alternatives for hidden variables and divide by the total mass of the evidence to obtain a conditional probability.\n\nThe alarm has probability $1-(3/4)(2/3)=1/2$. Both causes occur with probability $1/12$. Removing this overlap and normalizing gives $5/6$.",
+    "solution": "The alarm has probability $1-(3/4)(2/3)=1/2$. Both causes occur with probability $1/12$. Removing this overlap and normalizing gives $5/6$.",
     "pitfall": "Omitting normalization"
   },
   {
@@ -1318,7 +1318,7 @@
     "options": [],
     "answer": "3",
     "format": "NAT",
-    "solution": "Convert each ordering rule into a precedence or a fixed block. Consecutive items move together, whereas a mere precedence requirement allows intervening items. Then account for any positions that are already occupied.\n\nBefore $T$ there are three units. The pair can occupy any of three positions among them, and the remaining two talks have a forced order.",
+    "solution": "Before $T$ there are three units. The pair can occupy any of three positions among them, and the remaining two talks have a forced order.",
     "pitfall": "Letting the adjacent pair reverse"
   },
   {
@@ -1335,7 +1335,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "A line with intercept has prediction $a+bx$. At the least-squares optimum the residuals sum to zero, since otherwise shifting the line would reduce loss. Thus $\\bar y=a+b\\bar x$, which links the fitted line to the data totals.\n\nThe cross sum remains $12$. The new predictor mean is $3.8$, so $S_{xx}$ becomes $8+4(0.8)^2+3.2^2=20.8$. The slope is $12/20.8=15/26$.",
+    "solution": "The cross sum remains $12$. The new predictor mean is $3.8$, so $S_{xx}$ becomes $8+4(0.8)^2+3.2^2=20.8$. The slope is $12/20.8=15/26$.",
     "pitfall": "Using the old predictor mean"
   },
   {
@@ -1347,7 +1347,7 @@
     "options": [],
     "answer": "4.2",
     "format": "NAT",
-    "solution": "The expected cost is the sum of each inspection cost times its probability of being reached. Later positions are reached only when every earlier inspected position has failed, so moving a frequent match forward can save many checks.\n\nFor records $i,j$ with costs $c_i,c_j$ and probabilities $p_i,p_j$, checking $i$ first adds $p_jc_i$ in waiting cost, versus $p_ic_j$ in the opposite order. Sorting by descending probability per unit cost therefore places the second, third and first records in order. The cost is $0.3+0.2(2)+0.5(7)=4.2$.",
+    "solution": "For records $i,j$ with costs $c_i,c_j$ and probabilities $p_i,p_j$, checking $i$ first adds $p_jc_i$ in waiting cost, versus $p_ic_j$ in the opposite order. Sorting by descending probability per unit cost therefore places the second, third and first records in order. The cost is $0.3+0.2(2)+0.5(7)=4.2$.",
     "pitfall": "Ordering by frequency alone"
   },
   {
@@ -1359,7 +1359,7 @@
     "options": [],
     "answer": "288",
     "format": "NAT",
-    "solution": "Convert each time to work per common time unit. A full job taking $t$ hours contributes $1/t$ job per hour. Simultaneous contributions add and a drain contributes a negative rate.\n\nThe net fraction filled is $3(1/6-1/10)=1/5$. Filling the remaining $4/5$ needs $6(4/5)$ hours or $288$ minutes.",
+    "solution": "The net fraction filled is $3(1/6-1/10)=1/5$. Filling the remaining $4/5$ needs $6(4/5)$ hours or $288$ minutes.",
     "pitfall": "Continuing to subtract drainage"
   },
   {
@@ -1376,7 +1376,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "An affine rescaling $y=ax+b$ changes the mean to $a\\bar x+b$ and the standard deviation to $|a|s$. Offsets cancel in differences. Grouping values into bins can instead lose the differences within each bin.\n\nCentering cancels $7$ and multiplies deviations by $-3$. Standard deviation triples, leaving the sign reversed.",
+    "solution": "Centering cancels $7$ and multiplies deviations by $-3$. Standard deviation triples, leaving the sign reversed.",
     "pitfall": "Using signed standard deviation"
   },
   {
@@ -1393,7 +1393,7 @@
     ],
     "answer": "BCD",
     "format": "MSQ",
-    "solution": "Picture each list as a box and each variable as an arrow. Assignment can redirect one arrow, whereas mutation changes the box seen through every arrow pointing there. A shallow copy creates a new outer box but retains references to its elements.\n\nIn-place extension affects both names. Multiplication then creates a new list for a, leaving b with the three original entries after extension.",
+    "solution": "In-place extension affects both names. Multiplication then creates a new list for a, leaving b with the three original entries after extension.",
     "pitfall": "Treating both assignments as in-place"
   },
   {
@@ -1410,7 +1410,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "Given evidence $E$, all outcomes outside $E$ drop out. The remaining mass is $P(E)$, so the fraction satisfying the target $A$ is $P(A\\cap E)/P(E)$. Counting works directly when the elementary outcomes have equal weights.\n\nAt least one roll is $5$, leaving $11$ ordered pairs. The other roll must be $4$, $5$ or $6$. Counting the double five once gives $5$ successes.",
+    "solution": "At least one roll is $5$, leaving $11$ ordered pairs. The other roll must be $4$, $5$ or $6$. Counting the double five once gives $5$ successes.",
     "pitfall": "Counting a double twice"
   },
   {
@@ -1427,7 +1427,7 @@
     ],
     "answer": "AD",
     "format": "MSQ",
-    "solution": "An inversion is a larger key before a smaller one. Swapping an inverted adjacent pair changes no other pair’s order, removing exactly one inversion. A comparison that finds an ordered pair still costs time even though no exchange occurs.\n\nA later minimum can swap past two tied larger keys and reverse them. Taking a right tie first also reverses input order. The strict local moves preserve ties.",
+    "solution": "A later minimum can swap past two tied larger keys and reverse them. Taking a right tie first also reverses input order. The strict local moves preserve ties.",
     "pitfall": "Assuming all comparisons preserve stability"
   },
   {
@@ -1456,7 +1456,7 @@
     ],
     "answer": "AD",
     "format": "MSQ",
-    "solution": "A* compares the cost already incurred $g$ plus estimated cost remaining $h$. Greedy search compares $h$ alone. When a second path reaches a stored state, its remaining estimate stays the same but its path cost can improve.\n\nThe inequality $4+9w<10+2w$ reduces to $w<6/7$. Equality gives a tie and larger weights prefer the second node.",
+    "solution": "The inequality $4+9w<10+2w$ reduces to $w<6/7$. Equality gives a tie and larger weights prefer the second node.",
     "pitfall": "Treating a tie as a strict preference"
   },
   {
@@ -1468,7 +1468,7 @@
     "options": [],
     "answer": "11",
     "format": "NAT",
-    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nThe strip height is $\\min(x,1/2)$. Its integral is $3/8$ and its first moment is $1/24+3/16=11/48$. The ratio is $11/18$.",
+    "solution": "The strip height is $\\min(x,1/2)$. Its integral is $3/8$ and its first moment is $1/24+3/16=11/48$. The ratio is $11/18$.",
     "pitfall": "Using a rectangular region"
   },
   {
@@ -1480,7 +1480,7 @@
     "options": [],
     "answer": "19",
     "format": "NAT",
-    "solution": "A call tree has one node per invocation, including leaves that immediately return. Count the current node once and then add its child counts. Repeated arguments still create separate nodes unless a cached result prevents expansion.\n\nWith base count $1$ the counts for $3$, $4$, $6$, $9$ and $12$ are $3$, $3$, $7$, $11$ and $19$. Each internal call adds one besides its two children.",
+    "solution": "With base count $1$ the counts for $3$, $4$, $6$, $9$ and $12$ are $3$, $3$, $7$, $11$ and $19$. Each internal call adds one besides its two children.",
     "pitfall": "Counting just leaves"
   },
   {
@@ -1492,7 +1492,7 @@
     "options": [],
     "answer": "1",
     "format": "NAT",
-    "solution": "Write the target as an unknown polynomial through the required degree. Substitute into the defining identity and compare equal powers from lowest to highest. Lower coefficients can contribute to higher powers through products.\n\nSubstitute $x-2=t+t^2$. The linear term supplies $-3t^2$ and the square supplies $4t^2$. The resulting coefficient is $1$.",
+    "solution": "Substitute $x-2=t+t^2$. The linear term supplies $-3t^2$ and the square supplies $4t^2$. The resulting coefficient is $1$.",
     "pitfall": "Keeping only the quadratic term"
   },
   {
@@ -1521,7 +1521,7 @@
     "options": [],
     "answer": "1200",
     "format": "NAT",
-    "solution": "Reconstruct the relevant totals before taking a ratio. A rate $r$ applied to a base $b$ contributes $br$ units. When bases differ, adding these contributions and dividing by the combined base weights each group correctly.\n\nThe rejection fraction is $(3(0.04)+2(0.09))/5=0.06$. Production is $3000$ and the evening share is $2/5$, giving $1200$.",
+    "solution": "The rejection fraction is $(3(0.04)+2(0.09))/5=0.06$. Production is $3000$ and the evening share is $2/5$, giving $1200$.",
     "pitfall": "Averaging percentages without weights"
   },
   {
@@ -1538,7 +1538,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nThe function $96/x+x$ decreases then increases around $\\sqrt{96}$. At $9$ it exceeds $19.66$ and at $10$ it is $19.6$.",
+    "solution": "The function $96/x+x$ decreases then increases around $\\sqrt{96}$. At $9$ it exceeds $19.66$ and at $10$ it is $19.6$.",
     "pitfall": "Minimizing total cost"
   },
   {
@@ -1550,7 +1550,7 @@
     "options": [],
     "answer": "1",
     "format": "NAT",
-    "solution": "After expanding a node, the frontier contains unfinished alternatives. A queue favours the oldest, a stack the newest and uniform-cost search the least accumulated cost. The time at which a goal is accepted matters when later routes can be cheaper.\n\nThe initial $8$ survives the route through $B$ costing $11$. The route through $B,A$ costs $7$, the only improvement.",
+    "solution": "The initial $8$ survives the route through $B$ costing $11$. The route through $B,A$ costs $7$, the only improvement.",
     "pitfall": "Counting a rejected route"
   },
   {
@@ -1562,7 +1562,7 @@
     "options": [],
     "answer": "110",
     "format": "NAT",
-    "solution": "A summary can be combined safely only if it preserves the information the final calculation needs. For instance a pooled average requires total and count, while adding distinct counts requires disjoint sets or information about overlap.\n\nThe total $180$ includes two extra appearances for each triple visitor and one for each double visitor. Subtract $40$ and $30$ to get $110$.",
+    "solution": "The total $180$ includes two extra appearances for each triple visitor and one for each double visitor. Subtract $40$ and $30$ to get $110$.",
     "pitfall": "Subtracting the triple overlap only once"
   },
   {
@@ -1574,7 +1574,7 @@
     "options": [],
     "answer": "71",
     "format": "NAT",
-    "solution": "Separate the cost of the next trial from the trials still needed afterwards. A terminating outcome adds no further trials, even when more random outcomes could have been generated.\n\nThe probabilities for $1$ through $4$ tosses are $4/8,2/8,1/8,1/8$. Thus $E[N]=15/8$ and $E[N^2]=37/8$. Subtract the squared mean and multiply by $64$.",
+    "solution": "The first head on tosses one through three has probabilities $1/2,1/4,1/8$. A fourth toss is made whenever the first three are tails, also with probability $1/8$. Its outcome no longer affects the count.\n\nThus $E[N]=(4+4+3+4)/8=15/8$ and $E[N^2]=(4+8+9+16)/8=37/8$. The requested scaled variance is $64[37/8-(15/8)^2]=296-225=71$.",
     "pitfall": "Requiring a head on the final toss"
   },
   {
@@ -1586,7 +1586,7 @@
     "options": [],
     "answer": "40",
     "format": "NAT",
-    "solution": "A fraction needs a reference quantity. An increase by proportion $p$ multiplies the current value by $1+p$ and a decrease multiplies by $1-p$. Recovering the earlier amount requires dividing by the multiplier.\n\nSelling for $112$ after a discount requires a marked price of $112/0.8=140$. The excess over cost is $40$ percent.",
+    "solution": "Selling for $112$ after a discount requires a marked price of $112/0.8=140$. The excess over cost is $40$ percent.",
     "pitfall": "Adding the discount and profit percentages"
   },
   {
@@ -1598,7 +1598,7 @@
     "options": [],
     "answer": "90",
     "format": "NAT",
-    "solution": "Handle restrictions before multiplying counts. Once a constrained choice is fixed, the remaining positions or units have fewer restrictions. Counts multiply within a case and add across disjoint cases.\n\nOf $15$ engineering groups, $6$ contain both rivals. Each remaining group pairs with $10$ tester pairs.",
+    "solution": "There are $\\binom64=15$ engineering teams before restrictions. A team with both rivals fills its remaining places in $\\binom42=6$ ways. Each of the $15-6=9$ valid teams can be combined with any $\\binom52=10$ tester pairs, giving $9(10)=90$ shifts.",
     "pitfall": "Removing only one team"
   },
   {
@@ -1615,7 +1615,7 @@
     ],
     "answer": "ACD",
     "format": "MSQ",
-    "solution": "At a point where the formula changes, use $[f(c+h)-f(c)]/h$. Taking positive and negative $h$ separately checks whether a single finite slope describes both sides. This also tests functions whose nearby derivatives oscillate.\n\nBelow $2$ the derivative is $2-2x$, changing from positive to negative at $1$. At $2$ the slopes are $-2$ and $2$.",
+    "solution": "Below $2$ the derivative is $2-2x$, changing from positive to negative at $1$. At $2$ the slopes are $-2$ and $2$.",
     "pitfall": "Placing the corner at zero"
   },
   {
@@ -1644,7 +1644,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "Condition on the pivot rank. For distinct keys and one comparison per other element, the cost at rank $r$ is $n-1+C(r-1)+C(n-r)$. Uniform pivot selection weights all ranks equally, while a sampled median changes these weights.\n\nAny interior pivot separates the endpoints. Exactly two of the ten possible first pivots compare them.",
+    "solution": "Any interior pivot separates the endpoints. Exactly two of the ten possible first pivots compare them.",
     "pitfall": "Including later pivots after separation"
   },
   {
@@ -1656,7 +1656,7 @@
     "options": [],
     "answer": "20",
     "format": "NAT",
-    "solution": "Fix a proposed output tuple first. Free variables supply that tuple, while quantified variables are used only to test its membership. Several different witnesses for the same output still contribute just one result under set semantics.\n\nTwo nonmembers of R allow six choices each. Four members allow three each. Remove the two diagonal nonmembers and the two common members to get $20$.",
+    "solution": "Two nonmembers of R allow six choices each. Four members allow three each. Remove the two diagonal nonmembers and the two common members to get $20$.",
     "pitfall": "Removing every diagonal pair"
   },
   {
@@ -1673,7 +1673,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "A split sends a random training example to each child with probability equal to that child’s sample fraction. This is why post-split impurity is a weighted average. A pure child contributes zero Gini impurity and zero entropy.\n\nParent impurity is $12/25$. Only the right child contributes, with weighted impurity $(6/10)(4/9)=4/15$. Subtraction gives $16/75$.",
+    "solution": "Parent impurity is $12/25$. Only the right child contributes, with weighted impurity $(6/10)(4/9)=4/15$. Subtraction gives $16/75$.",
     "pitfall": "Averaging children equally"
   },
   {
@@ -1685,7 +1685,7 @@
     "options": [],
     "answer": "2",
     "format": "NAT",
-    "solution": "After expanding a node, the frontier contains unfinished alternatives. A queue favours the oldest, a stack the newest and uniform-cost search the least accumulated cost. The time at which a goal is accepted matters when later routes can be cheaper.\n\nAfter all depth-one states the queue is $D,E,F,G$. Removing $D$ and $E$ leaves $F,G$.",
+    "solution": "Removing $S$ puts $A,B,C$ in the queue. Expanding $A$ appends $D,E$. Then $B$ adds only $F$ because $E$ is already marked, and $C$ adds only $G$ because $D$ is marked. The queue is now $D,E,F,G$. Removing $D$ and then $E$ adds nothing, leaving $2$ states, $F$ and $G$.",
     "pitfall": "Inserting repeated states"
   },
   {
@@ -1697,7 +1697,7 @@
     "options": [],
     "answer": "7",
     "format": "NAT",
-    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nThe row rank is $3$. Subtracting this from $10$ gives the number of free columns.",
+    "solution": "Three independent rows span all seven, so only three of the equations impose independent constraints. Since the system is consistent, row reduction leaves $10-3=7$ nonpivot columns and one free parameter per such column.",
     "pitfall": "Subtracting all equations"
   },
   {
@@ -1714,7 +1714,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "The active expression can change where two costs tie or an absolute value changes sign. Splitting there gives ordinary smooth pieces. A corner between pieces can minimize the objective even when neither piece has zero slope.\n\nThe first two terms multiply to $36$ so their maximum is at least $6$. At $2$ both equal $6$ and the third equals $3$.",
+    "solution": "The first two terms multiply to $36$ so their maximum is at least $6$. At $2$ both equal $6$ and the third equals $3$.",
     "pitfall": "Balancing the wrong terms"
   },
   {
@@ -1731,7 +1731,7 @@
     ],
     "answer": "ABC",
     "format": "MSQ",
-    "solution": "Consistency limits how much the heuristic may drop along one edge. Since $g$ rises by the edge cost, $g+h$ cannot fall along a consistent path. Summing those edge bounds to a goal with zero estimate gives admissibility.\n\nTaking either minimum or maximum preserves the inequalities because the edge cost is shared. A convex average preserves it too. Adding two exact unit estimates across a unit edge violates it.",
+    "solution": "Taking either minimum or maximum preserves the inequalities because the edge cost is shared. A convex average preserves it too. Adding two exact unit estimates across a unit edge violates it.",
     "pitfall": "Assuming admissible estimates can always be added"
   },
   {
@@ -1748,7 +1748,7 @@
     ],
     "answer": "BC",
     "format": "MSQ",
-    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nAny one normal can be divided by the root mean square of the other two. Omitting the divisor changes the scale. Reusing the numerator in the denominator bounds the ratio.",
+    "solution": "Any one normal can be divided by the root mean square of the other two. Omitting the divisor changes the scale. Reusing the numerator in the denominator bounds the ratio.",
     "pitfall": "Ignoring dependence"
   },
   {
@@ -1782,7 +1782,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "Track a point by its signed horizontal and vertical offsets from the relevant center or fold. A reflection reverses the perpendicular offset, while a quarter turn exchanges axes and reverses one sign.\n\nThe net turn is $270-135-45=90$ degrees anticlockwise from east. This gives north.",
+    "solution": "The net turn is $270-135-45=90$ degrees anticlockwise from east. This gives north.",
     "pitfall": "Reversing the sign of the final turn"
   },
   {
@@ -1799,7 +1799,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "In a Gibbs update the other variables stay fixed. Factors that do not involve the updated variable cancel on normalization. The remaining products determine which moves have positive probability and hence which states are reachable.\n\nWeights are $0.3(0.8)(0.5)=0.12$ and $0.7(0.2)(0.4)=0.056$. Normalizing gives $120/176=15/22$.",
+    "solution": "Weights are $0.3(0.8)(0.5)=0.12$ and $0.7(0.2)(0.4)=0.056$. Normalizing gives $120/176=15/22$.",
     "pitfall": "Dropping the node prior"
   },
   {
@@ -1811,7 +1811,7 @@
     "options": [],
     "answer": "22.22",
     "format": "NAT",
-    "solution": "For a single sample or a list of paired differences, write $S=\\sum_i(x_i-\\bar x)^2$. Estimating the mean uses one degree of freedom, so $s^2=S/(n-1)$ and the squared standard error is $S/[n(n-1)]$.\n\nThe extra value leaves the mean and centered sum unchanged. The squared statistic is proportional to $n(n-1)$, so its ratio becomes $110/90$. The increase is $100(2/9)$ percent, or $22.22$ percent.",
+    "solution": "The extra value leaves the mean and centered sum unchanged. The squared statistic is proportional to $n(n-1)$, so its ratio becomes $110/90$. The increase is $100(2/9)$ percent, or $22.22$ percent.",
     "pitfall": "Updating the sample size without updating the variance"
   },
   {
@@ -1840,7 +1840,7 @@
     "options": [],
     "answer": "5",
     "format": "NAT",
-    "solution": "The only way $P\\to Q$ fails is $P$ true with $Q$ false. Thus the rule is equivalent to $\\neg P\\lor Q$. To disprove an entailment, find one assignment satisfying all premises while falsifying the conclusion.\n\nOnce a variable is true all later ones must be true. The number of initial false values can be $0$ through $4$.",
+    "solution": "Once a variable is true all later ones must be true. The number of initial false values can be $0$ through $4$.",
     "pitfall": "Counting implications independently"
   },
   {
@@ -1857,7 +1857,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "Group rows by all shared attributes. Within one group every matching left row pairs with every matching right row. Groups with different shared values never pair, so multiply sizes inside groups and sum across groups.\n\nFor $k$ qualifying values at least $3k+5-k$ rows are needed. Thus at most $3$ qualify. Three complete triples and three rows split across two incomplete values attain it.",
+    "solution": "For $k$ qualifying values at least $3k+5-k$ rows are needed. Thus at most $3$ qualify. Three complete triples and three rows split across two incomplete values attain it.",
     "pitfall": "Ignoring the required projection size"
   },
   {
@@ -1869,7 +1869,7 @@
     "options": [],
     "answer": "70",
     "format": "NAT",
-    "solution": "Reconstruct the relevant totals before taking a ratio. A rate $r$ applied to a base $b$ contributes $br$ units. When bases differ, adding these contributions and dividing by the combined base weights each group correctly.\n\nGross revenue was $7700+400=8100$. All small packs would bring $6000$. The surplus $2100$ comes from a premium of $30$ per large pack, giving $70$.",
+    "solution": "Gross revenue was $7700+400=8100$. All small packs would bring $6000$. The surplus $2100$ comes from a premium of $30$ per large pack, giving $70$.",
     "pitfall": "Mixing net revenue with gross volume"
   },
   {
@@ -1886,7 +1886,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "Use actual labels as rows and predictions as columns. Accuracy divides diagonal hits by all cases. Recall divides true positives by the positive row total, whereas precision divides by the predicted-positive column total.\n\nThe false alarm rate is $1/45$, so prevalence is $2/9$. True and false flag probabilities are $72/405$ and $7/405$. Normalize by their sum.",
+    "solution": "The false alarm rate is $1/45$, so prevalence is $2/9$. True and false flag probabilities are $72/405$ and $7/405$. Normalize by their sum.",
     "pitfall": "Keeping the original prevalence"
   },
   {
@@ -1898,7 +1898,7 @@
     "options": [],
     "answer": "3",
     "format": "NAT",
-    "solution": "An explored child gives MAX a lower bound and MIN an upper bound. Once a MIN branch is already no better than an alternative secured by MAX, exploring more children can only keep or lower its value. The symmetric argument applies at MAX.\n\nThe first pair returns $7$, so seeing $8$ skips $1$. The left subtree returns $7$. The next pair returns $6$, causing the right MIN node to skip both $9$ and $10$. Three leaves are saved.",
+    "solution": "The first pair returns $7$, so seeing $8$ skips $1$. The left subtree returns $7$. The next pair returns $6$, causing the right MIN node to skip both $9$ and $10$. Three leaves are saved.",
     "pitfall": "Failing to pass bounds across siblings"
   },
   {
@@ -1910,7 +1910,7 @@
     "options": [],
     "answer": "152",
     "format": "NAT",
-    "solution": "If the sides are $a,b$, the perimeter gives their sum and the diagonal gives $a^2+b^2$. Subtracting the latter from $(a+b)^2$ isolates $2ab$, twice the area.\n\nThe sides sum to $30$ and their squares sum to $484$, so their product is $208$. The inner area is $208-2(30)+4=152$.",
+    "solution": "The sides sum to $30$ and their squares sum to $484$, so their product is $208$. The inner area is $208-2(30)+4=152$.",
     "pitfall": "Subtracting corner squares twice"
   },
   {
@@ -1922,7 +1922,7 @@
     "options": [],
     "answer": "22",
     "format": "NAT",
-    "solution": "For unspanned storage subtract fixed page overhead first. Divide the remaining bytes by the record footprint, including per-record overhead, and round down for capacity. Round up when converting total records to pages because a partial page still takes a page.\n\nUsable bytes are $2000$ so each page holds $20$ records. Twenty-one pages hold $420$, leaving one more record.",
+    "solution": "The header leaves $2048-48=2000$ bytes. Each record and its slot require $96+4=100$ bytes, so a page fits $20$ records. Since $421=21(20)+1$, the last record requires a partial page, for $22$ pages in total.",
     "pitfall": "Ignoring the final partial page"
   },
   {
@@ -1934,7 +1934,7 @@
     "options": [],
     "answer": "98",
     "format": "NAT",
-    "solution": "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nThe other eigenvalues sum to $5$ and multiply to $6$, so they are $2$ and $3$. Their fourth powers together with $1$ sum to $98$.",
+    "solution": "The other eigenvalues sum to $5$ and multiply to $6$, so they are $2$ and $3$. Their fourth powers together with $1$ sum to $98$.",
     "pitfall": "Raising the trace to the fourth power"
   },
   {
@@ -1951,7 +1951,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "At a junction $c$ there are three quantities to compare, namely the left limit, the right limit and the assigned value $f(c)$. The branch containing the endpoint determines only the last one. Nearby inputs on either side determine the limits.\n\nThe two values must satisfy $2a+2=4-a$, giving $3a=2$.",
+    "solution": "At the switch $x=2$, the left limit is $2a+2$ and the assigned value from the right branch is $4-a$. Both branches are polynomials, so matching these is sufficient. Solving $2a+2=4-a$ gives $a=2/3$.",
     "pitfall": "Ignoring the parameter on the right"
   },
   {
@@ -1968,7 +1968,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "Start probing at offset zero and wrap indices modulo the capacity. A never-used cell ends an unsuccessful search. A deletion marker cannot end it because an earlier insertion may have passed that cell.\n\nThe period is $30/\\gcd(30,s)$. The common divisor must be $3$, giving steps $3$, $9$, $21$ and $27$.",
+    "solution": "The period is $30/\\gcd(30,s)$. The common divisor must be $3$, giving steps $3$, $9$, $21$ and $27$.",
     "pitfall": "Counting every multiple of three"
   },
   {
@@ -1980,7 +1980,7 @@
     "options": [],
     "answer": "390",
     "format": "NAT",
-    "solution": "Write the target as an unknown polynomial through the required degree. Substitute into the defining identity and compare equal powers from lowest to highest. Lower coefficients can contribute to higher powers through products.\n\nWrite $f(x)=\\sum a_n x^n$. Matching terms gives $a_1=3$, $2a_2=4a_1+1=13$, $3a_3=5a_2$ and $4a_4=6a_3$. Thus $24a_4=390$.",
+    "solution": "Write $f(x)=\\sum a_n x^n$. Matching terms gives $a_1=3$, $2a_2=4a_1+1=13$, $3a_3=5a_2$ and $4a_4=6a_3$. Thus $24a_4=390$.",
     "pitfall": "Reporting the coefficient as the derivative"
   },
   {
@@ -1997,7 +1997,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "Write the queue from front to rear. Moving a served item to the rear places it behind every item still waiting. Removing it altogether shortens the next round, so the original positions no longer describe that round.\n\nAfter time $9$ the residuals are $4$, $1$ and $2$. The first job uses three more units before the second finishes at $13$.",
+    "solution": "After time $9$ the residuals are $4$, $1$ and $2$. The first job uses three more units before the second finishes at $13$.",
     "pitfall": "Skipping a returning job"
   },
   {
@@ -2009,7 +2009,7 @@
     "options": [],
     "answer": "2",
     "format": "NAT",
-    "solution": "An affine layer computes a weighted sum plus bias. A ReLU passes a positive sum unchanged and replaces a negative sum by zero. On an interval with fixed active units the whole ReLU network therefore reduces to an affine map.\n\nThe output rises from $0$ to $6$ between $1$ and $4$, then falls to $3$ at $7$ and stays there. It crosses $4$ at $3$ and $6$.",
+    "solution": "Up to $x=1$ the output is zero. On $1<x\\le4$ only the first term contributes, so $2(x-1)=4$ gives $x=3$. On $4<x\\le7$ the output is $2(x-1)-3(x-4)=10-x$, giving $x=6$. Above $7$ the last term cancels the slope and leaves the constant $3$. Both candidates lie in their respective intervals, so there are $2$ solutions.",
     "pitfall": "Extending the middle segment indefinitely"
   },
   {
@@ -2033,7 +2033,7 @@
     "options": [],
     "answer": "-35",
     "format": "NAT",
-    "solution": "A rank-one update $uv^T$ acts only through the scalar $v^Tx$. On the kernel of $v^T$, $I+uv^T$ is the identity. The remaining determinant factor is $1+v^Tu$.\n\nA rank-one update to identity has determinant one plus its trace increment. Hence the result is $7(1-2\\cdot3)=-35$.",
+    "solution": "A rank-one update to identity has determinant one plus its trace increment. Hence the result is $7(1-2\\cdot3)=-35$.",
     "pitfall": "Dropping the negative multiplier"
   },
   {
@@ -2045,7 +2045,7 @@
     "options": [],
     "answer": "0.25",
     "format": "NAT",
-    "solution": "On a uniform integer grid each permitted position carries the same mass. The inclusive interval from $a$ to $b$ has $b-a+1$ positions because it contains both ends. Conditioning on a subset preserves equal weights on the retained positions.\n\nThere are $15$ multiples of $4$, $10$ of $6$ and $5$ of $12$. The required fraction is $5/(15+10-5)$.",
+    "solution": "A multiple of both must be divisible by $\\operatorname{lcm}(4,6)=12$. There are $5$ such tickets. Counting the $15$ multiples of $4$ and the $10$ multiples of $6$ counts these $5$ twice. The condition thus leaves $15+10-5=20$ equally likely tickets, of which $5$ qualify. The probability is $5/20=0.25$.",
     "pitfall": "Using all tickets as the denominator"
   },
   {
@@ -2057,7 +2057,7 @@
     "options": [],
     "answer": "3",
     "format": "NAT",
-    "solution": "Record the contents from bottom to top. Each push increases the height by one and each pop decreases it by one. Even with enough space, a requested item cannot leave while a later unremoved item covers it.\n\nPush through $3$, pop twice, push $4$ and $5$, pop, push $6$ and empty the stack. The first pop requires three slots and three suffice.",
+    "solution": "Push through $3$, pop twice, push $4$ and $5$, pop, push $6$ and empty the stack. The first pop requires three slots and three suffice.",
     "pitfall": "Counting all arrivals"
   },
   {
@@ -2074,7 +2074,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "The dominant term is the one that survives after a common scale is removed. Near zero, for example, $x^2/x=x$ vanishes while $\\sin x/x$ tends to one. A bounded oscillating factor disappears if its multiplier tends to zero.\n\nThe ratio factors into $\\sin x/x$, $(1-\\cos x)/x^2$ and $1/\\cos x$. Their limits multiply to one half.",
+    "solution": "The ratio factors into $\\sin x/x$, $(1-\\cos x)/x^2$ and $1/\\cos x$. Their limits multiply to one half.",
     "pitfall": "Cancelling only leading terms"
   },
   {
@@ -2091,7 +2091,7 @@
     ],
     "answer": "CD",
     "format": "MSQ",
-    "solution": "Follow references from a changed parent to its children. A cascade can make a child a changed parent in turn. If several paths reach the same row, count that row once when describing the final state.\n\nA new key may reference itself or an existing key. A duplicate key violates uniqueness and $4$ has no matching parent.",
+    "solution": "A new key may reference itself or an existing key. A duplicate key violates uniqueness and $4$ has no matching parent.",
     "pitfall": "Forbidding self-reference"
   },
   {
@@ -2103,7 +2103,7 @@
     "options": [],
     "answer": "9",
     "format": "NAT",
-    "solution": "Subtracting the mean measures displacement and dividing by standard deviation expresses that displacement in standard units. For a normal variable the result has CDF $\\Phi$, with $\\Phi(-z)=1-\\Phi(z)$ by symmetry.\n\nThe observation is two standard deviations above its mean. The conditional shift for $Y$ is $2(0.5)(4)=4$, giving $9$.",
+    "solution": "The observation is two standard deviations above its mean. The conditional shift for $Y$ is $2(0.5)(4)=4$, giving $9$.",
     "pitfall": "Swapping the standard deviations"
   },
   {
@@ -2120,7 +2120,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "An attribute absent from every dependency’s right side cannot be acquired later. Include such attributes first, then complete the closure. A candidate key must lose full coverage whenever any one of its attributes is removed.\n\nA superkey needs at least one attribute from each pair. Each pair offers three nonempty choices, giving $9$.",
+    "solution": "A superkey needs at least one attribute from each pair. Each pair offers three nonempty choices, giving $9$.",
     "pitfall": "Counting only minimal keys"
   },
   {
@@ -2149,7 +2149,7 @@
     ],
     "answer": "BD",
     "format": "MSQ",
-    "solution": "If an attribute set is unique, each combination of its values can label at most one row. This bounds the relation size by the size of that projected domain. A second uniqueness condition must hold on the same rows.\n\nA constant column permits only $4$ rows. Any pair has at most $4$ values so must repeat. Five rows can occupy just three pair values with multiplicities $2$, $2$ and $1$.",
+    "solution": "A constant column permits only $4$ rows. Any pair has at most $4$ values so must repeat. Five rows can occupy just three pair values with multiplicities $2$, $2$ and $1$.",
     "pitfall": "Assuming full pair coverage"
   },
   {
@@ -2161,7 +2161,7 @@
     "options": [],
     "answer": "4",
     "format": "NAT",
-    "solution": "A basis of $U\\cap V$ can be extended separately to bases of $U$ and $V$. Combining these lists counts the shared basis twice, giving $\\dim(U+V)=\\dim U+\\dim V-\\dim(U\\cap V)$.\n\nThe sum counts common directions twice before subtraction. The overlap is $5+6-7=4$.",
+    "solution": "A basis for the intersection contributes to the dimension of each subspace but only once to their sum. Hence $7=5+6-\\dim(U\\cap V)$, giving an intersection of dimension $4$.",
     "pitfall": "Using ambient dimension"
   },
   {
@@ -2178,7 +2178,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "A universal statement has to survive every assignment to its bound variable. One counterexample refutes it. An existential statement needs one witness, which may depend on variables bound by surrounding universal quantifiers.\n\nNegating $\\forall x\\,\\exists y\\,R(y,x)$ gives an applicant for whom no reviewer approved the application. The witness is an applicant, not a reviewer.",
+    "solution": "Negating $\\forall x\\,\\exists y\\,R(y,x)$ gives an applicant for whom no reviewer approved the application. The witness is an applicant, not a reviewer.",
     "pitfall": "Switching the witness group"
   },
   {
@@ -2190,7 +2190,7 @@
     "options": [],
     "answer": "21",
     "format": "NAT",
-    "solution": "Each undirected edge contributes two degree units. A connected component on $k$ vertices needs at least $k-1$ edges to reach all vertices, and a simple component permits at most $k(k-1)/2$. Edges between components would merge them.\n\nMake each component complete. Moving a vertex from a smaller nonsingleton to a larger component increases edges. Sizes $7$, $1$ and $1$ give $21$.",
+    "solution": "Make each component complete. Moving a vertex from a smaller nonsingleton to a larger component increases edges. Sizes $7$, $1$ and $1$ give $21$.",
     "pitfall": "Balancing the components"
   },
   {
@@ -2207,7 +2207,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "When $P^2=P$, write $x=Px+(x-Px)$. Applying $P$ fixes the first term and sends the second to zero. These two subspaces give eigenvalues one and zero, even if they are not perpendicular.\n\nThe four image directions get multiplier $3$, the five kernel directions multiplier $1$. Their product is $81$.",
+    "solution": "The four image directions get multiplier $3$, the five kernel directions multiplier $1$. Their product is $81$.",
     "pitfall": "Using nullity in the exponent"
   },
   {
@@ -2236,7 +2236,7 @@
     "options": [],
     "answer": "70",
     "format": "NAT",
-    "solution": "Separate the footprint from the height at each occupied position. Summing heights counts blocks. Counting positions meeting a height threshold gives one layer, and a side view instead records the tallest stack on each sight line.\n\nIn each layer exclude the corners from the painted perimeter. That leaves $2(4-2)+2(5-2)=10$ cubes. All $7$ layers contribute, giving $70$.",
+    "solution": "In each layer exclude the corners from the painted perimeter. That leaves $2(4-2)+2(5-2)=10$ cubes. All $7$ layers contribute, giving $70$.",
     "pitfall": "Excluding the end layers"
   },
   {
@@ -2248,7 +2248,7 @@
     "options": [],
     "answer": "4",
     "format": "NAT",
-    "solution": "Express vectors in coordinates. Each independent homogeneous linear constraint removes one free coordinate, while a nonzero required constant excludes the zero vector. Free coefficients describe the directions available for a basis.\n\nThe quotient is arbitrary of degree at most $3$, with four coefficients. Multiplication by the fixed polynomial is injective.",
+    "solution": "The quotient is arbitrary of degree at most $3$, with four coefficients. Multiplication by the fixed polynomial is injective.",
     "pitfall": "Counting degree instead of coefficients"
   },
   {
@@ -2260,7 +2260,7 @@
     "options": [],
     "answer": "242",
     "format": "NAT",
-    "solution": "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nFor width $w$ the area is $w(44-2w)$. Its peak occurs at $11$, giving $242$.",
+    "solution": "Two widths use $2w$ of the available length, leaving $44-2w$ for the remaining side. Completing the square gives $w(44-2w)=242-2(w-11)^2$. The maximum $242$ is attainable at width $11$ and length $22$.",
     "pitfall": "Fencing the wall"
   },
   {
@@ -2277,7 +2277,7 @@
     ],
     "answer": "ABC",
     "format": "MSQ",
-    "solution": "The covariance matrix must give nonnegative variance for every linear combination. With equal correlations the all-ones direction has eigenvalue $1+(n-1)r$. In every direction whose coordinates sum to zero the eigenvalue is $1-r$.\n\nThe correlation matrix has eigenvalues $1+2r,1-r,1-r$. Nonnegativity gives $-1/2\\le r\\le1$. Every such matrix is realizable by a linear transform of standard normal variables.",
+    "solution": "The correlation matrix has eigenvalues $1+2r,1-r,1-r$. Nonnegativity gives $-1/2\\le r\\le1$. Every such matrix is realizable by a linear transform of standard normal variables.",
     "pitfall": "Excluding singular covariance matrices"
   },
   {
@@ -2289,7 +2289,7 @@
     "options": [],
     "answer": "5",
     "format": "NAT",
-    "solution": "Near zero the expansions $\\ln(1+u)=u-u^2/2+O(u^3)$ and $e^u=1+u+u^2/2+O(u^3)$ keep track of cancellation. For positive bases a variable exponent can be brought down by taking a logarithm.\n\nThe increment is $5/(n+2)$. The logarithm divided by this increment tends to one, giving $5$.",
+    "solution": "The increment is $5/(n+2)$. The logarithm divided by this increment tends to one, giving $5$.",
     "pitfall": "Taking the logarithm limit first"
   },
   {
@@ -2330,7 +2330,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "For independent equal-probability trials, one particular pattern with $k$ successes has probability $p^k(1-p)^{n-k}$. Choosing the success positions adds the factor $\\binom nk$. Given the total, all those patterns are equally likely.\n\nThere are $6$ possible starts among $\\binom83=56$ equally likely sets of head positions. Reduce $6/56$.",
+    "solution": "There are $6$ possible starts among $\\binom83=56$ equally likely sets of head positions. Reduce $6/56$.",
     "pitfall": "Ignoring conditioning"
   },
   {
@@ -2354,7 +2354,7 @@
     "options": [],
     "answer": "90",
     "format": "NAT",
-    "solution": "A primary key identifies a single row and cannot be null. A foreign key checks a reference to an eligible parent key. Many children may reference the same parent, and a composite reference must match one parent row as a whole when all components are present.\n\nChoose two of six for the first value and two of four for the next. The rest are fixed, giving $15(6)=90$.",
+    "solution": "Choose two of six for the first value and two of four for the next. The rest are fixed, giving $15(6)=90$.",
     "pitfall": "Treating the rows as identical"
   },
   {
@@ -2366,7 +2366,7 @@
     "options": [],
     "answer": "38",
     "format": "NAT",
-    "solution": "Recover a group total as count times mean. Totals add for disjoint groups. An observation included twice must be subtracted once, and a correction changes the sum by the new value minus the old one.\n\nThe group sums add to $224+234=458$. The actual sum is $420$, so the extra copy of the seventh reading is $38$.",
+    "solution": "The group sums add to $224+234=458$. The actual sum is $420$, so the extra copy of the seventh reading is $38$.",
     "pitfall": "Treating the two groups as disjoint"
   },
   {
@@ -2378,7 +2378,7 @@
     "options": [],
     "answer": "4",
     "format": "NAT",
-    "solution": "With $n$ independent Boolean inputs there are $2^n$ rows in a complete truth table. A formula selects the rows on which it is true. Two formulas are equivalent precisely when they select the same rows.\n\nIf $a$ is false the chain from $b$ forces $a$, a contradiction. With $a$ true only $b\\Rightarrow c\\Rightarrow d$ remains, with $4$ possible truth sequences.",
+    "solution": "If $a$ is false the chain from $b$ forces $a$, a contradiction. With $a$ true only $b\\Rightarrow c\\Rightarrow d$ remains, with $4$ possible truth sequences.",
     "pitfall": "Treating the first clause as exclusive"
   },
   {
@@ -2395,7 +2395,7 @@
     ],
     "answer": "BD",
     "format": "MSQ",
-    "solution": "In powers of $h=x-a$, the coefficient of $h^k$ is $f^{(k)}(a)/k!$. Differentiating $k$ times and setting $h=0$ explains the factorial. When multiplying series, the two chosen powers must add to $k$.\n\nThe coefficients through degree three are $0,1,0,-1/6$. Higher powers do not affect these derivatives.",
+    "solution": "The coefficients through degree three are $0,1,0,-1/6$. Higher powers do not affect these derivatives.",
     "pitfall": "Demanding identical higher terms"
   },
   {
@@ -2412,7 +2412,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "SQL retains repeated rows unless an operation removes them. Determine the rows entering each group after joins and filtering. COUNT(*) counts rows, COUNT of a column ignores nulls, and DISTINCT inside an aggregate removes repeated values.\n\nThere are two distinct non-null values and three non-null occurrences, giving $5$.",
+    "solution": "There are two distinct non-null values and three non-null occurrences, giving $5$.",
     "pitfall": "Treating NULL as a distinct counted value"
   },
   {
@@ -2424,7 +2424,7 @@
     "options": [],
     "answer": "36",
     "format": "NAT",
-    "solution": "Convert each time to work per common time unit. A full job taking $t$ hours contributes $1/t$ job per hour. Simultaneous contributions add and a drain contributes a negative rate.\n\nTwo thirds remain after $4$ days. The faster rate is $(2/3)/12=1/18$ per day. Subtracting from $1/12$ gives $1/36$ per day.",
+    "solution": "Two thirds remain after $4$ days. The faster rate is $(2/3)/12=1/18$ per day. Subtracting from $1/12$ gives $1/36$ per day.",
     "pitfall": "Subtracting completion times"
   },
   {
@@ -2436,7 +2436,7 @@
     "options": [],
     "answer": "1.25",
     "format": "NAT",
-    "solution": "If $y=f(x)$ then $f^{-1}(f(x))=x$ on the chosen branch. Differentiating gives $(f^{-1})'(y)f'(x)=1$, so the reciprocal slope uses the original input paired with $y$.\n\nAt $x=2$ the derivative is $4/5$. Its reciprocal gives the inverse slope.",
+    "solution": "The inverse is evaluated at $\\ln5$, so first solve $\\ln(1+x^2)=\\ln5$. The positive branch gives $x=2$. Here $f'(2)=2(2)/(1+2^2)=4/5$. The inverse slope is $1/f'(2)=5/4=1.25$.",
     "pitfall": "Differentiating at the output"
   },
   {
@@ -2453,7 +2453,7 @@
     ],
     "answer": "AD",
     "format": "MSQ",
-    "solution": "A binary relation is a table with one cell per ordered pair. A total function chooses exactly one output in each row. Surjectivity additionally requires every output column to be used, while symmetry links transposed cells.\n\nAn incident edge gives its reverse by symmetry and then a loop by transitivity. For a counterexample to the other two conditions, take $R=\\{(a,a)\\}$ on $\\{a,b\\}$. This symmetric, transitive relation has an edge and is antisymmetric, yet it lacks $(b,b)$.",
+    "solution": "An incident edge gives its reverse by symmetry and then a loop by transitivity. For a counterexample to the other two conditions, take $R=\\{(a,a)\\}$ on $\\{a,b\\}$. This symmetric, transitive relation has an edge and is antisymmetric, yet it lacks $(b,b)$.",
     "pitfall": "Assuming all elements participate"
   },
   {
@@ -2465,7 +2465,7 @@
     "options": [],
     "answer": "125",
     "format": "NAT",
-    "solution": "For an invertible leading block $A$, subtract $CA^{-1}$ times the top block row from the bottom one. The first block becomes zero and the second becomes $D-CA^{-1}B$. This row operation preserves both rank and determinant.\n\nSubtract $1.5$ times the upper block row from the lower. The diagonal blocks become $2I$ and $2.5I$, giving $5^3$.",
+    "solution": "Subtracting $3/2$ times the top block row from the bottom one preserves the determinant. The lower-left block vanishes and the lower-right becomes $(4-3/2)I$. The determinant is the product of the diagonal block determinants, $2^3(5/2)^3=5^3=125$.",
     "pitfall": "Ignoring block size"
   },
   {
@@ -2477,7 +2477,7 @@
     "options": [],
     "answer": "5",
     "format": "NAT",
-    "solution": "Split the figure into triangles with a known base and perpendicular height. Their areas add without overlap. When two sides enclose a known angle, the perpendicular height is one side times the sine of that angle.\n\nThe legs have product $300$ and squared sum $625$. Their sum is $\\sqrt{1225}=35$. The semiperimeter is $30$, so the radius is $150/30=5$.",
+    "solution": "The legs have product $300$ and squared sum $625$. Their sum is $\\sqrt{1225}=35$. The semiperimeter is $30$, so the radius is $150/30=5$.",
     "pitfall": "Dividing by the full perimeter"
   },
   {
@@ -2489,7 +2489,7 @@
     "options": [],
     "answer": "0.3456",
     "format": "NAT",
-    "solution": "For expected count $\\lambda$ the mass at $k$ is $e^{-\\lambda}\\lambda^k/k!$. In the ratio of adjacent masses the exponential cancels, leaving $\\lambda/(k+1)$ for the step from $k$ to $k+1$.\n\nThe conditional count is binomial with $5$ trials and success probability $2/5$. Thus $\\binom52(0.4)^2(0.6)^3=0.3456$.",
+    "solution": "The conditional count is binomial with $5$ trials and success probability $2/5$. Thus $\\binom52(0.4)^2(0.6)^3=0.3456$.",
     "pitfall": "Using the unconditional count"
   },
   {
@@ -2506,7 +2506,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "Only vectors in the image of $B$ reach $A$ in $AB$. The lost dimensions are those also in the kernel of $A$, giving $\\operatorname{rank}(AB)=\\operatorname{rank}(B)-\\dim(\\operatorname{im} B\\cap\\ker A)$.\n\nThe kernel has dimension $4$. At most four of the seven independent directions can disappear. Choosing $W$ to contain the entire kernel attains the bound $7-4=3$.",
+    "solution": "The kernel has dimension $4$. At most four of the seven independent directions can disappear. Choosing $W$ to contain the entire kernel attains the bound $7-4=3$.",
     "pitfall": "Subtracting the image dimension instead of the kernel dimension"
   },
   {
@@ -2523,7 +2523,7 @@
     ],
     "answer": "ABD",
     "format": "MSQ",
-    "solution": "Least squares projects the response onto the column space of the design $X$. The residual is perpendicular to every column, giving $X^T(y-X\\hat\\beta)=0$. Dependent columns can leave the coefficients ambiguous while the fitted vector remains unique.\n\nAll minimizers differ by multiples of $(1,2,-1)$. A row gives a unique prediction exactly when its dot product with this direction vanishes.",
+    "solution": "All minimizers differ by multiples of $(1,2,-1)$. A row gives a unique prediction exactly when its dot product with this direction vanishes.",
     "pitfall": "Assuming every new prediction is unique"
   },
   {
@@ -2540,7 +2540,7 @@
     ],
     "answer": "ACD",
     "format": "MSQ",
-    "solution": "Only vectors in the image of $B$ reach $A$ in $AB$. The lost dimensions are those also in the kernel of $A$, giving $\\operatorname{rank}(AB)=\\operatorname{rank}(B)-\\dim(\\operatorname{im} B\\cap\\ker A)$.\n\nThe second application loses at most two dimensions. Two nilpotent chains of length two, one such chain plus a zero block, or two zero blocks realize losses of $2$, $1$ or $0$ respectively. Fill remaining dimensions with identity.",
+    "solution": "The second application loses at most two dimensions. Two nilpotent chains of length two, one such chain plus a zero block, or two zero blocks realize losses of $2$, $1$ or $0$ respectively. Fill remaining dimensions with identity.",
     "pitfall": "Assuming rank must fall"
   },
   {
@@ -2557,7 +2557,7 @@
     ],
     "answer": "BD",
     "format": "MSQ",
-    "solution": "Consistency limits how much the heuristic may drop along one edge. Since $g$ rises by the edge cost, $g+h$ cannot fall along a consistent path. Summing those edge bounds to a goal with zero estimate gives admissibility.\n\nConsistency requires $8\\le3+h(U)$ and $h(U)\\le4+2$. The final arc satisfies equality. Thus the interval is $[5,6]$.",
+    "solution": "Consistency requires $8\\le3+h(U)$ and $h(U)\\le4+2$. The final arc satisfies equality. Thus the interval is $[5,6]$.",
     "pitfall": "Checking only outgoing arcs"
   },
   {
@@ -2569,7 +2569,7 @@
     "options": [],
     "answer": "11",
     "format": "NAT",
-    "solution": "A field of $b$ bits provides $2^b$ distinct patterns. The endpoints depend on the sign convention. For fixed decimal scale $s$, multiplying by $10^s$ turns the representable values into integers for a direct range check.\n\nTen bits end at $511$. Eleven bits cover $-1024$ through $1023$, meeting both bounds.",
+    "solution": "Ten bits end at $511$. Eleven bits cover $-1024$ through $1023$, meeting both bounds.",
     "pitfall": "Using an unsigned range"
   },
   {
@@ -2581,7 +2581,7 @@
     "options": [],
     "answer": "2",
     "format": "NAT",
-    "solution": "In unit-lower LU, $U$ records the rows left after elimination. The entries below the diagonal in $L$ record the multiples of earlier pivot rows needed to reconstruct each original row. A zero pivot may require row reordering.\n\nThe multiplier is $3$. The remaining pivot is $11-3(3)=2$.",
+    "solution": "To cancel the $6$ below the first pivot, subtract $6/2=3$ copies of the first row. This changes the second row to $(6,11)-3(2,3)=(0,2)$. The final pivot of $U$ is $2$.",
     "pitfall": "Using the original diagonal"
   },
   {
@@ -2598,7 +2598,7 @@
     ],
     "answer": "CD",
     "format": "MSQ",
-    "solution": "For posterior probability $p$ of the positive class, predicting positive risks $(1-p)C_{\\rm FP}$. Predicting negative risks $pC_{\\rm FN}$. The lower expected cost determines the decision.\n\nAn alert costs $3(1-p)$ in expectation and silence costs $12p$. An alert is strictly better for $p>0.2$, excluding equality.",
+    "solution": "An alert costs $3(1-p)$ in expectation and silence costs $12p$. An alert is strictly better for $p>0.2$, excluding equality.",
     "pitfall": "Including the tie"
   },
   {
@@ -2610,7 +2610,7 @@
     "options": [],
     "answer": "30",
     "format": "NAT",
-    "solution": "Recover a group total as count times mean. Totals add for disjoint groups. An observation included twice must be subtracted once, and a correction changes the sum by the new value minus the old one.\n\nThe total is $50$. The smallest possible first four entries are $1,2,8,9$, leaving $30$, which satisfies the order.",
+    "solution": "The total is $50$. The smallest possible first four entries are $1,2,8,9$, leaving $30$, which satisfies the order.",
     "pitfall": "Repeating the median"
   },
   {
@@ -2634,7 +2634,7 @@
     "options": [],
     "answer": "250",
     "format": "NAT",
-    "solution": "If an independent draw is accepted with probability $p$, the expected accepted count in $n$ draws is $np$. The chance of no acceptance is $(1-p)^n$. A conditional frequency needs at least one accepted draw.\n\nEach accepted draw needs a geometric waiting time with mean $1/0.04=25$. Ten such waits average $250$ draws.",
+    "solution": "Each accepted draw needs a geometric waiting time with mean $1/0.04=25$. Ten such waits average $250$ draws.",
     "pitfall": "Counting rejected draws alone"
   },
   {
@@ -2663,7 +2663,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "Projecting centered observations onto $u$ gives variance $u^T\\Sigma u$. In an orthonormal eigenbasis this is a weighted sum of eigenvalues with weights equal to squared coordinates of $u$. For a unit vector these weights sum to one.\n\nThe remaining values sum to $6$ and multiply to $2$. They solve $t^2-6t+2=0$. The discarded variance is $3-\\sqrt7$.",
+    "solution": "The remaining values sum to $6$ and multiply to $2$. They solve $t^2-6t+2=0$. The discarded variance is $3-\\sqrt7$.",
     "pitfall": "Discarding both smaller components"
   },
   {
@@ -2680,7 +2680,7 @@
     ],
     "answer": "ABC",
     "format": "MSQ",
-    "solution": "For each group recover $S=n\\bar x$ and $Q=n(\\sigma^2+\\bar x^2)$ using population variance. Both sums add across disjoint groups. Subtracting the squared pooled mean from the pooled second moment includes between-group variation.\n\nA group contributes $n\\mu$ and $n(v+\\mu^2)$ to the two raw sums. These recover mean and variance. The triples $(-1,-1,2)$ and $(-2,1,1)$ agree on summaries but differ in median.",
+    "solution": "A group contributes $n\\mu$ and $n(v+\\mu^2)$ to the two raw sums. These recover mean and variance. The triples $(-1,-1,2)$ and $(-2,1,1)$ agree on summaries but differ in median.",
     "pitfall": "Averaging variances without between-group variation"
   },
   {
@@ -2697,7 +2697,7 @@
     ],
     "answer": "AD",
     "format": "MSQ",
-    "solution": "Record the contents from bottom to top. Each push increases the height by one and each pop decreases it by one. Even with enough space, a requested item cannot leave while a later unremoved item covers it.\n\nAfter C arrives first in output, B blocks A. After D arrives first, C blocks B. The reverse order is feasible, as is popping B before pushing C and D and then popping D and C.",
+    "solution": "After C arrives first in output, B blocks A. After D arrives first, C blocks B. The reverse order is feasible, as is popping B before pushing C and D and then popping D and C.",
     "pitfall": "Ignoring buried entries"
   },
   {
@@ -2709,7 +2709,7 @@
     "options": [],
     "answer": "0.0228",
     "format": "NAT",
-    "solution": "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nThe mean is $7200$ and standard deviation $72$. The threshold is two standard deviations above the mean, leaving $1-0.9772$.",
+    "solution": "The total has mean $144(50)=7200$ grams. Independence lets us add variances, giving a standard deviation of $\\sqrt{144(6^2)}=72$ grams. The cutoff is $(7344-7200)/72=2$ standard deviations above the mean. The requested upper tail is approximately $1-\\Phi(2)=1-0.9772=0.0228$.",
     "pitfall": "Adding standard deviations"
   },
   {
@@ -2721,7 +2721,7 @@
     "options": [],
     "answer": "2880",
     "format": "NAT",
-    "solution": "Mandatory separation uses space that cannot be freely assigned. Reserve the gaps first, or place the separating objects and choose the spaces around them. Both exterior spaces count when an end position is permitted.\n\nFour other books give $4!$ orders and $5$ gaps. Choose the pair gap in $5$ ways and the single gap in $4$ ways. Assign poetry titles in $3!$ ways, giving $24(5)(4)(6)=2880$.",
+    "solution": "Four other books give $4!$ orders and $5$ gaps. Choose the pair gap in $5$ ways and the single gap in $4$ ways. Assign poetry titles in $3!$ ways, giving $24(5)(4)(6)=2880$.",
     "pitfall": "Counting three consecutive poetry books"
   },
   {
@@ -2738,7 +2738,7 @@
     ],
     "answer": "ABD",
     "format": "MSQ",
-    "solution": "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nEach jump is $0.25$. The continuous half is uniform between the jumps. Symmetry gives mean $1$ and the CDF crosses $0.5$ at $1$.",
+    "solution": "Each jump is $0.25$. The continuous half is uniform between the jumps. Symmetry gives mean $1$ and the CDF crosses $0.5$ at $1$.",
     "pitfall": "Dropping endpoint mass"
   },
   {
@@ -2762,7 +2762,7 @@
     "options": [],
     "answer": "1",
     "format": "NAT",
-    "solution": "Comparing squared distances to two centers cancels the common $\\|x\\|^2$ term. The tie boundary is the perpendicular bisector, with a half-space on each side. Moving the centers can therefore change assignments.\n\nThe initial boundary is $3$. Updated centers are $1$ and $28/3$, so the boundary becomes $31/6$. Only $4$ crosses it.",
+    "solution": "The initial boundary is $3$. Updated centers are $1$ and $28/3$, so the boundary becomes $31/6$. Only $4$ crosses it.",
     "pitfall": "Updating a center during assignment"
   },
   {
@@ -2779,7 +2779,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "An ordinary comparison with NULL gives UNKNOWN. A WHERE filter keeps only TRUE, and negating UNKNOWN leaves it UNKNOWN. An existence test instead asks whether any row survived the inner filter.\n\nFor $1$ the condition is false. For all other rows it is unknown because of the NULL comparison. WHERE retains only true rows.",
+    "solution": "For $1$ the condition is false. For all other rows it is unknown because of the NULL comparison. WHERE retains only true rows.",
     "pitfall": "Treating unknown as true"
   },
   {
@@ -2796,7 +2796,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "Translate each policy into a condition and its consequence. A requirement can exclude someone who fails it without promising a benefit to everyone who satisfies it.\n\nArchive entry requires registration. Registration guarantees lobby permission alone, and the policy leaves unregistered lobby access open. Permission never compels entry.",
+    "solution": "Archive entry requires registration. Registration guarantees lobby permission alone, and the policy leaves unregistered lobby access open. Permission never compels entry.",
     "pitfall": "Reading “only” as a guarantee"
   },
   {
@@ -2813,7 +2813,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "Write $\\sum_i c_i v_i=0$ with unknown scalars. Independence means every coefficient is forced to zero. One relation with any nonzero coefficient suffices for dependence, since it expresses that vector through the others.\n\nTake vectors $(1,t,t^2,t^3)$ at six distinct values. Every four are independent by the Vandermonde determinant. Thus all $15$ pairs work.",
+    "solution": "Take vectors $(1,t,t^2,t^3)$ at six distinct values. Every four are independent by the Vandermonde determinant. Thus all $15$ pairs work.",
     "pitfall": "Assuming only one chosen basis survives"
   },
   {
@@ -2825,7 +2825,7 @@
     "options": [],
     "answer": "10",
     "format": "NAT",
-    "solution": "Start probing at offset zero and wrap indices modulo the capacity. A never-used cell ends an unsuccessful search. A deletion marker cannot end it because an earlier insertion may have passed that cell.\n\nAll keys hash to $10$. With wraparound the probe counts are $1$ through $4$, totalling $10$.",
+    "solution": "All keys hash to $10$. With wraparound the probe counts are $1$ through $4$, totalling $10$.",
     "pitfall": "Ignoring the final empty slot"
   },
   {
@@ -2837,7 +2837,7 @@
     "options": [],
     "answer": "9",
     "format": "NAT",
-    "solution": "Each occurrence of the input contributes to the rate of change. In a product these contributions add, while in a composition the rates multiply and the outer derivative is evaluated at the inner output.\n\nSetting the second argument to zero after differentiation gives $f'=-3f$. Differentiate again to get $9f$.",
+    "solution": "Setting the second argument to zero after differentiation gives $f'=-3f$. Differentiate again to get $9f$.",
     "pitfall": "Assuming the second derivative is unspecified"
   },
   {

@@ -16,6 +16,8 @@ Use reference/phase-1/topics.txt as the initial syllabus map. Expand it whenever
 
 Read each prompt as a first-time student. State the relevant domain, units, conventions and requested quantity without naming a solution method unnecessarily. Read every choice with its stem, checking for dropped verbs and parallel wording. Verify that hints address the actual question and stop short of giving the answer. Use KaTeX even for isolated values in prose, answer choices, explanations, hints and pitfalls. Preserve literal code in backticks. After refreshing the review JSON, run `node tests/bank.mjs` and check narrow screens for clipped content.
 
+Write each solution around the actual inputs. Explain the decisive step, resolve plausible alternatives and finish with the quantity requested. Avoid shared introductions. The bank test rejects repeated paragraphs of 50 characters or more. Keep each formula or code block within one solution step.
+
 ## Data and navigation
 
 The hash routes use the same static entry point under any Pages base path. Practice uses the original v1 localStorage IDs. Incorrect responses are kept in the mistake notebook, including after a successful retry. There is no scheduled review. Test answers and history live separately from practice answers in the same browser. A test deadline persists across refreshes and is checked when the app reopens.

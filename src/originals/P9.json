@@ -12,7 +12,7 @@
       "$6$"
     ],
     "answer": "C",
-    "solution": "Expand the centered product $(X-E[X])(Y-E[Y])$ and average. This gives $E[XY]-E[X]E[Y]$. Dividing by both standard deviations removes units and gives correlation when both spreads are positive.\n\nSubtract the product of the means from the mixed moment.$$ \\operatorname{Cov}(X,Y)=-4-2(-3)=2. $$",
+    "solution": "Subtract the product of the means from the mixed moment.$$ \\operatorname{Cov}(X,Y)=-4-2(-3)=2. $$",
     "pitfall": "Losing the negative sign in the product of the means"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "Two variables have standard deviations $4$ and $5$ and covariance $-6$. Find their correlation coefficient.",
     "options": [],
     "answer": "-0.3",
-    "solution": "Expand the centered product $(X-E[X])(Y-E[Y])$ and average. This gives $E[XY]-E[X]E[Y]$. Dividing by both standard deviations removes units and gives correlation when both spreads are positive.\n\nDivide the covariance by the product of the standard deviations. The result is $-6/(4\\cdot5)=-0.3$.",
+    "solution": "Divide the covariance by the product of the standard deviations. The result is $-6/(4\\cdot5)=-0.3$.",
     "pitfall": "Dividing by the product of the variances"
   },
   {
@@ -39,7 +39,7 @@
       "$P(X=Y)=0$"
     ],
     "answer": "ABC",
-    "solution": "Expand the centered product $(X-E[X])(Y-E[Y])$ and average. This gives $E[XY]-E[X]E[Y]$. Dividing by both standard deviations removes units and gives correlation when both spreads are positive.\n\nIndependence factors the mixed moment, giving zero covariance. The cross term in the variance of the sum therefore vanishes. Independent fair bits agree with probability $\\frac12$, disproving the last claim.",
+    "solution": "Independence factors the mixed moment, giving zero covariance. The cross term in the variance of the sum therefore vanishes. Independent fair bits agree with probability $\\frac12$, disproving the last claim.",
     "pitfall": "Treating independence as a ban on equal outcomes"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "If $\\operatorname{Cov}(X,Y)=-2$, find $\\operatorname{Cov}(3X+7,4-2Y)$.",
     "options": [],
     "answer": "12",
-    "solution": "Expand the centered product $(X-E[X])(Y-E[Y])$ and average. This gives $E[XY]-E[X]E[Y]$. Dividing by both standard deviations removes units and gives correlation when both spreads are positive.\n\nCentering removes both constants. The two multipliers contribute $3(-2)=-6$, so the covariance is $(-6)(-2)=12$.",
+    "solution": "Centering removes both constants. The two multipliers contribute $3(-2)=-6$, so the covariance is $(-6)(-2)=12$.",
     "pitfall": "Applying the absolute values of the multipliers"
   },
   {
@@ -66,7 +66,7 @@
       "$19$"
     ],
     "answer": "A",
-    "solution": "Expand the centered product $(X-E[X])(Y-E[Y])$ and average. This gives $E[XY]-E[X]E[Y]$. Dividing by both standard deviations removes units and gives correlation when both spreads are positive.\n\nExpand the square of the centred difference. The two cross terms sum to $-2\\operatorname{Cov}(X,Y)$, giving $9+4-2(3)=7$.",
+    "solution": "Expand the square of the centred difference. The two cross terms sum to $-2\\operatorname{Cov}(X,Y)$, giving $9+4-2(3)=7$.",
     "pitfall": "Subtracting the two variances"
   },
   {
@@ -82,7 +82,7 @@
       "$\\operatorname{Var}(Y)=9\\operatorname{Var}(X)$"
     ],
     "answer": "BD",
-    "solution": "Expand the centered product $(X-E[X])(Y-E[Y])$ and average. This gives $E[XY]-E[X]E[Y]$. Dividing by both standard deviations removes units and gives correlation when both spreads are positive.\n\nThe covariance is $-3\\operatorname{Var}(X)$ and the standard deviation of $Y$ is three times that of $X$. The ratio is therefore $-1$. Squaring the standard deviation gives the variance factor $9$.",
+    "solution": "The covariance is $-3\\operatorname{Var}(X)$ and the standard deviation of $Y$ is three times that of $X$. The ratio is therefore $-1$. Squaring the standard deviation gives the variance factor $9$.",
     "pitfall": "Confusing regression slope with correlation"
   },
   {
@@ -98,7 +98,7 @@
       "$E[Y\\mid X]=E[Y]$ almost surely."
     ],
     "answer": "BC",
-    "solution": "Expand the centered product $(X-E[X])(Y-E[Y])$ and average. This gives $E[XY]-E[X]E[Y]$. Dividing by both standard deviations removes units and gives correlation when both spreads are positive.\n\nAt $Y=1$ the two signs are equally likely, and at $Y=0$ the value of $X$ is zero. Thus $E[X\\mid Y]=0$. Symmetry gives $E[X^3]=E[X]=0$, so covariance vanishes. But $E[Y\\mid X]=X^2$ varies with $X$, ruling out independence.",
+    "solution": "At $Y=1$ the two signs are equally likely, and at $Y=0$ the value of $X$ is zero. Thus $E[X\\mid Y]=0$. Symmetry gives $E[X^3]=E[X]=0$, so covariance vanishes. But $E[Y\\mid X]=X^2$ varies with $X$, ruling out independence.",
     "pitfall": "Assuming that an uncorrelated pair is independent"
   },
   {
@@ -114,7 +114,7 @@
       "$-\\dfrac14$"
     ],
     "answer": "D",
-    "solution": "Conditioning separates each variable into its conditional mean and a remainder. Cross products of a conditional mean with either remainder average to zero. This leaves covariance of the means plus average conditional covariance.\n\nThe four remaining integers have mean $(15-X)/4$. Write $M=E[Y\\mid X]$. The residual $Y-M$ has zero conditional mean, so it has zero covariance with $X$.$$ \\begin{aligned}\\operatorname{Cov}(X,Y)&=\\operatorname{Cov}(X,M)\\\\&=-\\tfrac14\\operatorname{Var}(X).\\end{aligned} $$Identical marginal variances give correlation $-\\frac14$.",
+    "solution": "The four remaining integers have mean $(15-X)/4$. Write $M=E[Y\\mid X]$. The residual $Y-M$ has zero conditional mean, so it has zero covariance with $X$.$$ \\begin{aligned}\\operatorname{Cov}(X,Y)&=\\operatorname{Cov}(X,M)\\\\&=-\\tfrac14\\operatorname{Var}(X).\\end{aligned} $$Identical marginal variances give correlation $-\\frac14$.",
     "pitfall": "Using the population size as the remaining count"
   },
   {
@@ -125,7 +125,7 @@
     "prompt": "Independent centred variables $A,B,C$ have variances $2$, $3$ and $5$ respectively. Set $X=A+B$ and $Y=B-C$. Find $40\\operatorname{Corr}(X,Y)^2$.",
     "options": [],
     "answer": "9",
-    "solution": "Expand the centered product $(X-E[X])(Y-E[Y])$ and average. This gives $E[XY]-E[X]E[Y]$. Dividing by both standard deviations removes units and gives correlation when both spreads are positive.\n\nOnly $B$ is shared, so the covariance is $3$. The variances are $2+3=5$ and $3+5=8$. Hence the squared correlation is $\\frac{3^2}{5\\cdot8}=\\frac9{40}$ and the scaled result is $9$.",
+    "solution": "Only $B$ is shared, so the covariance is $3$. The variances are $2+3=5$ and $3+5=8$. Hence the squared correlation is $\\frac{3^2}{5\\cdot8}=\\frac9{40}$ and the scaled result is $9$.",
     "pitfall": "Cancelling the common component before calculating covariance"
   },
   {
@@ -141,7 +141,7 @@
       "$2$"
     ],
     "answer": "C",
-    "solution": "Expand the centered product $(X-E[X])(Y-E[Y])$ and average. This gives $E[XY]-E[X]E[Y]$. Dividing by both standard deviations removes units and gives correlation when both spreads are positive.\n\nExpand by bilinearity.$$ \\begin{aligned}&\\operatorname{Cov}(X+aY,2X-Y)\\\\&=8-2+a(4-9).\\end{aligned} $$Equating $6-5a$ to zero yields $a=6/5$.",
+    "solution": "Expand by bilinearity.$$ \\begin{aligned}&\\operatorname{Cov}(X+aY,2X-Y)\\\\&=8-2+a(4-9).\\end{aligned} $$Equating $6-5a$ to zero yields $a=6/5$.",
     "pitfall": "Omitting one of the mixed covariance terms"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "A fair bit $G$ selects a group. Within either group the covariance of $X,Y$ is $-1$. Their conditional means $(E[X\\mid G],E[Y\\mid G])$ are $(0,1)$ for group zero and $(4,7)$ for group one. Find the overall covariance.",
     "options": [],
     "answer": "5",
-    "solution": "Conditioning separates each variable into its conditional mean and a remainder. Cross products of a conditional mean with either remainder average to zero. This leaves covariance of the means plus average conditional covariance.\n\nThe mean within-group covariance is $-1$. The two mean pairs are centred around $(2,4)$, giving products $(-2)(-3)$ and $2(3)$. The covariance of the means is $6$. Total covariance is therefore $-1+6=5$.",
+    "solution": "The mean within-group covariance is $-1$. The two mean pairs are centred around $(2,4)$, giving products $(-2)(-3)$ and $2(3)$. The covariance of the means is $6$. Total covariance is therefore $-1+6=5$.",
     "pitfall": "Assuming a common within-group sign must persist after pooling"
   },
   {
@@ -168,7 +168,7 @@
       "$P(U=0,V=0)=0$"
     ],
     "answer": "ACD",
-    "solution": "Expand the centered product $(X-E[X])(Y-E[Y])$ and average. This gives $E[XY]-E[X]E[Y]$. Dividing by both standard deviations removes units and gives correlation when both spreads are positive.\n\nThe product is $X^2-Y^2=0$. Both means are zero and both variances are $2$, giving zero correlation. Exactly one of $U,V$ vanishes in each outcome. Each vanishes with probability $\\frac12$, so independence would give joint probability $\\frac14$ instead of zero.",
+    "solution": "The product is $X^2-Y^2=0$. Both means are zero and both variances are $2$, giving zero correlation. Exactly one of $U,V$ vanishes in each outcome. Each vanishes with probability $\\frac12$, so independence would give joint probability $\\frac14$ instead of zero.",
     "pitfall": "Assuming uncorrelated linear combinations are automatically independent"
   },
   {
@@ -211,7 +211,7 @@
       "Every $r$ between $0$ and $1$ is feasible."
     ],
     "answer": "BCD",
-    "solution": "The covariance matrix must give nonnegative variance for every linear combination. With equal correlations the all-ones direction has eigenvalue $1+(n-1)r$. In every direction whose coordinates sum to zero the eigenvalue is $1-r$.\n\nThe sum has variance $4+12r$, forcing $r\\ge-1/3$. At equality the sum is constant and has mean zero. Randomly permuting $(1,1,-1,-1)$ attains equality by symmetry and the fixed zero sum. For $0\\le r\\le1$, take independent standardized $Z,Z_1,\\ldots,Z_4$. Then $X_i=\\sqrt r\\,Z+\\sqrt{1-r}\\,Z_i$ has unit variance and each pair has covariance $r$.",
+    "solution": "The sum has variance $4+12r$, forcing $r\\ge-1/3$. At equality the sum is constant and has mean zero. Randomly permuting $(1,1,-1,-1)$ attains equality by symmetry and the fixed zero sum. For $0\\le r\\le1$, take independent standardized $Z,Z_1,\\ldots,Z_4$. Then $X_i=\\sqrt r\\,Z+\\sqrt{1-r}\\,Z_i$ has unit variance and each pair has covariance $r$.",
     "pitfall": "Checking each pair in isolation and overlooking the variance of the sum"
   }
 ]

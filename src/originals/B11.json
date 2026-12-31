@@ -12,7 +12,7 @@
       "A floating-point number"
     ],
     "answer": "C",
-    "solution": "The meaning of a stored value determines the valid operations on it. An identifier may look numeric yet require leading zeros. An ordered measurement also needs an encoding that preserves the comparisons the application makes.\n\nCharacter storage preserves leading zeros and the specified width. A numeric value alone loses the original padding.",
+    "solution": "Character storage preserves leading zeros and the specified width. A numeric value alone loses the original padding.",
     "pitfall": "Treating digit strings as quantities"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "An unsigned integer field occupies $12$ bits with every pattern valid. How many distinct values can it represent?",
     "options": [],
     "answer": "4096",
-    "solution": "A field of $b$ bits provides $2^b$ distinct patterns. The endpoints depend on the sign convention. For fixed decimal scale $s$, multiplying by $10^s$ turns the representable values into integers for a direct range check.\n\nThe number of bit patterns is $2^{12}=4096$. The largest value is one less than this count.",
+    "solution": "The number of bit patterns is $2^{12}=4096$. The largest value is one less than this count.",
     "pitfall": "Returning the maximum value"
   },
   {
@@ -39,7 +39,7 @@
       "Product category"
     ],
     "answer": "ABD",
-    "solution": "The meaning of a stored value determines the valid operations on it. An identifier may look numeric yet require leading zeros. An ordered measurement also needs an encoding that preserves the comparisons the application makes.\n\nBlood groups, district codes and product categories identify classes. Race position imposes an order, even if gaps have no fixed meaning.",
+    "solution": "Blood groups, district codes and product categories identify classes. Race position imposes an order, even if gaps have no fixed meaning.",
     "pitfall": "Inferring order from numeric codes"
   },
   {
@@ -55,7 +55,7 @@
       "$10000.00$"
     ],
     "answer": "C",
-    "solution": "A field of $b$ bits provides $2^b$ distinct patterns. The endpoints depend on the sign convention. For fixed decimal scale $s$, multiplying by $10^s$ turns the representable values into integers for a direct range check.\n\nTwo of six digits follow the point. The four remaining integer digits and two fractional digits can all be nines.",
+    "solution": "Two of six digits follow the point. The four remaining integer digits and two fractional digits can all be nines.",
     "pitfall": "Counting only integer digits"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A column has $33$ possible categories plus a separate missing-value code. What minimum fixed number of bits per row is sufficient for distinct codes?",
     "options": [],
     "answer": "6",
-    "solution": "The meaning of a stored value determines the valid operations on it. An identifier may look numeric yet require leading zeros. An ordered measurement also needs an encoding that preserves the comparisons the application makes.\n\nWe need $34$ codes. Five bits give $32$ and six give $64$, so six suffice.",
+    "solution": "We need $34$ codes. Five bits give $32$ and six give $64$, so six suffice.",
     "pitfall": "Rounding the logarithm down"
   },
   {
@@ -82,7 +82,7 @@
       "$1000.00$"
     ],
     "answer": "BC",
-    "solution": "A field of $b$ bits provides $2^b$ distinct patterns. The endpoints depend on the sign convention. For fixed decimal scale $s$, multiplying by $10^s$ turns the representable values into integers for a direct range check.\n\nThree integer digits and two fractional digits fit. One thousand needs four integer digits, and one eighth requires three fractional digits in decimal.",
+    "solution": "Three integer digits and two fractional digits fit. One thousand needs four integer digits, and one eighth requires three fractional digits in decimal.",
     "pitfall": "Checking magnitude alone"
   },
   {
@@ -98,7 +98,7 @@
       "$-1$"
     ],
     "answer": "A",
-    "solution": "A field of $b$ bits provides $2^b$ distinct patterns. The endpoints depend on the sign convention. For fixed decimal scale $s$, multiplying by $10^s$ turns the representable values into integers for a direct range check.\n\nThe range is $-2^7$ through $2^7-1$, namely $-128$ through $127$. Positive $128$ overflows.",
+    "solution": "The range is $-2^7$ through $2^7-1$, namely $-128$ through $127$. Positive $128$ overflows.",
     "pitfall": "Assuming a symmetric range"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "A UTF-$8$ field contains four one-byte characters, three two-byte characters and one four-byte character. Its length prefix occupies two bytes. What is its total byte size?",
     "options": [],
     "answer": "16",
-    "solution": "A field of $b$ bits provides $2^b$ distinct patterns. The endpoints depend on the sign convention. For fixed decimal scale $s$, multiplying by $10^s$ turns the representable values into integers for a direct range check.\n\nPayload size is $4+3(2)+4=14$. Two prefix bytes bring storage to $16$.",
+    "solution": "The characters occupy $4(1)+3(2)+1(4)=14$ bytes. The length prefix is stored once for the whole field, giving $14+2=16$ bytes.",
     "pitfall": "Equating characters with bytes"
   },
   {
@@ -125,7 +125,7 @@
       "Parsing $\\texttt{01}$ and $\\texttt{1}$ as base-ten integers merges them."
     ],
     "answer": "ACD",
-    "solution": "The meaning of a stored value determines the valid operations on it. An identifier may look numeric yet require leading zeros. An ordered measurement also needs an encoding that preserves the comparisons the application makes.\n\nThe first digit of $10$ precedes $2$. Parsing discards zeros. With equal widths the first difference is the highest differing place, but unequal widths invalidate that reasoning.",
+    "solution": "The first digit of $10$ precedes $2$. Parsing discards zeros. With equal widths the first difference is the highest differing place, but unequal widths invalidate that reasoning.",
     "pitfall": "Assuming numeric sorting of text"
   },
   {
@@ -141,7 +141,7 @@
       "$10$"
     ],
     "answer": "D",
-    "solution": "A field of $b$ bits provides $2^b$ distinct patterns. The endpoints depend on the sign convention. For fixed decimal scale $s$, multiplying by $10^s$ turns the representable values into integers for a direct range check.\n\nThe nearest even choices are $2$, $4$ and $4$. Their sum is $10$. Always rounding upward would give $12$.",
+    "solution": "The nearest even choices are $2$, $4$ and $4$. Their sum is $10$. Always rounding upward would give $12$.",
     "pitfall": "Changing the tie rule"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "A record stores $19$ nullable columns. Null flags occupy one bit each, packed into whole bytes independently per record. How many bytes do the bitmaps use across $100$ records?",
     "options": [],
     "answer": "300",
-    "solution": "A field of $b$ bits provides $2^b$ distinct patterns. The endpoints depend on the sign convention. For fixed decimal scale $s$, multiplying by $10^s$ turns the representable values into integers for a direct range check.\n\nNineteen flags require three bytes per record. The per-record boundary prevents sharing the spare five bits, so the total is $300$.",
+    "solution": "Nineteen flags require three bytes per record. The per-record boundary prevents sharing the spare five bits, so the total is $300$.",
     "pitfall": "Packing across records"
   },
   {
@@ -168,7 +168,7 @@
       "A finite binary fraction represents $0.1$ exactly."
     ],
     "answer": "ABC",
-    "solution": "The meaning of a stored value determines the valid operations on it. An identifier may look numeric yet require leading zeros. An ordered measurement also needs an encoding that preserves the comparisons the application makes.\n\nOne eighth is a power-of-two fraction, but one tenth includes a factor of five. Finite precision can erase unit differences for large integers. Integer cents avoid fractions within range.",
+    "solution": "One eighth is a power-of-two fraction, but one tenth includes a factor of five. Finite precision can erase unit differences for large integers. Integer cents avoid fractions within range.",
     "pitfall": "Confusing rounded display with exact storage"
   },
   {
@@ -184,7 +184,7 @@
       "P is one hour later."
     ],
     "answer": "C",
-    "solution": "The meaning of a stored value determines the valid operations on it. An identifier may look numeric yet require leading zeros. An ordered measurement also needs an encoding that preserves the comparisons the application makes.\n\nSubtracting five hours and thirty minutes puts P at $04{:}00$ UTC. Q is at $05{:}00$ UTC. The difference is one hour.",
+    "solution": "Subtracting five hours and thirty minutes puts P at $04{:}00$ UTC. Q is at $05{:}00$ UTC. The difference is one hour.",
     "pitfall": "Comparing wall clocks directly"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "A decimal type with precision $7$ and scale $3$ and another with precision $6$ and scale $1$ must both convert exactly to one fixed decimal type. What is the smallest sufficient precision?",
     "options": [],
     "answer": "8",
-    "solution": "A field of $b$ bits provides $2^b$ distinct patterns. The endpoints depend on the sign convention. For fixed decimal scale $s$, multiplying by $10^s$ turns the representable values into integers for a direct range check.\n\nThe first needs four integer digits and three fractional digits. The second needs five integer digits. The combined type needs $5+3=8$ digits.",
+    "solution": "The first needs four integer digits and three fractional digits. The second needs five integer digits. The combined type needs $5+3=8$ digits.",
     "pitfall": "Taking only the larger precision"
   },
   {
@@ -211,7 +211,7 @@
       "Encode as $0,10,11$ respectively."
     ],
     "answer": "ACD",
-    "solution": "The meaning of a stored value determines the valid operations on it. An identifier may look numeric yet require leading zeros. An ordered measurement also needs an encoding that preserves the comparisons the application makes.\n\nAny strictly increasing assignment preserves every order relation and every tie. Merging two distinct ranks destroys their strict comparison. Distances need not be meaningful.",
+    "solution": "Any strictly increasing assignment preserves every order relation and every tie. Merging two distinct ranks destroys their strict comparison. Distances need not be meaningful.",
     "pitfall": "Requiring evenly spaced ranks"
   }
 ]

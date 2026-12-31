@@ -12,7 +12,7 @@
       "Unique only among non-null rows"
     ],
     "answer": "B",
-    "solution": "A primary key identifies a single row and cannot be null. A foreign key checks a reference to an eligible parent key. Many children may reference the same parent, and a composite reference must match one parent row as a whole when all components are present.\n\nNo two rows may share a key and no component may be NULL. A key may be composite and supplied manually.",
+    "solution": "No two rows may share a key and no component may be NULL. A key may be composite and supplied manually.",
     "pitfall": "Equating keys with serial numbers"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "Parent IDs are $2$, $4$ and $7$. A nullable child foreign key is tested separately with $2$, $3$, $4$, $7$ and NULL. How many proposed inserts pass this constraint?",
     "options": [],
     "answer": "4",
-    "solution": "A primary key identifies a single row and cannot be null. A foreign key checks a reference to an eligible parent key. Many children may reference the same parent, and a composite reference must match one parent row as a whole when all components are present.\n\nThree values match parent rows. NULL needs no match for this optional single-column reference. Only $3$ fails.",
+    "solution": "The non-null values $2,4,7$ each occur in the parent table. The nullable reference also accepts NULL without a parent match. Only $3$ fails, so $3+1=4$ inserts pass.",
     "pitfall": "Rejecting optional references"
   },
   {
@@ -39,7 +39,7 @@
       "Several students in one course"
     ],
     "answer": "CD",
-    "solution": "A primary key identifies a single row and cannot be null. A foreign key checks a reference to an eligible parent key. Many children may reference the same parent, and a composite reference must match one parent row as a whole when all components are present.\n\nEither component can repeat across distinct pairs. The full pair cannot repeat, and neither component may be NULL.",
+    "solution": "Either component can repeat across distinct pairs. The full pair cannot repeat, and neither component may be NULL.",
     "pitfall": "Imposing individual uniqueness"
   },
   {
@@ -55,7 +55,7 @@
       "The customer reference becomes NULL."
     ],
     "answer": "A",
-    "solution": "A primary key identifies a single row and cannot be null. A foreign key checks a reference to an eligible parent key. Many children may reference the same parent, and a composite reference must match one parent row as a whole when all components are present.\n\nRESTRICT blocks removal of a referenced row while a dependent remains. It does not modify the invoice.",
+    "solution": "RESTRICT blocks removal of a referenced row while a dependent remains. It does not modify the invoice.",
     "pitfall": "Assuming automatic cascading"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "Deleting an author deletes all their posts. Deleting a post deletes all its comments. One author has three posts with $2$, $4$ and $1$ comments respectively. No other rows are affected. How many rows are deleted in total, including the author?",
     "options": [],
     "answer": "11",
-    "solution": "Follow references from a changed parent to its children. A cascade can make a child a changed parent in turn. If several paths reach the same row, count that row once when describing the final state.\n\nThere are $7$ comments, $3$ posts and one author. Cascading down both links removes $11$ rows.",
+    "solution": "There are $7$ comments, $3$ posts and one author. Cascading down both links removes $11$ rows.",
     "pitfall": "Omitting the initiating row"
   },
   {
@@ -82,7 +82,7 @@
       "$12$"
     ],
     "answer": "ABD",
-    "solution": "A primary key identifies a single row and cannot be null. A foreign key checks a reference to an eligible parent key. Many children may reference the same parent, and a composite reference must match one parent row as a whole when all components are present.\n\nNULL produces UNKNOWN, which passes CHECK. Both positive values pass, while zero produces FALSE.",
+    "solution": "NULL produces UNKNOWN, which passes CHECK. Both positive values pass, while zero produces FALSE.",
     "pitfall": "Using WHERE semantics"
   },
   {
@@ -98,7 +98,7 @@
       "$(\\mathrm{NULL},9)$"
     ],
     "answer": "C",
-    "solution": "A primary key identifies a single row and cannot be null. A foreign key checks a reference to an eligible parent key. Many children may reference the same parent, and a composite reference must match one parent row as a whole when all components are present.\n\nThe complete pair $(1,4)$ is missing even though each value occurs. A NULL component exempts a MATCH SIMPLE reference from matching.",
+    "solution": "The complete pair $(1,4)$ is missing even though each value occurs. A NULL component exempts a MATCH SIMPLE reference from matching.",
     "pitfall": "Checking components independently",
     "format": "MSQ"
   },
@@ -110,7 +110,7 @@
     "prompt": "Parent IDs are $1$ and $2$. Five child rows reference $1$ and three reference $2$. A successful ON UPDATE CASCADE changes parent ID $1$ to $9$. How many child foreign key fields change?",
     "options": [],
     "answer": "5",
-    "solution": "Follow references from a changed parent to its children. A cascade can make a child a changed parent in turn. If several paths reach the same row, count that row once when describing the final state.\n\nAll five references to $1$ become $9$. The other three still refer to $2$. The parent field itself is excluded.",
+    "solution": "Only the children whose old reference equals the changed parent key are updated. The $5$ references to $1$ become $9$. All three references to $2$ stay fixed. The question counts child fields alone, so the answer is $5$.",
     "pitfall": "Counting the parent update"
   },
   {
@@ -126,7 +126,7 @@
       "CASCADE can remove the children."
     ],
     "answer": "ACD",
-    "solution": "Follow references from a changed parent to its children. A cascade can make a child a changed parent in turn. If several paths reach the same row, count that row once when describing the final state.\n\nCASCADE removes dependent rows. RESTRICT forbids the action. SET NULL conflicts with the mandatory column and cannot simply ignore the deletion.",
+    "solution": "CASCADE removes dependent rows. RESTRICT forbids the action. SET NULL conflicts with the mandatory column and cannot simply ignore the deletion.",
     "pitfall": "Considering only the foreign key"
   },
   {
@@ -142,7 +142,7 @@
       "Commit one row before inserting the other."
     ],
     "answer": "C",
-    "solution": "A primary key identifies a single row and cannot be null. A foreign key checks a reference to an eligible parent key. Many children may reference the same parent, and a composite reference must match one parent row as a whole when all components are present.\n\nThe mutual pair satisfies both references at commit despite temporary incompleteness. Each other proposal still has a missing target when checked.",
+    "solution": "The mutual pair satisfies both references at commit despite temporary incompleteness. Each other proposal still has a missing target when checked.",
     "pitfall": "Checking a deferred rule too early"
   },
   {
@@ -153,7 +153,7 @@
     "prompt": "A table contains four employees with distinct IDs. Each employee must name exactly one of the other three as manager. An employee may manage several people, and cycles are allowed. How many assignments of managers to all four employees are possible?",
     "options": [],
     "answer": "81",
-    "solution": "A primary key identifies a single row and cannot be null. A foreign key checks a reference to an eligible parent key. Many children may reference the same parent, and a composite reference must match one parent row as a whole when all components are present.\n\nEach employee can choose any of three others. No restriction couples their choices, yielding $3^4=81$.",
+    "solution": "Each employee can choose any of three others. No restriction couples their choices, yielding $3^4=81$.",
     "pitfall": "Assuming a tree is required"
   },
   {
@@ -169,7 +169,7 @@
       "A composite foreign key to Addresses enforces ownership."
     ],
     "answer": "ACD",
-    "solution": "A primary key identifies a single row and cannot be null. A foreign key checks a reference to an eligible parent key. Many children may reference the same parent, and a composite reference must match one parent row as a whole when all components are present.\n\nThe pair must match one address row. A customer check alone cannot validate the second field. Local IDs can repeat across different owners.",
+    "solution": "The pair must match one address row. A customer check alone cannot validate the second field. Local IDs can repeat across different owners.",
     "pitfall": "Validating existence without ownership"
   },
   {
@@ -185,7 +185,7 @@
       "$0$"
     ],
     "answer": "D",
-    "solution": "Follow references from a changed parent to its children. A cascade can make a child a changed parent in turn. If several paths reach the same row, count that row once when describing the final state.\n\nProjects and then assignments disappear. Employees are also parents of assignments, so deleting assignments does not delete employees.",
+    "solution": "Projects and then assignments disappear. Employees are also parents of assignments, so deleting assignments does not delete employees.",
     "pitfall": "Cascading from child to parent"
   },
   {
@@ -212,7 +212,7 @@
       "Exactly one NULL is permitted if the other value appears in a parent row."
     ],
     "answer": "ABC",
-    "solution": "A primary key identifies a single row and cannot be null. A foreign key checks a reference to an eligible parent key. Many children may reference the same parent, and a composite reference must match one parent row as a whole when all components are present.\n\nMATCH FULL permits complete absence or a complete valid reference. Partial NULLs are forbidden even if the known component occurs. MATCH SIMPLE relaxes this case.",
+    "solution": "MATCH FULL permits complete absence or a complete valid reference. Partial NULLs are forbidden even if the known component occurs. MATCH SIMPLE relaxes this case.",
     "pitfall": "Assuming all match modes agree"
   }
 ]

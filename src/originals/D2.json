@@ -12,7 +12,7 @@
       "$24$"
     ],
     "answer": "A",
-    "solution": "Trace control flow before updating totals. A skipped iteration proceeds to the next item. A break exits only the innermost enclosing loop and prevents that loop’s else clause from executing.\n\nThe loop visits $2$, $5$ and $8$. Adding them to the initial $1$ gives $16$.",
+    "solution": "The loop visits $2$, $5$ and $8$. Adding them to the initial $1$ gives $16$.",
     "pitfall": "Starting the sum at zero"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "What is the final printed total?\n`total = 0\nfor x in [5, 2, 7, 4, 1]:\n    if x % 2:\n        total += x\nprint(total)`",
     "options": [],
     "answer": "13",
-    "solution": "At the start of a step the running state describes only the processed prefix. Use the current value and that old state to compute the next state. In a simultaneous assignment every right-hand expression uses the old bindings.\n\nThe odd entries $5$, $7$ and $1$ have nonzero remainder. Their sum is $13$.",
+    "solution": "The odd entries $5$, $7$ and $1$ have nonzero remainder. Their sum is $13$.",
     "pitfall": "Adding the even entries"
   },
   {
@@ -39,7 +39,7 @@
       "The body runs $3$ times."
     ],
     "answer": "ACD",
-    "solution": "Trace control flow before updating totals. A skipped iteration proceeds to the next item. A break exits only the innermost enclosing loop and prevents that loop’s else clause from executing.\n\nThe successive values are $17$, $8$, $4$ and $2$. Three divisions occur and the fourth test fails.",
+    "solution": "The successive values are $17$, $8$, $4$ and $2$. Three divisions occur and the fourth test fails.",
     "pitfall": "Equating tests with iterations"
   },
   {
@@ -55,7 +55,7 @@
       "$5$"
     ],
     "answer": "C",
-    "solution": "Trace control flow before updating totals. A skipped iteration proceeds to the next item. A break exits only the innermost enclosing loop and prevents that loop’s else clause from executing.\n\nZero skips the update and the negative entry terminates the loop. The two updates produce $2$ and $23$.",
+    "solution": "Zero skips the update and the negative entry terminates the loop. The two updates produce $2$ and $23$.",
     "pitfall": "Confusing continue with break"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "What value is printed after the loop?\n`a, b = 1, 3\nfor i in range(4):\n    a, b = b, a + b\nprint(b)`",
     "options": [],
     "answer": "18",
-    "solution": "At the start of a step the running state describes only the processed prefix. Use the current value and that old state to compute the next state. In a simultaneous assignment every right-hand expression uses the old bindings.\n\nBoth expressions use the old pair. The successive pairs are $(3,4)$, $(4,7)$, $(7,11)$ and $(11,18)$.",
+    "solution": "Both expressions use the old pair. The successive pairs are $(3,4)$, $(4,7)$, $(7,11)$ and $(11,18)$.",
     "pitfall": "Updating the left variable prematurely"
   },
   {
@@ -82,7 +82,7 @@
       "The last value of $d$ is $2$."
     ],
     "answer": "BC",
-    "solution": "Trace control flow before updating totals. A skipped iteration proceeds to the next item. A break exits only the innermost enclosing loop and prevents that loop’s else clause from executing.\n\nOnly $5$ passes both divisibility tests without a break. The searches for $3$, $4$ and $9$ break, with the final break at divisor $3$.",
+    "solution": "Only $5$ passes both divisibility tests without a break. The searches for $3$, $4$ and $9$ break, with the final break at divisor $3$.",
     "pitfall": "Attaching else to the if statement"
   },
   {
@@ -98,7 +98,7 @@
       "`[1, 1, 2, 3, 4]`"
     ],
     "answer": "A",
-    "solution": "At the start of a step the running state describes only the processed prefix. Use the current value and that old state to compute the next state. In a simultaneous assignment every right-hand expression uses the old bindings.\n\nThe scan overwrites each entry. Subtracting the updated predecessor gives $1$, $2$, $2$ and $3$ after the unchanged first entry.",
+    "solution": "The scan overwrites each entry. Subtracting the updated predecessor gives $1$, $2$, $2$ and $3$ after the unchanged first entry.",
     "pitfall": "Taking differences of the original list"
   },
   {
@@ -125,7 +125,7 @@
       "$k$ is unchanged when the current maximum repeats."
     ],
     "answer": "AC",
-    "solution": "At the start of a step the running state describes only the processed prefix. Use the current value and that old state to compute the next state. In a simultaneous assignment every right-hand expression uses the old bindings.\n\nThe first item is counted. Later entries update the maximum and count on equality as well as strict improvement. A constant prefix of length two disproves both distinct counting and the no-change claim.",
+    "solution": "The first item is counted. Later entries update the maximum and count on equality as well as strict improvement. A constant prefix of length two disproves both distinct counting and the no-change claim.",
     "pitfall": "Overlooking ties"
   },
   {
@@ -141,7 +141,7 @@
       "$5$"
     ],
     "answer": "B",
-    "solution": "Trace control flow before updating totals. A skipped iteration proceeds to the next item. A break exits only the innermost enclosing loop and prevents that loop’s else clause from executing.\n\nFor $4$, $6$, $8$, $9$ and $10$ the first divisors sum to $11$. The four primes $2$, $3$, $5$ and $7$ each subtract $1$, giving $7$.",
+    "solution": "For $4$, $6$, $8$, $9$ and $10$ the first divisors sum to $11$. The four primes $2$, $3$, $5$ and $7$ each subtract $1$, giving $7$.",
     "pitfall": "Missing the empty inner range for two"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "What integer is printed? All arithmetic is exact integer arithmetic.\n`x, y, s = 7, 45, 0\nwhile y:\n    if y % 2:\n        s += x\n    x *= 2\n    y //= 2\nprint(s)`",
     "options": [],
     "answer": "315",
-    "solution": "At the start of a step the running state describes only the processed prefix. Use the current value and that old state to compute the next state. In a simultaneous assignment every right-hand expression uses the old bindings.\n\nThe value $s+xy$ is invariant. If $y=2k$, doubling $x$ and halving $y$ preserves the product. If $y=2k+1$, the new product is $2kx$ and the missing $x$ is added to $s$. At termination $y=0$, so the printed value is $7\\cdot45=315$.",
+    "solution": "The value $s+xy$ is invariant. If $y=2k$, doubling $x$ and halving $y$ preserves the product. If $y=2k+1$, the new product is $2kx$ and the missing $x$ is added to $s$. At termination $y=0$, so the printed value is $7\\cdot45=315$.",
     "pitfall": "Doubling before adding"
   },
   {
@@ -168,7 +168,7 @@
       "The relative order of values below $p$ is preserved."
     ],
     "answer": "BCD",
-    "solution": "At the start of a step the running state describes only the processed prefix. Use the current value and that old state to compute the next state. In a simultaneous assignment every right-hand expression uses the old bindings.\n\nEach small item joins the end of the accepted block. Any displaced item is at least $p$. Thus the accepted items retain order and the rest form the suffix. Index $0$ is untouched, so the pivot does not move when $i$ grows.",
+    "solution": "Each small item joins the end of the accepted block. Any displaced item is at least $p$. Thus the accepted items retain order and the rest form the suffix. Index $0$ is untouched, so the pivot does not move when $i$ grows.",
     "pitfall": "Assuming a final pivot swap"
   },
   {
@@ -184,7 +184,7 @@
       "`4 4`"
     ],
     "answer": "D",
-    "solution": "Count how often each index can advance across the whole execution. An inner scan that resumes from its previous position costs only the total distance travelled, whereas a reset makes it revisit earlier positions.\n\nThe path begins $0,2,3,1,4,5,3,1,4$. The first match after movement occurs at positions $4$ and $8$, both holding $4$.",
+    "solution": "The path begins $0,2,3,1,4,5,3,1,4$. The first match after movement occurs at positions $4$ and $8$, both holding $4$.",
     "pitfall": "Counting the initial equality"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "What is the final value printed by this program?\n`i = n = 0\nfor j in range(1, 33):\n    while i < j:\n        i = 2*i + 1\n        n += j\nprint(n)`",
     "options": [],
     "answer": "63",
-    "solution": "Count how often each index can advance across the whole execution. An inner scan that resumes from its previous position costs only the total distance travelled, whereas a reset makes it revisit earlier positions.\n\nThe successive thresholds reached by $i$ are $1$, $3$, $7$, $15$, $31$ and $63$. Updates occur at $j=1,2,4,8,16,32$, whose sum is $63$.",
+    "solution": "The successive thresholds reached by $i$ are $1$, $3$, $7$, $15$, $31$ and $63$. Updates occur at $j=1,2,4,8,16,32$, whose sum is $63$.",
     "pitfall": "Resetting the threshold at each iteration"
   },
   {
@@ -211,7 +211,7 @@
       "If $k=0$, no strict majority exists."
     ],
     "answer": "ACD",
-    "solution": "At the start of a step the running state describes only the processed prefix. Use the current value and that old state to compute the next state. In a simultaneous assignment every right-hand expression uses the old bindings.\n\nEvery step changes parity. Cancelling unequal pairs cannot eliminate a strict majority. The residual items, if any, all equal $c$. A list of three distinct items leaves the last item with count $1$ but has no majority.",
+    "solution": "Every step changes parity. Cancelling unequal pairs cannot eliminate a strict majority. The residual items, if any, all equal $c$. A list of three distinct items leaves the last item with count $1$ but has no majority.",
     "pitfall": "Treating the candidate as a verified majority"
   }
 ]

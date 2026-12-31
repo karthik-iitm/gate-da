@@ -12,7 +12,7 @@
       "$\\dfrac15$"
     ],
     "answer": "C",
-    "solution": "Group outcomes giving the same value $x$ into a mass $p_x$. Those masses sum to one. Weighting them by $x$ gives the mean, while weighting by $x^2$ gives the second moment.\n\nThe masses must sum to one, so $c+2c+3c=6c=1$. Thus $c=\\frac16$, and all three masses are nonnegative.",
+    "solution": "The masses must sum to one, so $c+2c+3c=6c=1$. Thus $c=\\frac16$, and all three masses are nonnegative.",
     "pitfall": "Normalizing by the number of outcomes instead of the sum of weights"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A game gives a net gain of ₹$8$ with probability $0.25$ and a net loss of ₹$2$ otherwise. Find the expected net gain in rupees.",
     "options": [],
     "answer": "0.5",
-    "solution": "Group outcomes giving the same value $x$ into a mass $p_x$. Those masses sum to one. Weighting them by $x$ gives the mean, while weighting by $x^2$ gives the second moment.\n\nTreat the loss as a negative gain. The weighted mean is $8(0.25)-2(0.75)=2-1.5=0.5$.",
+    "solution": "Treat the loss as a negative gain. The weighted mean is $8(0.25)-2(0.75)=2-1.5=0.5$.",
     "pitfall": "Giving the loss a positive sign"
   },
   {
@@ -39,7 +39,7 @@
       "$P(X<0)=P(X=-2)$"
     ],
     "answer": "ABD",
-    "solution": "Group outcomes giving the same value $x$ into a mass $p_x$. Those masses sum to one. Weighting them by $x$ gives the mean, while weighting by $x^2$ gives the second moment.\n\nEach support point has positive mass, and all other points have zero mass. Only $-2$ is negative. Equal masses give mean $\\frac13$, which is outside the support.",
+    "solution": "Each support point has positive mass, and all other points have zero mass. Only $-2$ is negative. Equal masses give mean $\\frac13$, which is outside the support.",
     "pitfall": "Assuming a mean must be an observable value"
   },
   {
@@ -55,7 +55,7 @@
       "$17$"
     ],
     "answer": "A",
-    "solution": "Group outcomes giving the same value $x$ into a mass $p_x$. Those masses sum to one. Weighting them by $x$ gives the mean, while weighting by $x^2$ gives the second moment.\n\nSubtract the square of the mean from the second moment.$$ \\operatorname{Var}(X)=13-(-2)^2=9. $$",
+    "solution": "Subtract the square of the mean from the second moment.$$ \\operatorname{Var}(X)=13-(-2)^2=9. $$",
     "pitfall": "Subtracting the signed mean instead of its square"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A sensor reading $X$ has variance $4$. A calibrated reading is $Y=7-1.5X$. Find the standard deviation of $Y$.",
     "options": [],
     "answer": "3",
-    "solution": "Group outcomes giving the same value $x$ into a mass $p_x$. Those masses sum to one. Weighting them by $x$ gives the mean, while weighting by $x^2$ gives the second moment.\n\nThe standard deviation of $X$ is $\\sqrt4=2$. Translation leaves spread unchanged and scaling multiplies it by the absolute factor. Hence $\\sigma_Y=1.5(2)=3$.",
+    "solution": "The standard deviation of $X$ is $\\sqrt4=2$. Translation leaves spread unchanged and scaling multiplies it by the absolute factor. Hence $\\sigma_Y=1.5(2)=3$.",
     "pitfall": "Entering the variance of the calibrated reading"
   },
   {
@@ -82,7 +82,7 @@
       "$P(I=0)=0.6$"
     ],
     "answer": "BCD",
-    "solution": "Group outcomes giving the same value $x$ into a mass $p_x$. Those masses sum to one. Weighting them by $x$ gives the mean, while weighting by $x^2$ gives the second moment.\n\nThe only values are zero and one, so $I^2=I$ and both means are $0.4$. Subtracting $0.4^2$ gives variance $0.24$. The remaining mass is $0.6$.",
+    "solution": "The only values are zero and one, so $I^2=I$ and both means are $0.4$. Subtracting $0.4^2$ gives variance $0.24$. The remaining mass is $0.6$.",
     "pitfall": "Replacing the mean of a square with the square of a mean"
   },
   {
@@ -98,7 +98,7 @@
       "$3.8$"
     ],
     "answer": "B",
-    "solution": "Group outcomes giving the same value $x$ into a mass $p_x$. Those masses sum to one. Weighting them by $x$ gives the mean, while weighting by $x^2$ gives the second moment.\n\nThe masses at $0,1,4$ become $0.2,0.6,0.2$. Thus $E[Y]=0.6+4(0.2)=1.4$ and $E[Y^2]=0.6+16(0.2)=3.8$. Subtraction gives $3.8-1.4^2=1.84$.",
+    "solution": "The masses at $0,1,4$ become $0.2,0.6,0.2$. Thus $E[Y]=0.6+4(0.2)=1.4$ and $E[Y^2]=0.6+16(0.2)=3.8$. Subtraction gives $3.8-1.4^2=1.84$.",
     "pitfall": "Dropping the negative preimages when squaring"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "Four independent draws are made uniformly with replacement from four labels. Let $D$ count the distinct labels observed. Find $64E[D]$.",
     "options": [],
     "answer": "175",
-    "solution": "Define a separate indicator for each item counted. Its expectation equals its chance of being counted, since the only nonzero contribution is $1$ times that probability. Expectations add even for dependent items.\n\nFor one label the chance of never appearing is $(3/4)^4$. Sum the four indicators of appearance by linearity.$$E[D]=4\\left(1-\\frac{81}{256}\\right)=\\frac{175}{64}.$$Thus $64E[D]=175$.",
+    "solution": "For one label the chance of never appearing is $(3/4)^4$. Sum the four indicators of appearance by linearity.$$E[D]=4\\left(1-\\frac{81}{256}\\right)=\\frac{175}{64}.$$Thus $64E[D]=175$.",
     "pitfall": "Counting draws rather than distinct labels"
   },
   {
@@ -125,7 +125,7 @@
       "$E[X^2]=2$"
     ],
     "answer": "ACD",
-    "solution": "Group outcomes giving the same value $x$ into a mass $p_x$. Those masses sum to one. Weighting them by $x$ gives the mean, while weighting by $x^2$ gives the second moment.\n\nThe second moment is $0.56+1.2^2=2$. The variable $X(X-1)$ equals two only at $X=2$ and zero elsewhere. Thus $2P(X=2)=2-1.2=0.8$. The mean then gives $P(X=1)=1.2-0.8=0.4$, leaving $0.2$ at zero.",
+    "solution": "The second moment is $0.56+1.2^2=2$. The variable $X(X-1)$ equals two only at $X=2$ and zero elsewhere. Thus $2P(X=2)=2-1.2=0.8$. The mean then gives $P(X=1)=1.2-0.8=0.4$, leaving $0.2$ at zero.",
     "pitfall": "Using the variance itself as the second moment"
   },
   {
@@ -141,7 +141,7 @@
       "$1$"
     ],
     "answer": "D",
-    "solution": "Define a separate indicator for each item counted. Its expectation equals its chance of being counted, since the only nonzero contribution is $1$ times that probability. Expectations add even for dependent items.\n\nEach of four positions is fixed with probability $\\frac14$, so $E[X]=1$. Any ordered pair of distinct positions is fixed with probability $\\frac{2!}{4!}=\\frac1{12}$. Hence $E[X(X-1)]=12/12=1$. This gives $E[X^2]=2$ and variance $2-1^2=1$.",
+    "solution": "Each of four positions is fixed with probability $\\frac14$, so $E[X]=1$. Any ordered pair of distinct positions is fixed with probability $\\frac{2!}{4!}=\\frac1{12}$. Hence $E[X(X-1)]=12/12=1$. This gives $E[X^2]=2$ and variance $2-1^2=1$.",
     "pitfall": "Assuming the fixed-point indicators are independent"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "A nonnegative integer-valued $X$ has $P(X\\ge k)=2^{-k}$ for $k=1,2,3,4$, and zero for all $k\\ge5$. Find $16E[X^2]$.",
     "options": [],
     "answer": "37",
-    "solution": "A useful identity for a nonnegative integer $N$ is $N=\\sum_{k\\ge1}\\mathbf1_{\\{N\\ge k\\}}$. Each outcome contributes exactly as many ones as its value.\n\nFor integer $x$, the sum of the first $x$ odd numbers is $x^2$. Averaging that identity gives$$E[X^2]=\\sum_{k=1}^4(2k-1)P(X\\ge k).$$After multiplication by $16$ the terms give $8+12+10+7=37$.",
+    "solution": "For integer $x$, the sum of the first $x$ odd numbers is $x^2$. Averaging that identity gives$$E[X^2]=\\sum_{k=1}^4(2k-1)P(X\\ge k).$$After multiplication by $16$ the terms give $8+12+10+7=37$.",
     "pitfall": "Using the unweighted tail sum, which yields the first moment"
   },
   {
@@ -168,7 +168,7 @@
       "$L(0)=11$"
     ],
     "answer": "ABD",
-    "solution": "Group outcomes giving the same value $x$ into a mass $p_x$. Those masses sum to one. Weighting them by $x$ gives the mean, while weighting by $x^2$ gives the second moment.\n\nExpand around the mean. The cross term vanishes since $E[X-3]=0$, leaving $L(a)=2+(3-a)^2$. The minimum is $2$ at $3$ alone. Both $2$ and $4$ give loss $3$, and zero gives $11$.",
+    "solution": "Write $X-a=(X-3)+(3-a)$. Squaring and averaging gives $$L(a)=E[(X-3)^2]+2(3-a)E[X-3]+(3-a)^2=2+(3-a)^2.$$The middle term vanishes because the mean is $3$. The square vanishes only at $a=3$, so even the smallest loss is $2$. The equally distant inputs $2$ and $4$ both give $3$, while $L(0)=2+9=11$.",
     "pitfall": "Ignoring the spread of $X$ around its mean"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "Four distinct jobs independently choose one of three servers with equal probabilities. Let $X$ count empty servers. Find $729\\operatorname{Var}(X)$.",
     "options": [],
     "answer": "230",
-    "solution": "Define a separate indicator for each item counted. Its expectation equals its chance of being counted, since the only nonzero contribution is $1$ times that probability. Expectations add even for dependent items.\n\nFor each server the empty probability is $(2/3)^4$. For a specified pair it is $(1/3)^4$. Summing indicators and ordered pairs gives$$E[X]=\\frac{16}{27},\\qquad E[X(X-1)]=\\frac{2}{27}.$$Hence the variance is $\\frac{18}{27}-(\\frac{16}{27})^2=\\frac{230}{729}$. Multiplying by $729$ gives $230$.",
+    "solution": "For each server the empty probability is $(2/3)^4$. For a specified pair it is $(1/3)^4$. Summing indicators and ordered pairs gives$$E[X]=\\frac{16}{27},\\qquad E[X(X-1)]=\\frac{2}{27}.$$Hence the variance is $\\frac{18}{27}-(\\frac{16}{27})^2=\\frac{230}{729}$. Multiplying by $729$ gives $230$.",
     "pitfall": "Multiplying the two empty probabilities for a pair of servers"
   },
   {
@@ -211,7 +211,7 @@
       "$P(X\\ge3)=\\frac16$"
     ],
     "answer": "ABD",
-    "solution": "A useful identity for a nonnegative integer $N$ is $N=\\sum_{k\\ge1}\\mathbf1_{\\{N\\ge k\\}}$. Each outcome contributes exactly as many ones as its value.\n\nThe unscaled mass equals $\\frac1{k(k+1)}-\\frac1{(k+1)(k+2)}$. Summing from $k=m$ gives $\\frac1{m(m+1)}$, so $c=2$. Thus $P(X\\ge3)=2/12$. The mean is the tail sum $\\sum_{m\\ge1}\\frac2{m(m+1)}=2$. The second moment diverges since $k^2P(X=k)$ is asymptotic to $4/k$ and the harmonic series diverges.",
+    "solution": "The unscaled mass equals $\\frac1{k(k+1)}-\\frac1{(k+1)(k+2)}$. Summing from $k=m$ gives $\\frac1{m(m+1)}$, so $c=2$. Thus $P(X\\ge3)=2/12$. The mean is the tail sum $\\sum_{m\\ge1}\\frac2{m(m+1)}=2$. The second moment diverges since $k^2P(X=k)$ is asymptotic to $4/k$ and the harmonic series diverges.",
     "pitfall": "Assuming that a finite mean guarantees finite variance"
   }
 ]

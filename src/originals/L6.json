@@ -12,7 +12,7 @@
       "$-Q^T$"
     ],
     "answer": "C",
-    "solution": "From $Q^TQ=I$, $(Qx)^T(Qy)=x^Ty$. This preserves all lengths and angles, and applying it to coordinate vectors shows why the columns must be orthonormal.\n\nThe defining equation $Q^TQ=I$ supplies the inverse. General rotations need not be symmetric.",
+    "solution": "The defining equation $Q^TQ=I$ supplies the inverse. General rotations need not be symmetric.",
     "pitfall": "Assuming every orthogonal matrix is a reflection"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "An orthogonal matrix maps $(2,3,6)^T$ to $y$. Find $\\Vert y\\Vert_2$.",
     "options": [],
     "answer": "7",
-    "solution": "From $Q^TQ=I$, $(Qx)^T(Qy)=x^Ty$. This preserves all lengths and angles, and applying it to coordinate vectors shows why the columns must be orthonormal.\n\nSince $Q^TQ=I$, the squared norm remains $4+9+36=49$. Take the positive square root.",
+    "solution": "For $x=(2,3,6)^T$ and $y=Qx$, orthogonality gives $y^Ty=x^TQ^TQx=x^Tx$. This is the squared length $2^2+3^2+6^2=49$, so $\\|y\\|_2=\\sqrt{49}=7$.",
     "pitfall": "Returning squared length"
   },
   {
@@ -39,7 +39,7 @@
       "Distances"
     ],
     "answer": "ABD",
-    "solution": "From $Q^TQ=I$, $(Qx)^T(Qy)=x^Ty$. This preserves all lengths and angles, and applying it to coordinate vectors shows why the columns must be orthonormal.\n\nThe factors $Q^TQ$ cancel in dot products. Norms, distances and angles follow. Swapping coordinates changes individual entries.",
+    "solution": "The factors $Q^TQ$ cancel in dot products. Norms, distances and angles follow. Swapping coordinates changes individual entries.",
     "pitfall": "Requiring coordinates to stay fixed"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "An orthogonal matrix has negative determinant. What is its determinant?",
     "options": [],
     "answer": "-1",
-    "solution": "From $Q^TQ=I$, $(Qx)^T(Qy)=x^Ty$. This preserves all lengths and angles, and applying it to coordinate vectors shows why the columns must be orthonormal.\n\nTaking determinants in $Q^TQ=I$ gives $(\\det Q)^2=1$. The two possibilities are $1$ and $-1$. The given sign selects $-1$.",
+    "solution": "Taking determinants in $Q^TQ=I$ gives $(\\det Q)^2=1$. The two possibilities are $1$ and $-1$. The given sign selects $-1$.",
     "pitfall": "Assuming positive orientation"
   },
   {
@@ -66,7 +66,7 @@
       "$QR$"
     ],
     "answer": "CD",
-    "solution": "From $Q^TQ=I$, $(Qx)^T(Qy)=x^Ty$. This preserves all lengths and angles, and applying it to coordinate vectors shows why the columns must be orthonormal.\n\nTransposed products cancel factor by factor and two minus signs cancel. Taking $Q=R=I$ makes the sum double lengths. For $Q=R$ the difference is zero and the sum is twice an orthogonal matrix.",
+    "solution": "Transposed products cancel factor by factor and two minus signs cancel. Taking $Q=R=I$ makes the sum double lengths. For $Q=R$ the difference is zero and the sum is twice an orthogonal matrix.",
     "pitfall": "Assuming closure under addition"
   },
   {
@@ -82,7 +82,7 @@
       "$(4/5,-3/5)$"
     ],
     "answer": "A",
-    "solution": "From $Q^TQ=I$, $(Qx)^T(Qy)=x^Ty$. This preserves all lengths and angles, and applying it to coordinate vectors shows why the columns must be orthonormal.\n\nRotate the first column counterclockwise by a quarter turn. The opposite perpendicular gives determinant $-1$.",
+    "solution": "Rotate the first column counterclockwise by a quarter turn. The opposite perpendicular gives determinant $-1$.",
     "pitfall": "Ignoring orientation"
   },
   {
@@ -98,7 +98,7 @@
       "$-1$"
     ],
     "answer": "B",
-    "solution": "On a complex eigenvector, length preservation forces $|\\lambda|=1$. For a real matrix the nonreal eigenvalues occur in conjugate pairs. Each pair contributes product one and sum $2\\cos\\theta$ for some angle $\\theta$.\n\nLength preservation extends to complex vectors and forces modulus one. A quarter turn realizes $i$ and signed identities realize both real signs.",
+    "solution": "Length preservation extends to complex vectors and forces modulus one. A quarter turn realizes $i$ and signed identities realize both real signs.",
     "pitfall": "Excluding complex eigenvalues"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "Let $u$ be a unit vector in $\\mathbb R^9$. Find $\\operatorname{tr}(I-2uu^T)$.",
     "options": [],
     "answer": "7",
-    "solution": "From $Q^TQ=I$, $(Qx)^T(Qy)=x^Ty$. This preserves all lengths and angles, and applying it to coordinate vectors shows why the columns must be orthonormal.\n\nThe rank-one term has trace $u^Tu=1$. Thus the trace is $9-2=7$.",
+    "solution": "The diagonal entries of $uu^T$ are $u_i^2$, so their sum is $\\|u\\|^2=1$. The identity contributes nine ones and the correction subtracts twice this sum. Thus $\\operatorname{tr}(I-2uu^T)=9-2=7$.",
     "pitfall": "Counting the reflected direction as zero"
   },
   {
@@ -125,7 +125,7 @@
       "All entries are nonnegative."
     ],
     "answer": "ABC",
-    "solution": "From $Q^TQ=I$, $(Qx)^T(Qy)=x^Ty$. This preserves all lengths and angles, and applying it to coordinate vectors shows why the columns must be orthonormal.\n\nThe transpose is the inverse on both sides and the Gram matrix is identity. The negative identity disproves entrywise positivity.",
+    "solution": "The transpose is the inverse on both sides and the Gram matrix is identity. The negative identity disproves entrywise positivity.",
     "pitfall": "Confusing orthogonality with nonnegativity"
   },
   {
@@ -141,7 +141,7 @@
       "$I+Q$ is singular."
     ],
     "answer": "CD",
-    "solution": "On a complex eigenvector, length preservation forces $|\\lambda|=1$. For a real matrix the nonreal eigenvalues occur in conjugate pairs. Each pair contributes product one and sum $2\\cos\\theta$ for some angle $\\theta$.\n\nNonreal eigenvalues come in conjugate pairs of unit modulus, each with product $1$. The determinant forces an odd number of $-1$ eigenvalues, counting multiplicity. Thus $I+Q$ is singular. For $Q=-I_3$ the $-1$ eigenspace has dimension $3$ and $+1$ is absent.",
+    "solution": "Nonreal eigenvalues come in conjugate pairs of unit modulus, each with product $1$. The determinant forces an odd number of $-1$ eigenvalues, counting multiplicity. Thus $I+Q$ is singular. For $Q=-I_3$ the $-1$ eigenspace has dimension $3$ and $+1$ is absent.",
     "pitfall": "Assuming a fixed axis for every isometry"
   },
   {
@@ -157,7 +157,7 @@
       "$0$"
     ],
     "answer": "B",
-    "solution": "From $Q^TQ=I$, $(Qx)^T(Qy)=x^Ty$. This preserves all lengths and angles, and applying it to coordinate vectors shows why the columns must be orthonormal.\n\nThe numerator and denominator matrices are transposes, so determinants agree. The denominator is nonsingular since $x^T(I+S)x=x^Tx$.",
+    "solution": "The numerator and denominator matrices are transposes, so determinants agree. The denominator is nonsingular since $x^T(I+S)x=x^Tx$.",
     "pitfall": "Assuming odd dimension forces singularity of the shifted matrix"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "An orthogonal $3\\times3$ matrix has determinant $1$ and trace $2$. Find $\\operatorname{tr}(Q^3)$ where $Q$ denotes this matrix.",
     "options": [],
     "answer": "-1",
-    "solution": "On a complex eigenvector, length preservation forces $|\\lambda|=1$. For a real matrix the nonreal eigenvalues occur in conjugate pairs. Each pair contributes product one and sum $2\\cos\\theta$ for some angle $\\theta$.\n\nA real orthogonal matrix of order $3$ and determinant $1$ has a unit eigenvalue $1$. The other two roots are conjugate unit numbers $e^{\\pm it}$, including the case of equal real signs. Therefore $1+2\\cos t=2$, so $\\cos t=1/2$ and $\\cos(3t)=-1$. Cubing the eigenvalues gives trace $1+2\\cos(3t)=-1$.",
+    "solution": "A real orthogonal matrix of order $3$ and determinant $1$ has a unit eigenvalue $1$. The other two roots are conjugate unit numbers $e^{\\pm it}$, including the case of equal real signs. Therefore $1+2\\cos t=2$, so $\\cos t=1/2$ and $\\cos(3t)=-1$. Cubing the eigenvalues gives trace $1+2\\cos(3t)=-1$.",
     "pitfall": "Cubing the trace"
   },
   {
@@ -184,7 +184,7 @@
       "$8$"
     ],
     "answer": "C",
-    "solution": "From $Q^TQ=I$, $(Qx)^T(Qy)=x^Ty$. This preserves all lengths and angles, and applying it to coordinate vectors shows why the columns must be orthonormal.\n\nThe trace is $6\\cos t+8\\sin t$. Cauchy–Schwarz bounds it by $10$, attained at cosine $3/5$ and sine $4/5$.",
+    "solution": "The trace is $6\\cos t+8\\sin t$. Cauchy–Schwarz bounds it by $10$, attained at cosine $3/5$ and sine $4/5$.",
     "pitfall": "Maximizing sine and cosine independently"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "Let $Q$ be real orthogonal of order $8$ with $\\operatorname{tr}(Q^2)=3$. Compute $\\Vert Q-Q^T\\Vert_F^2$.",
     "options": [],
     "answer": "10",
-    "solution": "From $Q^TQ=I$, $(Qx)^T(Qy)=x^Ty$. This preserves all lengths and angles, and applying it to coordinate vectors shows why the columns must be orthonormal.\n\nExpand $(Q^T-Q)(Q-Q^T)=2I-Q^2-(Q^2)^T$. Its trace is $16-3-3=10$. The constraint is feasible, for example with four fixed directions, one quarter turn and one rotation by $30^\\circ$.",
+    "solution": "Expand $(Q^T-Q)(Q-Q^T)=2I-Q^2-(Q^2)^T$. Its trace is $16-3-3=10$. The constraint is feasible, for example with four fixed directions, one quarter turn and one rotation by $30^\\circ$.",
     "pitfall": "Confusing the trace of a square with a squared trace"
   },
   {
@@ -211,7 +211,7 @@
       "If $M$ is orthogonal, then $Q=R$."
     ],
     "answer": "BD",
-    "solution": "From $Q^TQ=I$, $(Qx)^T(Qy)=x^Ty$. This preserves all lengths and angles, and applying it to coordinate vectors shows why the columns must be orthonormal.\n\nSince $Q$ and $R$ preserve lengths, expanding the squared norms gives $$\\lVert Mx\\rVert_2^2=\\lVert x\\rVert_2^2-\\frac14\\lVert(Q-R)x\\rVert_2^2.$$ Thus $\\lVert Mx\\rVert_2\\le\\lVert x\\rVert_2$ for every $x$, proving B. If $M$ is orthogonal, equality holds for every $x$, so $(Q-R)x=0$ for every $x$. This proves D. For A and C, take $Q=I_2$ and $R=\\operatorname{diag}(1,-1)$. Then $M=\\operatorname{diag}(1,0)$ is singular even though $Q\\ne -R$.",
+    "solution": "Since $Q$ and $R$ preserve lengths, expanding the squared norms gives $$\\lVert Mx\\rVert_2^2=\\lVert x\\rVert_2^2-\\frac14\\lVert(Q-R)x\\rVert_2^2.$$ Thus $\\lVert Mx\\rVert_2\\le\\lVert x\\rVert_2$ for every $x$, proving B. If $M$ is orthogonal, equality holds for every $x$, so $(Q-R)x=0$ for every $x$. This proves D. For A and C, take $Q=I_2$ and $R=\\operatorname{diag}(1,-1)$. Then $M=\\operatorname{diag}(1,0)$ is singular even though $Q\\ne -R$.",
     "pitfall": "Assuming convex averages preserve isometries"
   }
 ]

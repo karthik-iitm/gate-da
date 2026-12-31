@@ -12,7 +12,7 @@
       "Monday"
     ],
     "answer": "A",
-    "solution": "Identify what one plotted value or table entry counts. Restrict to the requested labels before comparing or adding entries. A cumulative entry already includes the preceding categories.\n\nTuesday reaches $30$, above Thursday at $27$ and the other two days.",
+    "solution": "Tuesday reaches $30$, above Thursday at $27$ and the other two days.",
     "pitfall": "Reading the last bar as the maximum",
     "figure": {
       "path": "illustrations/G4-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "The table gives ticket sales by class. How many adult tickets were sold across both shows?",
     "options": [],
     "answer": "150",
-    "solution": "Identify what one plotted value or table entry counts. Restrict to the requested labels before comparing or adding entries. A cumulative entry already includes the preceding categories.\n\nAdult sales are $64$ and $86$. Their sum is $150$. The child column is not part of this total.",
+    "solution": "Adult sales are $64$ and $86$. Their sum is $150$. The child column is not part of this total.",
     "pitfall": "Adding across a row",
     "figure": {
       "path": "illustrations/G4-02.svg",
@@ -47,7 +47,7 @@
       "The level rose at every step."
     ],
     "answer": "ABC",
-    "solution": "Check the units on both axes or scales. A level is read at a point, a change compares two levels, and a quantity expressed per unit must be multiplied by the covered length or duration.\n\nThe changes are $+15,-10,+15$. The final $40$ litres are twice the initial $20$, but the middle interval shows a decline.",
+    "solution": "The changes are $+15,-10,+15$. The final $40$ litres are twice the initial $20$, but the middle interval shows a decline.",
     "pitfall": "Inferring a steady trend from endpoints",
     "figure": {
       "path": "illustrations/G4-03.svg",
@@ -67,7 +67,7 @@
       "$30$"
     ],
     "answer": "D",
-    "solution": "Reconstruct the relevant totals before taking a ratio. A rate $r$ applied to a base $b$ contributes $br$ units. When bases differ, adding these contributions and dividing by the combined base weights each group correctly.\n\nThere are $80$ votes. Candidate C has $24$, giving $100(24/80)=30$ percent.",
+    "solution": "There are $80$ votes. Candidate C has $24$, giving $100(24/80)=30$ percent.",
     "pitfall": "Reporting the raw count as a percentage",
     "figure": {
       "path": "illustrations/G4-04.svg",
@@ -102,7 +102,7 @@
       "March ends with $10$ units."
     ],
     "answer": "BCD",
-    "solution": "Check the units on both axes or scales. A level is read at a point, a change compares two levels, and a quantity expressed per unit must be multiplied by the covered length or duration.\n\nNet changes are $10,-7,7$. Closing stocks are $10$, $3$ and $10$. February uses some January stock.",
+    "solution": "Net changes are $10,-7,7$. Closing stocks are $10$, $3$ and $10$. February uses some January stock.",
     "pitfall": "Resetting inventory at each row",
     "figure": {
       "path": "illustrations/G4-06.svg",
@@ -122,7 +122,7 @@
       "Q to R"
     ],
     "answer": "C",
-    "solution": "Reconstruct the relevant totals before taking a ratio. A rate $r$ applied to a base $b$ contributes $br$ units. When bases differ, adding these contributions and dividing by the combined base weights each group correctly.\n\nThe rates are $20/40=50\\%$, $24/60=40\\%$ and $28/84=1/3$. The largest absolute gain occurs last, but the largest relative gain occurs first.",
+    "solution": "The rates are $20/40=50\\%$, $24/60=40\\%$ and $28/84=1/3$. The largest absolute gain occurs last, but the largest relative gain occurs first.",
     "pitfall": "Comparing differences alone",
     "figure": {
       "path": "illustrations/G4-07.svg",
@@ -137,7 +137,7 @@
     "prompt": "A cumulative frequency table gives the number of trips taking at most the indicated minutes. How many took more than $15$ minutes but no more than $35$ minutes?",
     "options": [],
     "answer": "57",
-    "solution": "Identify what one plotted value or table entry counts. Restrict to the requested labels before comparing or adding entries. A cumulative entry already includes the preceding categories.\n\nThe $86$ trips at or below $35$ include all $29$ at or below $15$. Removing those leaves $57$.",
+    "solution": "The $86$ trips at or below $35$ include all $29$ at or below $15$. Removing those leaves $57$.",
     "pitfall": "Adding overlapping totals",
     "figure": {
       "path": "illustrations/G4-08.svg",
@@ -157,7 +157,7 @@
       "Two outlets have the same visit count."
     ],
     "answer": "ACD",
-    "solution": "Identify what one plotted value or table entry counts. Restrict to the requested labels before comparing or adding entries. A cumulative entry already includes the preceding categories.\n\nAt $30$ visits the two counts are $15$ and $25$. The point at $40$ visits has only $20$ orders, below $25$. The points beyond $40$ meet the threshold.",
+    "solution": "At $30$ visits the two counts are $15$ and $25$. The point at $40$ visits has only $20$ orders, below $25$. The points beyond $40$ meet the threshold.",
     "pitfall": "Treating a general trend as strict monotonicity",
     "figure": {
       "path": "illustrations/G4-09.svg",
@@ -177,7 +177,7 @@
       "B"
     ],
     "answer": "D",
-    "solution": "Reconstruct the relevant totals before taking a ratio. A rate $r$ applied to a base $b$ contributes $br$ units. When bases differ, adding these contributions and dividing by the combined base weights each group correctly.\n\nA leads within each round but totals $45$ passes out of $100$. B totals $75$ out of $100$. B has more attempts in the higher-success round.",
+    "solution": "A leads within each round but totals $45$ passes out of $100$. B totals $75$ out of $100$. B has more attempts in the higher-success round.",
     "pitfall": "Averaging the two percentages equally",
     "figure": {
       "path": "illustrations/G4-10.svg",
@@ -192,7 +192,7 @@
     "prompt": "The histogram uses frequency density as height. The bins cover $0$ to $2$, $2$ to $5$ and $5$ to $9$ with the displayed heights. How many observations are represented?",
     "options": [],
     "answer": "40",
-    "solution": "Check the units on both axes or scales. A level is read at a point, a change compares two levels, and a quantity expressed per unit must be multiplied by the covered length or duration.\n\nThe widths are $2$, $3$ and $4$. Multiplying by densities $6$, $4$ and $4$ gives $12+12+16=40$ observations.",
+    "solution": "The widths are $2$, $3$ and $4$. Multiplying by densities $6$, $4$ and $4$ gives $12+12+16=40$ observations.",
     "pitfall": "Adding heights despite unequal widths",
     "figure": {
       "path": "illustrations/G4-11.svg",
@@ -212,7 +212,7 @@
       "B receives $9$ journeys."
     ],
     "answer": "BCD",
-    "solution": "Identify what one plotted value or table entry counts. Restrict to the requested labels before comparing or adding entries. A cumulative entry already includes the preceding categories.\n\nA sends $7+3=10$. B receives $7+2=9$. C receives $11$ and sends $7$. The two directions between A and B have counts $7$ and $4$.",
+    "solution": "A sends $7+3=10$. B receives $7+2=9$. C receives $11$ and sends $7$. The two directions between A and B have counts $7$ and $4$.",
     "pitfall": "Reversing rows and columns",
     "figure": {
       "path": "illustrations/G4-12.svg",
@@ -232,7 +232,7 @@
       "A decrease of $15$ percent"
     ],
     "answer": "A",
-    "solution": "Reconstruct the relevant totals before taking a ratio. A rate $r$ applied to a base $b$ contributes $br$ units. When bases differ, adding these contributions and dividing by the combined base weights each group correctly.\n\nThe fall is $15$ index points from $125$. Its relative size is $15/125=0.12$, a decrease of $12$ percent.",
+    "solution": "The fall is $15$ index points from $125$. Its relative size is $15/125=0.12$, a decrease of $12$ percent.",
     "pitfall": "Using the initial base year for every comparison",
     "figure": {
       "path": "illustrations/G4-13.svg",
@@ -247,7 +247,7 @@
     "prompt": "The three-dimensional plot shows unit cubes stacked on six base squares. Each stack is solid and labelled with its height. How many cubes lie strictly below the top cube of their own stack?",
     "options": [],
     "answer": "9",
-    "solution": "Identify what one plotted value or table entry counts. Restrict to the requested labels before comparing or adding entries. A cumulative entry already includes the preceding categories.\n\nThe heights sum to $4+3+3+2+2+1=15$. Each of the six occupied positions contributes one top cube, leaving $9$ others.",
+    "solution": "The heights sum to $4+3+3+2+2+1=15$. Each of the six occupied positions contributes one top cube, leaving $9$ others.",
     "pitfall": "Counting only visible faces",
     "figure": {
       "path": "illustrations/G4-14.svg",

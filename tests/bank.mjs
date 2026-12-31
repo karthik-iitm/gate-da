@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import katex from 'katex'
 const {questions} = JSON.parse(readFileSync('review/GATE-DA-Complete-Question-Bank-Gemini-Review.json'))
 const prompts=new Set()
+const paragraphs=new Map()
 let count=0
 for (const q of questions) {
   assert(q.answer==="MTA" || q.hint?.trim(), q.id)
@@ -11,6 +12,14 @@ for (const q of questions) {
   assert(q.furtherHints.every(h => h.trim() && h !== q.solution),q.id)
   assert(q.answer!=="MTA" || !q.furtherHints.length,q.id)
   assert(q.solution.trim() && q.pitfall.trim() && q.subject && q.topic, q.id)
+  for (const part of q.solution.split(/\n\s*\n/)) {
+    const paragraph=part.trim().replace(/\s+/g,' ')
+    assert(paragraph && paragraph.split('$').length%2 && paragraph.split('`').length%2, q.id)
+    if (paragraph.length < 50) continue
+    const previous=paragraphs.get(paragraph)
+    assert(!previous, `Repeated solution paragraph in ${previous} and ${q.id}`)
+    paragraphs.set(paragraph,q.id)
+  }
   assert(!prompts.has(q.prompt.trim()), q.id)
   prompts.add(q.prompt.trim())
   if (q.id === '2024-Q32') {

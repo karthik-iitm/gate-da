@@ -12,7 +12,7 @@
       "$625$"
     ],
     "answer": "C",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nEach observation is held out once. There are $25$ distinct training subsets of size $24$.",
+    "solution": "Each observation is held out once. There are $25$ distinct training subsets of size $24$.",
     "pitfall": "Counting training rows"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "In equal $5$-fold cross-validation on $150$ samples, how many samples train each model?",
     "options": [],
     "answer": "120",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nEach fold contains $30$. Training uses the remaining $150-30=120$.",
+    "solution": "Each fold contains $30$. Training uses the remaining $150-30=120$.",
     "pitfall": "Returning validation size"
   },
   {
@@ -39,7 +39,7 @@
       "Choose features using test labels"
     ],
     "answer": "AC",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nBoth test-driven choices adapt the fitted procedure to the evaluation data. Reserve test information until all choices are fixed.",
+    "solution": "Both test-driven choices adapt the fitted procedure to the evaluation data. Reserve test information until all choices are fixed.",
     "pitfall": "Treating a seed as exempt from tuning"
   },
   {
@@ -55,7 +55,7 @@
       "All rows before splitting"
     ],
     "answer": "A",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nValidation inputs must be transformed using parameters available from training. Fitting elsewhere leaks distributional information or changes coordinate systems.",
+    "solution": "Validation inputs must be transformed using parameters available from training. Fitting elsewhere leaks distributional information or changes coordinate systems.",
     "pitfall": "Assuming unsupervised preprocessing cannot leak"
   },
   {
@@ -71,7 +71,7 @@
       "It occurs in every validation fold."
     ],
     "answer": "AB",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nIts own fold excludes it from training once. Every other held-out fold leaves it in training.",
+    "solution": "Its own fold excludes it from training once. Every other held-out fold leaves it in training.",
     "pitfall": "Confusing repeated and ordinary cross-validation"
   },
   {
@@ -82,7 +82,7 @@
     "prompt": "Evaluate $7$ fixed hyperparameter settings using $4$ folds each and then refit the selected setting once. Count total fits.",
     "options": [],
     "answer": "29",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nEach configuration is trained once per fold. This requires $7\\times4=28$ fits. The final refit of the selected configuration brings the total to $29$.",
+    "solution": "Each configuration is trained once per fold. This requires $7\\times4=28$ fits. The final refit of the selected configuration brings the total to $29$.",
     "pitfall": "Skipping the refit"
   },
   {
@@ -98,7 +98,7 @@
       "Impute missing values using all observed rows before splitting"
     ],
     "answer": "ACD",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nFeature selection, PCA and imputation all estimate quantities from data. A predetermined conversion does not learn from held-out rows.",
+    "solution": "Feature selection, PCA and imputation all estimate quantities from data. A predetermined conversion does not learn from held-out rows.",
     "pitfall": "Checking label leakage only"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "Three validation folds have sizes $10$, $20$ and $30$ and errors $2$, $2$ and $5$ respectively. Find the pooled misclassification rate.",
     "options": [],
     "answer": "0.15",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nPool nine errors over sixty observations. The pooled rate is $9/60=0.15$.",
+    "solution": "Pooling gives each validation observation equal weight. Across the three folds there are $2+2+5=9$ errors in $10+20+30=60$ predictions. The error rate is $9/60=0.15$. Averaging the three rates equally would overweight the smallest fold.",
     "pitfall": "Averaging rates without weights"
   },
   {
@@ -125,7 +125,7 @@
       "Stratify readings by failure status without grouping by machine."
     ],
     "answer": "B",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nGrouping by machine prevents identity-specific information crossing the split and matches the intended deployment unit.",
+    "solution": "Grouping by machine prevents identity-specific information crossing the split and matches the intended deployment unit.",
     "pitfall": "Counting correlated readings as independent machines"
   },
   {
@@ -152,7 +152,7 @@
       "They are independent samples by construction."
     ],
     "answer": "ABC",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nEach excludes a different group of $20$. Both include the remaining $60$ and together cover everyone. Shared observations generally induce dependence.",
+    "solution": "Each excludes a different group of $20$. Both include the remaining $60$ and together cover everyone. Shared observations generally induce dependence.",
     "pitfall": "Treating fold estimates as independent replicates"
   },
   {
@@ -168,7 +168,7 @@
       "Hold out consecutive blocks and train on dates both before and after each block."
     ],
     "answer": "A",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nAt forecast time $t$, the system can use observations only through $t$. Training on this prefix and testing at $t+1$ repeats the deployed procedure. The other splits allow future observations into training, even when the validation dates themselves form a contiguous block.",
+    "solution": "At forecast time $t$, the system can use observations only through $t$. Training on this prefix and testing at $t+1$ repeats the deployed procedure. The other splits allow future observations into training, even when the validation dates themselves form a contiguous block.",
     "pitfall": "Letting later observations influence earlier forecasts"
   },
   {
@@ -195,7 +195,7 @@
       "$0.75$"
     ],
     "answer": "C",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nInputs $0$ and $1$ retrieve each other. Input $4$ retrieves $1$ rather than $10$ and is wrong. Input $10$ retrieves $4$ correctly. One of four fails.",
+    "solution": "Inputs $0$ and $1$ retrieve each other. Input $4$ retrieves $1$ rather than $10$ and is wrong. Input $10$ retrieves $4$ correctly. One of four fails.",
     "pitfall": "Allowing a point to retrieve itself"
   },
   {
@@ -211,7 +211,7 @@
       "The minimum is unbiased."
     ],
     "answer": "ABC",
-    "solution": "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nOnly two high estimates give minimum $0.3$. Otherwise it is $0.1$. The weighted mean is $0.25(0.3)+0.75(0.1)=0.15$. Selection changes neither true error.",
+    "solution": "Only two high estimates give minimum $0.3$. Otherwise it is $0.1$. The weighted mean is $0.25(0.3)+0.75(0.1)=0.15$. Selection changes neither true error.",
     "pitfall": "Assuming unbiased estimates remain unbiased after selection"
   }
 ]

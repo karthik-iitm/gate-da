@@ -7,7 +7,7 @@
     "prompt": "A ridge regression has slope vector $b=(3,-4)^T$. What is the value of the penalty $2\\lVert b\\rVert_2^2$?",
     "options": [],
     "answer": "50",
-    "solution": "Ridge adds $\\lambda\\sum_j w_j^2$ over penalized coefficients to the data loss. The penalty depends on coefficient size, so the units of a feature and the choice of summed or averaged loss affect the balance.\n\nThe squared norm is $9+16=25$. Multiply by $2$. The signs disappear on squaring, so the penalty is $2(25)=50$.",
+    "solution": "The squared norm is $9+16=25$. Multiply by $2$. The signs disappear on squaring, so the penalty is $2(25)=50$.",
     "pitfall": "Using absolute values"
   },
   {
@@ -23,7 +23,7 @@
       "The objective is strictly convex."
     ],
     "answer": "CD",
-    "solution": "Ridge adds $\\lambda\\sum_j w_j^2$ over penalized coefficients to the data loss. The penalty depends on coefficient size, so the units of a feature and the choice of summed or averaged loss affect the balance.\n\nThe Hessian is $2(X^TX+\\lambda I)$, positive definite. Zero data can give zero coefficients and an out-of-span response cannot fit exactly.",
+    "solution": "The Hessian is $2(X^TX+\\lambda I)$, positive definite. Zero data can give zero coefficients and an out-of-span response cannot fit exactly.",
     "pitfall": "Assuming uniqueness implies interpolation"
   },
   {
@@ -39,7 +39,7 @@
       "Number of nonzero coefficients"
     ],
     "answer": "C",
-    "solution": "Ridge adds $\\lambda\\sum_j w_j^2$ over penalized coefficients to the data loss. The penalty depends on coefficient size, so the units of a feature and the choice of summed or averaged loss affect the balance.\n\nRidge adds a multiple of $\\sum b_j^2$. Absolute values define a different penalty. Counting nonzero coefficients penalizes the number of active predictors, regardless of their magnitudes.",
+    "solution": "Ridge adds a multiple of $\\sum b_j^2$. Absolute values define a different penalty. Counting nonzero coefficients penalizes the number of active predictors, regardless of their magnitudes.",
     "pitfall": "Confusing ridge and lasso"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "A regression model has a single real coefficient $w$. Its training loss is $(w-9)^2$ and the regularization penalty is $2w^2$. Which value of $w$ minimizes their sum?",
     "options": [],
     "answer": "3",
-    "solution": "For squared error plus $\\lambda\\|w\\|^2$, differentiating gives $(X^TX+\\lambda I)w=X^Ty$. In a direction with Gram eigenvalue $d>0$, replacing $d$ by $d+\\lambda$ scales the unpenalized coefficient by $d/(d+\\lambda)$.\n\nThe total objective has derivative $2(w-9)+4w=6w-18$. Setting this to zero gives $w=3$. The second derivative is $6>0$ everywhere, so this is the unique minimum. The penalty has pulled the estimate toward zero from $9$.",
+    "solution": "The total objective has derivative $2(w-9)+4w=6w-18$. Setting this to zero gives $w=3$. The second derivative is $6>0$ everywhere, so this is the unique minimum. The penalty has pulled the estimate toward zero from $9$.",
     "pitfall": "Subtracting the penalty from the estimate"
   },
   {
@@ -66,7 +66,7 @@
       "It approaches zero."
     ],
     "answer": "A",
-    "solution": "Ridge adds $\\lambda\\sum_j w_j^2$ over penalized coefficients to the data loss. The penalty depends on coefficient size, so the units of a feature and the choice of summed or averaged loss affect the balance.\n\nThere are no slopes to penalize. The objective stays unchanged, with optimum $\\bar y$.",
+    "solution": "There are no slopes to penalize. The objective stays unchanged, with optimum $\\bar y$.",
     "pitfall": "Penalizing the intercept by default"
   },
   {
@@ -82,7 +82,7 @@
       "Multiplying the penalty strength for this slope by $100$ restores its original penalty."
     ],
     "answer": "ACD",
-    "solution": "Ridge adds $\\lambda\\sum_j w_j^2$ over penalized coefficients to the data loss. The penalty depends on coefficient size, so the units of a feature and the choice of summed or averaged loss affect the balance.\n\nThe product of input and slope stays fixed. The slope square falls by factor $100$, requiring the reciprocal adjustment in penalty strength.",
+    "solution": "The product of input and slope stays fixed. The slope square falls by factor $100$, requiring the reciprocal adjustment in penalty strength.",
     "pitfall": "Ignoring measurement units"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "Fit ridge regression by minimizing $\\lVert y-Xb\\rVert_2^2+2\\lVert b\\rVert_2^2$ over both coefficients, with no separate intercept. Given $X^TX=4I$ and $X^Ty=(6,18)^T$, find the sum of the fitted coefficients.",
     "options": [],
     "answer": "4",
-    "solution": "For squared error plus $\\lambda\\|w\\|^2$, differentiating gives $(X^TX+\\lambda I)w=X^Ty$. In a direction with Gram eigenvalue $d>0$, replacing $d$ by $d+\\lambda$ scales the unpenalized coefficient by $d/(d+\\lambda)$.\n\nThe normal equations reduce to $6b=(6,18)^T$. The coefficients are $1$ and $3$. Their requested sum is $1+3=4$.",
+    "solution": "The normal equations reduce to $6b=(6,18)^T$. The coefficients are $1$ and $3$. Their requested sum is $1+3=4$.",
     "pitfall": "Using the unregularized inverse"
   },
   {
@@ -125,7 +125,7 @@
       "$250$"
     ],
     "answer": "B",
-    "solution": "Ridge adds $\\lambda\\sum_j w_j^2$ over penalized coefficients to the data loss. The penalty depends on coefficient size, so the units of a feature and the choice of summed or averaged loss affect the balance.\n\nMultiply the entire objective by $50$. The penalty becomes $50(0.2)=10$.",
+    "solution": "The original objective is $\\mathrm{RSS}/50+0.2\\|b\\|^2$. Multiplying both terms by the same positive constant keeps the minimizer unchanged. Multiplication by $50$ gives $\\mathrm{RSS}+10\\|b\\|^2$.",
     "pitfall": "Scaling only one loss term"
   },
   {
@@ -141,7 +141,7 @@
       "$H$ is symmetric."
     ],
     "answer": "BCD",
-    "solution": "For squared error plus $\\lambda\\|w\\|^2$, differentiating gives $(X^TX+\\lambda I)w=X^Ty$. In a direction with Gram eigenvalue $d>0$, replacing $d$ by $d+\\lambda$ scales the unpenalized coefficient by $d/(d+\\lambda)$.\n\nA positive singular value $s$ gives gain $s^2/(s^2+\\lambda)$ strictly between zero and one. Other directions have zero gain. Nonzero gains change on squaring.",
+    "solution": "A positive singular value $s$ gives gain $s^2/(s^2+\\lambda)$ strictly between zero and one. Other directions have zero gain. Nonzero gains change on squaring.",
     "pitfall": "Treating ridge as an exact projector"
   },
   {
@@ -157,7 +157,7 @@
       "$1$"
     ],
     "answer": "D",
-    "solution": "For squared error plus $\\lambda\\|w\\|^2$, differentiating gives $(X^TX+\\lambda I)w=X^Ty$. In a direction with Gram eigenvalue $d>0$, replacing $d$ by $d+\\lambda$ scales the unpenalized coefficient by $d/(d+\\lambda)$.\n\nFor each nonzero singular value $s$, the ridge fitted-value matrix has eigenvalue $s^2/(s^2+\\lambda)$. All remaining eigenvalues are zero. With $\\lambda=3$ the trace is $1/(1+3)+9/(9+3)=1$.",
+    "solution": "For each nonzero singular value $s$, the ridge fitted-value matrix has eigenvalue $s^2/(s^2+\\lambda)$. All remaining eigenvalues are zero. With $\\lambda=3$ the trace is $1/(1+3)+9/(9+3)=1$.",
     "pitfall": "Using singular values without squaring"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "A design matrix has exactly two columns, both equal to the same unit vector $u$, and $u^Ty=18$. No intercept is fitted. Minimize the residual sum of squares plus $2(b_1^2+b_2^2)$. Find the optimal $b_1$.",
     "options": [],
     "answer": "4.5",
-    "solution": "For squared error plus $\\lambda\\|w\\|^2$, differentiating gives $(X^TX+\\lambda I)w=X^Ty$. In a direction with Gram eigenvalue $d>0$, replacing $d$ by $d+\\lambda$ scales the unpenalized coefficient by $d/(d+\\lambda)$.\n\nThe two normal equations are $3b_1+b_2=18$ and $b_1+3b_2=18$. Subtracting them gives $b_1=b_2$. Hence $4b_1=18$ and $b_1=4.5$.",
+    "solution": "The two normal equations are $3b_1+b_2=18$ and $b_1+3b_2=18$. Subtracting them gives $b_1=b_2$. Hence $4b_1=18$ and $b_1=4.5$.",
     "pitfall": "Discarding the duplicate without rescaling the penalty"
   },
   {
@@ -184,7 +184,7 @@
       "$4$"
     ],
     "answer": "C",
-    "solution": "For squared error plus $\\lambda\\|w\\|^2$, differentiating gives $(X^TX+\\lambda I)w=X^Ty$. In a direction with Gram eigenvalue $d>0$, replacing $d$ by $d+\\lambda$ scales the unpenalized coefficient by $d/(d+\\lambda)$.\n\nInverting the shifted matrix gives first entry $(\\lambda-2)/((2+\\lambda)^2-1)$. The denominator stays positive and the numerator changes sign at $2$.",
+    "solution": "Inverting the shifted matrix gives first entry $(\\lambda-2)/((2+\\lambda)^2-1)$. The denominator stays positive and the numerator changes sign at $2$.",
     "pitfall": "Assuming each slope keeps its sign"
   },
   {
@@ -200,7 +200,7 @@
       "Fitted values approach the OLS projection."
     ],
     "answer": "AD",
-    "solution": "For squared error plus $\\lambda\\|w\\|^2$, differentiating gives $(X^TX+\\lambda I)w=X^Ty$. In a direction with Gram eigenvalue $d>0$, replacing $d$ by $d+\\lambda$ scales the unpenalized coefficient by $d/(d+\\lambda)$.\n\nEach positive singular direction has coefficient gain $s/(s^2+\\lambda)\\to1/s$. Kernel components stay zero. This is the minimum-norm pseudoinverse solution and yields the fitted projection.",
+    "solution": "Each positive singular direction has coefficient gain $s/(s^2+\\lambda)\\to1/s$. Kernel components stay zero. This is the minimum-norm pseudoinverse solution and yields the fitted projection.",
     "pitfall": "Confusing a singular inverse with divergence of the solution"
   },
   {
@@ -211,7 +211,7 @@
     "prompt": "A design has nonzero squared singular values $2$ and $8$. For penalty $\\lambda\\Vert b\\Vert^2$ added to RSS, find the positive $\\lambda$ giving fitted-value trace $1$.",
     "options": [],
     "answer": "4",
-    "solution": "For squared error plus $\\lambda\\|w\\|^2$, differentiating gives $(X^TX+\\lambda I)w=X^Ty$. In a direction with Gram eigenvalue $d>0$, replacing $d$ by $d+\\lambda$ scales the unpenalized coefficient by $d/(d+\\lambda)$.\n\nSolve $2/(2+\\lambda)+8/(8+\\lambda)=1$. Clearing denominators gives $\\lambda^2=16$. Only $4$ is admissible.",
+    "solution": "Solve $2/(2+\\lambda)+8/(8+\\lambda)=1$. Clearing denominators gives $\\lambda^2=16$. Only $4$ is admissible.",
     "pitfall": "Keeping the negative root"
   }
 ]

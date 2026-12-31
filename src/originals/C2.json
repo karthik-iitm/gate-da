@@ -7,7 +7,7 @@
     "prompt": "Evaluate $\\lim_{x\\to2}(x^3-3x+4)$.",
     "options": [],
     "answer": "6",
-    "solution": "The dominant term is the one that survives after a common scale is removed. Near zero, for example, $x^2/x=x$ vanishes while $\\sin x/x$ tends to one. A bounded oscillating factor disappears if its multiplier tends to zero.\n\nEvery polynomial is continuous at every real input. In particular there is no singularity at $x=2$, so the limit equals the value $2^3-3(2)+4=6$.",
+    "solution": "Every polynomial is continuous at every real input. In particular there is no singularity at $x=2$, so the limit equals the value $2^3-3(2)+4=6$.",
     "pitfall": "Differentiating an already defined expression"
   },
   {
@@ -23,7 +23,7 @@
       "Does not exist."
     ],
     "answer": "C",
-    "solution": "The dominant term is the one that survives after a common scale is removed. Near zero, for example, $x^2/x=x$ vanishes while $\\sin x/x$ tends to one. A bounded oscillating factor disappears if its multiplier tends to zero.\n\nFor negative $x$, $\\lvert x\\rvert=-x$. The quotient is constantly $-1$ on this side.",
+    "solution": "For negative $x$, $\\lvert x\\rvert=-x$. The quotient is constantly $-1$ on this side.",
     "pitfall": "Considering both sides of a one-sided limit"
   },
   {
@@ -39,7 +39,7 @@
       "$2^{-n}$"
     ],
     "answer": "ABD",
-    "solution": "The dominant term is the one that survives after a common scale is removed. Near zero, for example, $x^2/x=x$ vanishes while $\\sin x/x$ tends to one. A bounded oscillating factor disappears if its multiplier tends to zero.\n\nThe alternating term has magnitude $1/n$, which vanishes. The geometric term has ratio $1/2$. Dividing the third numerator and denominator by $n$ gives limit $1$.",
+    "solution": "The alternating term has magnitude $1/n$, which vanishes. The geometric term has ratio $1/2$. Dividing the third numerator and denominator by $n$ gives limit $1$.",
     "pitfall": "Assuming oscillating signs preclude convergence"
   },
   {
@@ -55,7 +55,7 @@
       "$9$"
     ],
     "answer": "C",
-    "solution": "The dominant term is the one that survives after a common scale is removed. Near zero, for example, $x^2/x=x$ vanishes while $\\sin x/x$ tends to one. A bounded oscillating factor disappears if its multiplier tends to zero.\n\nFor $x\\ne3$ the quotient equals $x+3$. Its limit is $6$ regardless of the missing value at $3$.",
+    "solution": "For $x\\ne3$ the quotient equals $x+3$. Its limit is $6$ regardless of the missing value at $3$.",
     "pitfall": "Interpreting zero over zero as zero"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "Find $\\lim_{x\\to\\infty}(5x^2+x)/(2x^2-7)$.",
     "options": [],
     "answer": "2.5",
-    "solution": "The dominant term is the one that survives after a common scale is removed. Near zero, for example, $x^2/x=x$ vanishes while $\\sin x/x$ tends to one. A bounded oscillating factor disappears if its multiplier tends to zero.\n\nDivide numerator and denominator by $x^2$. The ratio becomes $(5+1/x)/(2-7/x^2)$. The reciprocal terms tend to zero and the denominator tends to a nonzero constant, giving $5/2=2.5$.",
+    "solution": "Divide numerator and denominator by $x^2$. The ratio becomes $(5+1/x)/(2-7/x^2)$. The reciprocal terms tend to zero and the denominator tends to a nonzero constant, giving $5/2=2.5$.",
     "pitfall": "Subtracting leading coefficients"
   },
   {
@@ -82,7 +82,7 @@
       "$\\cos x$"
     ],
     "answer": "BCD",
-    "solution": "The dominant term is the one that survives after a common scale is removed. Near zero, for example, $x^2/x=x$ vanishes while $\\sin x/x$ tends to one. A bounded oscillating factor disappears if its multiplier tends to zero.\n\nThe middle expressions have magnitudes bounded by $\\lvert x\\rvert$ and $x^2$, so both vanish. Cosine tends to $1$. The first expression repeatedly reaches both signs of $1$.",
+    "solution": "The middle expressions have magnitudes bounded by $\\lvert x\\rvert$ and $x^2$, so both vanish. Cosine tends to $1$. The first expression repeatedly reaches both signs of $1$.",
     "pitfall": "Treating every oscillatory factor as fatal"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "Evaluate $\\lim_{n\\to\\infty}(\\sqrt{4n^2+6n}-2n)$.",
     "options": [],
     "answer": "1.5",
-    "solution": "Multiplying a difference of roots by the matching sum uses $(\\sqrt a-\\sqrt b)(\\sqrt a+\\sqrt b)=a-b$. This exposes the smaller difference hidden by the two nearly equal roots.\n\nMultiplying by the conjugate gives $6n/(\\sqrt{4n^2+6n}+2n)$. Divide by $n$ to get $6/(2+2)=1.5$.",
+    "solution": "Multiplying by the conjugate gives $6n/(\\sqrt{4n^2+6n}+2n)$. Divide by $n$ to get $6/(2+2)=1.5$.",
     "pitfall": "Subtracting divergent terms separately"
   },
   {
@@ -109,7 +109,7 @@
       "$9$"
     ],
     "answer": "B",
-    "solution": "The dominant term is the one that survives after a common scale is removed. Near zero, for example, $x^2/x=x$ vanishes while $\\sin x/x$ tends to one. A bounded oscillating factor disappears if its multiplier tends to zero.\n\nUse $1-\\cos3x=2\\sin^2(3x/2)$. The standard sine ratio tends to one, leaving $2(3/2)^2=9/2$.",
+    "solution": "Using $1-\\cos(3x)=2\\sin^2(3x/2)$, rewrite the expression as $$\\frac92\\left(\\frac{\\sin(3x/2)}{3x/2}\\right)^2.$$The fraction tends to one as its argument approaches zero, leaving $9/2$.",
     "pitfall": "Forgetting to square the frequency"
   },
   {
@@ -125,7 +125,7 @@
       "$e^{-1/x}$"
     ],
     "answer": "BC",
-    "solution": "The dominant term is the one that survives after a common scale is removed. Near zero, for example, $x^2/x=x$ vanishes while $\\sin x/x$ tends to one. A bounded oscillating factor disappears if its multiplier tends to zero.\n\nThe logarithm tends to negative infinity and the reciprocal square diverges positively. Setting $u=1/x$ makes the first and fourth expressions $-\\ln u/u$ and $e^{-u}$, both tending to zero.",
+    "solution": "The logarithm tends to negative infinity and the reciprocal square diverges positively. Setting $u=1/x$ makes the first and fourth expressions $-\\ln u/u$ and $e^{-u}$, both tending to zero.",
     "pitfall": "Ignoring the sign in an exponential"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "Evaluate $\\lim_{x\\to0}(e^{2x}-1-2x)/x^2$.",
     "options": [],
     "answer": "2",
-    "solution": "Near zero the expansions $\\ln(1+u)=u-u^2/2+O(u^3)$ and $e^u=1+u+u^2/2+O(u^3)$ keep track of cancellation. For positive bases a variable exponent can be brought down by taking a logarithm.\n\nBoth numerator and denominator vanish to second order. Applying l’Hôpital twice gives $4e^{2x}/2$, tending to $2$.",
+    "solution": "In $e^{2x}=1+2x+(2x)^2/2!+O(x^3)$ the first two terms cancel exactly with the subtractions. The numerator is therefore $2x^2+O(x^3)$. Dividing by $x^2$ leaves $2+O(x)$, whose limit is $2$.",
     "pitfall": "Omitting the factorial in the quadratic term"
   },
   {
@@ -168,7 +168,7 @@
       "$\\sqrt{\\lvert f(x)\\rvert}$"
     ],
     "answer": "ACD",
-    "solution": "The dominant term is the one that survives after a common scale is removed. Near zero, for example, $x^2/x=x$ vanishes while $\\sin x/x$ tends to one. A bounded oscillating factor disappears if its multiplier tends to zero.\n\nThe first, third and fourth magnitudes are bounded by $\\lvert x\\rvert,x^2,\\lvert x\\rvert$. Taking $f(x)=x^2$ makes the second ratio one.",
+    "solution": "The first, third and fourth magnitudes are bounded by $\\lvert x\\rvert,x^2,\\lvert x\\rvert$. Taking $f(x)=x^2$ makes the second ratio one.",
     "pitfall": "Confusing a bounded ratio with a vanishing ratio"
   },
   {
@@ -179,7 +179,7 @@
     "prompt": "A sequence is defined by $a_1=1$ and $a_{n+1}=\\sqrt{6+a_n}$ for $n\\ge1$. Find $\\lim_{n\\to\\infty}a_n$.",
     "options": [],
     "answer": "3",
-    "solution": "Multiplying a difference of roots by the matching sum uses $(\\sqrt a-\\sqrt b)(\\sqrt a+\\sqrt b)=a-b$. This exposes the smaller difference hidden by the two nearly equal roots.\n\nThe increasing map sends $[1,3]$ into itself. Since $a_2>a_1$, induction gives an increasing bounded sequence. Its limit solves $L^2-L-6=0$. Only $3$ lies in the interval.",
+    "solution": "The increasing map sends $[1,3]$ into itself. Since $a_2>a_1$, induction gives an increasing bounded sequence. Its limit solves $L^2-L-6=0$. Only $3$ lies in the interval.",
     "pitfall": "Solving for a fixed point without proving convergence"
   },
   {
@@ -195,7 +195,7 @@
       "$-1$"
     ],
     "answer": "A",
-    "solution": "Near zero the expansions $\\ln(1+u)=u-u^2/2+O(u^3)$ and $e^u=1+u+u^2/2+O(u^3)$ keep track of cancellation. For positive bases a variable exponent can be brought down by taking a logarithm.\n\nThe log of the ratio is $n\\ln(1+1/n)-1=-1/(2n)+O(n^{-2})$. Exponentiating gives $1-1/(2n)+O(n^{-2})$. Subtract one and scale by $n$.",
+    "solution": "The leading limit of the ratio is one, so the multiplier $n$ makes its first correction important. Expanding the logarithm gives $$n\\ln(1+1/n)-1=-\\frac1{2n}+O(n^{-2}).$$Exponentiating gives $1-1/(2n)+O(n^{-2})$. After subtracting one and multiplying by $n$, the expression is $-1/2+O(1/n)$, which tends to $-1/2$.",
     "pitfall": "Replacing the ratio by its limit before scaling"
   },
   {
@@ -211,7 +211,7 @@
       "The limit is $-1/6$."
     ],
     "answer": "ABD",
-    "solution": "The dominant term is the one that survives after a common scale is removed. Near zero, for example, $x^2/x=x$ vanishes while $\\sin x/x$ tends to one. A bounded oscillating factor disappears if its multiplier tends to zero.\n\nUsing $\\sin x=x-x^3/6+O(x^5)$ leaves $(1-a)/x^2-b/x-1/6+O(x^2)$. Finiteness forces both divergent coefficients to vanish, leaving $-1/6$.",
+    "solution": "Using $\\sin x=x-x^3/6+O(x^5)$ leaves $(1-a)/x^2-b/x-1/6+O(x^2)$. Finiteness forces both divergent coefficients to vanish, leaving $-1/6$.",
     "pitfall": "Cancelling only the lowest-order term"
   }
 ]

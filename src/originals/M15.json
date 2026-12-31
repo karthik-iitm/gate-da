@@ -7,7 +7,7 @@
     "prompt": "Find the one-dimensional centroid of points $2$, $4$ and $12$.",
     "options": [],
     "answer": "6",
-    "solution": "For any candidate center $c$, the sum of squared distances equals the sum about the cluster mean plus $n\\|c-\\bar x\\|^2$. The cross terms cancel because deviations sum to zero. A medoid has the extra restriction of being an observed point.\n\nThe arithmetic mean is $(2+4+12)/3=6$. The sum of squared distances to a center $c$ is minimized where the signed deviations from $c$ sum to zero.",
+    "solution": "The arithmetic mean is $(2+4+12)/3=6$. The sum of squared distances to a center $c$ is minimized where the signed deviations from $c$ sum to zero.",
     "pitfall": "Using the median"
   },
   {
@@ -23,7 +23,7 @@
       "Medoids can use pairwise dissimilarities without coordinates."
     ],
     "answer": "ACD",
-    "solution": "For any candidate center $c$, the sum of squared distances equals the sum about the cluster mean plus $n\\|c-\\bar x\\|^2$. The cross terms cancel because deviations sum to zero. A medoid has the extra restriction of being an observed point.\n\nA medoid minimizes cost among candidate objects. A mean can lie between observations, as for points $0$ and $2$. Computing sums of supplied dissimilarities requires no coordinates.",
+    "solution": "A medoid minimizes cost among candidate objects. A mean can lie between observations, as for points $0$ and $2$. Computing sums of supplied dissimilarities requires no coordinates.",
     "pitfall": "Treating every representative as a sample"
   },
   {
@@ -39,7 +39,7 @@
       "Sum of squared distances between all pairs of centers"
     ],
     "answer": "A",
-    "solution": "For any candidate center $c$, the sum of squared distances equals the sum about the cluster mean plus $n\\|c-\\bar x\\|^2$. The cross terms cancel because deviations sum to zero. A medoid has the extra restriction of being an observed point.\n\nEach point contributes the squared Euclidean distance to its assigned centroid. With fixed assignments, the arithmetic mean minimizes this sum in each cluster. Unsquared distances would instead lead to a geometric median. The objective adds the contributions of all points, so the largest distance alone does not determine it.",
+    "solution": "Each point contributes the squared Euclidean distance to its assigned centroid. With fixed assignments, the arithmetic mean minimizes this sum in each cluster. Unsquared distances would instead lead to a geometric median. The objective adds the contributions of all points, so the largest distance alone does not determine it.",
     "pitfall": "Using an unsquared objective"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "Centers are $1$ and $9$. For point $6$ find its contribution to the $k$-means objective after nearest-center assignment.",
     "options": [],
     "answer": "9",
-    "solution": "Comparing squared distances to two centers cancels the common $\\|x\\|^2$ term. The tie boundary is the perpendicular bisector, with a half-space on each side. Moving the centers can therefore change assignments.\n\nDistances are $5$ and $3$. The nearer center contributes $3^2=9$.",
+    "solution": "Distances are $5$ and $3$. The nearer center contributes $3^2=9$.",
     "pitfall": "Returning the distance"
   },
   {
@@ -66,7 +66,7 @@
       "Replace centers by means of their assigned points."
     ],
     "answer": "BD",
-    "solution": "For any candidate center $c$, the sum of squared distances equals the sum about the cluster mean plus $n\\|c-\\bar x\\|^2$. The cross terms cancel because deviations sum to zero. A medoid has the extra restriction of being an observed point.\n\nAssignment minimizes each point’s cost for fixed centers. The mean minimizes each cluster cost with assignments fixed. Arbitrary moves lack those guarantees.",
+    "solution": "Assignment minimizes each point’s cost for fixed centers. The mean minimizes each cluster cost with assignments fixed. Arbitrary moves lack those guarantees.",
     "pitfall": "Assuming every center update improves cost"
   },
   {
@@ -82,7 +82,7 @@
       "$2$"
     ],
     "answer": "D",
-    "solution": "For any candidate center $c$, the sum of squared distances equals the sum about the cluster mean plus $n\\|c-\\bar x\\|^2$. The cross terms cancel because deviations sum to zero. A medoid has the extra restriction of being an observed point.\n\nCandidate total distances are $12$ at zero, $10$ at $2$ and $18$ at $10$. Thus $2$ minimizes the sum.",
+    "solution": "Candidate total distances are $12$ at zero, $10$ at $2$ and $18$ at $10$. Thus $2$ minimizes the sum.",
     "pitfall": "Using the arithmetic mean"
   },
   {
@@ -98,7 +98,7 @@
       "$19$"
     ],
     "answer": "B",
-    "solution": "For any candidate center $c$, the sum of squared distances equals the sum about the cluster mean plus $n\\|c-\\bar x\\|^2$. The cross terms cancel because deviations sum to zero. A medoid has the extra restriction of being an observed point.\n\nShifting the center adds $n$ times the squared distance from the old mean, because deviations from that mean sum to zero. The new cost is $15+6(6-4)^2=39$.",
+    "solution": "Shifting the center adds $n$ times the squared distance from the old mean, because deviations from that mean sum to zero. The new cost is $15+6(6-4)^2=39$.",
     "pitfall": "Adding only one squared shift"
   },
   {
@@ -114,7 +114,7 @@
       "Orthogonal transformation"
     ],
     "answer": "ABD",
-    "solution": "Comparing squared distances to two centers cancels the common $\\|x\\|^2$ term. The tie boundary is the perpendicular bisector, with a half-space on each side. Moving the centers can therefore change assignments.\n\nTranslation and orthogonal transformations preserve all distances to the corresponding centroids. Uniform scaling by $c>0$ multiplies every candidate objective by $c^2$, preserving ties and rankings. Scaling just one axis can change the answer. For the four corners of a square with $k=2$, horizontal and vertical splits tie. Stretching the square horizontally favours grouping the left pair and the right pair.",
+    "solution": "Translation and orthogonal transformations preserve all distances to the corresponding centroids. Uniform scaling by $c>0$ multiplies every candidate objective by $c^2$, preserving ties and rankings. Scaling just one axis can change the answer. For the four corners of a square with $k=2$, horizontal and vertical splits tie. Stretching the square horizontally favours grouping the left pair and the right pair.",
     "pitfall": "Assuming feature scales never matter"
   },
   {
@@ -125,7 +125,7 @@
     "prompt": "For inputs $0$, $2$, $3$, $9$, $11$ and starting centers $0$ and $8$, perform one assignment and mean update. Find the sum of the new centers, rounded to two decimals.",
     "options": [],
     "answer": "11.67",
-    "solution": "For any candidate center $c$, the sum of squared distances equals the sum about the cluster mean plus $n\\|c-\\bar x\\|^2$. The cross terms cancel because deviations sum to zero. A medoid has the extra restriction of being an observed point.\n\nThe boundary is $4$. The left mean is $5/3$ and the right mean is $10$. Their sum is $35/3$, rounding to $11.67$.",
+    "solution": "The boundary is $4$. The left mean is $5/3$ and the right mean is $10$. Their sum is $35/3$, rounding to $11.67$.",
     "pitfall": "Returning the initial boundary"
   },
   {
@@ -152,7 +152,7 @@
       "Cost strictly decreases even with identical inputs."
     ],
     "answer": "AB",
-    "solution": "For any candidate center $c$, the sum of squared distances equals the sum about the cluster mean plus $n\\|c-\\bar x\\|^2$. The cross terms cancel because deviations sum to zero. A medoid has the extra restriction of being an observed point.\n\nSplitting a nonsingleton and reoptimizing cannot increase cost. Singletons give zero. Repeated inputs can tie and Lloyd iterations can stop at suboptimal assignments.",
+    "solution": "Splitting a nonsingleton and reoptimizing cannot increase cost. Singletons give zero. Repeated inputs can tie and Lloyd iterations can stop at suboptimal assignments.",
     "pitfall": "Confusing local convergence with optimality"
   },
   {
@@ -184,7 +184,7 @@
       "Putting $7$ in a cluster by itself and the other points together yields a lower cost."
     ],
     "answer": "BCD",
-    "solution": "Comparing squared distances to two centers cancels the common $\\|x\\|^2$ term. The tie boundary is the perpendicular bisector, with a half-space on each side. Moving the centers can therefore change assignments.\n\nThe means are $1$ and $5$. Point $3$ ties and stays, with all others strictly assigned. Cost is $2+8=10$. Isolating $7$ leaves a triple with cost $14/3$, proving suboptimality.",
+    "solution": "The means are $1$ and $5$. Point $3$ ties and stays, with all others strictly assigned. Cost is $2+8=10$. Isolating $7$ leaves a triple with cost $14/3$, proving suboptimality.",
     "pitfall": "Ignoring the tie rule"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "For data $0$, $1$, $4$ and $5$ on the line, find the globally minimal two-means sum of squared errors.",
     "options": [],
     "answer": "1",
-    "solution": "For any candidate center $c$, the sum of squared distances equals the sum about the cluster mean plus $n\\|c-\\bar x\\|^2$. The cross terms cancel because deviations sum to zero. A medoid has the extra restriction of being an observed point.\n\nA nearest-center split can be chosen contiguous. The middle cut gives means $0.5$ and $4.5$ and four costs $0.25$. Either end cut leaves a triple with cost $26/3$, so the minimum is $1$.",
+    "solution": "A nearest-center split can be chosen contiguous. The middle cut gives means $0.5$ and $4.5$ and four costs $0.25$. Either end cut leaves a triple with cost $26/3$, so the minimum is $1$.",
     "pitfall": "Treating a candidate partition as proof of optimality"
   },
   {
@@ -211,7 +211,7 @@
       "$\\frac{n}{n+1}\\Vert x-\\mu\\Vert^2$"
     ],
     "answer": "D",
-    "solution": "For any candidate center $c$, the sum of squared distances equals the sum about the cluster mean plus $n\\|c-\\bar x\\|^2$. The cross terms cancel because deviations sum to zero. A medoid has the extra restriction of being an observed point.\n\nThe center shifts by $(x-\\mu)/(n+1)$. The old points add $n/(n+1)^2$ times the squared distance and the new point adds $n^2/(n+1)^2$ times it. Sum the factors.",
+    "solution": "Put $d=x-\\mu$. The new centroid is $\\mu+d/(n+1)$. For the original points the residuals about $\\mu$ sum to zero, so the cross terms cancel when we expand their squared distances about the new center. Their total increases by $n\\|d\\|^2/(n+1)^2$.\n\nThe new point has residual $d-d/(n+1)=nd/(n+1)$. Adding its squared length gives $$\\frac{n+n^2}{(n+1)^2}\\|d\\|^2=\\frac{n}{n+1}\\|x-\\mu\\|^2.$$",
     "pitfall": "Holding the centroid fixed"
   }
 ]

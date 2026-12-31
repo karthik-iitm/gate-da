@@ -7,7 +7,7 @@
     "prompt": "Starting from $12$ singleton clusters, how many binary merges leave $5$ clusters?",
     "options": [],
     "answer": "7",
-    "solution": "A binary agglomerative step replaces two current groups with their union. Reading the hierarchy upward records successive merges. A horizontal cut retains exactly the groups formed below it and still distinct above it.\n\nEach merge reduces the count by one. Subtract $12-5=7$.",
+    "solution": "Each merge reduces the count by one. Subtract $12-5=7$.",
     "pitfall": "Counting the starting state"
   },
   {
@@ -23,7 +23,7 @@
       "Each leaf represents one observation."
     ],
     "answer": "ABD",
-    "solution": "A binary agglomerative step replaces two current groups with their union. Reading the hierarchy upward records successive merges. A horizontal cut retains exactly the groups formed below it and still distinct above it.\n\nNested unions give one parent to each merged cluster. The two children may have arbitrary positive sizes.",
+    "solution": "Nested unions give one parent to each merged cluster. The two children may have arbitrary positive sizes.",
     "pitfall": "Assuming a balanced tree"
   },
   {
@@ -39,7 +39,7 @@
       "Repeatedly update a fixed number of means."
     ],
     "answer": "A",
-    "solution": "A binary agglomerative step replaces two current groups with their union. Reading the hierarchy upward records successive merges. A horizontal cut retains exactly the groups formed below it and still distinct above it.\n\nDivisive clustering builds the hierarchy from the root down. Singleton merging is agglomerative.",
+    "solution": "Divisive clustering builds the hierarchy from the root down. Singleton merging is agglomerative.",
     "pitfall": "Reversing top-down and bottom-up"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "For $A=\\{1,6\\}, B=\\{9,15\\}$ on the line, find the single-linkage distance.",
     "options": [],
     "answer": "3",
-    "solution": "Form the list of distances with one endpoint in each cluster. Single linkage uses its minimum, complete linkage its maximum and average linkage its mean. Merging clusters concatenates lists, so their sizes matter for an average.\n\nSingle linkage uses the smallest distance between a point in one cluster and a point in the other. The closest pair is $6$ and $9$, so the distance is $9-6=3$.",
+    "solution": "Single linkage uses the smallest distance between a point in one cluster and a point in the other. The closest pair is $6$ and $9$, so the distance is $9-6=3$.",
     "pitfall": "Using the closest within-cluster pair"
   },
   {
@@ -66,7 +66,7 @@
       "$2$"
     ],
     "answer": "C",
-    "solution": "Form the list of distances with one endpoint in each cluster. Single linkage uses its minimum, complete linkage its maximum and average linkage its mean. Merging clusters concatenates lists, so their sizes matter for an average.\n\nThe farthest cross pair is $0$ and $8$. Complete linkage uses that maximum.",
+    "solution": "The farthest cross pair is $0$ and $8$. Complete linkage uses that maximum.",
     "pitfall": "Using the nearest pair"
   },
   {
@@ -82,7 +82,7 @@
       "$a=(s+c)/2$"
     ],
     "answer": "ABC",
-    "solution": "Form the list of distances with one endpoint in each cluster. Single linkage uses its minimum, complete linkage its maximum and average linkage its mean. Merging clusters concatenates lists, so their sizes matter for an average.\n\nA mean lies between the extremes. Matching extremes force equality throughout. Distances $1$, $2$, $6$ have mean $3$, different from midrange $3.5$.",
+    "solution": "A mean lies between the extremes. Matching extremes force equality throughout. Distances $1$, $2$, $6$ have mean $3$, different from midrange $3.5$.",
     "pitfall": "Averaging only extreme distances"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "For clusters $\\{0,2,4\\}$ and $\\{7,9\\}$, find average linkage using all absolute cross distances.",
     "options": [],
     "answer": "6",
-    "solution": "Form the list of distances with one endpoint in each cluster. Single linkage uses its minimum, complete linkage its maximum and average linkage its mean. Merging clusters concatenates lists, so their sizes matter for an average.\n\nAll right points exceed all left points. The average difference equals the difference of means $8-2=6$.",
+    "solution": "All right points exceed all left points. The average difference equals the difference of means $8-2=6$.",
     "pitfall": "Averaging within-cluster distances"
   },
   {
@@ -109,7 +109,7 @@
       "Complete linkage at the same threshold always gives the same partition."
     ],
     "answer": "AB",
-    "solution": "Form the list of distances with one endpoint in each cluster. Single linkage uses its minimum, complete linkage its maximum and average linkage its mean. Merging clusters concatenates lists, so their sizes matter for an average.\n\nSingle linkage produces connected components of the threshold graph. A chain $0$, $1$, $2$ at threshold $1$ joins its endpoints despite distance $2$. Complete linkage cannot join all three then.",
+    "solution": "Single linkage produces connected components of the threshold graph. A chain $0$, $1$, $2$ at threshold $1$ joins its endpoints despite distance $2$. Complete linkage cannot join all three then.",
     "pitfall": "Confusing paths with direct edges"
   },
   {
@@ -125,7 +125,7 @@
       "Join $4$ and $9$"
     ],
     "answer": "A",
-    "solution": "A binary agglomerative step replaces two current groups with their union. Reading the hierarchy upward records successive merges. A horizontal cut retains exactly the groups formed below it and still distinct above it.\n\nFirst merge $0$ and $1$. Distances to $4$ and $9$ become $4$ and $9$, while $4$ to $9$ is $5$. The minimum is $4$.",
+    "solution": "First merge $0$ and $1$. Distances to $4$ and $9$ become $4$ and $9$, while $4$ to $9$ is $5$. The minimum is $4$.",
     "pitfall": "Using distance from a new centroid"
   },
   {
@@ -152,7 +152,7 @@
       "Complete"
     ],
     "answer": "BD",
-    "solution": "Form the list of distances with one endpoint in each cluster. Single linkage uses its minimum, complete linkage its maximum and average linkage its mean. Merging clusters concatenates lists, so their sizes matter for an average.\n\nMinimum and maximum commute with increasing maps. For example, first merge A and B at $0.5$. Let their distances to C be $1$ and $8$ and to D be $5$ and $5$, with CD at $10$. Average linkage chooses C since $4.5<5$. After squaring it chooses D since $32.5>25$. Taking square roots of the original distances reverses this comparison for root mean square linkage.",
+    "solution": "Minimum and maximum commute with increasing maps. For example, first merge A and B at $0.5$. Let their distances to C be $1$ and $8$ and to D be $5$ and $5$, with CD at $10$. Average linkage chooses C since $4.5<5$. After squaring it chooses D since $32.5>25$. Taking square roots of the original distances reverses this comparison for root mean square linkage.",
     "pitfall": "Assuming nonlinear transforms preserve means"
   },
   {
@@ -168,7 +168,7 @@
       "$3$"
     ],
     "answer": "A",
-    "solution": "Form the list of distances with one endpoint in each cluster. Single linkage uses its minimum, complete linkage its maximum and average linkage its mean. Merging clusters concatenates lists, so their sizes matter for an average.\n\nThe path A–B–C–D has maximum edge $4$. Below $4$ the pairs AB and CD are disconnected. Hence the merge height is $4$.",
+    "solution": "The path A–B–C–D has maximum edge $4$. Below $4$ the pairs AB and CD are disconnected. Hence the merge height is $4$.",
     "pitfall": "Using direct distance"
   },
   {
@@ -184,7 +184,7 @@
       "$4$"
     ],
     "answer": "C",
-    "solution": "A binary agglomerative step replaces two current groups with their union. Reading the hierarchy upward records successive merges. A horizontal cut retains exactly the groups formed below it and still distinct above it.\n\nFour pairs lie in different initial groups and first meet at height $7$. The other two pairs meet at heights $2$ and $3$. The mean is $(2+3+4\\times7)/6=5.5$.",
+    "solution": "Four pairs lie in different initial groups and first meet at height $7$. The other two pairs meet at heights $2$ and $3$. The mean is $(2+3+4\\times7)/6=5.5$.",
     "pitfall": "Averaging internal nodes equally"
   },
   {
@@ -200,7 +200,7 @@
       "The two-cluster partition is unique."
     ],
     "answer": "ABC",
-    "solution": "A binary agglomerative step replaces two current groups with their union. Reading the hierarchy upward records successive merges. A horizontal cut retains exactly the groups formed below it and still distinct above it.\n\nEither unit edge can merge first. The distances to the remaining point are then $1$ and $2$, so minimum and maximum give different final heights. The initial pair is not unique.",
+    "solution": "Either unit edge can merge first. The distances to the remaining point are then $1$ and $2$, so minimum and maximum give different final heights. The initial pair is not unique.",
     "pitfall": "Assuming a fixed hierarchy under ties"
   },
   {
@@ -211,7 +211,7 @@
     "prompt": "A divisive method starts with $0$, $1$, $5$, $6$ and $12$ on the line and chooses a threshold split minimizing total within-child squared deviations from child means. Find the reduction in squared error.",
     "options": [],
     "answer": "64.8",
-    "solution": "A binary agglomerative step replaces two current groups with their union. Reading the hierarchy upward records successive merges. A horizontal cut retains exactly the groups formed below it and still distinct above it.\n\nThe full mean is $4.8$. For each cut compute the between-group sum $n_Ln_R(\\bar x_L-\\bar x_R)^2/5$. The four reductions are $28.8$, about $61.63$, $58.8$ and $64.8$. The largest isolates $12$.",
+    "solution": "The parent has sum $24$ and sum of squares $206$, so its squared error is $206-24^2/5=90.8$. For each child subtract its squared sum divided by its size from its sum of squares. The cuts after $0,1,5,6$ give combined errors $62,29.17$ (rounded), $32,26$, respectively.\n\nThe best split isolates $12$. The other four points have mean $3$ and squared deviations $9,4,4,9$, totaling $26$. The reduction is $90.8-26=64.8$.",
     "pitfall": "Choosing the largest gap without comparing costs"
   }
 ]

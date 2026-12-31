@@ -7,7 +7,7 @@
     "prompt": "A normal measurement has mean $50$ and variance $16$. Find the standard score of $44$.",
     "options": [],
     "answer": "-1.5",
-    "solution": "Subtracting the mean measures displacement and dividing by standard deviation expresses that displacement in standard units. For a normal variable the result has CDF $\\Phi$, with $\\Phi(-z)=1-\\Phi(z)$ by symmetry.\n\nThe standard deviation is $4$. Subtract the mean and divide by $4$ to get $(44-50)/4=-1.5$.",
+    "solution": "The standard deviation is $4$. Subtract the mean and divide by $4$ to get $(44-50)/4=-1.5$.",
     "pitfall": "Dividing by the variance"
   },
   {
@@ -23,7 +23,7 @@
       "$E[Z^2]=1$"
     ],
     "answer": "ACD",
-    "solution": "Subtracting the mean measures displacement and dividing by standard deviation expresses that displacement in standard units. For a normal variable the result has CDF $\\Phi$, with $\\Phi(-z)=1-\\Phi(z)$ by symmetry.\n\nSymmetry gives the midpoint and reflected tail. Continuity gives zero point mass. Adding the squared mean zero to variance one gives second moment one.",
+    "solution": "Symmetry gives the midpoint and reflected tail. Continuity gives zero point mass. Adding the squared mean zero to variance one gives second moment one.",
     "pitfall": "Assigning the entire lower half to zero"
   },
   {
@@ -39,7 +39,7 @@
       "$0.6826$"
     ],
     "answer": "C",
-    "solution": "Subtracting the mean measures displacement and dividing by standard deviation expresses that displacement in standard units. For a normal variable the result has CDF $\\Phi$, with $\\Phi(-z)=1-\\Phi(z)$ by symmetry.\n\nThe threshold is one standard deviation above the mean. Its upper tail is $1-0.8413=0.1587$.",
+    "solution": "The threshold is one standard deviation above the mean. Its upper tail is $1-0.8413=0.1587$.",
     "pitfall": "Reading the lower tail"
   },
   {
@@ -55,7 +55,7 @@
       "$(1,4)$"
     ],
     "answer": "A",
-    "solution": "Subtracting the mean measures displacement and dividing by standard deviation expresses that displacement in standard units. For a normal variable the result has CDF $\\Phi$, with $\\Phi(-z)=1-\\Phi(z)$ by symmetry.\n\nThe mean becomes $5-6=-1$. Multiplying the original variance by $(-2)^2$ gives $16$. The transformed distribution remains normal.",
+    "solution": "The mean becomes $5-6=-1$. Multiplying the original variance by $(-2)^2$ gives $16$. The transformed distribution remains normal.",
     "pitfall": "Using a signed variance multiplier"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "For standard normal $Z$, use $\\Phi(1.5)=0.9332$ to estimate $P(\\lvert Z\\rvert<1.5)$. Give your estimate to four decimal places.",
     "options": [],
     "answer": "0.8664",
-    "solution": "Subtracting the mean measures displacement and dividing by standard deviation expresses that displacement in standard units. For a normal variable the result has CDF $\\Phi$, with $\\Phi(-z)=1-\\Phi(z)$ by symmetry.\n\nSymmetry gives lower endpoint probability $0.0668$. Subtract it from $0.9332$ to obtain $0.8664$.",
+    "solution": "Symmetry gives lower endpoint probability $0.0668$. Subtract it from $0.9332$ to obtain $0.8664$.",
     "pitfall": "Removing only one tail"
   },
   {
@@ -82,7 +82,7 @@
       "Its mean is $8$."
     ],
     "answer": "BCD",
-    "solution": "Subtracting the mean measures displacement and dividing by standard deviation expresses that displacement in standard units. For a normal variable the result has CDF $\\Phi$, with $\\Phi(-z)=1-\\Phi(z)$ by symmetry.\n\nThe sum is normal with mean $32$ and variance $64$. Dividing by four gives mean $8$ and variance $64/16=4$, hence standard deviation $2$.",
+    "solution": "The sum is normal with mean $32$ and variance $64$. Dividing by four gives mean $8$ and variance $64/16=4$, hence standard deviation $2$.",
     "pitfall": "Using the spread of an individual measurement"
   },
   {
@@ -98,7 +98,7 @@
       "$\\Phi(1)$"
     ],
     "answer": "D",
-    "solution": "Subtracting the mean measures displacement and dividing by standard deviation expresses that displacement in standard units. For a normal variable the result has CDF $\\Phi$, with $\\Phi(-z)=1-\\Phi(z)$ by symmetry.\n\nThe difference is normal with mean $3$ and variance $9$. The cutoff zero has standard score $-1$, so the probability above it is $\\Phi(1)$.",
+    "solution": "The difference is normal with mean $3$ and variance $9$. The cutoff zero has standard score $-1$, so the probability above it is $\\Phi(1)$.",
     "pitfall": "Subtracting independent variances"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "A normal variable has $10$th percentile $18$ and $90$th percentile $42$. Find its median.",
     "options": [],
     "answer": "30",
-    "solution": "Subtracting the mean measures displacement and dividing by standard deviation expresses that displacement in standard units. For a normal variable the result has CDF $\\Phi$, with $\\Phi(-z)=1-\\Phi(z)$ by symmetry.\n\nThe two quantiles have equal and opposite standard scores. Their midpoint $(18+42)/2=30$ is the centre of symmetry and hence the median.",
+    "solution": "The two quantiles have equal and opposite standard scores. Their midpoint $(18+42)/2=30$ is the centre of symmetry and hence the median.",
     "pitfall": "Treating a percentile as a percentage of the maximum"
   },
   {
@@ -125,7 +125,7 @@
       "$X$ and $Y$ are independent."
     ],
     "answer": "ABC",
-    "solution": "Linear combinations of jointly normal variables are normal. Their variances include twice each pairwise covariance times the two coefficients. An independent random choice between such combinations requires checking the conditional laws separately.\n\nThe two variances are $2\\pm2(0.5)$. Covariance of sum and difference equals the difference of the individual variances, zero. Joint normality converts this to independence. The original covariance is nonzero.",
+    "solution": "The two variances are $2\\pm2(0.5)$. Covariance of sum and difference equals the difference of the individual variances, zero. Joint normality converts this to independence. The original covariance is nonzero.",
     "pitfall": "Applying independence to the original correlated pair"
   },
   {
@@ -136,7 +136,7 @@
     "prompt": "Independent normal measurements $X,Y$ of a common mean have variances $3$ and $9$. Find the weight $w$ minimizing the variance of $wX+(1-w)Y$.",
     "options": [],
     "answer": "0.75",
-    "solution": "Linear combinations of jointly normal variables are normal. Their variances include twice each pairwise covariance times the two coefficients. An independent random choice between such combinations requires checking the conditional laws separately.\n\nThe variance is $3w^2+9(1-w)^2$. Its derivative $24w-18$ vanishes at $3/4$, and its positive second derivative ensures a minimum.",
+    "solution": "The variance is $3w^2+9(1-w)^2$. Its derivative $24w-18$ vanishes at $3/4$, and its positive second derivative ensures a minimum.",
     "pitfall": "Giving the noisier measurement the larger weight"
   },
   {
@@ -152,7 +152,7 @@
       "$1-2p$"
     ],
     "answer": "A",
-    "solution": "Subtracting the mean measures displacement and dividing by standard deviation expresses that displacement in standard units. For a normal variable the result has CDF $\\Phi$, with $\\Phi(-z)=1-\\Phi(z)$ by symmetry.\n\nThe numerator event implies the condition. Symmetry gives $P(Z>-1)=1-p$. Dividing the intersection probability $p$ by this mass gives the ratio.",
+    "solution": "The numerator event implies the condition. Symmetry gives $P(Z>-1)=1-p$. Dividing the intersection probability $p$ by this mass gives the ratio.",
     "pitfall": "Using the probability of the central interval as denominator"
   },
   {
@@ -168,7 +168,7 @@
       "The sign of $Z$ is independent of $A$."
     ],
     "answer": "BCD",
-    "solution": "Subtracting the mean measures displacement and dividing by standard deviation expresses that displacement in standard units. For a normal variable the result has CDF $\\Phi$, with $\\Phi(-z)=1-\\Phi(z)$ by symmetry.\n\nFold the two symmetric halves. Integrating $2ze^{-z^2/2}/\\sqrt{2\\pi}$ over positive $z$ gives $\\sqrt{2/\\pi}$. Squaring removes the fold. For every magnitude interval the two signs contribute equally, proving independence. A nonconstant nonnegative variable cannot be normal.",
+    "solution": "Fold the two symmetric halves. Integrating $2ze^{-z^2/2}/\\sqrt{2\\pi}$ over positive $z$ gives $\\sqrt{2/\\pi}$. Squaring removes the fold. For every magnitude interval the two signs contribute equally, proving independence. A nonconstant nonnegative variable cannot be normal.",
     "pitfall": "Equating the mean magnitude with the magnitude of the mean"
   },
   {
@@ -184,7 +184,7 @@
       "$P(Y+Z=0)=1/2$"
     ],
     "answer": "ABD",
-    "solution": "Linear combinations of jointly normal variables are normal. Their variances include twice each pairwise covariance times the two coefficients. An independent random choice between such combinations requires checking the conditional laws separately.\n\nReflection leaves the normal law invariant. The mixed moment is $E[S]E[Z^2]=0$. The sum vanishes when $S=-1$ and otherwise equals $2Z$. This nonconstant sum has an atom at zero, ruling out joint normality.",
+    "solution": "Reflection leaves the normal law invariant. The mixed moment is $E[S]E[Z^2]=0$. The sum vanishes when $S=-1$ and otherwise equals $2Z$. This nonconstant sum has an atom at zero, ruling out joint normality.",
     "pitfall": "Inferring joint normality from normal marginals"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "For independent standard normals $Z_1,Z_2,Z_3$, let $A=(Z_1+Z_2)/2$ and $B=(Z_2+Z_3)/2$. Find $8\\operatorname{Var}(A\\mid B)$.",
     "options": [],
     "answer": "3",
-    "solution": "Linear combinations of jointly normal variables are normal. Their variances include twice each pairwise covariance times the two coefficients. An independent random choice between such combinations requires checking the conditional laws separately.\n\nEach variance is $1/2$ and the shared term gives covariance $1/4$. The residual $A-B/2$ has zero covariance with $B$ and is independent of it by joint normality. Its variance is $1/2-(1/4)^2/(1/2)=3/8$. Multiply by eight.",
+    "solution": "Each variance is $1/2$ and the shared term gives covariance $1/4$. The residual $A-B/2$ has zero covariance with $B$ and is independent of it by joint normality. Its variance is $1/2-(1/4)^2/(1/2)=3/8$. Multiply by eight.",
     "pitfall": "Treating overlapping averages as independent"
   },
   {

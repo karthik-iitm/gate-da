@@ -12,7 +12,7 @@
       "`[2, 5]`"
     ],
     "answer": "B",
-    "solution": "Picture each list as a box and each variable as an arrow. Assignment can redirect one arrow, whereas mutation changes the box seen through every arrow pointing there. A shallow copy creates a new outer box but retains references to its elements.\n\nAssignment binds both names to one list. Writing through b changes its first element from $3$ to $5$.",
+    "solution": "Assignment binds both names to one list. Writing through b changes its first element from $3$ to $5$.",
     "pitfall": "Confusing assignment with copying"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "In Python $3$, what integer is printed?\n`a = [2, 4, 6, 8, 10]\nprint(a[-2] - a[1])`",
     "options": [],
     "answer": "4",
-    "solution": "Python applies the rules of the object receiving the operation. For example, negative sequence indices count from the end, and a slice stops before its upper bound. Mapping keys instead select by equality and hash.\n\nNegative indices count back from the end, so index $-2$ selects the second-to-last entry, $8$. Index $1$ selects the second entry from the left, $4$. The program prints $8-4=4$.",
+    "solution": "Negative indices count back from the end, so index $-2$ selects the second-to-last entry, $8$. Index $1$ selects the second entry from the left, $4$. The program prints $8-4=4$.",
     "pitfall": "Counting from the right starting at zero"
   },
   {
@@ -55,7 +55,7 @@
       "`[]`"
     ],
     "answer": "C",
-    "solution": "Python applies the rules of the object receiving the operation. For example, negative sequence indices count from the end, and a slice stops before its upper bound. Mapping keys instead select by equality and hash.\n\nStarting at index $4$, step back to $2$. The stop index $0$ is excluded. The selected entries are $9$ and $5$.",
+    "solution": "Starting at index $4$, step back to $2$. The stop index $0$ is excluded. The selected entries are $9$ and $5$.",
     "pitfall": "Including the stopping index"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "What integer does this Python $3$ program print?\n`def bump(a):\n    a[0] += 1\n    a = [9]\n    return a[0]\n\nv = [2]\nbump(v)\nprint(bump(v) + v[0])`",
     "options": [],
     "answer": "13",
-    "solution": "Picture each list as a box and each variable as an arrow. Assignment can redirect one arrow, whereas mutation changes the box seen through every arrow pointing there. A shallow copy creates a new outer box but retains references to its elements.\n\nBoth calls increment the first entry of the caller’s list. Reassigning the local parameter to a new list leaves the caller’s reference intact. After the two increments the original list is $[4]$. The second call returns $9$ from its local list, giving $9+4=13$.",
+    "solution": "Both calls increment the first entry of the caller’s list. Reassigning the local parameter to a new list leaves the caller’s reference intact. After the two increments the original list is $[4]$. The second call returns $9$ from its local list, giving $9+4=13$.",
     "pitfall": "Treating local rebinding as a write to the original list"
   },
   {
@@ -82,7 +82,7 @@
       "`a is b`"
     ],
     "answer": "AC",
-    "solution": "Picture each list as a box and each variable as an arrow. Assignment can redirect one arrow, whereas mutation changes the box seen through every arrow pointing there. A shallow copy creates a new outer box but retains references to its elements.\n\nSlicing creates a separate list. Appending makes b equal to $[1, 2, 3]$. Popping through c leaves a and c pointing to the same list $[1]$.",
+    "solution": "Slicing creates a separate list. Appending makes b equal to $[1, 2, 3]$. Popping through c leaves a and c pointing to the same list $[1]$.",
     "pitfall": "Confusing identity with equality"
   },
   {
@@ -98,7 +98,7 @@
       "Evaluating the right side of the assignment raises UnboundLocalError."
     ],
     "answer": "D",
-    "solution": "A function can retain a reference to an enclosing variable after the outer call returns. Look up its current binding when the function runs. A separate call of the outer function creates a new local environment.\n\nBecause the body assigns to $x$, Python treats it as a local variable throughout the function. Evaluating $x+1$ reads that local before it has a value. The assignment and the return never complete, and the global $x$ remains $7$.",
+    "solution": "Because the body assigns to $x$, Python treats it as a local variable throughout the function. Evaluating $x+1$ reads that local before it has a value. The assignment and the return never complete, and the global $x$ remains $7$.",
     "pitfall": "Reading a shadowed global name",
     "format": "MSQ"
   },
@@ -110,7 +110,7 @@
     "prompt": "In Python $3$, what integer is printed?\n`def add(x, a=[]):\n    a.append(x)\n    return sum(a)\n\np = add(2)\nq = add(5, [])\nr = add(3)\nprint(p + q + r)`",
     "options": [],
     "answer": "12",
-    "solution": "Picture each list as a box and each variable as an arrow. Assignment can redirect one arrow, whereas mutation changes the box seen through every arrow pointing there. A shallow copy creates a new outer box but retains references to its elements.\n\nThe first and last calls share the default list. Their sums are $2$ and $5$. The middle call uses its own list and returns $5$. The total is $12$.",
+    "solution": "The first and last calls share the default list. Their sums are $2$ and $5$. The middle call uses its own list and returns $5$. The total is $12$.",
     "pitfall": "Assuming each call creates a fresh default list"
   },
   {
@@ -126,7 +126,7 @@
       "`a[1] is b[1]`"
     ],
     "answer": "BC",
-    "solution": "Picture each list as a box and each variable as an arrow. Assignment can redirect one arrow, whereas mutation changes the box seen through every arrow pointing there. A shallow copy creates a new outer box but retains references to its elements.\n\nThe inner list at index $0$ is shared and becomes $[1, 4]$. Replacing entry $1$ in b changes only b’s reference. The corresponding list in a remains $[2]$.",
+    "solution": "The inner list at index $0$ is shared and becomes $[1, 4]$. Replacing entry $1$ in b changes only b’s reference. The corresponding list in a remains $[2]$.",
     "pitfall": "Assuming a shallow copy duplicates inner lists"
   },
   {
@@ -142,7 +142,7 @@
       "`6 6`"
     ],
     "answer": "B",
-    "solution": "A function can retain a reference to an enclosing variable after the outer call returns. Look up its current binding when the function runs. A separate call of the outer function creates a new local environment.\n\nThe first list holds functions that read the same loop variable when called. Its final value is $2$, so their sum is $2+2+2=6$. The second list fixes a separate default argument when each function is created. These defaults sum to $0+1+2=3$.",
+    "solution": "The first list holds functions that read the same loop variable when called. Its final value is $2$, so their sum is $2+2+2=6$. The second list fixes a separate default argument when each function is created. These defaults sum to $0+1+2=3$.",
     "pitfall": "Confusing definition time with call time"
   },
   {
@@ -153,7 +153,7 @@
     "prompt": "In Python $3$, what is the sum printed by this program?\n`a = [[0] * 3] * 3\nfor i in range(3):\n    a[i][i] += i + 1\na[1] = a[1][:]\na[0][2] += 4\nprint(sum(map(sum, a)))`",
     "options": [],
     "answer": "26",
-    "solution": "Picture each list as a box and each variable as an arrow. Assignment can redirect one arrow, whereas mutation changes the box seen through every arrow pointing there. A shallow copy creates a new outer box but retains references to its elements.\n\nRepetition creates three references to a single row. The diagonal updates therefore produce the same row $[1,2,3]$ in all three positions. Slicing then copies the middle row. The final update adds $4$ to the last entry of the two still-shared rows, giving $10+6+10=26$.",
+    "solution": "Repetition creates three references to a single row. The diagonal updates therefore produce the same row $[1,2,3]$ in all three positions. Slicing then copies the middle row. The final update adds $4$ to the last entry of the two still-shared rows, giving $10+6+10=26$.",
     "pitfall": "Treating repeated references as independent rows"
   },
   {
@@ -169,7 +169,7 @@
       "`sum(d.values()) == 5`"
     ],
     "answer": "ACD",
-    "solution": "Python applies the rules of the object receiving the operation. For example, negative sequence indices count from the end, and a slice stops before its upper bound. Mapping keys instead select by equality and hash.\n\nEqual numeric keys share an entry. The first three keys give count $3$ and the last two give count $2$. All five increments survive.",
+    "solution": "Equal numeric keys share an entry. The first three keys give count $3$ and the last two give count $2$. All five increments survive.",
     "pitfall": "Counting numeric keys by type"
   },
   {
@@ -185,7 +185,7 @@
       "`[2]`"
     ],
     "answer": "A",
-    "solution": "Picture each list as a box and each variable as an arrow. Assignment can redirect one arrow, whereas mutation changes the box seen through every arrow pointing there. A shallow copy creates a new outer box but retains references to its elements.\n\nList augmentation first extends the inner list. Storing the result back into a tuple slot then raises TypeError. The handler sees the mutation because the earlier extension is not rolled back.",
+    "solution": "List augmentation first extends the inner list. Storing the result back into a tuple slot then raises TypeError. The handler sees the mutation because the earlier extension is not rolled back.",
     "pitfall": "Assuming an exception reverses an earlier mutation"
   },
   {
@@ -196,7 +196,7 @@
     "prompt": "In Python $3$, what integer is printed?\n`def make():\n    s = 0\n    def f(x):\n        nonlocal s\n        s = 2 * s + x\n        return s\n    return f\n\na = make()\nb = a\nc = make()\nprint(a(1) + c(2) + b(3) + a(4))`",
     "options": [],
     "answer": "22",
-    "solution": "A function can retain a reference to an enclosing variable after the outer call returns. Look up its current binding when the function runs. A separate call of the outer function creates a new local environment.\n\nThe names $a$ and $b$ refer to the same function, so their calls share one state variable. The function assigned to $c$ has a separate state. Evaluating from left to right gives $1$, $2$, $2(1)+3=5$ and $2(5)+4=14$. Their sum is $22$.",
+    "solution": "The names $a$ and $b$ refer to the same function, so their calls share one state variable. The function assigned to $c$ has a separate state. Evaluating from left to right gives $1$, $2$, $2(1)+3=5$ and $2(5)+4=14$. Their sum is $22$.",
     "pitfall": "Creating a new closure for each alias"
   },
   {
@@ -212,7 +212,7 @@
       "`list(it) == []`"
     ],
     "answer": "ACD",
-    "solution": "An iterator owns a cursor. Each successful request consumes one element, so two references to the same iterator advance one shared cursor. A fresh iteration over a list would start with a separate cursor.\n\nThe iterator tracks an index in the current list. After it yields $1$, its next index is $1$. Removing the first entry shifts $3$ to that index. After yielding $3$, the iterator resumes at index $2$ and sees both $4$ and the appended $5$. Collecting them leaves the iterator exhausted.",
+    "solution": "The iterator tracks an index in the current list. After it yields $1$, its next index is $1$. Removing the first entry shifts $3$ to that index. After yielding $3$, the iterator resumes at index $2$ and sees both $4$ and the appended $5$. Collecting them leaves the iterator exhausted.",
     "pitfall": "Forgetting that deletion shifts list elements"
   }
 ]

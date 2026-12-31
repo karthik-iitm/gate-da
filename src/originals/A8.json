@@ -12,7 +12,7 @@
       "$0.75$"
     ],
     "answer": "B",
-    "solution": "If an independent draw is accepted with probability $p$, the expected accepted count in $n$ draws is $np$. The chance of no acceptance is $(1-p)^n$. A conditional frequency needs at least one accepted draw.\n\nAll $60$ draws with $X=1$ count, regardless of $Y$. Their fraction is $60/200=0.30$.",
+    "solution": "All $60$ draws with $X=1$ count, regardless of $Y$. Their fraction is $60/200=0.30$.",
     "pitfall": "Subtracting the overlap estimates a different event"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A rejection sampler draws $500$ independent prior samples. The probability of matching the evidence is $0.04$ on each draw. What is the expected number retained?",
     "options": [],
     "answer": "20",
-    "solution": "If an independent draw is accepted with probability $p$, the expected accepted count in $n$ draws is $np$. The chance of no acceptance is $(1-p)^n$. A conditional frequency needs at least one accepted draw.\n\nEach indicator has mean $0.04$. Summing their means gives $500(0.04)=20$.",
+    "solution": "Each indicator has mean $0.04$. Summing their means gives $500(0.04)=20$.",
     "pitfall": "The expected count need not equal the realized count"
   },
   {
@@ -39,7 +39,7 @@
       "A, B, C, D"
     ],
     "answer": "AD",
-    "solution": "If an independent draw is accepted with probability $p$, the expected accepted count in $n$ draws is $np$. The chance of no acceptance is $(1-p)^n$. A conditional frequency needs at least one accepted draw.\n\nA must come first and D must follow both B and C. Either ordering of the two middle nodes is valid.",
+    "solution": "A must come first and D must follow both B and C. Either ordering of the two middle nodes is valid.",
     "pitfall": "The absence of an edge between siblings does not imply marginal independence",
     "figure": {
       "path": "illustrations/A8-03.svg",
@@ -59,7 +59,7 @@
       "$0.85$"
     ],
     "answer": "C",
-    "solution": "If an independent draw is accepted with probability $p$, the expected accepted count in $n$ draws is $np$. The chance of no acceptance is $(1-p)^n$. A conditional frequency needs at least one accepted draw.\n\nThe estimate is the fraction of accepted samples with $H=1$, namely $12/80=0.15$.",
+    "solution": "Rejection sampling has already restricted the sample to the evidence. The denominator is the $80$ accepted draws. Of these, $12$ have $H=1$, giving $12/80=0.15$.",
     "pitfall": "Dividing by all draws estimates a joint probability"
   },
   {
@@ -70,7 +70,7 @@
     "prompt": "In likelihood weighting, B and C are observed and A is sampled. For the sampled value $A=a$, the conditional probabilities of the observed values of B and C are $0.6$ and $0.25$ respectively. Starting at weight $1$, what is this sample’s final weight?",
     "options": [],
     "answer": "0.15",
-    "solution": "A sample of weight $w$ represents $w$ units of mass. A successful sample adds that mass to the numerator and denominator, while a failure adds it only to the denominator. Scaling every weight equally leaves the ratio unchanged.\n\nThe fixed observations contribute their conditional probabilities. Given A, the two factors multiply to $0.6(0.25)=0.15$.",
+    "solution": "The fixed observations contribute their conditional probabilities. Given A, the two factors multiply to $0.6(0.25)=0.15$.",
     "pitfall": "The sampled value of A is already accounted for by the proposal",
     "figure": {
       "path": "illustrations/A8-05.svg",
@@ -90,7 +90,7 @@
       "A generated sample can have zero weight."
     ],
     "answer": "ACD",
-    "solution": "A sample of weight $w$ represents $w$ units of mass. A successful sample adds that mass to the numerator and denominator, while a failure adds it only to the denominator. Scaling every weight equally leaves the ratio unchanged.\n\nEach observation is fixed and contributes a likelihood factor. A zero factor gives zero weight even when other parent settings support the observation. Unobserved nodes are sampled in topological order.",
+    "solution": "Each observation is fixed and contributes a likelihood factor. A zero factor gives zero weight even when other parent settings support the observation. Unobserved nodes are sampled in topological order.",
     "pitfall": "Clamping evidence does not generally produce unweighted posterior draws"
   },
   {
@@ -106,7 +106,7 @@
       "$0.50$"
     ],
     "answer": "A",
-    "solution": "A sample of weight $w$ represents $w$ units of mass. A successful sample adds that mass to the numerator and denominator, while a failure adds it only to the denominator. Scaling every weight equally leaves the ratio unchanged.\n\nThe rows with $X=1$ contribute $2+4=6$ out of $2+1+4+1=8$. The estimate is $6/8=0.75$.",
+    "solution": "The rows with $X=1$ contribute $2+4=6$ out of $2+1+4+1=8$. The estimate is $6/8=0.75$.",
     "pitfall": "Counting rows ignores their unequal weights",
     "figure": {
       "path": "illustrations/A8-07.svg",
@@ -121,7 +121,7 @@
     "prompt": "A rejection sampler makes three independent draws with evidence probability $0.1$ each. What is the probability that it cannot form a conditional frequency estimate because no draw is accepted?",
     "options": [],
     "answer": "0.729",
-    "solution": "If an independent draw is accepted with probability $p$, the expected accepted count in $n$ draws is $np$. The chance of no acceptance is $(1-p)^n$. A conditional frequency needs at least one accepted draw.\n\nEach draw fails with probability $0.9$. Independence gives $0.9^3=0.729$.",
+    "solution": "Each draw fails with probability $0.9$. Independence gives $0.9^3=0.729$.",
     "pitfall": "The complementary probability describes at least one acceptance"
   },
   {
@@ -137,7 +137,7 @@
       "$P(B\\mid A)$"
     ],
     "answer": "CD",
-    "solution": "In a Gibbs update the other variables stay fixed. Factors that do not involve the updated variable cancel on normalization. The remaining products determine which moves have positive probability and hence which states are reachable.\n\nOnly B’s own table and C’s table contain B. All other factors are constant across candidate values and cancel on normalization.",
+    "solution": "Only B’s own table and C’s table contain B. All other factors are constant across candidate values and cancel on normalization.",
     "pitfall": "A co-parent can enter a child’s table even though its own prior cancels",
     "figure": {
       "path": "illustrations/A8-09.svg",
@@ -157,7 +157,7 @@
       "$9$"
     ],
     "answer": "D",
-    "solution": "If an independent draw is accepted with probability $p$, the expected accepted count in $n$ draws is $np$. The chance of no acceptance is $(1-p)^n$. A conditional frequency needs at least one accepted draw.\n\nFor $n$ draws the variance is $p(1-p)/n$. Standard deviation scales as $1/\\sqrt{n}$, so multiplying the count by $9$ divides it by $3$.",
+    "solution": "For $n$ draws the variance is $p(1-p)/n$. Standard deviation scales as $1/\\sqrt{n}$, so multiplying the count by $9$ divides it by $3$.",
     "pitfall": "Variance and standard deviation scale differently"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "Use the weight-based effective sample size $(\\sum_i w_i)^2/\\sum_i w_i^2$. Four importance samples have weights $1,1,1,3$. What is their effective sample size?",
     "options": [],
     "answer": "3",
-    "solution": "A sample of weight $w$ represents $w$ units of mass. A successful sample adds that mass to the numerator and denominator, while a failure adds it only to the denominator. Scaling every weight equally leaves the ratio unchanged.\n\nThe weight sum is $6$ and the squared weights sum to $1+1+1+9=12$. Hence the effective size is $36/12=3$.",
+    "solution": "The weight sum is $6$ and the squared weights sum to $1+1+1+9=12$. Hence the effective size is $36/12=3$.",
     "pitfall": "This diagnostic measures weight imbalance and does not correct for serial dependence"
   },
   {
@@ -184,7 +184,7 @@
       "Each draw has zero probability of producing the omitted state."
     ],
     "answer": "CD",
-    "solution": "A sample of weight $w$ represents $w$ units of mass. A successful sample adds that mass to the numerator and denominator, while a failure adds it only to the denominator. Scaling every weight equally leaves the ratio unchanged.\n\nEvery sampled indicator for that state is zero. No weighting or common rescaling can create the missing contribution, so even an arbitrarily large sample fails for this query.",
+    "solution": "Every sampled indicator for that state is zero. No weighting or common rescaling can create the missing contribution, so even an arbitrarily large sample fails for this query.",
     "pitfall": "A proposal must cover all target states needed for the estimate"
   },
   {
@@ -200,7 +200,7 @@
       "Randomly choosing which coordinate to update at each step would allow the sampler to reach $(1,1)$."
     ],
     "answer": "A",
-    "solution": "In a Gibbs update the other variables stay fixed. Factors that do not involve the updated variable cancel on normalization. The remaining products determine which moves have positive probability and hence which states are reachable.\n\nThe two coordinates must agree. Updating either coordinate alone therefore leaves both supported states fixed. Starting at $(0,0)$ gives an average of $0$, whereas starting at $(1,1)$ gives $1$. A point mass on either state is stationary, and changing the update order cannot connect them.",
+    "solution": "The two coordinates must agree. Updating either coordinate alone therefore leaves both supported states fixed. Starting at $(0,0)$ gives an average of $0$, whereas starting at $(1,1)$ gives $1$. A point mass on either state is stationary, and changing the update order cannot connect them.",
     "pitfall": "A stationary target alone does not guarantee convergence from every starting point",
     "format": "MSQ"
   },
@@ -212,7 +212,7 @@
     "prompt": "In this binary network $P(B=1\\mid A=a)=0.4$. The likelihoods of the current observation $C=c$ for $B=0,1$ are $0.2,0.9$ respectively. A Gibbs step updates B with A and C held fixed. What is the probability that the new B equals $1$?",
     "options": [],
     "answer": "0.75",
-    "solution": "In a Gibbs update the other variables stay fixed. Factors that do not involve the updated variable cancel on normalization. The remaining products determine which moves have positive probability and hence which states are reachable.\n\nFor $B=1$ the mass is $0.4(0.9)=0.36$, and for $B=0$ it is $0.6(0.2)=0.12$. Normalizing gives $0.36/0.48=0.75$.",
+    "solution": "For $B=1$ the mass is $0.4(0.9)=0.36$, and for $B=0$ it is $0.6(0.2)=0.12$. Normalizing gives $0.36/0.48=0.75$.",
     "pitfall": "The forward probability alone ignores the fixed child",
     "figure": {
       "path": "illustrations/A8-14.svg",
@@ -232,7 +232,7 @@
       "Successive recorded values must be independent."
     ],
     "answer": "ABC",
-    "solution": "In a Gibbs update the other variables stay fixed. Factors that do not involve the updated variable cancel on normalization. The remaining products determine which moves have positive probability and hence which states are reachable.\n\nStationarity gives identical marginals and therefore unbiasedness by linearity. A chain can favor staying at its current state, creating dependence. The finite-state ergodic theorem gives almost sure convergence.",
+    "solution": "Starting in stationarity gives each state $X_i$ the same law $\\pi$. Hence each $f(X_i)$ has expectation $\\sum_x\\pi(x)f(x)$, and linearity gives the same expectation for any finite average. The finite-state ergodic theorem gives almost sure convergence to that mean.\n\nFor a counterexample to independence, start uniformly on two states and stay put with probability $0.9$ at each step. This chain is irreducible and aperiodic, and the uniform law is stationary. With the state itself as the recorded value, consecutive values agree with probability $0.9$, whereas independent fair values agree with probability $0.5$.",
     "pitfall": "The independent-sample variance formula need not apply to a stationary chain"
   }
 ]

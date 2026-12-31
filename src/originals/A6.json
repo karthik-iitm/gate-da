@@ -12,7 +12,7 @@
       "$A\\perp B$"
     ],
     "answer": "A",
-    "solution": "A path is blocked by an observed noncollider or a collider with neither itself nor any descendant observed. Independence by d-separation requires every path to be blocked. An open path permits dependence but particular probability choices can still cancel it.\n\nB is a noncollider on the chain. Conditioning on B blocks the only path from A to C. Direct edges do not imply independence.",
+    "solution": "B is a noncollider on the chain. Conditioning on B blocks the only path from A to C. Direct edges do not imply independence.",
     "pitfall": "Dropping the conditioning variable",
     "figure": {
       "path": "illustrations/A6-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "Every variable in the Bayesian network shown is binary. How many independent probability parameters are needed for the conditional table of D alone, without parameter sharing?",
     "options": [],
     "answer": "8",
-    "solution": "For every configuration of a node’s parents there is one conditional probability row. If the node has $k$ possible values, only $k-1$ entries are free because the last probability completes the row to one.\n\nThree binary parents have $8$ configurations. Each row needs just one probability because the two outcomes sum to $1$.",
+    "solution": "Three binary parents have $8$ configurations. Each row needs just one probability because the two outcomes sum to $1$.",
     "pitfall": "Counting both entries of a normalized row",
     "figure": {
       "path": "illustrations/A6-02.svg",
@@ -47,7 +47,7 @@
       "The joint factors as $P(B)P(A\\mid B)P(C\\mid B)$."
     ],
     "answer": "BD",
-    "solution": "A path is blocked by an observed noncollider or a collider with neither itself nor any descendant observed. Independence by d-separation requires every path to be blocked. An open path permits dependence but particular probability choices can still cancel it.\n\nB is a common cause. Conditioning on it separates its children. The child distributions may ignore B, so marginal dependence is possible but not compulsory.",
+    "solution": "B is a common cause. Conditioning on it separates its children. The child distributions may ignore B, so marginal dependence is possible but not compulsory.",
     "pitfall": "Reading an open path as forced dependence",
     "figure": {
       "path": "illustrations/A6-03.svg",
@@ -67,7 +67,7 @@
       "A and B"
     ],
     "answer": "D",
-    "solution": "A path is blocked by an observed noncollider or a collider with neither itself nor any descendant observed. Independence by d-separation requires every path to be blocked. An open path permits dependence but particular probability choices can still cancel it.\n\nThe only A to B path meets at the unobserved collider C. Every other listed pair has a direct edge or an open chain.",
+    "solution": "The only A to B path meets at the unobserved collider C. Every other listed pair has a direct edge or an open chain.",
     "pitfall": "Treating a collider like a fork",
     "figure": {
       "path": "illustrations/A6-04.svg",
@@ -82,7 +82,7 @@
     "prompt": "All variables in this Bayesian network are binary. How many free probability parameters are needed across all local tables, assuming no parameter sharing?",
     "options": [],
     "answer": "9",
-    "solution": "For every configuration of a node’s parents there is one conditional probability row. If the node has $k$ possible values, only $k-1$ entries are free because the last probability completes the row to one.\n\nA needs $1$ parameter. B and C need $2$ apiece and D needs $4$, giving $1+2+2+4=9$.",
+    "solution": "Each binary probability row needs one free number because the other probability is its complement. A has one row, B and C each have two parent configurations, and D has $2^2$ configurations. The total is $1+2+2+4=9$.",
     "pitfall": "Using the unrestricted joint table size",
     "figure": {
       "path": "illustrations/A6-05.svg",
@@ -102,7 +102,7 @@
       "Only D"
     ],
     "answer": "ACD",
-    "solution": "A path is blocked by an observed noncollider or a collider with neither itself nor any descendant observed. Independence by d-separation requires every path to be blocked. An open path permits dependence but particular probability choices can still cancel it.\n\nC is the only collider between A and B. Observing C or any descendant activates that path. With no observations it stays blocked.",
+    "solution": "C is the only collider between A and B. Observing C or any descendant activates that path. With no observations it stays blocked.",
     "pitfall": "Checking only direct children of a collider",
     "figure": {
       "path": "illustrations/A6-06.svg",
@@ -122,7 +122,7 @@
       "Both B and C"
     ],
     "answer": "D",
-    "solution": "A path is blocked by an observed noncollider or a collider with neither itself nor any descendant observed. Independence by d-separation requires every path to be blocked. An open path permits dependence but particular probability choices can still cancel it.\n\nThe two directed chains have different internal nodes. Conditioning on just one leaves the other path open. Both are necessary and sufficient.",
+    "solution": "The two directed chains have different internal nodes. Conditioning on just one leaves the other path open. Both are necessary and sufficient.",
     "pitfall": "Stopping after blocking one path",
     "figure": {
       "path": "illustrations/A6-07.svg",
@@ -137,7 +137,7 @@
     "prompt": "In the network shown, A has $3$ states, B has $2$ and C has $4$. How many free parameters are required by all local tables together?",
     "options": [],
     "answer": "21",
-    "solution": "For every configuration of a node’s parents there is one conditional probability row. If the node has $k$ possible values, only $k-1$ entries are free because the last probability completes the row to one.\n\nThe roots contribute $2+1=3$. C has six rows with three free probabilities each. This gives $3+6(3)=21$.",
+    "solution": "The roots contribute $2+1=3$. C has six rows with three free probabilities each. This gives $3+6(3)=21$.",
     "pitfall": "Multiplying child cardinality by the number of rows without normalization",
     "figure": {
       "path": "illustrations/A6-08.svg",
@@ -157,7 +157,7 @@
       "C"
     ],
     "answer": "BCD",
-    "solution": "A path is blocked by an observed noncollider or a collider with neither itself nor any descendant observed. Independence by d-separation requires every path to be blocked. An open path permits dependence but particular probability choices can still cancel it.\n\nA is a parent, C a child, and D the other parent of C. E is a grandchild and is outside this blanket.",
+    "solution": "A is a parent, C a child, and D the other parent of C. E is a grandchild and is outside this blanket.",
     "pitfall": "Omitting a co-parent",
     "figure": {
       "path": "illustrations/A6-09.svg",
@@ -177,7 +177,7 @@
       "$\\dfrac{2}{3}$"
     ],
     "answer": "B",
-    "solution": "A path is blocked by an observed noncollider or a collider with neither itself nor any descendant observed. Independence by d-separation requires every path to be blocked. An open path permits dependence but particular probability choices can still cancel it.\n\nWith A absent the alarm equals B. The two observations leave only $(A,B)=(0,1)$. Conditioning on the alarm alone would instead give $2/3$.",
+    "solution": "With A absent the alarm equals B. The two observations leave only $(A,B)=(0,1)$. Conditioning on the alarm alone would instead give $2/3$.",
     "pitfall": "Using the prior after observing the common effect",
     "figure": {
       "path": "illustrations/A6-10.svg",
@@ -192,7 +192,7 @@
     "prompt": "Among the eight subsets of $\\{B,C,E\\}$, how many d-separate A and D in the network shown?",
     "options": [],
     "answer": "1",
-    "solution": "A path is blocked by an observed noncollider or a collider with neither itself nor any descendant observed. Independence by d-separation requires every path to be blocked. An open path permits dependence but particular probability choices can still cancel it.\n\nThe chain through B requires B observed. The collider at C must stay closed, so neither C nor its descendant E can be observed. Only the singleton containing B works.",
+    "solution": "The chain through B requires B observed. The collider at C must stay closed, so neither C nor its descendant E can be observed. Only the singleton containing B works.",
     "pitfall": "Assuming adding observations always preserves separation",
     "figure": {
       "path": "illustrations/A6-11.svg",
@@ -228,7 +228,7 @@
       "$4$"
     ],
     "answer": "D",
-    "solution": "A path is blocked by an observed noncollider or a collider with neither itself nor any descendant observed. Independence by d-separation requires every path to be blocked. An open path permits dependence but particular probability choices can still cancel it.\n\nThe chain has no collider. A collider-free orientation has one source and all edges pointing away from it. Any of the four vertices can be that source. A collider changes a marginal separation.",
+    "solution": "The chain has no collider. A collider-free orientation has one source and all edges pointing away from it. Any of the four vertices can be that source. A collider changes a marginal separation.",
     "pitfall": "Counting all acyclic orientations as equivalent"
   },
   {
@@ -259,7 +259,7 @@
       "A and B are marginally dependent."
     ],
     "answer": "ABC",
-    "solution": "A path is blocked by an observed noncollider or a collider with neither itself nor any descendant observed. Independence by d-separation requires every path to be blocked. An open path permits dependence but particular probability choices can still cancel it.\n\nThe roots have joint mass $P(A)P(B)$ after summing out C. A constant conditional probability $P(C=1\\mid A,B)=0.5$ makes C independent of the pair and leaves the roots independent given C. Alternatively, take independent fair roots and make this probability $0.9$ for equal inputs and $0.1$ for unequal inputs. Given $C=1$, the roots agree with probability $0.9$ although each is still fair. They are then dependent.",
+    "solution": "The roots have joint mass $P(A)P(B)$ after summing out C. A constant conditional probability $P(C=1\\mid A,B)=0.5$ makes C independent of the pair and leaves the roots independent given C. Alternatively, take independent fair roots and make this probability $0.9$ for equal inputs and $0.1$ for unequal inputs. Given $C=1$, the roots agree with probability $0.9$ although each is still fair. They are then dependent.",
     "pitfall": "Treating every arrow as a mandatory statistical effect",
     "figure": {
       "path": "illustrations/A6-15.svg",

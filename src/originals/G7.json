@@ -12,7 +12,7 @@
       "$26$"
     ],
     "answer": "D",
-    "solution": "A boundary uses lengths, a covering uses areas and a filled solid uses volumes. Count only the exposed or requested portion. Under a scale factor $k$ these quantities change by $k$, $k^2$ and $k^3$ respectively.\n\nThe two lengths and two widths total $2(8+5)=26$ metres. Their product would measure area.",
+    "solution": "The two lengths and two widths total $2(8+5)=26$ metres. Their product would measure area.",
     "pitfall": "Using area instead of perimeter",
     "figure": {
       "path": "illustrations/G7-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "A triangle has base $14$ cm and corresponding perpendicular height $9$ cm. What is its area in square centimetres?",
     "options": [],
     "answer": "63",
-    "solution": "Split the figure into triangles with a known base and perpendicular height. Their areas add without overlap. When two sides enclose a known angle, the perpendicular height is one side times the sine of that angle.\n\nThe triangle occupies half that area, giving $14(9)/2=63$ square centimetres.",
+    "solution": "A second copy of the triangle can be rotated to form a parallelogram with base $14$ cm and perpendicular height $9$ cm. Its area is $14(9)=126$ square centimetres. The original triangle occupies half, or $63$ square centimetres.",
     "pitfall": "Using an adjacent side as height"
   },
   {
@@ -43,7 +43,7 @@
       "Angle C is $115$ degrees."
     ],
     "answer": "BCD",
-    "solution": "Equal radii or equal lengths create isosceles triangles, so their base angles agree. Angles along a straight line sum to $180^\\circ$, and angles around a point sum to $360^\\circ$.\n\nA is opposite the marked angle, so both are $65$ degrees. Each neighbouring angle is $180-65=115$ degrees.",
+    "solution": "A is opposite the marked angle, so both are $65$ degrees. Each neighbouring angle is $180-65=115$ degrees.",
     "pitfall": "Confusing adjacent and opposite angles",
     "figure": {
       "path": "illustrations/G7-03.svg",
@@ -63,7 +63,7 @@
       "$17$"
     ],
     "answer": "A",
-    "solution": "A boundary uses lengths, a covering uses areas and a filled solid uses volumes. Count only the exposed or requested portion. Under a scale factor $k$ these quantities change by $k$, $k^2$ and $k^3$ respectively.\n\nThe square of the diagonal is $12^2+5^2=169$. Length is positive, so it is $13$ cm.",
+    "solution": "The square of the diagonal is $12^2+5^2=169$. Length is positive, so it is $13$ cm.",
     "pitfall": "Adding perpendicular lengths"
   },
   {
@@ -74,7 +74,7 @@
     "prompt": "A closed cylindrical can has radius $3$ cm and height $8$ cm. Its volume is $k\\pi$ cubic centimetres. Find k.",
     "options": [],
     "answer": "72",
-    "solution": "One complete turn spans a circumference $2\\pi r$. For a cylinder this is the width of the unrolled curved surface. The circular end instead has area $\\pi r^2$.\n\nThe base has area $9\\pi$. Multiplying by $8$ gives $72\\pi$, hence $k=72$.",
+    "solution": "The base has area $9\\pi$. Multiplying by $8$ gives $72\\pi$, hence $k=72$.",
     "pitfall": "Using circumference for the base area"
   },
   {
@@ -90,7 +90,7 @@
       "Total edge length triples."
     ],
     "answer": "ACD",
-    "solution": "A boundary uses lengths, a covering uses areas and a filled solid uses volumes. Count only the exposed or requested portion. Under a scale factor $k$ these quantities change by $k$, $k^2$ and $k^3$ respectively.\n\nLengths, including diagonals, scale by $3$. Areas scale by $3^2=9$ and volumes by $3^3=27$.",
+    "solution": "Lengths, including diagonals, scale by $3$. Areas scale by $3^2=9$ and volumes by $3^3=27$.",
     "pitfall": "Squaring the factor for a diagonal"
   },
   {
@@ -106,7 +106,7 @@
       "$25\\pi$"
     ],
     "answer": "B",
-    "solution": "A boundary uses lengths, a covering uses areas and a filled solid uses volumes. Count only the exposed or requested portion. Under a scale factor $k$ these quantities change by $k$, $k^2$ and $k^3$ respectively.\n\nThe circle has radius $5$ and area $25\\pi$. Subtracting it from the square’s $100$ gives $100-25\\pi$.",
+    "solution": "The circle has radius $5$ and area $25\\pi$. Subtracting it from the square’s $100$ gives $100-25\\pi$.",
     "pitfall": "Taking the diameter as radius",
     "figure": {
       "path": "illustrations/G7-07.svg",
@@ -121,7 +121,7 @@
     "prompt": "In the figure, DE is parallel to BC. The lengths AD, DB and DE are $6$, $4$ and $9$ cm respectively. Find BC in centimetres.",
     "options": [],
     "answer": "15",
-    "solution": "Split the figure into triangles with a known base and perpendicular height. Their areas add without overlap. When two sides enclose a known angle, the perpendicular height is one side times the sine of that angle.\n\nParallel sides give similar triangles ADE and ABC. Since $AD/AB=6/10=DE/BC$, the base is $9(10)/6=15$ cm.",
+    "solution": "Parallel sides give similar triangles ADE and ABC. Since $AD/AB=6/10=DE/BC$, the base is $9(10)/6=15$ cm.",
     "pitfall": "Using DB instead of AB",
     "figure": {
       "path": "illustrations/G7-08.svg",
@@ -141,7 +141,7 @@
       "Its perimeter is $6s$."
     ],
     "answer": "ABD",
-    "solution": "Equal radii or equal lengths create isosceles triangles, so their base angles agree. Angles along a straight line sum to $180^\\circ$, and angles around a point sum to $360^\\circ$.\n\nThe six triangles are equilateral. Two central radii span the longest diagonal. Each interior angle combines two $60$-degree angles. The area is $6(\\sqrt3/4)s^2$, not $3s^2$.",
+    "solution": "The six triangles are equilateral. Two central radii span the longest diagonal. Each interior angle combines two $60$-degree angles. The area is $6(\\sqrt3/4)s^2$, not $3s^2$.",
     "pitfall": "Treating each component as a right triangle"
   },
   {
@@ -157,7 +157,7 @@
       "$68$"
     ],
     "answer": "A",
-    "solution": "A boundary uses lengths, a covering uses areas and a filled solid uses volumes. Count only the exposed or requested portion. Under a scale factor $k$ these quantities change by $k$, $k^2$ and $k^3$ respectively.\n\nRemoving $2$ m at each end of both dimensions leaves a $16\\times10$ rectangle. The difference is $280-160=120$.",
+    "solution": "Removing $2$ m at each end of both dimensions leaves a $16\\times10$ rectangle. The difference is $280-160=120$.",
     "pitfall": "Counting corner squares twice",
     "figure": {
       "path": "illustrations/G7-10.svg",
@@ -172,7 +172,7 @@
     "prompt": "Two solid cubes, each of edge $4$ cm, are glued together along one full face of each. What is the exposed surface area in square centimetres?",
     "options": [],
     "answer": "160",
-    "solution": "A boundary uses lengths, a covering uses areas and a filled solid uses volumes. Count only the exposed or requested portion. Under a scale factor $k$ these quantities change by $k$, $k^2$ and $k^3$ respectively.\n\nTwo of the twelve square faces become internal. The remaining ten each have area $16$, giving $160$ square centimetres.",
+    "solution": "Two of the twelve square faces become internal. The remaining ten each have area $16$, giving $160$ square centimetres.",
     "pitfall": "Removing only one face"
   },
   {
@@ -188,7 +188,7 @@
       "$PA=PB$"
     ],
     "answer": "BCD",
-    "solution": "Equal radii or equal lengths create isosceles triangles, so their base angles agree. Angles along a straight line sum to $180^\\circ$, and angles around a point sum to $360^\\circ$.\n\nThe tangent lengths agree and the radii meet them at right angles. The angle at P is $360-180-110=70$ degrees. OP bisects it, giving $35$ degrees at OPA.",
+    "solution": "The tangent lengths agree and the radii meet them at right angles. The angle at P is $360-180-110=70$ degrees. OP bisects it, giving $35$ degrees at OPA.",
     "pitfall": "Bisecting the angle at the wrong vertex",
     "figure": {
       "path": "illustrations/G7-12.svg",
@@ -208,7 +208,7 @@
       "$\\dfrac{9}{4}$"
     ],
     "answer": "C",
-    "solution": "One complete turn spans a circumference $2\\pi r$. For a cylinder this is the width of the unrolled curved surface. The circular end instead has area $\\pi r^2$.\n\nFor circumference $C$ and height $h$, the radius is $C/(2\\pi)$ and the volume is $C^2h/(4\\pi)$. The two heights are $12$ cm and $18$ cm respectively. The ratio is $(18/12)^2(12/18)=3/2$.",
+    "solution": "For circumference $C$ and height $h$, the radius is $C/(2\\pi)$ and the volume is $C^2h/(4\\pi)$. The two heights are $12$ cm and $18$ cm respectively. The ratio is $(18/12)^2(12/18)=3/2$.",
     "pitfall": "Holding the height fixed"
   },
   {
@@ -219,7 +219,7 @@
     "prompt": "A right triangle has legs $20$ cm and $21$ cm. Find the radius in centimetres of its inscribed circle.",
     "options": [],
     "answer": "6",
-    "solution": "Split the figure into triangles with a known base and perpendicular height. Their areas add without overlap. When two sides enclose a known angle, the perpendicular height is one side times the sine of that angle.\n\nThe hypotenuse is $29$, giving semiperimeter $35$. Joining the incenter to the vertices gives three triangles of common height r. Thus $35r=210$, so $r=6$.",
+    "solution": "The hypotenuse is $29$, giving semiperimeter $35$. Joining the incenter to the vertices gives three triangles of common height r. Thus $35r=210$, so $r=6$.",
     "pitfall": "Using the circumradius formula"
   },
   {
@@ -235,7 +235,7 @@
       "It is a rectangle."
     ],
     "answer": "ABC",
-    "solution": "Split the figure into triangles with a known base and perpendicular height. Their areas add without overlap. When two sides enclose a known angle, the perpendicular height is one side times the sine of that angle.\n\nLabel the original vertices $A,B,C,D$ in order. In each corner triangle the segment joining two midpoints is parallel to a diagonal and half as long. This gives two pairs of parallel opposite sides, but no right angle is guaranteed. The corner triangles at $A$ and $C$ together have one quarter of the original area, since diagonal $BD$ splits the original into their two parent triangles. The other two corners similarly account for one quarter. The central parallelogram occupies the remaining half.",
+    "solution": "Label the original vertices $A,B,C,D$ in order. In each corner triangle the segment joining two midpoints is parallel to a diagonal and half as long. This gives two pairs of parallel opposite sides, but no right angle is guaranteed. The corner triangles at $A$ and $C$ together have one quarter of the original area, since diagonal $BD$ splits the original into their two parent triangles. The other two corners similarly account for one quarter. The central parallelogram occupies the remaining half.",
     "pitfall": "Assuming a special shape for the original",
     "figure": {
       "path": "illustrations/G7-15.svg",

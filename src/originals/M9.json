@@ -7,7 +7,7 @@
     "prompt": "One-dimensional Gaussian LDA uses equal priors, common variance and means $2$ and $10$. Where is the decision boundary?",
     "options": [],
     "answer": "6",
-    "solution": "With common covariance, the quadratic term in the Gaussian log density is identical across classes and cancels. The remaining score difference has normal vector $\\Sigma^{-1}(\\mu_2-\\mu_1)$. Equal priors place its zero at the midpoint.\n\nEqual prior and spread give equal density at the midpoint $(2+10)/2=6$.",
+    "solution": "Equal prior and spread give equal density at the midpoint $(2+10)/2=6$.",
     "pitfall": "Taking half the separation"
   },
   {
@@ -23,7 +23,7 @@
       "Equal class counts"
     ],
     "answer": "A",
-    "solution": "With common covariance, the quadratic term in the Gaussian log density is identical across classes and cancels. The remaining score difference has normal vector $\\Sigma^{-1}(\\mu_2-\\mu_1)$. Equal priors place its zero at the midpoint.\n\nA shared covariance cancels the common quadratic term. Class means and priors can differ.",
+    "solution": "A shared covariance cancels the common quadratic term. Class means and priors can differ.",
     "pitfall": "Requiring equal priors"
   },
   {
@@ -39,7 +39,7 @@
       "It rewards separation of the projected class means."
     ],
     "answer": "AD",
-    "solution": "Fisher’s ratio compares separation of projected class means with spread inside classes. Scaling a nonzero direction multiplies numerator and denominator by the same square. One can fix a positive denominator and maximize the numerator instead.\n\nThe criterion divides squared projected mean difference by within-class scatter. Labels define both parts, and raw spread alone need not separate classes.",
+    "solution": "The criterion divides squared projected mean difference by within-class scatter. Labels define both parts, and raw spread alone need not separate classes.",
     "pitfall": "Maximizing total variance"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "Let $\\mu_1=(4,5)^T,\\mu_0=(1,3)^T$ and $\\Sigma=I$. Find $\\Vert\\Sigma^{-1}(\\mu_1-\\mu_0)\\Vert^2$.",
     "options": [],
     "answer": "13",
-    "solution": "With common covariance, the quadratic term in the Gaussian log density is identical across classes and cancels. The remaining score difference has normal vector $\\Sigma^{-1}(\\mu_2-\\mu_1)$. Equal priors place its zero at the midpoint.\n\nThe mean difference is $(4-1,5-3)^T=(3,2)^T$. The inverse identity matrix leaves it unchanged, so the squared norm is $3^2+2^2=13$.",
+    "solution": "The mean difference is $(4-1,5-3)^T=(3,2)^T$. The inverse identity matrix leaves it unchanged, so the squared norm is $3^2+2^2=13$.",
     "pitfall": "Adding coordinates directly"
   },
   {
@@ -66,7 +66,7 @@
       "Intercept of log posterior odds"
     ],
     "answer": "CD",
-    "solution": "With common covariance, the quadratic term in the Gaussian log density is identical across classes and cancels. The remaining score difference has normal vector $\\Sigma^{-1}(\\mu_2-\\mu_1)$. Equal priors place its zero at the midpoint.\n\nOnly the additive log prior ratio changes. This moves the level set without changing its normal or the fixed covariance.",
+    "solution": "Only the additive log prior ratio changes. This moves the level set without changing its normal or the fixed covariance.",
     "pitfall": "Rotating the separator"
   },
   {
@@ -82,7 +82,7 @@
       "Tie"
     ],
     "answer": "A",
-    "solution": "With common covariance, the quadratic term in the Gaussian log density is identical across classes and cancels. The remaining score difference has normal vector $\\Sigma^{-1}(\\mu_2-\\mu_1)$. Equal priors place its zero at the midpoint.\n\nDistances are $2$ and $3$. Scaling both squared distances by the same positive precision preserves order.",
+    "solution": "Distances are $2$ and $3$. Scaling both squared distances by the same positive precision preserves order.",
     "pitfall": "Comparing distances to zero"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "The mean difference is $(6,8)^T$ and shared covariance is $\\operatorname{diag}(2,4)$. Find the sum of components of the unnormalized LDA normal $\\Sigma^{-1}(\\mu_1-\\mu_0)$.",
     "options": [],
     "answer": "5",
-    "solution": "With common covariance, the quadratic term in the Gaussian log density is identical across classes and cancels. The remaining score difference has normal vector $\\Sigma^{-1}(\\mu_2-\\mu_1)$. Equal priors place its zero at the midpoint.\n\nDivide by variances componentwise to get $(3,2)^T$. The sum is $5$.",
+    "solution": "Multiplying by the inverse diagonal covariance scales each coordinate by its reciprocal variance. Thus $\\Sigma^{-1}(6,8)^T=(6/2,8/4)^T=(3,2)^T$. The sum is $3+2=5$.",
     "pitfall": "Dividing by standard deviations"
   },
   {
@@ -109,7 +109,7 @@
       "$2.5$"
     ],
     "answer": "D",
-    "solution": "With common covariance, the quadratic term in the Gaussian log density is identical across classes and cancels. The remaining score difference has normal vector $\\Sigma^{-1}(\\mu_2-\\mu_1)$. Equal priors place its zero at the midpoint.\n\nPool sums of squares using residual degrees of freedom. Compute $(3\\cdot5+5\\cdot1)/(3+5)=2.5$.",
+    "solution": "Pool sums of squares using residual degrees of freedom. Compute $(3\\cdot5+5\\cdot1)/(3+5)=2.5$.",
     "pitfall": "Weighting by raw sample counts"
   },
   {
@@ -125,7 +125,7 @@
       "It is positive semidefinite."
     ],
     "answer": "ABD",
-    "solution": "Fisher’s ratio compares separation of projected class means with spread inside classes. Scaling a nonzero direction multiplies numerator and denominator by the same square. One can fix a positive denominator and maximize the numerator instead.\n\nThe weighted centered means sum to zero and so span at most three dimensions. The scatter is a sum of positive weighted outer products. Coincident means give zero.",
+    "solution": "The weighted centered means sum to zero and so span at most three dimensions. The scatter is a sum of positive weighted outer products. Coincident means give zero.",
     "pitfall": "Counting all class means as independent"
   },
   {
@@ -157,7 +157,7 @@
       "$S_W+\\lambda I$ is positive definite for every $\\lambda>0$."
     ],
     "answer": "BCD",
-    "solution": "Fisher’s ratio compares separation of projected class means with spread inside classes. Scaling a nonzero direction multiplies numerator and denominator by the same square. One can fix a positive denominator and maximize the numerator instead.\n\nCentering separately removes two degrees of freedom. Rank is at most $6-2=4$. The scatter is semidefinite, so a positive diagonal shift lifts all zero eigenvalues. Means remain unrestricted.",
+    "solution": "Centering separately removes two degrees of freedom. Rank is at most $6-2=4$. The scatter is semidefinite, so a positive diagonal shift lifts all zero eigenvalues. Means remain unrestricted.",
     "pitfall": "Centering only once"
   },
   {
@@ -184,7 +184,7 @@
       "Squared Mahalanobis separation"
     ],
     "answer": "AD",
-    "solution": "With common covariance, the quadratic term in the Gaussian log density is identical across classes and cancels. The remaining score difference has normal vector $\\Sigma^{-1}(\\mu_2-\\mu_1)$. Equal priors place its zero at the midpoint.\n\nThe common density Jacobian cancels in posteriors. In the quadratic distance the transformation cancels against the inverse covariance. Rescaling one axis changes ordinary lengths and corresponding weights.",
+    "solution": "The common density Jacobian cancels in posteriors. In the quadratic distance the transformation cancels against the inverse covariance. Rescaling one axis changes ordinary lengths and corresponding weights.",
     "pitfall": "Assuming coefficient invariance"
   },
   {
@@ -200,7 +200,7 @@
       "$0.5$"
     ],
     "answer": "D",
-    "solution": "With common covariance, the quadratic term in the Gaussian log density is identical across classes and cancels. The remaining score difference has normal vector $\\Sigma^{-1}(\\mu_2-\\mu_1)$. Equal priors place its zero at the midpoint.\n\nThe first component after inversion is $(1-2r)/(1-r^2)$. Its numerator vanishes at $0.5$ despite the marginal mean difference.",
+    "solution": "The first component after inversion is $(1-2r)/(1-r^2)$. Its numerator vanishes at $0.5$ despite the marginal mean difference.",
     "pitfall": "Judging weight by marginal separation"
   },
   {
@@ -211,7 +211,7 @@
     "prompt": "For $d=(3,1)^T$ and $S$ with rows $(2,1),(1,2)$, maximize $(w^Td)^2/(w^TSw)$ over nonzero $w$. Give three times the maximum.",
     "options": [],
     "answer": "14",
-    "solution": "Fisher’s ratio compares separation of projected class means with spread inside classes. Scaling a nonzero direction multiplies numerator and denominator by the same square. One can fix a positive denominator and maximize the numerator instead.\n\nCauchy–Schwarz in the $S$ metric gives maximum $d^TS^{-1}d$. Since $S^{-1}d=(5,-1)^T/3$, the maximum is $14/3$. Multiply by $3$.",
+    "solution": "Cauchy–Schwarz in the $S$ metric gives maximum $d^TS^{-1}d$. Since $S^{-1}d=(5,-1)^T/3$, the maximum is $14/3$. Multiply by $3$.",
     "pitfall": "Normalizing the mean instead of whitening"
   }
 ]

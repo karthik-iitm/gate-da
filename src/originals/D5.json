@@ -12,7 +12,7 @@
       "$8$"
     ],
     "answer": "B",
-    "solution": "Write the queue from front to rear. Moving a served item to the rear places it behind every item still waiting. Removing it altogether shortens the next round, so the original positions no longer describe that round.\n\nThe first removal takes $3$. The remaining queue from front to rear is $7,4,6,8$.",
+    "solution": "The first removal takes $3$. The remaining queue from front to rear is $7,4,6,8$.",
     "pitfall": "Reading the rear instead of the front",
     "figure": {
       "path": "illustrations/D5-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "A service queue starts as shown. Two customers leave from the front, three join at the rear and one more leaves. How many customers remain?",
     "options": [],
     "answer": "4",
-    "solution": "Write the queue from front to rear. Moving a served item to the rear places it behind every item still waiting. Removing it altogether shortens the next round, so the original positions no longer describe that round.\n\nThere are $4$ initial customers, $3$ arrivals and $3$ departures. The length returns to $4$.",
+    "solution": "There are $4$ initial customers, $3$ arrivals and $3$ departures. The length returns to $4$.",
     "pitfall": "Ignoring the last departure",
     "figure": {
       "path": "illustrations/D5-02.svg",
@@ -47,7 +47,7 @@
       "Two dequeues leave $9$ at the front."
     ],
     "answer": "AD",
-    "solution": "Write the queue from front to rear. Moving a served item to the rear places it behind every item still waiting. Removing it altogether shortens the next round, so the original positions no longer describe that round.\n\nA peek returns $6$ without removal. One removal exposes $2$ and two expose $9$. Enqueuing $1$ makes it the rear.",
+    "solution": "A peek returns $6$ without removal. One removal exposes $2$ and two expose $9$. Enqueuing $1$ makes it the rear.",
     "pitfall": "Assuming a peek advances the front",
     "figure": {
       "path": "illustrations/D5-03.svg",
@@ -67,7 +67,7 @@
       "$1$"
     ],
     "answer": "D",
-    "solution": "In an array of capacity $m$, advancing from index $i$ gives $(i+1)\\bmod m$. If the rear points to the next insertion slot, the distance from front to rear gives occupancy modulo $m$. A reserved slot removes the full versus empty ambiguity.\n\nThe inserts occupy slots $5$ and $0$. The next free position is $1$.",
+    "solution": "The write index names the slot used on the next insertion. Starting at $5$, the first enqueue wraps it to $0$ because the buffer has six slots. The second writes at $0$ and advances to $1$, the requested next slot.",
     "pitfall": "Reporting the last written index",
     "figure": {
       "path": "illustrations/D5-04.svg",
@@ -82,7 +82,7 @@
     "prompt": "One step removes the front entry and immediately appends it at the rear. Starting with the queue shown, what value is at the front after $17$ steps?",
     "options": [],
     "answer": "1",
-    "solution": "Write the queue from front to rear. Moving a served item to the rear places it behind every item still waiting. Removing it altogether shortens the next round, so the original positions no longer describe that round.\n\nFive steps restore the queue. Seventeen steps have the effect of two steps, moving $4$ and $8$ behind the other entries.",
+    "solution": "A full cycle moves each of the five entries from front to rear once, restoring the original order. Since $17=3(5)+2$, move just $4$ and $8$ to the rear. The final order is $[1,6,9,4,8]$, so the front is $1$.",
     "pitfall": "Reducing by the number of distinct values instead of the queue length",
     "figure": {
       "path": "illustrations/D5-05.svg",
@@ -102,7 +102,7 @@
       "The final length is $3$."
     ],
     "answer": "ACD",
-    "solution": "Write the queue from front to rear. Moving a served item to the rear places it behind every item still waiting. Removing it altogether shortens the next round, so the original positions no longer describe that round.\n\nThe intermediate sequences are $7,2,4,8$, then $7,2,4$, then $7,2,4,5$. Removing $7$ leaves $2,4,5$.",
+    "solution": "The intermediate sequences are $7,2,4,8$, then $7,2,4$, then $7,2,4,5$. Removing $7$ leaves $2,4,5$.",
     "pitfall": "Removing both entries from the same end",
     "figure": {
       "path": "illustrations/D5-06.svg",
@@ -122,7 +122,7 @@
       "$5$"
     ],
     "answer": "C",
-    "solution": "In an array of capacity $m$, advancing from index $i$ gives $(i+1)\\bmod m$. If the rear points to the next insertion slot, the distance from front to rear gives occupancy modulo $m$. A reserved slot removes the full versus empty ambiguity.\n\nSlots $7$, $8$, $0$, $1$ and $2$ are occupied. The usable capacity is $8$, leaving room for $3$ more entries.",
+    "solution": "Slots $7$, $8$, $0$, $1$ and $2$ are occupied. The usable capacity is $8$, leaving room for $3$ more entries.",
     "pitfall": "Counting the reserved slot as available",
     "figure": {
       "path": "illustrations/D5-07.svg",
@@ -137,7 +137,7 @@
     "prompt": "Three jobs A, B and C are all ready at time $0$ and enter a FIFO queue in that order with processing times of $5$, $3$ and $7$ units. Each runs for up to $2$ units per turn. Unfinished jobs rejoin the rear. With no overhead or new arrivals, at what elapsed time does A finish?",
     "options": [],
     "answer": "12",
-    "solution": "Write the queue from front to rear. Moving a served item to the rear places it behind every item still waiting. Removing it altogether shortens the next round, so the original positions no longer describe that round.\n\nThe first round uses $6$ units and leaves work $3,1,5$. The next uses $5$ units as B finishes early. A then needs $1$ more unit, finishing at time $12$.",
+    "solution": "The first round uses $6$ units and leaves work $3,1,5$. The next uses $5$ units as B finishes early. A then needs $1$ more unit, finishing at time $12$.",
     "pitfall": "Charging a complete time slice to a job that finishes early"
   },
   {
@@ -153,7 +153,7 @@
       "The top of O is $3$."
     ],
     "answer": "ACD",
-    "solution": "Reversing the input stack puts the oldest item on top of the output stack. Waiting until the output stack empties preserves order and ensures each item crosses between stacks at most once.\n\nOnly the first removal needs a transfer. It reverses three items, exposing $1$ and then $2$. The new arrival stays on I, while $3$ remains on O.",
+    "solution": "Only the first removal needs a transfer. It reverses three items, exposing $1$ and then $2$. The new arrival stays on I, while $3$ remains on O.",
     "pitfall": "Transferring on every dequeue"
   },
   {
@@ -169,7 +169,7 @@
       "$10000$"
     ],
     "answer": "A",
-    "solution": "Write the queue from front to rear. Moving a served item to the rear places it behind every item still waiting. Removing it altogether shortens the next round, so the original positions no longer describe that round.\n\nThe first seven removals run from $1$ through $111$ in binary order. The next three are $1000$, $1001$ and $1010$. Appending the zero child first preserves that order.",
+    "solution": "The first seven removals run from $1$ through $111$ in binary order. The next three are $1000$, $1001$ and $1010$. Appending the zero child first preserves that order.",
     "pitfall": "Counting the newly appended strings as already removed"
   },
   {
@@ -180,7 +180,7 @@
     "prompt": "A queue uses two initially empty stacks. Each enqueue pushes onto I. A dequeue transfers all of I to O only when O is empty, then pops O. The sequence is $8$ enqueues, $3$ dequeues, $6$ enqueues, $7$ dequeues. How many individual stack pushes and pops occur in total?",
     "options": [],
     "answer": "52",
-    "solution": "Reversing the input stack puts the oldest item on top of the output stack. Waiting until the output stack empties preserves order and ensures each item crosses between stacks at most once.\n\nThere are $14$ arrival pushes and $10$ removal pops. The first transfer moves $8$ items. After the remaining $5$ old items leave, another transfer moves $6$. The total is $14+10+2(8+6)=52$.",
+    "solution": "The first dequeue moves all $8$ items to O. After three removals, $5$ are still there. The next $6$ arrivals stay in I until the first $5$ of the last $7$ removals empty O. The next removal transfers all $6$ arrivals, even though only two more customers will leave.\n\nThere are $14$ enqueue pushes and $10$ dequeue pops. Each transfer adds one pop and one push per item, so the total is $14+10+2(8+6)=52$.",
     "pitfall": "Charging for only one side of a transfer"
   },
   {
@@ -212,7 +212,7 @@
       "$(3,8)$"
     ],
     "answer": "C",
-    "solution": "In an array of capacity $m$, advancing from index $i$ gives $(i+1)\\bmod m$. If the rear points to the next insertion slot, the distance from front to rear gives occupancy modulo $m$. A reserved slot removes the full versus empty ambiguity.\n\nFive slots start occupied. Each block increases size by $1$ after first freeing space, giving final size $8$. The front advances six slots from $6$ to $4$ modulo $8$. Equal indices now represent a full ring.",
+    "solution": "Five slots start occupied. Each block increases size by $1$ after first freeing space, giving final size $8$. The front advances six slots from $6$ to $4$ modulo $8$. Equal indices now represent a full ring.",
     "pitfall": "Interpreting equal indices as necessarily empty",
     "figure": {
       "path": "illustrations/D5-13.svg",
@@ -227,7 +227,7 @@
     "prompt": "The queue starts in the order shown. In each round, remove the front item and append it to the rear. Repeat this move once with the new front item. Then discard the new front item. Repeat until one item remains. Which value survives?",
     "options": [],
     "answer": "4",
-    "solution": "Write the queue from front to rear. Moving a served item to the rear places it behind every item still waiting. Removing it altogether shortens the next round, so the original positions no longer describe that round.\n\nThe removed values are $3$, $6$, $2$, $7$, $5$ and $1$. After $5$ leaves the queue is $1,4$. Two rotations restore that pair, leaving $4$ after the last removal.",
+    "solution": "The removed values are $3$, $6$, $2$, $7$, $5$ and $1$. After $5$ leaves the queue is $1,4$. Two rotations restore that pair, leaving $4$ after the last removal.",
     "pitfall": "Restarting the count at the smallest surviving label",
     "figure": {
       "path": "illustrations/D5-14.svg",
@@ -247,7 +247,7 @@
       "Exactly one legal schedule keeps the size at most one."
     ],
     "answer": "ABD",
-    "solution": "Write the queue from front to rear. Moving a served item to the rear places it behind every item still waiting. Removing it altogether shortens the next round, so the original positions no longer describe that round.\n\nWrite E for enqueue and D for dequeue. The legal strings are EDEDED, EDEEDD, EEDDED and EEDEDD. Only the alternating string avoids size two. All preserve arrival order.",
+    "solution": "Write E for enqueue and D for dequeue. The legal strings are EDEDED, EDEEDD, EEDDED and EEDEDD. Only the alternating string avoids size two. All preserve arrival order.",
     "pitfall": "Including the schedule with three consecutive initial enqueues"
   }
 ]

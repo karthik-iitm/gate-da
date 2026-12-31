@@ -12,7 +12,7 @@
       "Add one row to a different row"
     ],
     "answer": "ABD",
-    "solution": "In a pivot column with pivot $p\\ne0$, eliminating entry $a$ uses multiplier $a/p$. The update subtracts that multiple of the entire pivot row, so entries to the right change too.\n\nThe three elementary operations have inverses. Erasing a row can discard an independent constraint.",
+    "solution": "The three elementary operations have inverses. Erasing a row can discard an independent constraint.",
     "pitfall": "Dropping a constraint"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "To clear $15$ below a pivot $3$ using $R_2\\gets R_2-mR_1$, find $m$.",
     "options": [],
     "answer": "5",
-    "solution": "In a pivot column with pivot $p\\ne0$, eliminating entry $a$ uses multiplier $a/p$. The update subtracts that multiple of the entire pivot row, so entries to the right change too.\n\nThe row operation changes the entry below the pivot to $15-3m$. To make it zero, solve $15-3m=0$, giving $m=5$.",
+    "solution": "The row operation changes the entry below the pivot to $15-3m$. To make it zero, solve $15-3m=0$, giving $m=5$.",
     "pitfall": "Negating the multiplier twice"
   },
   {
@@ -55,7 +55,7 @@
       "Every nonpivot column is zero."
     ],
     "answer": "AC",
-    "solution": "In a pivot column with pivot $p\\ne0$, eliminating entry $a$ uses multiplier $a/p$. The update subtracts that multiple of the entire pivot row, so entries to the right change too.\n\nEvery pivot is normalized and cleared above and below. A row such as $(1,3)$ is reduced despite a nonzero free column. A zero row is allowed and has no pivot.",
+    "solution": "Every pivot is normalized and cleared above and below. A row such as $(1,3)$ is reduced despite a nonzero free column. A zero row is allowed and has no pivot.",
     "pitfall": "Confusing free and zero columns"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "Rows $(2,3,1)$ and $(6,5,8)$ are reduced by clearing the second row’s first entry without scaling the pivot row. Using the standard multiplier, find the new second entry of row $2$.",
     "options": [],
     "answer": "-4",
-    "solution": "In a pivot column with pivot $p\\ne0$, eliminating entry $a$ uses multiplier $a/p$. The update subtracts that multiple of the entire pivot row, so entries to the right change too.\n\nSubtract three times the pivot row. The middle entry becomes $5-3(3)=-4$.",
+    "solution": "Subtract three times the pivot row. The middle entry becomes $5-3(3)=-4$.",
     "pitfall": "Updating only the pivot column"
   },
   {
@@ -82,7 +82,7 @@
       "Exchange the first row with the last row, regardless of its first entry."
     ],
     "answer": "A",
-    "solution": "In a pivot column with pivot $p\\ne0$, eliminating entry $a$ uses multiplier $a/p$. The update subtracts that multiple of the entire pivot row, so entries to the right change too.\n\nThe first column of an invertible matrix cannot be zero. Some lower row therefore has a nonzero entry in that column. Moving that row to the top works. Scaling the first row or modifying only a lower row leaves the top-left zero unchanged. The last row need not be the row required.",
+    "solution": "The first column of an invertible matrix cannot be zero. Some lower row therefore has a nonzero entry in that column. Moving that row to the top works. Scaling the first row or modifying only a lower row leaves the top-left zero unchanged. The last row need not be the row required.",
     "pitfall": "Assuming a zero pivot proves singularity"
   },
   {
@@ -98,7 +98,7 @@
       "$2$"
     ],
     "answer": "B",
-    "solution": "In a pivot column with pivot $p\\ne0$, eliminating entry $a$ uses multiplier $a/p$. The update subtracts that multiple of the entire pivot row, so entries to the right change too.\n\nCompare absolute values $2,9,5,7$. The largest magnitude belongs to $-9$. Keep the sign of the selected entry. The absolute value is used only for comparing candidates.",
+    "solution": "Compare absolute values $2,9,5,7$. The largest magnitude belongs to $-9$. Keep the sign of the selected entry. The absolute value is used only for comparing candidates.",
     "pitfall": "Choosing the largest signed value"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "Two row swaps and only row additions transform a square matrix into triangular form with diagonal $2,-3,5$. Find the original determinant.",
     "options": [],
     "answer": "-30",
-    "solution": "Invertible row operations preserve rank and column relations. A row addition preserves determinant, a swap reverses its sign and scaling a row scales the determinant by that factor.\n\nTwo swaps preserve the overall sign. The triangular product is $2(-3)5=-30$.",
+    "solution": "Two swaps preserve the overall sign. The triangular product is $2(-3)5=-30$.",
     "pitfall": "Ignoring swap parity"
   },
   {
@@ -125,7 +125,7 @@
       "Nullspace"
     ],
     "answer": "BCD",
-    "solution": "Invertible row operations preserve rank and column relations. A row addition preserves determinant, a swap reverses its sign and scaling a row scales the determinant by that factor.\n\nLeft multiplication by an invertible matrix preserves row span and kernel. Swapping rows of $(1,0)^T$ changes its column line.",
+    "solution": "Left multiplication by an invertible matrix preserves row span and kernel. Swapping rows of $(1,0)^T$ changes its column line.",
     "pitfall": "Confusing dimension with the actual space"
   },
   {
@@ -141,7 +141,7 @@
       "The pivot columns of $R$ span the column space of $A$ in every case."
     ],
     "answer": "AC",
-    "solution": "Invertible row operations preserve rank and column relations. A row addition preserves determinant, a swap reverses its sign and scaling a row scales the determinant by that factor.\n\nInvertible left multiplication preserves column relations and row space. It may move the column space, as reducing $(0,1)^T$ illustrates. In that example the first original row is zero even though the first reduced row is nonzero.",
+    "solution": "Invertible left multiplication preserves column relations and row space. It may move the column space, as reducing $(0,1)^T$ illustrates. In that example the first original row is zero even though the first reduced row is nonzero.",
     "pitfall": "Taking the column basis from the reduced matrix"
   },
   {
@@ -168,7 +168,7 @@
       "$0$"
     ],
     "answer": "B",
-    "solution": "Invertible row operations preserve rank and column relations. A row addition preserves determinant, a swap reverses its sign and scaling a row scales the determinant by that factor.\n\nSubtract the first row from the others to obtain pivots $t-1,t^2-1$. Exactly one vanishes only at $-1$.",
+    "solution": "Subtract the first row from the others to obtain pivots $t-1,t^2-1$. Exactly one vanishes only at $-1$.",
     "pitfall": "Counting both exceptional values equally"
   },
   {
@@ -184,7 +184,7 @@
       "The system has a unique solution for every $t\\ne1$."
     ],
     "answer": "CD",
-    "solution": "In a pivot column with pivot $p\\ne0$, eliminating entry $a$ uses multiplier $a/p$. The update subtracts that multiple of the entire pivot row, so entries to the right change too.\n\nSubtract the first row from each lower row. This gives $(t-1)y=t-1$ and $(t-1)z=t^2-1$. At $1$ both vanish, leaving two free variables. Otherwise $y=1$, $z=t+1$ and $x=-t-1$. Thus $z=1$ at zero, and the system has a unique solution even at $-1$.",
+    "solution": "Subtract the first row from each lower row. This gives $(t-1)y=t-1$ and $(t-1)z=t^2-1$. At $1$ both vanish, leaving two free variables. Otherwise $y=1$, $z=t+1$ and $x=-t-1$. Thus $z=1$ at zero, and the system has a unique solution even at $-1$.",
     "pitfall": "Cancelling before checking zero pivots"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "In dense elimination on a $6\\times6$ coefficient matrix, each trailing entry update costs one multiplication and one subtraction. Count these operations together, excluding multipliers and right sides.",
     "options": [],
     "answer": "110",
-    "solution": "In a pivot column with pivot $p\\ne0$, eliminating entry $a$ uses multiplier $a/p$. The update subtracts that multiple of the entire pivot row, so entries to the right change too.\n\nTrailing squares have sides $5$ through $1$. The cost is $2(25+16+9+4+1)=110$. The factor of two counts one multiplication and one subtraction per updated entry.",
+    "solution": "Trailing squares have sides $5$ through $1$. The cost is $2(25+16+9+4+1)=110$. The factor of two counts one multiplication and one subtraction per updated entry.",
     "pitfall": "Counting each pair as one operation"
   },
   {
@@ -211,7 +211,7 @@
       "$8$"
     ],
     "answer": "D",
-    "solution": "In a pivot column with pivot $p\\ne0$, eliminating entry $a$ uses multiplier $a/p$. The update subtracts that multiple of the entire pivot row, so entries to the right change too.\n\nAdd the first row to all lower rows to double their final entries. Repeat with the second and third pivot rows. The final column grows through $1,2,4,8$.",
+    "solution": "Add the first row to all lower rows to double their final entries. Repeat with the second and third pivot rows. The final column grows through $1,2,4,8$.",
     "pitfall": "Using original rows after updates"
   }
 ]

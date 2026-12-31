@@ -7,7 +7,7 @@
     "prompt": "Let $f(x)=2x+3$ for $x\\ne1$ and $f(1)=a$. Find $a$ for continuity.",
     "options": [],
     "answer": "5",
-    "solution": "At a junction $c$ there are three quantities to compare, namely the left limit, the right limit and the assigned value $f(c)$. The branch containing the endpoint determines only the last one. Nearby inputs on either side determine the limits.\n\nThe limit is $2(1)+3=5$. Continuity requires the assigned value to equal this limit.",
+    "solution": "The limit is $2(1)+3=5$. Continuity requires the assigned value to equal this limit.",
     "pitfall": "Leaving the exceptional value unconstrained"
   },
   {
@@ -23,7 +23,7 @@
       "$1/x$"
     ],
     "answer": "ABC",
-    "solution": "At a junction $c$ there are three quantities to compare, namely the left limit, the right limit and the assigned value $f(c)$. The branch containing the endpoint determines only the last one. Nearby inputs on either side determine the limits.\n\nAbsolute value, sine and exponential are continuous everywhere. The reciprocal is undefined at zero.",
+    "solution": "Absolute value, sine and exponential are continuous everywhere. The reciprocal is undefined at zero.",
     "pitfall": "Treating a corner as a discontinuity"
   },
   {
@@ -39,7 +39,7 @@
       "$7$"
     ],
     "answer": "B",
-    "solution": "At a junction $c$ there are three quantities to compare, namely the left limit, the right limit and the assigned value $f(c)$. The branch containing the endpoint determines only the last one. Nearby inputs on either side determine the limits.\n\nSubtract the one-sided limits and take the magnitude, $\\lvert4-7\\rvert=3$. The value assigned at $2$ cannot change the jump.",
+    "solution": "Subtract the one-sided limits and take the magnitude, $\\lvert4-7\\rvert=3$. The value assigned at $2$ cannot change the jump.",
     "pitfall": "Using the function value instead of the side limits"
   },
   {
@@ -55,7 +55,7 @@
       "$12$"
     ],
     "answer": "D",
-    "solution": "At a junction $c$ there are three quantities to compare, namely the left limit, the right limit and the assigned value $f(c)$. The branch containing the endpoint determines only the last one. Nearby inputs on either side determine the limits.\n\nFactoring gives $x^2+2x+4$ off the hole. At $2$ the extension takes value $4+4+4=12$.",
+    "solution": "Factoring gives $x^2+2x+4$ off the hole. At $2$ the extension takes value $4+4+4=12$.",
     "pitfall": "Substituting before cancelling"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A function equals $ax-1$ for $x<2$ and $x^2+1$ otherwise. Find $a$ for continuity.",
     "options": [],
     "answer": "3",
-    "solution": "At a junction $c$ there are three quantities to compare, namely the left limit, the right limit and the assigned value $f(c)$. The branch containing the endpoint determines only the last one. Nearby inputs on either side determine the limits.\n\nOnly the junction needs checking because each branch is a polynomial. The right branch gives both the value and right limit $2^2+1=5$. Matching the left limit gives $2a-1=5$, hence $a=3$.",
+    "solution": "Only the junction needs checking because each branch is a polynomial. The right branch gives both the value and right limit $2^2+1=5$. Matching the left limit gives $2a-1=5$, hence $a=3$.",
     "pitfall": "Matching slopes instead of values"
   },
   {
@@ -82,7 +82,7 @@
       "$\\lvert f\\rvert$"
     ],
     "answer": "ABD",
-    "solution": "At a junction $c$ there are three quantities to compare, namely the left limit, the right limit and the assigned value $f(c)$. The branch containing the endpoint determines only the last one. Nearby inputs on either side determine the limits.\n\nSums, products and composition with absolute value preserve continuity. Taking $g$ identically zero makes the quotient undefined.",
+    "solution": "Sums, products and composition with absolute value preserve continuity. Taking $g$ identically zero makes the quotient undefined.",
     "pitfall": "Omitting the nonzero denominator condition"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "How many discontinuities does $x\\lfloor x\\rfloor$ have in the open interval $(-3,3)$?",
     "options": [],
     "answer": "4",
-    "solution": "At a junction $c$ there are three quantities to compare, namely the left limit, the right limit and the assigned value $f(c)$. The branch containing the endpoint determines only the last one. Nearby inputs on either side determine the limits.\n\nOnly integers are candidates. At integer $k$ the jump is $k^2-k(k-1)=k$. Zero cancels, leaving $-2,-1,1,2$.",
+    "solution": "Only integers are candidates. At integer $k$ the jump is $k^2-k(k-1)=k$. Zero cancels, leaving $-2,-1,1,2$.",
     "pitfall": "Counting the cancelled jump at zero"
   },
   {
@@ -109,7 +109,7 @@
       "$4$"
     ],
     "answer": "C",
-    "solution": "An equality $f(x)=g(x)$ is a zero of $h=f-g$. If $h$ is continuous and changes sign between the endpoints, the intermediate value theorem guarantees a crossing. Equality at an included endpoint already supplies a solution.\n\nEach of the three disjoint open unit intervals has a sign change and hence a zero. Linear interpolation between the given points attains exactly three.",
+    "solution": "Each of the three disjoint open unit intervals has a sign change and hence a zero. Linear interpolation between the given points attains exactly three.",
     "pitfall": "Counting sign changes without checking attainability"
   },
   {
@@ -125,7 +125,7 @@
       "$\\lvert x\\rvert/x$"
     ],
     "answer": "AC",
-    "solution": "At a junction $c$ there are three quantities to compare, namely the left limit, the right limit and the assigned value $f(c)$. The branch containing the endpoint determines only the last one. Nearby inputs on either side determine the limits.\n\nThe bound $|x\\cos(1/x)|\\le |x|$ gives a continuous extension with value $0$. The standard sine limit gives value $1$ for $\\sin x/x$. In contrast, $\\sin(1/x)$ oscillates and $|x|/x$ approaches opposite signs from the two sides.",
+    "solution": "The bound $|x\\cos(1/x)|\\le |x|$ gives a continuous extension with value $0$. The standard sine limit gives value $1$ for $\\sin x/x$. In contrast, $\\sin(1/x)$ oscillates and $|x|/x$ approaches opposite signs from the two sides.",
     "pitfall": "Assuming every undefined point is removable"
   },
   {
@@ -152,7 +152,7 @@
       "Exactly at $0$ and $2$"
     ],
     "answer": "D",
-    "solution": "At a junction $c$ there are three quantities to compare, namely the left limit, the right limit and the assigned value $f(c)$. The branch containing the endpoint determines only the last one. Nearby inputs on either side determine the limits.\n\nBoth subsets are dense, so the branch limits must agree. Solving $x^2=2x$ gives $0$ and $2$. At either point both continuous branch formulas approach the assigned value.",
+    "solution": "Take rational inputs approaching $a$ and the outputs approach $a^2$. Irrational inputs can approach the very same $a$ and give limit $2a$. Continuity requires $a^2=2a$, or $a(a-2)=0$. At $0$ and $2$ both branch formulas tend to the same assigned value, so the condition is sufficient as well.",
     "pitfall": "Testing only rational sequences"
   },
   {
@@ -168,7 +168,7 @@
       "$g(x)-g(0)$"
     ],
     "answer": "BC",
-    "solution": "At a junction $c$ there are three quantities to compare, namely the left limit, the right limit and the assigned value $f(c)$. The branch containing the endpoint determines only the last one. Nearby inputs on either side determine the limits.\n\nThe finite limits bound $g$ locally, so multiplying by either vanishing factor gives limit and value zero. Side limits $1$ and $2$ remain unequal after squaring or subtracting a constant.",
+    "solution": "The finite limits bound $g$ locally, so multiplying by either vanishing factor gives limit and value zero. Side limits $1$ and $2$ remain unequal after squaring or subtracting a constant.",
     "pitfall": "Assuming squaring always removes a jump"
   },
   {
@@ -184,7 +184,7 @@
       "It is the identity."
     ],
     "answer": "ABC",
-    "solution": "An equality $f(x)=g(x)$ is a zero of $h=f-g$. If $h$ is continuous and changes sign between the endpoints, the intermediate value theorem guarantees a crossing. Equality at an included endpoint already supplies a solution.\n\nApplying $f$ to equal outputs proves injectivity. Each $x$ is the image of $f(x)$. The continuous difference $f(x)-x$ is nonnegative at zero and nonpositive at one, so has a zero. Reflection $1-x$ disproves identity.",
+    "solution": "Applying $f$ to equal outputs proves injectivity. Each $x$ is the image of $f(x)$. The continuous difference $f(x)-x$ is nonnegative at zero and nonpositive at one, so has a zero. Reflection $1-x$ disproves identity.",
     "pitfall": "Confusing an involution with the identity"
   },
   {
@@ -200,7 +200,7 @@
       "There is an open interval containing $0$ on which $f$ is continuous everywhere."
     ],
     "answer": "B",
-    "solution": "At a junction $c$ there are three quantities to compare, namely the left limit, the right limit and the assigned value $f(c)$. The branch containing the endpoint determines only the last one. Nearby inputs on either side determine the limits.\n\nThe floor bounds give $x-x^2<f(x)\\le x$ for $x\\ne0$, so both sides tend to $0$ at the origin. Just below $1/3$ the floor is $3$, while just above it the floor is $2$. The limits are $3/9$ and $2/9$ respectively, with $f(1/3)=3/9$. The same jump occurs at every $1/n$ for positive integers $n$, so no interval around zero is free of jumps.",
+    "solution": "The floor bounds give $x-x^2<f(x)\\le x$ for $x\\ne0$, so both sides tend to $0$ at the origin. Just below $1/3$ the floor is $3$, while just above it the floor is $2$. The limits are $3/9$ and $2/9$ respectively, with $f(1/3)=3/9$. The same jump occurs at every $1/n$ for positive integers $n$, so no interval around zero is free of jumps.",
     "pitfall": "Assuming nearby discontinuities prevent continuity at their accumulation point",
     "format": "MSQ"
   },
@@ -212,7 +212,7 @@
     "prompt": "A continuous $f$ on $[0,1]$ satisfies $f(0)=f(1)$. For how many integers $n$ from $2$ through $10$ must some $x\\in[0,1-1/n]$ satisfy $f(x)=f(x+1/n)$?",
     "options": [],
     "answer": "9",
-    "solution": "An equality $f(x)=g(x)$ is a zero of $h=f-g$. If $h$ is continuous and changes sign between the endpoints, the intermediate value theorem guarantees a crossing. Equality at an included endpoint already supplies a solution.\n\nFor fixed $n$, let $g(x)=f(x+1/n)-f(x)$. Its values at $k/n$ for $0\\le k<n$ sum to zero by telescoping. Either one vanishes or there are opposite signs. Continuity gives a zero in both cases. All nine integers work.",
+    "solution": "For fixed $n$, let $g(x)=f(x+1/n)-f(x)$. Its values at $k/n$ for $0\\le k<n$ sum to zero by telescoping. Either one vanishes or there are opposite signs. Continuity gives a zero in both cases. All nine integers work.",
     "pitfall": "Assuming the same point must work for every spacing"
   }
 ]

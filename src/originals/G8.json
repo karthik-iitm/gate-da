@@ -12,7 +12,7 @@
       "$10$"
     ],
     "answer": "D",
-    "solution": "Recover a group total as count times mean. Totals add for disjoint groups. An observation included twice must be subtracted once, and a correction changes the sum by the new value minus the old one.\n\nThe times sum to $50$ minutes. Dividing by the five journeys gives $10$ minutes.",
+    "solution": "The times sum to $50$ minutes. Dividing by the five journeys gives $10$ minutes.",
     "pitfall": "Using just the extremes"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "What is the median of $14,3,9,12,5,7$?",
     "options": [],
     "answer": "8",
-    "solution": "Order the observations while retaining every copy. The middle ranks determine the median and constrain values on either side. Their total is a separate condition fixed by the mean.\n\nThe sorted list is $3,5,7,9,12,14$. Averaging the middle two gives $(7+9)/2=8$.",
+    "solution": "The sorted list is $3,5,7,9,12,14$. Averaging the middle two gives $(7+9)/2=8$.",
     "pitfall": "Using the original display order"
   },
   {
@@ -39,7 +39,7 @@
       "The mode is $7$."
     ],
     "answer": "ACD",
-    "solution": "Order the observations while retaining every copy. The middle ranks determine the median and constrain values on either side. Their total is a separate condition fixed by the mean.\n\nSeven occurs three times and occupies the middle position. The range is $9-2=7$ and the minimum is $2$.",
+    "solution": "Seven occurs three times and occupies the middle position. The range is $9-2=7$ and the minimum is $2$.",
     "pitfall": "Selecting the middle distinct value"
   },
   {
@@ -55,7 +55,7 @@
       "$\\dfrac{5}{12}$"
     ],
     "answer": "B",
-    "solution": "A probability from counts requires equally likely elementary outcomes. With multiple stages, multiply along each path using the probabilities at that stage and add the disjoint paths that satisfy the event.\n\nNine of the twelve tokens are green or blue. The probability is $9/12=3/4$.",
+    "solution": "Nine of the twelve tokens are green or blue. The probability is $9/12=3/4$.",
     "pitfall": "Computing the excluded event"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "The average of six readings is $18$. Five readings sum to $91$. What is the sixth reading?",
     "options": [],
     "answer": "17",
-    "solution": "Recover a group total as count times mean. Totals add for disjoint groups. An observation included twice must be subtracted once, and a correction changes the sum by the new value minus the old one.\n\nThe full sum must be $6(18)=108$. Subtracting $91$ leaves $17$.",
+    "solution": "The full sum must be $6(18)=108$. Subtracting $91$ leaves $17$.",
     "pitfall": "Subtracting from the average"
   },
   {
@@ -82,7 +82,7 @@
       "Range"
     ],
     "answer": "BCD",
-    "solution": "The population variance equals the average square minus the square of the mean. Translating all observations by a common amount leaves every deviation unchanged, while replacing or removing one value changes both totals.\n\nBoth extremes and the mean shift by five. Pairwise differences and deviations from the mean stay fixed. The median itself moves up by five.",
+    "solution": "Both extremes and the mean shift by five. Pairwise differences and deviations from the mean stay fixed. The median itself moves up by five.",
     "pitfall": "Treating a location measure as a spread"
   },
   {
@@ -98,7 +98,7 @@
       "$29$"
     ],
     "answer": "D",
-    "solution": "Recover a group total as count times mean. Totals add for disjoint groups. An observation included twice must be subtracted once, and a correction changes the sum by the new value minus the old one.\n\nThe total is $12(25)+8(35)=580$ years across $20$ people. The mean is $29$ years.",
+    "solution": "The total is $12(25)+8(35)=580$ years across $20$ people. The mean is $29$ years.",
     "pitfall": "Averaging the two means equally"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "The frequency table describes the entire population. What is its variance?",
     "options": [],
     "answer": "2",
-    "solution": "The population variance equals the average square minus the square of the mean. Translating all observations by a common amount leaves every deviation unchanged, while replacing or removing one value changes both totals.\n\nThe mean is $4$. The sum of squared deviations is $4+0+0+4=8$. Dividing by the population size $4$ gives $2$.",
+    "solution": "The mean is $4$. The sum of squared deviations is $4+0+0+4=8$. Dividing by the population size $4$ gives $2$.",
     "pitfall": "Dividing by the number of distinct values",
     "figure": {
       "path": "illustrations/G8-08.svg",
@@ -129,7 +129,7 @@
       "The dice agree with probability $1/6$."
     ],
     "answer": "BCD",
-    "solution": "A probability from counts requires equally likely elementary outcomes. With multiple stages, multiply along each path using the probabilities at that stage and add the disjoint paths that satisfy the event.\n\nSix of $36$ outcomes give a sum of seven and six are doubles. Nine are odd pairs. At least one six occurs in $6+6-1=11$ outcomes because double six appears twice in the separate counts.",
+    "solution": "Six of $36$ outcomes give a sum of seven and six are doubles. Nine are odd pairs. At least one six occurs in $6+6-1=11$ outcomes because double six appears twice in the separate counts.",
     "pitfall": "Double counting a shared outcome"
   },
   {
@@ -145,7 +145,7 @@
       "$51$"
     ],
     "answer": "A",
-    "solution": "Recover a group total as count times mean. Totals add for disjoint groups. An observation included twice must be subtracted once, and a correction changes the sum by the new value minus the old one.\n\nThe sum was overstated by $45$. The mean therefore falls by $45/15=3$, from $46$ to $43$.",
+    "solution": "The sum was overstated by $45$. The mean therefore falls by $45/15=3$, from $46$ to $43$.",
     "pitfall": "Applying the correction in the wrong direction"
   },
   {
@@ -156,7 +156,7 @@
     "prompt": "A box has three white and two black balls. Two are drawn uniformly without replacement. What is the probability of different colours? Give a decimal.",
     "options": [],
     "answer": "0.6",
-    "solution": "A probability from counts requires equally likely elementary outcomes. With multiple stages, multiply along each path using the probabilities at that stage and add the disjoint paths that satisfy the event.\n\nThere are $3(2)=6$ mixed pairs among $\\binom52=10$ possible pairs. Their probability is $0.6$.",
+    "solution": "There are $3(2)=6$ mixed pairs among $\\binom52=10$ possible pairs. Their probability is $0.6$.",
     "pitfall": "Counting only white followed by black"
   },
   {
@@ -172,7 +172,7 @@
       "$P(A^c\\cap B)=0.3$"
     ],
     "answer": "ACD",
-    "solution": "A probability from counts requires equally likely elementary outcomes. With multiple stages, multiply along each path using the probabilities at that stage and add the disjoint paths that satisfy the event.\n\nThe intersection is $0.2$. The union is $0.4+0.5-0.2=0.7$. Conditioning on B leaves A unchanged, and the part of B outside A has probability $0.5-0.2=0.3$.",
+    "solution": "The intersection is $0.2$. The union is $0.4+0.5-0.2=0.7$. Conditioning on B leaves A unchanged, and the part of B outside A has probability $0.5-0.2=0.3$.",
     "pitfall": "Treating independence as mutual exclusion"
   },
   {
@@ -188,7 +188,7 @@
       "$P(R)=\\dfrac{3}{7}$"
     ],
     "answer": "B",
-    "solution": "A probability from counts requires equally likely elementary outcomes. With multiple stages, multiply along each path using the probabilities at that stage and add the disjoint paths that satisfy the event.\n\nThe red outcomes have probabilities $P(A\\cap R)=\\frac12\\cdot\\frac23=\\frac13$ and $P(B\\cap R)=\\frac12\\cdot\\frac14=\\frac18$. Thus $P(R)=\\frac{11}{24}$ and $P(A\\mid R)=\\frac{8}{11}$. Pooling the balls would give equal selection probabilities to individual balls in the two boxes, which this experiment does not.",
+    "solution": "The red outcomes have probabilities $P(A\\cap R)=\\frac12\\cdot\\frac23=\\frac13$ and $P(B\\cap R)=\\frac12\\cdot\\frac14=\\frac18$. Thus $P(R)=\\frac{11}{24}$ and $P(A\\mid R)=\\frac{8}{11}$. Pooling the balls would give equal selection probabilities to individual balls in the two boxes, which this experiment does not.",
     "pitfall": "Pooling balls from differently sized boxes",
     "format": "MSQ"
   },
@@ -200,7 +200,7 @@
     "prompt": "A population of five observations has mean $6$ and variance $8$. One observation equal to $10$ is removed. What is the population variance of the remaining four values?",
     "options": [],
     "answer": "5",
-    "solution": "The population variance equals the average square minus the square of the mean. Translating all observations by a common amount leaves every deviation unchanged, while replacing or removing one value changes both totals.\n\nOriginally the sum is $30$ and the sum of the squared values is $5(8+36)=220$. Removing $10$ leaves sum $20$ and sum of squares $120$. The new variance is $120/4-5^2=5$.",
+    "solution": "Originally the sum is $30$ and the sum of the squared values is $5(8+36)=220$. Removing $10$ leaves sum $20$ and sum of squares $120$. The new variance is $120/4-5^2=5$.",
     "pitfall": "Continuing to centre at the old mean"
   },
   {
@@ -216,7 +216,7 @@
       "At least one value is greater than $10$."
     ],
     "answer": "ACD",
-    "solution": "Order the observations while retaining every copy. The middle ranks determine the median and constrain values on either side. Their total is a separate condition fixed by the mean.\n\nThe total is $50$. The three smallest sum to at most $24$, leaving at least $26$ for the top two. The largest is therefore at least $13$. The list $8,8,8,13,13$ shows the minimum can equal $8$.",
+    "solution": "The total is $50$. The three smallest sum to at most $24$, leaving at least $26$ for the top two. The largest is therefore at least $13$. The list $8,8,8,13,13$ shows the minimum can equal $8$.",
     "pitfall": "Assuming a strict inequality at the median"
   }
 ]

@@ -7,7 +7,7 @@
     "prompt": "An encoder maps each $40$-feature observation to $10$ real coordinates. What percentage of the coordinate count is removed?",
     "options": [],
     "answer": "75",
-    "solution": "An encoder turns an input into a shorter coordinate list. Exact decoding requires distinct relevant inputs to retain distinct codes. For a linear encoder, losing a direction means every displacement along it produces the same code.\n\nThirty of forty coordinates are removed. The fraction is $30/40=0.75$. Multiplying by $100$ gives a reduction of $75$ percent.",
+    "solution": "Thirty of forty coordinates are removed. The fraction is $30/40=0.75$. Multiplying by $100$ gives a reduction of $75$ percent.",
     "pitfall": "Reporting the retained percentage"
   },
   {
@@ -23,7 +23,7 @@
       "Removal of irrelevant variation"
     ],
     "answer": "BCD",
-    "solution": "An encoder turns an input into a shorter coordinate list. Exact decoding requires distinct relevant inputs to retain distinct codes. For a linear encoder, losing a direction means every displacement along it produces the same code.\n\nA shorter vector can require less storage and a two-coordinate representation can be plotted. Some discarded directions may contain only noise, but they can also carry class information. Reducing the dimension does not guarantee lower test error.",
+    "solution": "A shorter vector can require less storage and a two-coordinate representation can be plotted. Some discarded directions may contain only noise, but they can also carry class information. Reducing the dimension does not guarantee lower test error.",
     "pitfall": "Assuming all discarded components are irrelevant"
   },
   {
@@ -39,7 +39,7 @@
       "Replace each entry with its rank within its column."
     ],
     "answer": "C",
-    "solution": "An encoder turns an input into a shorter coordinate list. Exact decoding requires distinct relevant inputs to retain distinct codes. For a linear encoder, losing a direction means every displacement along it produces the same code.\n\nTwo observations with the same first coordinate can have different sums because the second coordinate also contributes. Each of the other procedures retains or transforms a single coordinate at a time once fitted.",
+    "solution": "Two observations with the same first coordinate can have different sums because the second coordinate also contributes. Each of the other procedures retains or transforms a single coordinate at a time once fitted.",
     "pitfall": "Confusing feature selection and extraction"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "For unit direction $(0.6,0.8)^T$ and centered input $(5,5)^T$, find the scalar projection score.",
     "options": [],
     "answer": "7",
-    "solution": "With orthonormal columns $U$ and centered input $x$, the scores $U^Tx$ measure components along retained axes. Multiplying back gives $UU^Tx$, and the omitted part $x-UU^Tx$ determines reconstruction error.\n\nThe dot product is $0.6(5)+0.8(5)=7$.",
+    "solution": "Since $0.6^2+0.8^2=1$, the direction already has unit length. The scalar projection is the inner product $0.6(5)+0.8(5)=3+4=7$. Multiplying by the direction again would give a vector.",
     "pitfall": "Reporting a reconstructed vector"
   },
   {
@@ -66,7 +66,7 @@
       "$12\\times3$"
     ],
     "answer": "D",
-    "solution": "An encoder turns an input into a shorter coordinate list. Exact decoding requires distinct relevant inputs to retain distinct codes. For a linear encoder, losing a direction means every displacement along it produces the same code.\n\nA decoder maps the three code coordinates back to twelve output coordinates. It therefore has twelve rows and three columns, giving a $12\\times3$ matrix.",
+    "solution": "A decoder maps the three code coordinates back to twelve output coordinates. It therefore has twelve rows and three columns, giving a $12\\times3$ matrix.",
     "pitfall": "Reversing input and output dimensions"
   },
   {
@@ -82,7 +82,7 @@
       "It can be injective on all of space."
     ],
     "answer": "AB",
-    "solution": "An encoder turns an input into a shorter coordinate list. Exact decoding requires distinct relevant inputs to retain distinct codes. For a linear encoder, losing a direction means every displacement along it produces the same code.\n\nRank is at most $3$, so nullity is at least $5$. Inputs differing by a kernel vector coincide in code, though distinct sampled inputs can avoid such differences.",
+    "solution": "Rank is at most $3$, so nullity is at least $5$. Inputs differing by a kernel vector coincide in code, though distinct sampled inputs can avoid such differences.",
     "pitfall": "Extending global noninjectivity to every dataset"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "Keep only the first two coordinates of $(2,-1,3,4)$ and reconstruct omitted coordinates as zero. Find squared reconstruction error.",
     "options": [],
     "answer": "25",
-    "solution": "With orthonormal columns $U$ and centered input $x$, the scores $U^Tx$ measure components along retained axes. Multiplying back gives $UU^Tx$, and the omitted part $x-UU^Tx$ determines reconstruction error.\n\nThe residual is $(0,0,3,4)$. Its squared length is $9+16=25$.",
+    "solution": "The reconstruction is $(2,-1,0,0)$. Subtraction cancels the two retained entries and leaves $(0,0,3,4)$. The squared error is $3^2+4^2=25$, before taking any square root.",
     "pitfall": "Using retained energy"
   },
   {
@@ -109,7 +109,7 @@
       "$(8,1)$"
     ],
     "answer": "C",
-    "solution": "With orthonormal columns $U$ and centered input $x$, the scores $U^Tx$ measure components along retained axes. Multiplying back gives $UU^Tx$, and the omitted part $x-UU^Tx$ determines reconstruction error.\n\nCenter to $(5,3)$ and keep $(0,3)$. Adding the mean yields $(3,4)$.",
+    "solution": "The displacement from the mean is $(8,4)-(3,1)=(5,3)$. Projection onto the vertical axis retains only $(0,3)$. Returning to the original coordinates gives $(3,1)+(0,3)=(3,4)$.",
     "pitfall": "Forgetting to restore the mean"
   },
   {
@@ -125,7 +125,7 @@
       "$Uz$ is the closest point in the column space to $x$."
     ],
     "answer": "BCD",
-    "solution": "With orthonormal columns $U$ and centered input $x$, the scores $U^Tx$ measure components along retained axes. Multiplying back gives $UU^Tx$, and the omitted part $x-UU^Tx$ determines reconstruction error.\n\nThe residual is orthogonal by $U^TU=I$, proving minimum distance. The same identity preserves code length on decoding. A proper subspace projector differs from identity.",
+    "solution": "The residual is orthogonal by $U^TU=I$, proving minimum distance. The same identity preserves code length on decoding. A proper subspace projector differs from identity.",
     "pitfall": "Swapping the order of the factors"
   },
   {
@@ -152,7 +152,7 @@
       "$144$"
     ],
     "answer": "B",
-    "solution": "With orthonormal columns $U$ and centered input $x$, the scores $U^Tx$ measure components along retained axes. Multiplying back gives $UU^Tx$, and the omitted part $x-UU^Tx$ determines reconstruction error.\n\nDecompose their difference into perpendicular projected and residual parts. The residual distance is $\\sqrt{169-25}=12$.",
+    "solution": "The full difference splits into perpendicular retained and discarded parts. Their squared lengths therefore add. The discarded length is $\\sqrt{13^2-5^2}=\\sqrt{144}=12$.",
     "pitfall": "Subtracting lengths directly"
   },
   {
@@ -168,7 +168,7 @@
       "Euclidean distances between codes"
     ],
     "answer": "ACD",
-    "solution": "An encoder turns an input into a shorter coordinate list. Exact decoding requires distinct relevant inputs to retain distinct codes. For a linear encoder, losing a direction means every displacement along it produces the same code.\n\nThe projector becomes $URR^TU^T=UU^T$. New codes equal $R^T$ times old codes, so distances are unchanged while axes may rotate.",
+    "solution": "The projector becomes $URR^TU^T=UU^T$. New codes equal $R^T$ times old codes, so distances are unchanged while axes may rotate.",
     "pitfall": "Confusing a basis with its span"
   },
   {
@@ -184,7 +184,7 @@
       "$20$"
     ],
     "answer": "C",
-    "solution": "An encoder turns an input into a shorter coordinate list. Exact decoding requires distinct relevant inputs to retain distinct codes. For a linear encoder, losing a direction means every displacement along it produces the same code.\n\nThe reconstruction map has rank at most the code dimension and must fix a four-dimensional span. Encoding in an orthonormal basis of that span attains $4$.",
+    "solution": "The reconstruction map has rank at most the code dimension and must fix a four-dimensional span. Encoding in an orthonormal basis of that span attains $4$.",
     "pitfall": "Using ambient dimension as a lower bound"
   },
   {
@@ -200,7 +200,7 @@
       "For a Gaussian $w$ with identity covariance collisions have probability zero."
     ],
     "answer": "BD",
-    "solution": "An encoder turns an input into a shorter coordinate list. Exact decoding requires distinct relevant inputs to retain distinct codes. For a linear encoder, losing a direction means every displacement along it produces the same code.\n\nEach pair collides on one proper hyperplane of directions. A finite union has zero Gaussian probability. A perpendicular direction can create a collision. A scalar linear decoder has image dimension at most one.",
+    "solution": "Each pair collides on one proper hyperplane of directions. A finite union has zero Gaussian probability. A perpendicular direction can create a collision. A scalar linear decoder has image dimension at most one.",
     "pitfall": "Equating distinct codes with linear reconstructibility"
   },
   {
@@ -211,7 +211,7 @@
     "prompt": "A decoder has columns $(1,0,1)^T,(0,1,1)^T$. For input $(1,2,6)^T$, find the sum of coordinates of its least-squares code.",
     "options": [],
     "answer": "5",
-    "solution": "With orthonormal columns $U$ and centered input $x$, the scores $U^Tx$ measure components along retained axes. Multiplying back gives $UU^Tx$, and the omitted part $x-UU^Tx$ determines reconstruction error.\n\nThe normal equations are $2a+b=7$ and $a+2b=8$. Adding gives $3(a+b)=15$. Dividing by $3$ gives the requested sum of $5$.",
+    "solution": "The normal equations are $2a+b=7$ and $a+2b=8$. Adding gives $3(a+b)=15$. Dividing by $3$ gives the requested sum of $5$.",
     "pitfall": "Using transpose as inverse for a nonorthogonal basis"
   }
 ]

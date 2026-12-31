@@ -12,7 +12,7 @@
       "$5$"
     ],
     "answer": "A",
-    "solution": "Each undirected edge contributes two degree units. A connected component on $k$ vertices needs at least $k-1$ edges to reach all vertices, and a simple component permits at most $k(k-1)/2$. Edges between components would merge them.\n\nB is adjacent to A, C, D and E. These four distinct incident edges give degree $4$.",
+    "solution": "B is adjacent to A, C, D and E. These four distinct incident edges give degree $4$.",
     "pitfall": "Counting an edge between neighbours of B",
     "figure": {
       "path": "illustrations/D14-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "A simple undirected graph has eight vertices with degrees $3,3,3,3,2,2,1,1$. How many edges does it have?",
     "options": [],
     "answer": "9",
-    "solution": "Each undirected edge contributes two degree units. A connected component on $k$ vertices needs at least $k-1$ edges to reach all vertices, and a simple component permits at most $k(k-1)/2$. Edges between components would merge them.\n\nThe sum of degrees is $18$. Each edge contributes one at each endpoint, so there are $18/2=9$ edges.",
+    "solution": "The sum of degrees is $18$. Each edge contributes one at each endpoint, so there are $18/2=9$ edges.",
     "pitfall": "Using the sum of degrees as the edge count"
   },
   {
@@ -43,7 +43,7 @@
       "It has a directed edge to E."
     ],
     "answer": "BD",
-    "solution": "A directed edge permits travel only from its tail to its head. For a topological ordering it also imposes precedence. Removing a vertex with no remaining predecessors releases its outgoing constraints.\n\nThe arrows from A and C enter B. The arrows to D and E leave B. Hence both degrees are $2$ and there is no arrow from B to C.",
+    "solution": "The arrows from A and C enter B. The arrows to D and E leave B. Hence both degrees are $2$ and there is no arrow from B to C.",
     "pitfall": "Ignoring edge direction",
     "figure": {
       "path": "illustrations/D14-03.svg",
@@ -63,7 +63,7 @@
       "$4$"
     ],
     "answer": "C",
-    "solution": "Each undirected edge contributes two degree units. A connected component on $k$ vertices needs at least $k-1$ edges to reach all vertices, and a simple component permits at most $k(k-1)/2$. Edges between components would merge them.\n\nA, B and C form one component. D and E form a second, and F alone forms a third.",
+    "solution": "A, B and C form one component. D and E form a second, and F alone forms a third.",
     "pitfall": "Omitting isolated vertices",
     "figure": {
       "path": "illustrations/D14-04.svg",
@@ -78,7 +78,7 @@
     "prompt": "A forest contains $15$ vertices and $9$ edges. How many edges must be added to turn it into a tree on the same vertices? Any two components may be joined.",
     "options": [],
     "answer": "5",
-    "solution": "Each undirected edge contributes two degree units. A connected component on $k$ vertices needs at least $k-1$ edges to reach all vertices, and a simple component permits at most $k(k-1)/2$. Edges between components would merge them.\n\nA tree on $15$ vertices has $14$ edges. Each new edge joining separate components preserves acyclicity. Adding $14-9=5$ such edges completes the tree.",
+    "solution": "A tree on $15$ vertices has $14$ edges. Each new edge joining separate components preserves acyclicity. Adding $14-9=5$ such edges completes the tree.",
     "pitfall": "Adding one edge per component"
   },
   {
@@ -94,7 +94,7 @@
       "A C E B D F"
     ],
     "answer": "CD",
-    "solution": "A directed edge permits travel only from its tail to its head. For a topological ordering it also imposes precedence. Removing a vertex with no remaining predecessors releases its outgoing constraints.\n\nBoth branches must follow A and finish before F. The two branches may interleave. E must follow C, and F must follow E. An order placing E before C or F before E violates a constraint.",
+    "solution": "Both branches must follow A and finish before F. The two branches may interleave. E must follow C, and F must follow E. An order placing E before C or F before E violates a constraint.",
     "pitfall": "Assuming vertices on separate branches have a fixed relative order",
     "figure": {
       "path": "illustrations/D14-06.svg",
@@ -130,7 +130,7 @@
     "prompt": "What is the minimum number of edges to delete from this undirected graph to leave a connected acyclic graph on all six vertices?",
     "options": [],
     "answer": "3",
-    "solution": "Each undirected edge contributes two degree units. A connected component on $k$ vertices needs at least $k-1$ edges to reach all vertices, and a simple component permits at most $k(k-1)/2$. Edges between components would merge them.\n\nThe graph is connected and has $8$ edges. A spanning tree keeps $5$, so exactly $3$ must be removed. Keeping AB, AC, BD, CE and DF is one witness.",
+    "solution": "The graph is connected and has $8$ edges. A spanning tree keeps $5$, so exactly $3$ must be removed. Keeping AB, AC, BD, CE and DF is one witness.",
     "pitfall": "Counting visible cycles as independent deletions",
     "figure": {
       "path": "illustrations/D14-08.svg",
@@ -150,7 +150,7 @@
       "Delete vertex B."
     ],
     "answer": "AD",
-    "solution": "Each undirected edge contributes two degree units. A connected component on $k$ vertices needs at least $k-1$ edges to reach all vertices, and a simple component permits at most $k(k-1)/2$. Edges between components would merge them.\n\nBD is the sole link between the triangles. Removing B or removing BD breaks that link. Removing E leaves D joined to F, and deleting AC leaves an alternate route through B.",
+    "solution": "BD is the sole link between the triangles. Removing B or removing BD breaks that link. Removing E leaves D joined to F, and deleting AC leaves an alternate route through B.",
     "pitfall": "Mistaking each edge of a cycle for a bridge",
     "figure": {
       "path": "illustrations/D14-09.svg",
@@ -170,7 +170,7 @@
       "ABC, D, E and F"
     ],
     "answer": "A",
-    "solution": "A directed edge permits travel only from its tail to its head. For a topological ordering it also imposes precedence. Removing a vertex with no remaining predecessors releases its outgoing constraints.\n\nEach directed triangle permits mutual reachability within it. The edge from B to D goes only one way and no route returns. Thus the two components are ABC and DEF.",
+    "solution": "Each directed triangle permits mutual reachability within it. The edge from B to D goes only one way and no route returns. Thus the two components are ABC and DEF.",
     "pitfall": "Using weak connectivity instead of mutual reachability",
     "figure": {
       "path": "illustrations/D14-10.svg",
@@ -185,7 +185,7 @@
     "prompt": "How many topological orders does this directed graph admit?",
     "options": [],
     "answer": "5",
-    "solution": "A directed edge permits travel only from its tail to its head. For a topological ordering it also imposes precedence. Removing a vertex with no remaining predecessors releases its outgoing constraints.\n\nA is first and F last. If B follows A, the middle three are C, D and E with C before E, giving $3$ orders. If C follows A, B is forced next and D and E can be exchanged. The total is $5$.",
+    "solution": "A is first and F last. If B follows A, the middle three are C, D and E with C before E, giving $3$ orders. If C follows A, B is forced next and D and E can be exchanged. The total is $5$.",
     "pitfall": "Treating all currently unavailable vertices as freely permutable",
     "figure": {
       "path": "illustrations/D14-11.svg",
@@ -205,7 +205,7 @@
       "$3,3,2,2,2$"
     ],
     "answer": "AD",
-    "solution": "Each undirected edge contributes two degree units. A connected component on $k$ vertices needs at least $k-1$ edges to reach all vertices, and a simple component permits at most $k(k-1)/2$. Edges between components would merge them.\n\nA vertex of degree $4$ cannot coexist with an isolated vertex. A five-cycle with one chord realizes $3,3,2,2,2$, and a five-cycle alone realizes five twos. The remaining sequence sums to an odd number.",
+    "solution": "A vertex of degree $4$ cannot coexist with an isolated vertex. A five-cycle with one chord realizes $3,3,2,2,2$, and a five-cycle alone realizes five twos. The remaining sequence sums to an odd number.",
     "pitfall": "Treating even degree sum as sufficient"
   },
   {
@@ -221,7 +221,7 @@
       "$45$"
     ],
     "answer": "C",
-    "solution": "Each undirected edge contributes two degree units. A connected component on $k$ vertices needs at least $k-1$ edges to reach all vertices, and a simple component permits at most $k(k-1)/2$. Edges between components would merge them.\n\nComplete every component internally. Moving vertices from a smaller component into a larger one increases the total until only a singleton remains outside a nine-vertex clique. This disconnected graph has $\\binom92=36$ edges, so $37$ guarantees connectivity.",
+    "solution": "Complete every component internally. Moving vertices from a smaller component into a larger one increases the total until only a singleton remains outside a nine-vertex clique. This disconnected graph has $\\binom92=36$ edges, so $37$ guarantees connectivity.",
     "pitfall": "Using the minimum size of some connected graph"
   },
   {
@@ -232,7 +232,7 @@
     "prompt": "How many distinct spanning trees does the undirected graph shown have? Count different edge sets separately.",
     "options": [],
     "answer": "9",
-    "solution": "Each undirected edge contributes two degree units. A connected component on $k$ vertices needs at least $k-1$ edges to reach all vertices, and a simple component permits at most $k(k-1)/2$. Edges between components would merge them.\n\nThe bridge BD is mandatory. A tree retains exactly two edges in each triangle, with three independent choices for which edge to omit in each. The count is $3\\cdot3=9$.",
+    "solution": "The bridge BD is mandatory. A tree retains exactly two edges in each triangle, with three independent choices for which edge to omit in each. The count is $3\\cdot3=9$.",
     "pitfall": "Adding independent choices instead of multiplying them",
     "figure": {
       "path": "illustrations/D14-14.svg",
@@ -252,7 +252,7 @@
       "$(M^2)_{BE}=2$"
     ],
     "answer": "BCD",
-    "solution": "A directed edge permits travel only from its tail to its head. For a topological ordering it also imposes precedence. Removing a vertex with no remaining predecessors releases its outgoing constraints.\n\nA has two neighbours to visit and return from. B and E have common neighbours C and D. The three-edge routes from A to F run via B, D or C, E. Each of the two triangles contributes six oriented closed walks with a chosen start, giving trace $12$.",
+    "solution": "A has two neighbours to visit and return from. B and E have common neighbours C and D. The three-edge routes from A to F run via B, D or C, E. Each of the two triangles contributes six oriented closed walks with a chosen start, giving trace $12$.",
     "pitfall": "Counting an undirected triangle only once in the trace",
     "figure": {
       "path": "illustrations/D14-15.svg",

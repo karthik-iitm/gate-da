@@ -7,7 +7,7 @@
     "prompt": "Find the largest singular value of $\\operatorname{diag}(-7,3,2)$.",
     "options": [],
     "answer": "7",
-    "solution": "In $A=U\\Sigma V^T$, each right singular vector is an input direction and $Av_i=\\sigma_i u_i$. Applying $A^T$ again gives $A^TAv_i=\\sigma_i^2v_i$, explaining the square root when recovering singular values.\n\nThe Gram diagonal is $49,9,4$. Take nonnegative square roots and choose $7$.",
+    "solution": "The Gram diagonal is $49,9,4$. Take nonnegative square roots and choose $7$.",
     "pitfall": "Selecting the largest signed entry"
   },
   {
@@ -23,7 +23,7 @@
       "$U$ is $5\\times3$."
     ],
     "answer": "ABC",
-    "solution": "In $A=U\\Sigma V^T$, each right singular vector is an input direction and $Av_i=\\sigma_i u_i$. Applying $A^T$ again gives $A^TAv_i=\\sigma_i^2v_i$, explaining the square root when recovering singular values.\n\nFull factors supply orthonormal bases in both spaces. The middle rectangular matrix maps three coordinates to five.",
+    "solution": "Full factors supply orthonormal bases in both spaces. The middle rectangular matrix maps three coordinates to five.",
     "pitfall": "Confusing compact and full factors"
   },
   {
@@ -39,7 +39,7 @@
       "$5, 2, -1$"
     ],
     "answer": "A",
-    "solution": "In $A=U\\Sigma V^T$, each right singular vector is an input direction and $Av_i=\\sigma_i u_i$. Applying $A^T$ again gives $A^TAv_i=\\sigma_i^2v_i$, explaining the square root when recovering singular values.\n\nSingular values are nonnegative square roots of Gram eigenvalues. Only one list is nonnegative and nonincreasing.",
+    "solution": "Singular values are nonnegative square roots of Gram eigenvalues. Only one list is nonnegative and nonincreasing.",
     "pitfall": "Allowing signed singular values"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "A matrix has exactly two positive singular values $6$ and $8$. Find its Frobenius norm.",
     "options": [],
     "answer": "10",
-    "solution": "In $A=U\\Sigma V^T$, each right singular vector is an input direction and $Av_i=\\sigma_i u_i$. Applying $A^T$ again gives $A^TAv_i=\\sigma_i^2v_i$, explaining the square root when recovering singular values.\n\nThe squared Frobenius norm is the sum of the squared singular values. Hence $\\lVert A\\rVert_F=\\sqrt{6^2+8^2}=\\sqrt{100}=10$.",
+    "solution": "The squared Frobenius norm is the sum of the squared singular values. Hence $\\lVert A\\rVert_F=\\sqrt{6^2+8^2}=\\sqrt{100}=10$.",
     "pitfall": "Adding singular values"
   },
   {
@@ -66,7 +66,7 @@
       "The nullity of $A^TA$ is $4$."
     ],
     "answer": "AB",
-    "solution": "In $A=U\\Sigma V^T$, each right singular vector is an input direction and $Av_i=\\sigma_i u_i$. Applying $A^T$ again gives $A^TAv_i=\\sigma_i^2v_i$, explaining the square root when recovering singular values.\n\nTwo singular directions survive. Subtract rank from $4$ and $6$ to get the right and left kernel dimensions respectively. The Gram matrix acts on four inputs and has the same two-dimensional kernel as $A$.",
+    "solution": "Two singular directions survive. Subtract rank from $4$ and $6$ to get the right and left kernel dimensions respectively. The Gram matrix acts on four inputs and has the same two-dimensional kernel as $A$.",
     "pitfall": "Counting only listed zeros for the left kernel"
   },
   {
@@ -82,7 +82,7 @@
       "$A^TA$"
     ],
     "answer": "D",
-    "solution": "In $A=U\\Sigma V^T$, each right singular vector is an input direction and $Av_i=\\sigma_i u_i$. Applying $A^T$ again gives $A^TAv_i=\\sigma_i^2v_i$, explaining the square root when recovering singular values.\n\nSubstitution of the SVD gives $A^TA=V\\Sigma^T\\Sigma V^T$. Thus the columns of $V$ are the right directions.",
+    "solution": "Substitution of the SVD gives $A^TA=V\\Sigma^T\\Sigma V^T$. Thus the columns of $V$ are the right directions.",
     "pitfall": "Exchanging input and output spaces"
   },
   {
@@ -98,7 +98,7 @@
       "$1$"
     ],
     "answer": "B",
-    "solution": "Each retained singular direction contributes $\\sigma_i^2$ to squared Frobenius energy. For a truncated SVD the omitted squares add to squared Frobenius error, while the largest omitted singular value gives spectral error.\n\nTruncation leaves largest omitted value $4$. Any rank-two map kills a unit direction among the first three right vectors, on which the original norm is at least $4$.",
+    "solution": "Truncation leaves largest omitted value $4$. Any rank-two map kills a unit direction among the first three right vectors, on which the original norm is at least $4$.",
     "pitfall": "Using Frobenius error"
   },
   {
@@ -114,7 +114,7 @@
       "Negation"
     ],
     "answer": "ABD",
-    "solution": "In $A=U\\Sigma V^T$, each right singular vector is an input direction and $Av_i=\\sigma_i u_i$. Applying $A^T$ again gives $A^TAv_i=\\sigma_i^2v_i$, explaining the square root when recovering singular values.\n\nOrthogonal factors change bases, and transposition exchanges left and right bases. Negation is an orthogonal sign change. Doubling scales all singular values by $2$.",
+    "solution": "Orthogonal factors change bases, and transposition exchanges left and right bases. Negation is an orthogonal sign change. Doubling scales all singular values by $2$.",
     "pitfall": "Treating arbitrary scaling as a rotation"
   },
   {
@@ -125,7 +125,7 @@
     "prompt": "Find the only positive singular value of $uv^T$ for $u=(3,4)^T,v=(2,1,2)^T$.",
     "options": [],
     "answer": "15",
-    "solution": "In $A=U\\Sigma V^T$, each right singular vector is an input direction and $Av_i=\\sigma_i u_i$. Applying $A^T$ again gives $A^TAv_i=\\sigma_i^2v_i$, explaining the square root when recovering singular values.\n\nThe map takes the unit direction of $v$ to $\\Vert v\\Vert u$ and kills its perpendicular space. Multiply norms $3\\cdot5=15$.",
+    "solution": "The map takes the unit direction of $v$ to $\\Vert v\\Vert u$ and kills its perpendicular space. Multiply norms $3\\cdot5=15$.",
     "pitfall": "Trying to take a dot product of unequal lengths"
   },
   {
@@ -136,7 +136,7 @@
     "prompt": "Singular values are $8,4,3,1$. What is the smallest truncation rank retaining at least $90$ percent of squared Frobenius norm?",
     "options": [],
     "answer": "3",
-    "solution": "Each retained singular direction contributes $\\sigma_i^2$ to squared Frobenius energy. For a truncated SVD the omitted squares add to squared Frobenius error, while the largest omitted singular value gives spectral error.\n\nTotal energy is $90$, so the threshold is $81$. Two components give $80$ while three give $89$. Hence three are needed.",
+    "solution": "Total energy is $90$, so the threshold is $81$. Two components give $80$ while three give $89$. Hence three are needed.",
     "pitfall": "Rounding the energy fraction upward"
   },
   {
@@ -152,7 +152,7 @@
       "The minimum Frobenius norm error for a rank-two approximation is zero."
     ],
     "answer": "AB",
-    "solution": "Each retained singular direction contributes $\\sigma_i^2$ to squared Frobenius energy. For a truncated SVD the omitted squares add to squared Frobenius error, while the largest omitted singular value gives spectral error.\n\nRotate paired bases within the tied block to obtain different leading terms. The entire block is the fixed Gram eigenspace for $25$. Removing the last term leaves error $1$. The third singular value is positive, so rank two cannot reconstruct the matrix exactly. In particular the squared rank-one error is $5^2+1^2=26$ whichever leading direction is retained.",
+    "solution": "Rotate paired bases within the tied block to obtain different leading terms. The entire block is the fixed Gram eigenspace for $25$. Removing the last term leaves error $1$. The third singular value is positive, so rank two cannot reconstruct the matrix exactly. In particular the squared rank-one error is $5^2+1^2=26$ whichever leading direction is retained.",
     "pitfall": "Confusing uniqueness of a subspace with uniqueness of its basis"
   },
   {
@@ -168,7 +168,7 @@
       "$24$"
     ],
     "answer": "A",
-    "solution": "In $A=U\\Sigma V^T$, each right singular vector is an input direction and $Av_i=\\sigma_i u_i$. Applying $A^T$ again gives $A^TAv_i=\\sigma_i^2v_i$, explaining the square root when recovering singular values.\n\nPositive singular values are reciprocated. The largest reciprocal is $1/0.5=2$, whereas $24$ is the condition number.",
+    "solution": "Positive singular values are reciprocated. The largest reciprocal is $1/0.5=2$, whereas $24$ is the condition number.",
     "pitfall": "Confusing sensitivity with condition number"
   },
   {
@@ -184,7 +184,7 @@
       "$Q=A(A^TA)^{-1/2}$"
     ],
     "answer": "BCD",
-    "solution": "In $A=U\\Sigma V^T$, each right singular vector is an input direction and $Av_i=\\sigma_i u_i$. Applying $A^T$ again gives $A^TAv_i=\\sigma_i^2v_i$, explaining the square root when recovering singular values.\n\nOrthonormal columns give $Q^TQ=I$. Also $Q^TA=V\\Sigma V^T$ is positive definite. Multiplying by $V\\Sigma^{-1}V^T$ on the right yields $Q$. The other product projects onto the column space, proper for strictly tall matrices.",
+    "solution": "In the compact SVD, $U^TU=I_n$ but $UU^T$ has rank $n<m$. Hence $Q^TQ=VU^TUV^T=I_n$ while $QQ^T=UU^T$ cannot be $I_m$.\n\nAll singular values are positive, so $Q^TA=V\\Sigma V^T$ is symmetric positive definite. Also $A^TA=V\\Sigma^2V^T$, giving $(A^TA)^{-1/2}=V\\Sigma^{-1}V^T$. Multiplying on the left by $A$ cancels the singular values and leaves $UV^T=Q$.",
     "pitfall": "Treating compact left vectors as a full basis"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "The singular values of a real matrix $A$ are $7,5,2$. Among real matrices $B$ of rank at most $1$ and spectral norm at most $4$, minimize $\\Vert A-B\\Vert_F^2$.",
     "options": [],
     "answer": "38",
-    "solution": "Each retained singular direction contributes $\\sigma_i^2$ to squared Frobenius energy. For a truncated SVD the omitted squares add to squared Frobenius error, while the largest omitted singular value gives spectral error.\n\nWrite $B=suv^T$ for unit vectors and $0\\le s\\le4$. The cross term uses $u^TAv\\le7$, attained by leading singular vectors. Minimize $(7-s)^2+25+4$ at $s=4$ to get $38$.",
+    "solution": "Write $B=suv^T$ for unit vectors and $0\\le s\\le4$. The cross term uses $u^TAv\\le7$, attained by leading singular vectors. Minimize $(7-s)^2+25+4$ at $s=4$ to get $38$.",
     "pitfall": "Ignoring the cap on the retained value"
   },
   {
@@ -211,7 +211,7 @@
       "$1/5$"
     ],
     "answer": "D",
-    "solution": "In $A=U\\Sigma V^T$, each right singular vector is an input direction and $Av_i=\\sigma_i u_i$. Applying $A^T$ again gives $A^TAv_i=\\sigma_i^2v_i$, explaining the square root when recovering singular values.\n\nIn singular coordinates each gain is $s/(s^2+4)$. Both $1$ and $4$ give $1/5$ and zero directions give zero. Take the largest gain.",
+    "solution": "In singular coordinates each gain is $s/(s^2+4)$. Both $1$ and $4$ give $1/5$ and zero directions give zero. Take the largest gain.",
     "pitfall": "Using the unregularized reciprocal"
   }
 ]

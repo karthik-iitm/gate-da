@@ -12,7 +12,7 @@
       "Remove the newest entry"
     ],
     "answer": "A",
-    "solution": "After expanding a node, the frontier contains unfinished alternatives. A queue favours the oldest, a stack the newest and uniform-cost search the least accumulated cost. The time at which a goal is accepted matters when later routes can be cheaper.\n\nA FIFO queue removes earlier entries first. Children join behind the remaining nodes of the current depth, so no deeper level overtakes it.",
+    "solution": "A FIFO queue removes earlier entries first. Children join behind the remaining nodes of the current depth, so no deeper level overtakes it.",
     "pitfall": "Using stack order"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "In a search tree, every node at depth less than $4$ has exactly $3$ children. The root has depth $0$. How many nodes lie exactly at depth $4$?",
     "options": [],
     "answer": "81",
-    "solution": "In a full tree of branching factor $b$, the root contributes $b^0=1$ and depth $d$ contributes $b^d$. Counting search paths can include several occurrences of a state. A visited set or depth bound can remove some of those occurrences.\n\nThe level sizes are $1,3,9,27,81$. Only the last level counts, giving $3^4=81$.",
+    "solution": "There is one root at depth zero. Each step down triples the number of nodes, so the four levels below the root contain $3,9,27,81$ nodes. Only depth $4$ contributes to the answer $81$.",
     "pitfall": "Summing all levels"
   },
   {
@@ -39,7 +39,7 @@
       "With positive edge costs, the returned path has minimum total cost."
     ],
     "answer": "AC",
-    "solution": "After expanding a node, the frontier contains unfinished alternatives. A queue favours the oldest, a stack the newest and uniform-cost search the least accumulated cost. The time at which a goal is accepted matters when later routes can be cheaper.\n\nBFS discovers vertices in order of distance in edges. Reachability gives a goal at some finite distance. The first vertex expanded in a layer can discover a goal before its peers are expanded. A single expensive edge may also cost more than two cheap ones.",
+    "solution": "BFS discovers vertices in order of distance in edges. Reachability gives a goal at some finite distance. The first vertex expanded in a layer can discover a goal before its peers are expanded. A single expensive edge may also cost more than two cheap ones.",
     "pitfall": "Equating depth with cost"
   },
   {
@@ -55,7 +55,7 @@
       "A B E F"
     ],
     "answer": "C",
-    "solution": "After expanding a node, the frontier contains unfinished alternatives. A queue favours the oldest, a stack the newest and uniform-cost search the least accumulated cost. The time at which a goal is accepted matters when later routes can be cheaper.\n\nB precedes C, and D precedes E at B. D leads directly to F. DFS therefore reaches F without visiting C or E.",
+    "solution": "B precedes C, and D precedes E at B. D leads directly to F. DFS therefore reaches F without visiting C or E.",
     "pitfall": "Switching branches too early",
     "figure": {
       "path": "illustrations/A1-04.svg",
@@ -70,7 +70,7 @@
     "prompt": "BFS tests for a goal on removal from the queue. In a binary tree with every level through depth $4$ completely filled, the first node removed at depth $4$ is the goal. How many non-goal nodes have been expanded by then?",
     "options": [],
     "answer": "15",
-    "solution": "In a full tree of branching factor $b$, the root contributes $b^0=1$ and depth $d$ contributes $b^d$. Counting search paths can include several occurrences of a state. A visited set or depth bound can remove some of those occurrences.\n\nEvery node at depths $0$ through $3$ is expanded, giving $1+2+4+8=15$. The goal itself is tested but not expanded.",
+    "solution": "Every node at depths $0$ through $3$ is expanded, giving $1+2+4+8=15$. The goal itself is tested but not expanded.",
     "pitfall": "Counting generated children as expansions"
   },
   {
@@ -86,7 +86,7 @@
       "C is removed before B."
     ],
     "answer": "AD",
-    "solution": "After expanding a node, the frontier contains unfinished alternatives. A queue favours the oldest, a stack the newest and uniform-cost search the least accumulated cost. The time at which a goal is accepted matters when later routes can be cheaper.\n\nC costs $1$ and improves B to $3$. D then costs $5$ and F costs $6$ via A–C–B–D–F. Both three-edge routes cost $8$.",
+    "solution": "C costs $1$ and improves B to $3$. D then costs $5$ and F costs $6$ via A–C–B–D–F. Both three-edge routes cost $8$.",
     "pitfall": "Freezing a cost at first discovery",
     "figure": {
       "path": "illustrations/A1-06.svg",
@@ -106,7 +106,7 @@
       "C"
     ],
     "answer": "C",
-    "solution": "After expanding a node, the frontier contains unfinished alternatives. A queue favours the oldest, a stack the newest and uniform-cost search the least accumulated cost. The time at which a goal is accepted matters when later routes can be cheaper.\n\nA pushes B then C. C is popped second and pushes E above B, so E is third.",
+    "solution": "Write the stack from bottom to top. Expanding A leaves $[B,C]$. The next pop removes C, whose child E goes above the still waiting B. Thus the first three removals are A, C, E.",
     "pitfall": "Confusing push order with visit order",
     "figure": {
       "path": "illustrations/A1-07.svg",
@@ -121,7 +121,7 @@
     "prompt": "Iterative deepening runs depth limits $0$ through $3$ on an infinite tree with two children per node with no goal. Count each node visit, including visits at the limit, on every iteration. What is the total?",
     "options": [],
     "answer": "26",
-    "solution": "In a full tree of branching factor $b$, the root contributes $b^0=1$ and depth $d$ contributes $b^d$. Counting search paths can include several occurrences of a state. A visited set or depth bound can remove some of those occurrences.\n\nThe four searches visit $1,3,7,15$ nodes. Their sum is $26$. The root alone contributes four visits.",
+    "solution": "The four searches visit $1,3,7,15$ nodes. Their sum is $26$. The root alone contributes four visits.",
     "pitfall": "Counting distinct nodes only"
   },
   {
@@ -137,7 +137,7 @@
       "Uniform-cost search testing on removal"
     ],
     "answer": "BCD",
-    "solution": "In a full tree of branching factor $b$, the root contributes $b^0=1$ and depth $d$ contributes $b^d$. Counting search paths can include several occurrences of a state. A visited set or depth bound can remove some of those occurrences.\n\nEach bounded depth contains finitely many nodes. A finite cost bound also bounds depth by the positive cost floor. DFS can instead follow one infinite branch forever.",
+    "solution": "Each bounded depth contains finitely many nodes. A finite cost bound also bounds depth by the positive cost floor. DFS can instead follow one infinite branch forever.",
     "pitfall": "Assuming finite branching implies a finite tree"
   },
   {
@@ -153,7 +153,7 @@
       "$9$"
     ],
     "answer": "B",
-    "solution": "After expanding a node, the frontier contains unfinished alternatives. A queue favours the oldest, a stack the newest and uniform-cost search the least accumulated cost. The time at which a goal is accepted matters when later routes can be cheaper.\n\nD is reached at $2$ before E at $4$. D generates F with cost $11$, while E could reach it at $5$. The loss is $11-5=6$.",
+    "solution": "D is reached at $2$ before E at $4$. D generates F with cost $11$, while E could reach it at $5$. The loss is $11-5=6$.",
     "pitfall": "Testing a weighted goal at generation",
     "figure": {
       "path": "illustrations/A1-10.svg",
@@ -168,7 +168,7 @@
     "prompt": "BFS on a ternary tree with every level through depth $4$ completely filled has just finished expanding all nodes above depth $4$. After $17$ more expansions at depth $4$, what is the queue size? All expanded nodes have three children.",
     "options": [],
     "answer": "115",
-    "solution": "In a full tree of branching factor $b$, the root contributes $b^0=1$ and depth $d$ contributes $b^d$. Counting search paths can include several occurrences of a state. A visited set or depth bound can remove some of those occurrences.\n\nInitially the queue contains $3^4=81$ nodes. Each expansion removes one and adds three, so the new size is $81+2(17)=115$.",
+    "solution": "Initially the queue contains $3^4=81$ nodes. Each expansion removes one and adds three, so the new size is $81+2(17)=115$.",
     "pitfall": "Ignoring removals"
   },
   {
@@ -184,7 +184,7 @@
       "A goal exactly at the limit can be found."
     ],
     "answer": "AD",
-    "solution": "In a full tree of branching factor $b$, the root contributes $b^0=1$ and depth $d$ contributes $b^d$. Counting search paths can include several occurrences of a state. A visited set or depth bound can remove some of those occurrences.\n\nOnly finitely many nodes lie within the limit and boundary nodes are tested. Their descendants remain unknown. DFS can reach a deep goal before checking a shallower sibling.",
+    "solution": "Only finitely many nodes lie within the limit and boundary nodes are tested. Their descendants remain unknown. DFS can reach a deep goal before checking a shallower sibling.",
     "pitfall": "Interpreting cutoff as failure"
   },
   {
@@ -200,7 +200,7 @@
       "Finite branching is enough to ensure that this search returns a goal."
     ],
     "answer": "B",
-    "solution": "After expanding a node, the frontier contains unfinished alternatives. A queue favours the oldest, a stack the newest and uniform-cost search the least accumulated cost. The time at which a goal is accepted matters when later routes can be cheaper.\n\nAfter every finite number of expansions the frontier contains the goal at cost $1$ and a chain node at cost $0$. There is no tie and no repeated state. Branching is finite, but infinitely many cheaper nodes precede the goal.",
+    "solution": "After every finite number of expansions the frontier contains the goal at cost $1$ and a chain node at cost $0$. There is no tie and no repeated state. Branching is finite, but infinitely many cheaper nodes precede the goal.",
     "pitfall": "Treating nonnegative costs as bounded away from zero",
     "format": "MSQ"
   },
@@ -212,7 +212,7 @@
     "prompt": "A layered directed graph has a single root and five further layers of three vertices each. Every vertex points to all vertices in the next layer only. With no goal, how many more node removals does BFS tree search make than BFS graph search marking on enqueue? Include the root and leaves.",
     "options": [],
     "answer": "348",
-    "solution": "In a full tree of branching factor $b$, the root contributes $b^0=1$ and depth $d$ contributes $b^d$. Counting search paths can include several occurrences of a state. A visited set or depth bound can remove some of those occurrences.\n\nTree search removes $1+3+9+27+81+243=364$ paths. Graph search removes $1+5(3)=16$ vertices. The difference is $348$.",
+    "solution": "Tree search removes $1+3+9+27+81+243=364$ paths. Graph search removes $1+5(3)=16$ vertices. The difference is $348$.",
     "pitfall": "Counting incoming edges instead of root paths"
   },
   {
@@ -228,7 +228,7 @@
       "A path-local cycle check would find F."
     ],
     "answer": "ABD",
-    "solution": "In a full tree of branching factor $b$, the root contributes $b^0=1$ and depth $d$ contributes $b^d$. Counting search paths can include several occurrences of a state. A visited set or depth bound can remove some of those occurrences.\n\nThe first route A–B–C–E stops at depth $3$. C is later skipped directly from A, losing the feasible A–C–E–F route. Reopening C and E with more budget or checking only the current path recovers it.",
+    "solution": "The first route A–B–C–E stops at depth $3$. C is later skipped directly from A, losing the feasible A–C–E–F route. Reopening C and E with more budget or checking only the current path recovers it.",
     "pitfall": "Merging states with different remaining budgets",
     "figure": {
       "path": "illustrations/A1-15.svg",

@@ -7,7 +7,7 @@
     "prompt": "Find the derivative of $x^3-4x$ at $2$.",
     "options": [],
     "answer": "8",
-    "solution": "At a point where the formula changes, use $[f(c+h)-f(c)]/h$. Taking positive and negative $h$ separately checks whether a single finite slope describes both sides. This also tests functions whose nearby derivatives oscillate.\n\nFor $f(x)=x^3-4x$, the power rule gives $f'(x)=3x^2-4$. At the specified input the tangent slope is $3(2^2)-4=8$.",
+    "solution": "For $f(x)=x^3-4x$, the power rule gives $f'(x)=3x^2-4$. At the specified input the tangent slope is $3(2^2)-4=8$.",
     "pitfall": "Evaluating the function instead of its derivative"
   },
   {
@@ -23,7 +23,7 @@
       "$3\\sin x$"
     ],
     "answer": "B",
-    "solution": "Each occurrence of the input contributes to the rate of change. In a product these contributions add, while in a composition the rates multiply and the outer derivative is evaluated at the inner output.\n\nApply the chain rule with $u=3x$. The outer derivative is $\\cos u$ and $du/dx=3$, giving $3\\cos(3x)$.",
+    "solution": "Apply the chain rule with $u=3x$. The outer derivative is $\\cos u$ and $du/dx=3$, giving $3\\cos(3x)$.",
     "pitfall": "Dropping the inner derivative"
   },
   {
@@ -39,7 +39,7 @@
       "$\\cos x$"
     ],
     "answer": "BCD",
-    "solution": "At a point where the formula changes, use $[f(c+h)-f(c)]/h$. Taking positive and negative $h$ separately checks whether a single finite slope describes both sides. This also tests functions whose nearby derivatives oscillate.\n\nThe polynomials and cosine have derivatives everywhere. Absolute value has left slope $-1$ and right slope $1$.",
+    "solution": "The polynomials and cosine have derivatives everywhere. Absolute value has left slope $-1$ and right slope $1$.",
     "pitfall": "Assuming continuity guarantees a derivative"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "For $f(x)=xe^x$, find $f'(0)$.",
     "options": [],
     "answer": "1",
-    "solution": "Each occurrence of the input contributes to the rate of change. In a product these contributions add, while in a composition the rates multiply and the outer derivative is evaluated at the inner output.\n\nThe product rule gives $e^x+xe^x$. At zero only the first term remains, giving one.",
+    "solution": "Both factors of $xe^x$ depend on $x$. Differentiating them in turn gives $1\\cdot e^x+x e^x$. At zero the second contribution vanishes and the first is $e^0=1$.",
     "pitfall": "Differentiating both factors simultaneously"
   },
   {
@@ -66,7 +66,7 @@
       "$4$"
     ],
     "answer": "C",
-    "solution": "Each occurrence of the input contributes to the rate of change. In a product these contributions add, while in a composition the rates multiply and the outer derivative is evaluated at the inner output.\n\nDivide the inner derivative $2x$ by $1+x^2$. At $2$ this is $4/5$.",
+    "solution": "Divide the inner derivative $2x$ by $1+x^2$. At $2$ this is $4/5$.",
     "pitfall": "Using the reciprocal without the chain rule"
   },
   {
@@ -82,7 +82,7 @@
       "$2x+1$"
     ],
     "answer": "ACD",
-    "solution": "Each occurrence of the input contributes to the rate of change. In a product these contributions add, while in a composition the rates multiply and the outer derivative is evaluated at the inner output.\n\nThe second derivatives are $-\\sin x,e^x,6x,0$ respectively. Only the exponential gives a nonzero value at zero.",
+    "solution": "The second derivatives are $-\\sin x,e^x,6x,0$ respectively. Only the exponential gives a nonzero value at zero.",
     "pitfall": "Confusing the first and second derivatives"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "Let $f(x)=x^2$ for $x\\le2$ and $ax+b$ otherwise. If $f$ is differentiable at $2$, find $b$.",
     "options": [],
     "answer": "-4",
-    "solution": "At a point where the formula changes, use $[f(c+h)-f(c)]/h$. Taking positive and negative $h$ separately checks whether a single finite slope describes both sides. This also tests functions whose nearby derivatives oscillate.\n\nThe left derivative is $4$, forcing $a=4$. Continuity requires $2a+b=4$, hence $b=-4$.",
+    "solution": "Differentiability forces matching slopes and matching values. The left slope at $2$ is $2(2)=4$, so the right slope is $a=4$. The common value must be $2^2=4$. Thus $2(4)+b=4$ and $b=-4$.",
     "pitfall": "Matching derivatives without ensuring continuity"
   },
   {
@@ -109,7 +109,7 @@
       "$1/301$"
     ],
     "answer": "A",
-    "solution": "If $y=f(x)$ then $f^{-1}(f(x))=x$ on the chosen branch. Differentiating gives $(f^{-1})'(y)f'(x)=1$, so the reciprocal slope uses the original input paired with $y$.\n\nSince $f'(x)=3x^2+1>0$ and $f(2)=10$, we have $g(10)=2$. Differentiating $f(g(t))=t$ gives $f'(g(t))g'(t)=1$. Thus $g'(10)=1/f'(2)=1/13$.",
+    "solution": "Since $f'(x)=3x^2+1>0$ and $f(2)=10$, we have $g(10)=2$. Differentiating $f(g(t))=t$ gives $f'(g(t))g'(t)=1$. Thus $g'(10)=1/f'(2)=1/13$.",
     "pitfall": "Evaluating the original derivative at the output"
   },
   {
@@ -125,7 +125,7 @@
       "$f'$ is continuous at zero."
     ],
     "answer": "ABD",
-    "solution": "At a point where the formula changes, use $[f(c+h)-f(c)]/h$. Taking positive and negative $h$ separately checks whether a single finite slope describes both sides. This also tests functions whose nearby derivatives oscillate.\n\nThe difference quotient at zero is $\\lvert h\\rvert$, tending to zero. Differentiating the two quadratic branches gives $2\\lvert x\\rvert$. This is continuous but has opposite slopes at zero.",
+    "solution": "The difference quotient at zero is $\\lvert h\\rvert$, tending to zero. Differentiating the two quadratic branches gives $2\\lvert x\\rvert$. This is continuous but has opposite slopes at zero.",
     "pitfall": "Assuming a continuous first derivative has a derivative"
   },
   {
@@ -136,7 +136,7 @@
     "prompt": "Find the fifth derivative of $x^2e^x$ at zero.",
     "options": [],
     "answer": "20",
-    "solution": "Each occurrence of the input contributes to the rate of change. In a product these contributions add, while in a composition the rates multiply and the outer derivative is evaluated at the inner output.\n\nIn the repeated product rule only terms differentiating $x^2$ exactly twice survive at zero. There are $\\binom52$ such choices, each contributing $2e^0=2$. The total is $20$.",
+    "solution": "In the repeated product rule only terms differentiating $x^2$ exactly twice survive at zero. There are $\\binom52$ such choices, each contributing $2e^0=2$. The total is $20$.",
     "pitfall": "Forgetting the binomial multiplicity"
   },
   {
@@ -168,7 +168,7 @@
       "$f'$ is bounded near zero."
     ],
     "answer": "BCD",
-    "solution": "At a point where the formula changes, use $[f(c+h)-f(c)]/h$. Taking positive and negative $h$ separately checks whether a single finite slope describes both sides. This also tests functions whose nearby derivatives oscillate.\n\nThe difference quotient is $h\\sin(1/h)$, tending to zero. Off zero the derivative is $2x\\sin(1/x)-\\cos(1/x)$, bounded but oscillatory. Differentiability implies continuity of $f$.",
+    "solution": "The difference quotient is $h\\sin(1/h)$, tending to zero. Off zero the derivative is $2x\\sin(1/x)-\\cos(1/x)$, bounded but oscillatory. Differentiability implies continuity of $f$.",
     "pitfall": "Differentiating the off-zero expression at zero"
   },
   {
@@ -179,7 +179,7 @@
     "prompt": "The strictly increasing function $f(x)=x+e^x$ has inverse $g$. Find $8g''(1)$.",
     "options": [],
     "answer": "-1",
-    "solution": "If $y=f(x)$ then $f^{-1}(f(x))=x$ on the chosen branch. Differentiating gives $(f^{-1})'(y)f'(x)=1$, so the reciprocal slope uses the original input paired with $y$.\n\nSince $g(1)=0$, differentiating $f(g(y))=y$ gives $g'(1)=1/2$. Differentiating again gives $1(1/2)^2+2g''(1)=0$. Thus $g''(1)=-1/8$.",
+    "solution": "Since $f(0)=1$, the inverse satisfies $g(1)=0$. Differentiating $f(g(y))=y$ once gives $g'(1)=1/f'(0)=1/2$. Differentiating the product $f'(g(y))g'(y)$ gives $$f''(g(y))(g'(y))^2+f'(g(y))g''(y)=0.$$At $y=1$ this is $(1/2)^2+2g''(1)=0$. Hence $g''(1)=-1/8$ and the requested $8g''(1)=-1$.",
     "pitfall": "Taking the reciprocal of a second derivative"
   },
   {
@@ -195,7 +195,7 @@
       "$5$"
     ],
     "answer": "C",
-    "solution": "At a point where the formula changes, use $[f(c+h)-f(c)]/h$. Taking positive and negative $h$ separately checks whether a single finite slope describes both sides. This also tests functions whose nearby derivatives oscillate.\n\nFor $m=1$ the first derivative fails. For $m>1$ it is zero at zero. The next difference quotient is$$mx^{m-2}\\sin(1/x)-x^{m-3}\\cos(1/x).$$At $m=2,3$ the cosine term has no limit, as seen along reciprocal multiples of $\\pi$. Both terms vanish for $m=4$.",
+    "solution": "For $m=1$ the first derivative fails. For $m>1$ it is zero at zero. The next difference quotient is$$mx^{m-2}\\sin(1/x)-x^{m-3}\\cos(1/x).$$At $m=2,3$ the cosine term has no limit, as seen along reciprocal multiples of $\\pi$. Both terms vanish for $m=4$.",
     "pitfall": "Testing continuity of the second derivative instead of existence"
   },
   {
@@ -211,7 +211,7 @@
       "If both one-sided derivatives exist and are finite, their sum is $4$."
     ],
     "answer": "ACD",
-    "solution": "At a point where the formula changes, use $[f(c+h)-f(c)]/h$. Taking positive and negative $h$ separately checks whether a single finite slope describes both sides. This also tests functions whose nearby derivatives oscillate.\n\nThe symmetric quotient averages the right and left difference quotients. Even terms cancel. Adding the indicator of zero to $2x$ leaves the quotient unchanged yet destroys continuity.",
+    "solution": "Insert and subtract $f(0)$ to split the quotient into $$\\frac12\\left(\\frac{f(h)-f(0)}h+\\frac{f(-h)-f(0)}{-h}\\right).$$If both side derivatives exist, their average is $2$ and their sum is $4$. If they agree, each equals $2$.\n\nAny even addition has identical values at $h$ and $-h$ and cancels. For example, set $f(x)=2x$ except for $f(0)=1$. The quotient is still $2$ but continuity fails.",
     "pitfall": "Interpreting a symmetric derivative as an ordinary derivative"
   }
 ]

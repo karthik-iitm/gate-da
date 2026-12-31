@@ -12,7 +12,7 @@
       "$4$"
     ],
     "answer": "B",
-    "solution": "A left-to-right scan spends one key comparison per visited position. A hit in one-based position $i$ costs $i$ comparisons, and an unsuccessful full scan costs $n$. A different stopping rule changes which positions are visited.\n\nThe first three values inspected are $9,4,7$. The third inspection is at index $2$. The later match at index $4$ is never reached.",
+    "solution": "The first three values inspected are $9,4,7$. The third inspection is at index $2$. The later match at index $4$ is never reached.",
     "pitfall": "Returning the number of inspections",
     "figure": {
       "path": "illustrations/D9-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "A linear search for $15$ checks one entry at a time, stopping on equality or at the end. How many key equality tests does it perform on the array shown? Exclude bounds checks.",
     "options": [],
     "answer": "7",
-    "solution": "A left-to-right scan spends one key comparison per visited position. A hit in one-based position $i$ costs $i$ comparisons, and an unsuccessful full scan costs $n$. A different stopping rule changes which positions are visited.\n\nThe array is unsorted and no entry equals $15$. All seven entries must be tested. The final bounds check is separate.",
+    "solution": "The array is unsorted and no entry equals $15$. All seven entries must be tested. The final bounds check is separate.",
     "pitfall": "Stopping at a larger value in an unsorted list",
     "figure": {
       "path": "illustrations/D9-02.svg",
@@ -47,7 +47,7 @@
       "An absent key requires inspecting every entry."
     ],
     "answer": "BD",
-    "solution": "A left-to-right scan spends one key comparison per visited position. A hit in one-based position $i$ costs $i$ comparisons, and an unsuccessful full scan costs $n$. A different stopping rule changes which positions are visited.\n\nA match in the first position ends the search immediately. Without a match, every position must be checked. Duplicates are allowed and the leftmost match wins.",
+    "solution": "A match in the first position ends the search immediately. Without a match, every position must be checked. Duplicates are allowed and the leftmost match wins.",
     "pitfall": "Assuming uniqueness"
   },
   {
@@ -63,7 +63,7 @@
       "$5$"
     ],
     "answer": "D",
-    "solution": "A left-to-right scan spends one key comparison per visited position. A hit in one-based position $i$ costs $i$ comparisons, and an unsuccessful full scan costs $n$. A different stopping rule changes which positions are visited.\n\nThe first four values are below $11$. At the fifth entry, $12$ exceeds the target. Sorted order rules out all later entries.",
+    "solution": "The first four values are below $11$. At the fifth entry, $12$ exceeds the target. Sorted order rules out all later entries.",
     "pitfall": "Excluding the stopping comparison",
     "figure": {
       "path": "illustrations/D9-04.svg",
@@ -78,7 +78,7 @@
     "prompt": "A file contains $24$ distinct records. Each query requests exactly one uniformly chosen record. A scan starts at the first record and stops at the match. What is the expected number of records inspected? Give the exact decimal.",
     "options": [],
     "answer": "12.5",
-    "solution": "A left-to-right scan spends one key comparison per visited position. A hit in one-based position $i$ costs $i$ comparisons, and an unsuccessful full scan costs $n$. A different stopping rule changes which positions are visited.\n\nThe possible costs are $1$ through $24$, equally likely. Their mean is $(1+24)/2=12.5$.",
+    "solution": "The possible costs are $1$ through $24$, equally likely. Their mean is $(1+24)/2=12.5$.",
     "pitfall": "Averaging zero-based indices"
   },
   {
@@ -94,7 +94,7 @@
       "It returns $4$."
     ],
     "answer": "ACD",
-    "solution": "A left-to-right scan spends one key comparison per visited position. A hit in one-based position $i$ costs $i$ comparisons, and an unsuccessful full scan costs $n$. A different stopping rule changes which positions are visited.\n\nAll six entries are tested. The matches write indices $0$, $2$ and $4$ to the local variable. The last write determines the result. No array entry is changed.",
+    "solution": "All six entries are tested. The matches write indices $0$, $2$ and $4$ to the local variable. The last write determines the result. No array entry is changed.",
     "pitfall": "Confusing successful tests with all tests",
     "figure": {
       "path": "illustrations/D9-06.svg",
@@ -114,7 +114,7 @@
       "Six comparisons, present."
     ],
     "answer": "A",
-    "solution": "A left-to-right scan spends one key comparison per visited position. A hit in one-based position $i$ costs $i$ comparisons, and an unsuccessful full scan costs $n$. A different stopping rule changes which positions are visited.\n\nThe six original entries fail and the appended entry matches. Its index equals the original length, so the target was absent. The sentinel removes the need for a per-step bounds check.",
+    "solution": "The six original entries fail and the appended entry matches. Its index equals the original length, so the target was absent. The sentinel removes the need for a per-step bounds check.",
     "pitfall": "Reporting the artificial match as a real one"
   },
   {
@@ -125,7 +125,7 @@
     "prompt": "A linear search checks an unsorted list of $9$ distinct keys from the beginning. A query misses with probability $1/4$. Conditional on success, each key is equally likely. What is the expected number of key comparisons?",
     "options": [],
     "answer": "6",
-    "solution": "A left-to-right scan spends one key comparison per visited position. A hit in one-based position $i$ costs $i$ comparisons, and an unsuccessful full scan costs $n$. A different stopping rule changes which positions are visited.\n\nA hit costs $5$ comparisons on average. A miss costs $9$. The weighted mean is $(3/4)\\cdot 5+(1/4)\\cdot 9=6$.",
+    "solution": "A hit costs $5$ comparisons on average. A miss costs $9$. The weighted mean is $(3/4)\\cdot 5+(1/4)\\cdot 9=6$.",
     "pitfall": "Giving a miss the average hit cost"
   },
   {
@@ -141,7 +141,7 @@
       "Swapping adjacent records with unequal probabilities leaves the mean unchanged."
     ],
     "answer": "BC",
-    "solution": "The expected cost is the sum of each inspection cost times its probability of being reached. Later positions are reached only when every earlier inspected position has failed, so moving a frequent match forward can save many checks.\n\nPutting the more probable neighbour earlier saves their probability difference. The optimum is A B C D with cost $0.4+0.6+0.6+0.4=2$. Every order still has a record in position $4$.",
+    "solution": "Putting the more probable neighbour earlier saves their probability difference. The optimum is A B C D with cost $0.4+0.6+0.6+0.4=2$. Every order still has a record in position $4$.",
     "pitfall": "Confusing expected cost with worst-case cost"
   },
   {
@@ -157,7 +157,7 @@
       "$17$"
     ],
     "answer": "D",
-    "solution": "A left-to-right scan spends one key comparison per visited position. A hit in one-based position $i$ costs $i$ comparisons, and an unsuccessful full scan costs $n$. A different stopping rule changes which positions are visited.\n\nThe orders after the first four requests are D A B C E, B D A C E, D B A C E and E D B A C. The costs are $4+3+2+5+3=17$.",
+    "solution": "The orders after the first four requests are D A B C E, B D A C E, D B A C E and E D B A C. The costs are $4+3+2+5+3=17$.",
     "pitfall": "Reusing the original order"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "Two of eight slots contain the target. The pair of occupied target positions is uniform over all unordered pairs. A scan starts at the left and stops at the first match. What is the expected number of inspections?",
     "options": [],
     "answer": "3",
-    "solution": "The expected cost is the sum of each inspection cost times its probability of being reached. Later positions are reached only when every earlier inspected position has failed, so moving a frequent match forward can save many checks.\n\nIf the first match is at one-based position $i$, the other has $8-i$ choices. Thus $\\sum_{i=1}^{7}i(8-i)=84$ is the total cost over $\\binom82=28$ pairs. The mean is $3$.",
+    "solution": "If the first match is at one-based position $i$, the other has $8-i$ choices. Thus $\\sum_{i=1}^{7}i(8-i)=84$ is the total cost over $\\binom82=28$ pairs. The mean is $3$.",
     "pitfall": "Averaging the two target positions"
   },
   {
@@ -184,7 +184,7 @@
       "The scan always takes at least two inspections."
     ],
     "answer": "CD",
-    "solution": "The expected cost is the sum of each inspection cost times its probability of being reached. Later positions are reached only when every earlier inspected position has failed, so moving a frequent match forward can save many checks.\n\nThe later location determines the cost, which is at least $2$. Both are in the first five with probability $\\binom52/\\binom{10}2=2/9$. The last slot contains a requested key with probability $2/10$.",
+    "solution": "The later location determines the cost, which is at least $2$. Both are in the first five with probability $\\binom52/\\binom{10}2=2/9$. The last slot contains a requested key with probability $2/10$.",
     "pitfall": "Treating the two locations as independent"
   },
   {
@@ -200,7 +200,7 @@
       "B A C"
     ],
     "answer": "B",
-    "solution": "The expected cost is the sum of each inspection cost times its probability of being reached. Later positions are reached only when every earlier inspected position has failed, so moving a frequent match forward can save many checks.\n\nConsider two adjacent records $i,j$. If the target is elsewhere, exchanging them makes no difference. Testing $i$ first saves $c_j$ when the target is $i$ and costs an extra $c_i$ when it is $j$. The expected saving is $p_i c_j-p_j c_i$. Thus the larger $p/c$ ratio goes first. The ratios for A, B and C are $0.125,0.3,0.2$, giving B C A.",
+    "solution": "Consider two adjacent records $i,j$. If the target is elsewhere, exchanging them makes no difference. Testing $i$ first saves $c_j$ when the target is $i$ and costs an extra $c_i$ when it is $j$. The expected saving is $p_i c_j-p_j c_i$. Thus the larger $p/c$ ratio goes first. The ratios for A, B and C are $0.125,0.3,0.2$, giving B C A.",
     "pitfall": "Sorting only by request frequency",
     "figure": {
       "path": "illustrations/D9-13.svg",
@@ -215,7 +215,7 @@
     "prompt": "Each of five independent sensor readings triggers an alarm with probability $1/2$. Readings are inspected in order until the first alarm or until all five have been inspected. What is the expected number inspected? Give the exact decimal.",
     "options": [],
     "answer": "1.9375",
-    "solution": "The expected cost is the sum of each inspection cost times its probability of being reached. Later positions are reached only when every earlier inspected position has failed, so moving a frequent match forward can save many checks.\n\nSlot $i$ is reached only if all earlier readings are quiet. Summing reach probabilities gives $1+1/2+1/4+1/8+1/16=31/16$. The fifth term already covers both possible final outcomes.",
+    "solution": "Let $I_i$ indicate whether reading $i$ is inspected. Reaching it requires exactly the preceding $i-1$ readings to have been quiet, with no restriction on reading $i$ itself. Thus $P(I_i=1)=(1/2)^{i-1}$. Adding these probabilities gives the expected count $1+1/2+1/4+1/8+1/16=31/16=1.9375$.",
     "pitfall": "Adding a sixth inspection when no alarm occurs"
   },
   {
@@ -231,7 +231,7 @@
       "The expected number of individual tests is $5$."
     ],
     "answer": "ACD",
-    "solution": "A left-to-right scan spends one key comparison per visited position. A hit in one-based position $i$ costs $i$ comparisons, and an unsuccessful full scan costs $n$. A different stopping rule changes which positions are visited.\n\nThe inspection order is a permutation of the nine positions, giving mean $5$ and maximum $9$. Four rounds cover two positions each and the middle takes round $5$. The mean round is $(2(1+2+3+4)+5)/9=25/9$.",
+    "solution": "The inspection order is a permutation of the nine positions, giving mean $5$ and maximum $9$. Four rounds cover two positions each and the middle takes round $5$. The mean round is $(2(1+2+3+4)+5)/9=25/9$.",
     "pitfall": "Counting a pair of sequential tests as one comparison"
   }
 ]

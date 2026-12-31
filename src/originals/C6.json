@@ -7,7 +7,7 @@
     "prompt": "At what value of $x$ does $f(x)=x^2-6x+8$ have a stationary point?",
     "options": [],
     "answer": "3",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nA stationary input makes the derivative vanish. Here $f'(x)=2x-6$, which has its only zero at $x=3$. The positive second derivative confirms a minimum.",
+    "solution": "Differentiating $x^2-6x+8$ gives $2x-6$. Setting this slope to zero yields $x=3$. The question asks for the input, so there is no need to substitute back into $f$.",
     "pitfall": "Returning the function value"
   },
   {
@@ -23,7 +23,7 @@
       "Inflection point"
     ],
     "answer": "A",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nNegative second derivative at a stationary point gives a strict local maximum. Values farther away remain unrestricted.",
+    "solution": "Near $2$, Taylor’s formula gives $f(2+h)-f(2)=-\\tfrac32h^2+o(h^2)$. For small nonzero $h$ this is negative on both sides, proving a strict local maximum. Adding a term such as $(x-2)^4$ leaves both stated derivatives unchanged but can make distant values larger.",
     "pitfall": "Inferring global optimality"
   },
   {
@@ -39,7 +39,7 @@
       "$1-\\cos x$"
     ],
     "answer": "ACD",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nThe first, third and fourth vanish at zero and are positive at sufficiently close nonzero points. The cubic takes both signs.",
+    "solution": "All four functions equal zero at the origin. For small $x\\ne0$, both $x^4$ and $|x|$ are positive, and $1-\\cos x=2\\sin^2(x/2)>0$. In contrast, $x^3$ is negative just to the left of zero, so it fails the minimum test.",
     "pitfall": "Demanding a positive second derivative at every minimum"
   },
   {
@@ -55,7 +55,7 @@
       "A point with nonzero derivative"
     ],
     "answer": "B",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nThe function decreases toward $1$ and increases away from it. Both sides therefore have greater values nearby.",
+    "solution": "The function decreases toward $1$ and increases away from it. Both sides therefore have greater values nearby.",
     "pitfall": "Reversing the derivative signs"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "At which value of $x$ does $f(x)=x^3-12x$ attain a local maximum?",
     "options": [],
     "answer": "-2",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nSolving $3(x^2-4)=0$ gives $\\pm2$. Since $f''(x)=6x$, only $-2$ has negative curvature.",
+    "solution": "Solving $3(x^2-4)=0$ gives $\\pm2$. Since $f''(x)=6x$, only $-2$ has negative curvature.",
     "pitfall": "Selecting the positive root automatically"
   },
   {
@@ -82,7 +82,7 @@
       "$f'=0$"
     ],
     "answer": "CD",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nFermat’s theorem gives stationarity and the symmetric second difference is nonpositive. The function $x^6-x^4$ at zero has zero curvature and larger values far away.",
+    "solution": "At the maximum $c$, the left and right difference quotients have opposite weak signs. Their common limit must therefore be zero. Both neighbours have values at most $f(c)$, so $$\\frac{f(c+h)-2f(c)+f(c-h)}{h^2}\\le0.$$Taking the limit gives $f''(c)\\le0$. For $f(x)=x^6-x^4$, zero is a local maximum with zero second derivative, yet $f(2)>f(0)$. This rules out both stronger claims.",
     "pitfall": "Treating a sufficient test as necessary"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "If $f'(x)=(x-1)^2(x+2)$, how many distinct local extrema does $f$ have on $\\mathbb R$?",
     "options": [],
     "answer": "1",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nThe squared factor preserves the sign at $1$. Only $-2$ changes the derivative from negative to positive, giving one minimum.",
+    "solution": "The squared factor preserves the sign at $1$. Only $-2$ changes the derivative from negative to positive, giving one minimum.",
     "pitfall": "Counting every stationary point"
   },
   {
@@ -109,7 +109,7 @@
       "$2$"
     ],
     "answer": "C",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nThe derivative is $(1-x^2)/(1+x^2)^2$. It changes from positive to negative at $1$ and in the opposite direction at $-1$.",
+    "solution": "The quotient rule gives $f'(x)=[(1+x^2)-2x^2]/(1+x^2)^2$. The denominator is always positive. The numerator is positive between $-1$ and $1$ and negative outside. Thus the slope switches from positive to negative at $1$, while $-1$ is a minimum.",
     "pitfall": "Treating both critical inputs as peaks"
   },
   {
@@ -125,7 +125,7 @@
       "There are exactly three local extrema on $\\mathbb R$."
     ],
     "answer": "ABD",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nInside $(-1,1)$ the graph is $1-x^2$, peaking at zero. Outside it follows $x^2-1$. The junctions are corners with value zero, and no other turns occur.",
+    "solution": "Inside $(-1,1)$ the graph is $1-x^2$, peaking at zero. Outside it follows $x^2-1$. The junctions are corners with value zero, and no other turns occur.",
     "pitfall": "Ignoring nondifferentiable candidates"
   },
   {
@@ -141,7 +141,7 @@
       "$a>0$"
     ],
     "answer": "D",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nThe derivative $4x(x^2-a)$ vanishes at zero and at two additional distinct real roots only for positive $a$. At zero the roots coalesce.",
+    "solution": "Factoring $f'(x)=4x^3-4ax=4x(x^2-a)$ gives one stationary input $0$ for every $a$. The equation $x^2=a$ contributes two further inputs $\\pm\\sqrt a$ only if $a>0$. For $a=0$ both coincide with the existing root.",
     "pitfall": "Counting algebraic multiplicity as distinct points"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "For $f(x)=x^3-6x^2+9x+1$, find the local maximum value minus the local minimum value.",
     "options": [],
     "answer": "4",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nThe derivative $3(x-1)(x-3)$ changes from positive to negative at $1$ and back at $3$. The values are $5$ and $1$, differing by $4$.",
+    "solution": "The derivative $3(x-1)(x-3)$ changes from positive to negative at $1$ and back at $3$. The values are $5$ and $1$, differing by $4$.",
     "pitfall": "Subtracting input coordinates"
   },
   {
@@ -168,7 +168,7 @@
       "$f$ must be even."
     ],
     "answer": "AB",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nThe increment divided by $x^6$ tends to $-2$, so nearby nonzero increments are negative. Dividing instead by $x$ gives limit zero. Adding $x^7$ to the leading polynomial disproves evenness and global maximality.",
+    "solution": "The increment divided by $x^6$ tends to $-2$, so nearby nonzero increments are negative. Dividing instead by $x$ gives limit zero. Adding $x^7$ to the leading polynomial disproves evenness and global maximality.",
     "pitfall": "Assuming the leading term controls distant values"
   },
   {
@@ -184,7 +184,7 @@
       "$a>9/2$"
     ],
     "answer": "C",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nThe derivative is $2x(2x^2-6x+a)$. Two minima require three distinct simple roots, since a maximum must intervene. The quadratic needs $36-8a>0$ and neither root may be zero. These conditions give the stated range. The cubic derivative then alternates signs starting negative.",
+    "solution": "The derivative is $2x(2x^2-6x+a)$. Two strict minima need a maximum between them, so this cubic must have three distinct roots. The quadratic has two real, distinct roots when $36-8a>0$. Its constant term must also be nonzero, or it repeats the root $0$.\n\nFor $a<9/2$ with $a\\ne0$ all three roots are simple. The derivative signs then run $-,+,-,+$ from left to right, giving two minima. Negative values of $a$ work too.",
     "pitfall": "Missing the collision with the root at zero"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "How many strict local extrema does $f(x)=\\sin x+\\sin(2x)$ have in $(0,2\\pi)$?",
     "options": [],
     "answer": "4",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nPut $u=\\cos x$. Then $f'=4u^2+u-2$. Both roots $(-1\\pm\\sqrt{33})/8$ lie strictly between $-1$ and $1$. Each corresponds to two inputs with a derivative sign change. Thus there are four extrema.",
+    "solution": "Differentiation gives $\\cos x+2\\cos(2x)$. Using $\\cos(2x)=2\\cos^2x-1$ turns the stationary equation into $4u^2+u-2=0$ with $u=\\cos x$. Both roots $(-1\\pm\\sqrt{33})/8$ lie in $(-1,1)$. Cosine crosses each root once in each half of the period. Both roots are simple, so all four crossings reverse the slope.",
     "pitfall": "Counting cosine values instead of angles"
   },
   {
@@ -211,7 +211,7 @@
       "There are local maxima arbitrarily close to zero."
     ],
     "answer": "ABD",
-    "solution": "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nFor $x\\ne0$, $x^2\\le f(x)\\le3x^2$, proving minimality and derivative zero at the origin. Elsewhere $f'=2x(2+\\sin(1/x))-\\cos(1/x)$. At successive reciprocal multiples of $\\pi$ its sign alternates near zero. Between positive and negative endpoint slopes a continuous function attains an interior maximum.",
+    "solution": "At every nonzero input, $x^2\\le f(x)\\le3x^2$, so zero is the unique global minimizer. Also $|f(x)/x|\\le3|x|\\to0$, proving $f'(0)=0$.\n\nAway from zero, $f'(x)=2x(2+\\sin(1/x))-\\cos(1/x)$. At $x_k=1/(k\\pi)$ this becomes $4/(k\\pi)-(-1)^k$. For large odd $k$ it is positive, and for large even $k$ negative. On $[x_{2m+1},x_{2m}]$ neither endpoint can maximize $f$ because of those slopes. The maximum is interior, and these intervals approach zero.",
     "pitfall": "Assuming a strict minimum forces monotonicity nearby"
   }
 ]

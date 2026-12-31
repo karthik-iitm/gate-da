@@ -12,7 +12,7 @@
       "Winding"
     ],
     "answer": "C",
-    "solution": "Separate the observable clue from the description inferred from it. A suitable word accounts for the clue without adding a judgement about motives or circumstances the sentence never mentions.\n\nFrequent rests even for experienced hikers indicate a demanding journey. The passage gives no evidence about width or scenery.",
+    "solution": "Frequent rests even for experienced hikers indicate a demanding journey. The passage gives no evidence about width or scenery.",
     "pitfall": "Choosing a plausible feature of a trail"
   },
   {
@@ -44,7 +44,7 @@
       "The smell put me off my lunch."
     ],
     "answer": "AC",
-    "solution": "Keep the object attached to the verb when paraphrasing it. A change of object can change the meaning of an entire phrasal verb even when the verb and particle stay the same.\n\nThe inspection and meeting move to a later time. In the other contexts the phrase describes an aversion or loss of interest.",
+    "solution": "The inspection and meeting move to a later time. In the other contexts the phrase describes an aversion or loss of interest.",
     "pitfall": "Applying one meaning to every context"
   },
   {
@@ -76,7 +76,7 @@
       "shed"
     ],
     "answer": "D",
-    "solution": "Keep the object attached to the verb when paraphrasing it. A change of object can change the meaning of an entire phrasal verb even when the verb and particle stay the same.\n\n“Shed light on” means to make something easier to understand. The other choices refer to physical actions or form a different phrase.",
+    "solution": "“Shed light on” means to make something easier to understand. The other choices refer to physical actions or form a different phrase.",
     "pitfall": "Translating each word separately"
   },
   {
@@ -124,7 +124,7 @@
       "Stopwatch and speed"
     ],
     "answer": "C",
-    "solution": "Turn the first pair into a sentence expressing the relationship. Substitute the second pair in the same order. A related word can still fail if it changes the direction or strength of that relationship.\n\nA thermometer measures temperature. A barometer measures pressure. A needle is a component of a compass, and distance and odometer reverse the order. A stopwatch alone measures elapsed time. Speed also requires a distance.",
+    "solution": "A thermometer measures temperature. A barometer measures pressure. A needle is a component of a compass, and distance and odometer reverse the order. A stopwatch alone measures elapsed time. Speed also requires a distance.",
     "pitfall": "Choosing an associated object"
   },
   {
@@ -140,7 +140,7 @@
       "The finding remains open to revision."
     ],
     "answer": "AD",
-    "solution": "Separate the observable clue from the description inferred from it. A suitable word accounts for the clue without adding a judgement about motives or circumstances the sentence never mentions.\n\nTentative findings may change when more evidence arrives. The writer neither confirms the finding beyond doubt nor rejects it.",
+    "solution": "Tentative findings may change when more evidence arrives. The writer neither confirms the finding beyond doubt nor rejects it.",
     "pitfall": "Treating caution as denial"
   },
   {
@@ -172,7 +172,7 @@
       "Unwilling to say much"
     ],
     "answer": "D",
-    "solution": "Separate the observable clue from the description inferred from it. A suitable word accounts for the clue without adding a judgement about motives or circumstances the sentence never mentions.\n\nReticence is a reluctance to speak freely. Brief replies support that meaning without establishing hostility or poor memory.",
+    "solution": "Reticence is a reluctance to speak freely. Brief replies support that meaning without establishing hostility or poor memory.",
     "pitfall": "Inventing a motive"
   },
   {
@@ -188,7 +188,7 @@
       "The manager proved it false."
     ],
     "answer": "BC",
-    "solution": "Separate the literal information from the speaker’s attitude. Caution, qualified approval and disapproval differ in strength. A stronger paraphrase needs additional evidence.\n\nThe idiom signals caution about reliability. It implies neither complete trust nor proof of error.",
+    "solution": "The idiom signals caution about reliability. It implies neither complete trust nor proof of error.",
     "pitfall": "Turning doubt into certainty"
   },
   {
@@ -204,7 +204,7 @@
       "The report lacked necessary details while the reply was complete."
     ],
     "answer": "C",
-    "solution": "Separate the literal information from the speaker’s attitude. Caution, qualified approval and disapproval differ in strength. A stronger paraphrase needs additional evidence.\n\n“Concise” suggests economical expression. “Curt” adds an impression of abruptness or discourtesy. Neither word specifies a relative word count.",
+    "solution": "“Concise” suggests economical expression. “Curt” adds an impression of abruptness or discourtesy. Neither word specifies a relative word count.",
     "pitfall": "Ignoring evaluative tone"
   },
   {
@@ -220,7 +220,7 @@
       "An inexpensive alternative to the existing filter"
     ],
     "answer": "A",
-    "solution": "Separate the observable clue from the description inferred from it. A suitable word accounts for the clue without adding a judgement about motives or circumstances the sentence never mentions.\n\nThe filter solves only part of the problem. “Far from” rejects the description of the filter as a remedy for everything.",
+    "solution": "The filter solves only part of the problem. “Far from” rejects the description of the filter as a remedy for everything.",
     "pitfall": "Assigning the filter’s actual limitation to the rejected word"
   },
   {
@@ -236,7 +236,7 @@
       "The reviewer has formally approved the proposal."
     ],
     "answer": "AB",
-    "solution": "Separate the literal information from the speaker’s attitude. Caution, qualified approval and disapproval differ in strength. A stronger paraphrase needs additional evidence.\n\n“Viable” means workable and “albeit” means although. The reviewer concedes the cost while retaining the judgement of feasibility. Approval and comparisons with alternatives go further.",
+    "solution": "“Viable” means workable and “albeit” means although. The reviewer concedes the cost while retaining the judgement of feasibility. Approval and comparisons with alternatives go further.",
     "pitfall": "Treating feasibility as endorsement"
   }
 ]

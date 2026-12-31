@@ -12,7 +12,7 @@
       "Division"
     ],
     "answer": "C",
-    "solution": "Selection tests a condition on whole rows. Projection keeps specified columns and merges identical results under set semantics. Distinct input rows can therefore become indistinguishable after projection, changing later set comparisons.\n\nSelection tests each tuple. Projection instead chooses attributes and can merge duplicate results.",
+    "solution": "Selection tests each tuple. Projection instead chooses attributes and can merge duplicate results.",
     "pitfall": "Swapping rows and columns"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "How many tuples are in $\\pi_B(R)$ under set semantics?",
     "options": [],
     "answer": "3",
-    "solution": "Selection tests a condition on whole rows. Projection keeps specified columns and merges identical results under set semantics. Distinct input rows can therefore become indistinguishable after projection, changing later set comparisons.\n\nThe second column contains x, z and y. Repeated occurrences collapse, leaving $3$.",
+    "solution": "The second column contains x, z and y. Repeated occurrences collapse, leaving $3$.",
     "pitfall": "Keeping duplicates",
     "figure": {
       "path": "illustrations/B3-02.svg",
@@ -43,7 +43,7 @@
       "$R-(R-S)$"
     ],
     "answer": "ABC",
-    "solution": "Selection tests a condition on whole rows. Projection keeps specified columns and merges identical results under set semantics. Distinct input rows can therefore become indistinguishable after projection, changing later set comparisons.\n\nUnion and intersection are idempotent. The two disjoint parts reconstruct R. Removing the part outside S alone leaves just the intersection.",
+    "solution": "Union and intersection are idempotent. The two disjoint parts reconstruct R. Removing the part outside S alone leaves just the intersection.",
     "pitfall": "Misreading nested difference"
   },
   {
@@ -59,7 +59,7 @@
       "$3$"
     ],
     "answer": "B",
-    "solution": "Group rows by all shared attributes. Within one group every matching left row pairs with every matching right row. Groups with different shared values never pair, so multiply sizes inside groups and sum across groups.\n\nThe common attributes B and C merge, leaving $3+4-2=5$ attributes.",
+    "solution": "The common attributes B and C merge, leaving $3+4-2=5$ attributes.",
     "pitfall": "Counting join columns twice"
   },
   {
@@ -70,7 +70,7 @@
     "prompt": "The table gives frequencies of each B value in $R(A,B)$ and $S(B,C)$. How many tuples are in their natural join?",
     "options": [],
     "answer": "10",
-    "solution": "Group rows by all shared attributes. Within one group every matching left row pairs with every matching right row. Groups with different shared values never pair, so multiply sizes inside groups and sum across groups.\n\nEvery matching pair produces a distinct tuple. The count is $2(3)+4(1)+1(0)=10$.",
+    "solution": "For the first shared value, either of two left rows can join any of three right rows. The second gives four matches and the third has no partner. The groups have different join values, so the counts add to $2(3)+4(1)+1(0)=10$.",
     "pitfall": "Adding frequencies within groups",
     "figure": {
       "path": "illustrations/B3-05.svg",
@@ -90,7 +90,7 @@
       "$R\\bowtie S$ for every p"
     ],
     "answer": "ABC",
-    "solution": "Selection tests a condition on whole rows. Projection keeps specified columns and merges identical results under set semantics. Distinct input rows can therefore become indistinguishable after projection, changing later set comparisons.\n\nA comes from R, so early filtering works. Joining the result again with the qualifying R rows enforces the same test on A and B. Removing failing rows also works. Dropping the test can retain failures.",
+    "solution": "A comes from R, so early filtering works. Joining the result again with the qualifying R rows enforces the same test on A and B. Removing failing rows also works. Dropping the test can retain failures.",
     "pitfall": "Filtering the wrong input"
   },
   {
@@ -106,7 +106,7 @@
       "a and c"
     ],
     "answer": "D",
-    "solution": "Translate “every required value” into “no required value is missing”. For a candidate $x$, subtract its covered values from the required set. An empty difference passes the test, including when the requirement itself is empty.\n\nBoth a and c cover X and Y. Division permits additional courses. Student b lacks X.",
+    "solution": "Both a and c cover X and Y. Division permits additional courses. Student b lacks X.",
     "pitfall": "Requiring exactly the divisor",
     "figure": {
       "path": "illustrations/B3-07.svg",
@@ -121,7 +121,7 @@
     "prompt": "Let $R(A,B)$ be shown and $S=\\{(a,1),(b,1)\\}$. How many tuples are in $\\pi_A(R-S)-\\pi_A(S)$?",
     "options": [],
     "answer": "1",
-    "solution": "Selection tests a condition on whole rows. Projection keeps specified columns and merges identical results under set semantics. Distinct input rows can therefore become indistinguishable after projection, changing later set comparisons.\n\nThe survivors project to a and c. Removing the A values present in S eliminates a, leaving only c.",
+    "solution": "The survivors project to a and c. Removing the A values present in S eliminates a, leaving only c.",
     "pitfall": "Pushing projection through difference",
     "figure": {
       "path": "illustrations/B3-08.svg",
@@ -141,7 +141,7 @@
       "Difference"
     ],
     "answer": "BC",
-    "solution": "Selection tests a condition on whole rows. Projection keeps specified columns and merges identical results under set semantics. Distinct input rows can therefore become indistinguishable after projection, changing later set comparisons.\n\nUnion needs a witness in either input. Filtering A ignores B. With rows $(a,1)$ and $(a,2)$ in separate relations, projection changes both intersection and difference behavior.",
+    "solution": "Union needs a witness in either input. Filtering A ignores B. With rows $(a,1)$ and $(a,2)$ in separate relations, projection changes both intersection and difference behavior.",
     "pitfall": "Assuming matching projections mean equal rows"
   },
   {
@@ -157,7 +157,7 @@
       "$R\\cup\\pi_{A,B}(R\\bowtie S)$"
     ],
     "answer": "B",
-    "solution": "Translate “every required value” into “no required value is missing”. For a candidate $x$, subtract its covered values from the required set. An empty difference passes the test, including when the requirement itself is empty.\n\nProjecting the join gives all matched R rows. Subtracting these from R keeps only unmatched rows. Union would retain all R.",
+    "solution": "Projecting the join gives all matched R rows. Subtracting these from R keeps only unmatched rows. Union would retain all R.",
     "pitfall": "Returning matching rows"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "An employee relation has distinct IDs and department sizes $3$, $4$ and $5$. Join two renamed copies on department and retain pairs with the first ID smaller than the second. How many pairs remain?",
     "options": [],
     "answer": "19",
-    "solution": "Group rows by all shared attributes. Within one group every matching left row pairs with every matching right row. Groups with different shared values never pair, so multiply sizes inside groups and sum across groups.\n\nEach unordered pair passes in exactly one orientation. The count is $\\binom32+\\binom42+\\binom52=19$.",
+    "solution": "Each unordered pair passes in exactly one orientation. The count is $\\binom32+\\binom42+\\binom52=19$.",
     "pitfall": "Keeping both orders"
   },
   {
@@ -184,7 +184,7 @@
       "An empty divisor returns every candidate."
     ],
     "answer": "BCD",
-    "solution": "Translate “every required value” into “no required value is missing”. For a candidate $x$, subtract its covered values from the required set. An empty difference passes the test, including when the requirement itself is empty.\n\nEvery required B must be covered. An empty list imposes no tests. More tests cannot help, and more dividend rows cannot destroy witnesses already present.",
+    "solution": "Every required B must be covered. An empty list imposes no tests. More tests cannot help, and more dividend rows cannot destroy witnesses already present.",
     "pitfall": "Demanding at least one divisor row"
   },
   {
@@ -200,7 +200,7 @@
       "A tuple in $R-S$ has an $A$ value that also occurs in $S$."
     ],
     "answer": "D",
-    "solution": "Translate “every required value” into “no required value is missing”. For a candidate $x$, subtract its covered values from the required set. An empty difference passes the test, including when the requirement itself is empty.\n\nA value appears on the left if some tuple with that value of $A$ survives the subtraction. On the right it must also be absent from $\\pi_A(S)$. For example, with $R=\\{(a,1)\\}$ and $S=\\{(a,2)\\}$, only the left side contains $a$. Sharing a value alone is insufficient, as $R=S$ shows. With $S$ empty, $R$ can contain two different tuples with the same $A$ and the projections still agree.",
+    "solution": "A value appears on the left if some tuple with that value of $A$ survives the subtraction. On the right it must also be absent from $\\pi_A(S)$. For example, with $R=\\{(a,1)\\}$ and $S=\\{(a,2)\\}$, only the left side contains $a$. Sharing a value alone is insufficient, as $R=S$ shows. With $S$ empty, $R$ can contain two different tuples with the same $A$ and the projections still agree.",
     "pitfall": "Looking only for identical tuples",
     "format": "MSQ"
   },
@@ -212,7 +212,7 @@
     "prompt": "The table lists all pairs in $S(B,C)$. In $R(A,B)$ the B frequencies for x and y are $2$ and $3$. In $T(C,D)$ the C frequencies for u and v are $4$ and $5$. How many tuples are in $R\\bowtie S\\bowtie T$?",
     "options": [],
     "answer": "33",
-    "solution": "Group rows by all shared attributes. Within one group every matching left row pairs with every matching right row. Groups with different shared values never pair, so multiply sizes inside groups and sum across groups.\n\nThe three bridges contribute $2(4),2(5),3(5)$ respectively. Their disjoint contributions sum to $33$.",
+    "solution": "The three bridges contribute $2(4),2(5),3(5)$ respectively. Their disjoint contributions sum to $33$.",
     "pitfall": "Including an absent bridge",
     "figure": {
       "path": "illustrations/B3-14.svg",
@@ -232,7 +232,7 @@
       "If R is transitive, $R^2\\subseteq R$."
     ],
     "answer": "ACD",
-    "solution": "Group rows by all shared attributes. Within one group every matching left row pairs with every matching right row. Groups with different shared values never pair, so multiply sizes inside groups and sum across groups.\n\nSymmetry reverses both steps. Reflexivity lets us precede an edge by a loop, and transitivity turns any two steps into a single edge. For a counterexample to transitivity of $R^2$, let $R$ contain just the edges of $a\\to b\\to c\\to d\\to e$. Then $R^2$ contains $(a,c)$ and $(c,e)$ but lacks $(a,e)$.",
+    "solution": "Symmetry reverses both steps. Reflexivity lets us precede an edge by a loop, and transitivity turns any two steps into a single edge. For a counterexample to transitivity of $R^2$, let $R$ contain just the edges of $a\\to b\\to c\\to d\\to e$. Then $R^2$ contains $(a,c)$ and $(c,e)$ but lacks $(a,e)$.",
     "pitfall": "Confusing a fixed power with transitive closure"
   }
 ]

@@ -12,7 +12,7 @@
       "Multiply $P(x,y)$ over y"
     ],
     "answer": "B",
-    "solution": "The joint mass of an assignment is the product of its local conditional probabilities. Fix observed values, add over alternatives for hidden variables and divide by the total mass of the evidence to obtain a conditional probability.\n\nThe events with fixed X and different Y values are disjoint and exhaustive. Their probabilities add. Maximization would retain only one joint assignment.",
+    "solution": "The events with fixed X and different Y values are disjoint and exhaustive. Their probabilities add. Maximization would retain only one joint assignment.",
     "pitfall": "Confusing marginal and maximum probability"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A dense factor has scope $\\{A,B,C\\}$ with cardinalities $2$, $3$ and $5$ respectively. How many scalar entries does it store?",
     "options": [],
     "answer": "30",
-    "solution": "A factor has one entry per assignment to the variables in its scope. Multiplication takes the union of scopes, counting a shared variable once. Summing out a variable removes its dimension only after the relevant factors have been combined.\n\nThere are $2\\cdot3\\cdot5=30$ assignments. A general factor need not be a normalized conditional table.",
+    "solution": "There are $2\\cdot3\\cdot5=30$ assignments. A general factor need not be a normalized conditional table.",
     "pitfall": "Subtracting one from each cardinality"
   },
   {
@@ -39,7 +39,7 @@
       "Retain A and C in the new factor scope."
     ],
     "answer": "ACD",
-    "solution": "The joint mass of an assignment is the product of its local conditional probabilities. Fix observed values, add over alternatives for hidden variables and divide by the total mass of the evidence to obtain a conditional probability.\n\nThe replacement is $\\sum_b f(A,b)g(b,C)$. The factor r does not depend on B. Separate sums would incorrectly allow different values of B in f and g.",
+    "solution": "The replacement is $\\sum_b f(A,b)g(b,C)$. The factor r does not depend on B. Separate sums would incorrectly allow different values of B in f and g.",
     "pitfall": "Summing shared variables independently"
   },
   {
@@ -55,7 +55,7 @@
       "$6$"
     ],
     "answer": "B",
-    "solution": "The joint mass of an assignment is the product of its local conditional probabilities. Fix observed values, add over alternatives for hidden variables and divide by the total mass of the evidence to obtain a conditional probability.\n\nFixing B selects one slice indexed by A and C. It has $2\\cdot4=8$ entries. There is no sum over B.",
+    "solution": "Fixing B selects one slice indexed by A and C. It has $2\\cdot4=8$ entries. There is no sum over B.",
     "pitfall": "Removing an additional unobserved axis"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "After eliminating hidden variables, the unnormalized weights for three mutually exclusive and exhaustive hypotheses are $2$, $3$ and $7$. What is the posterior probability of the second hypothesis? Give an exact decimal.",
     "options": [],
     "answer": "0.25",
-    "solution": "The joint mass of an assignment is the product of its local conditional probabilities. Fix observed values, add over alternatives for hidden variables and divide by the total mass of the evidence to obtain a conditional probability.\n\nThe total weight is $2+3+7=12$. The second probability is $3/12=0.25$.",
+    "solution": "The three weights are proportional to probabilities, so dividing them all by their sum $2+3+7=12$ makes the total one. The second weight becomes $3/12=0.25$.",
     "pitfall": "Dividing by the largest score"
   },
   {
@@ -82,7 +82,7 @@
       "The true probability of the evidence"
     ],
     "answer": "AC",
-    "solution": "A factor has one entry per assignment to the variables in its scope. Multiplication takes the union of scopes, counting a shared variable once. Summing out a variable removes its dimension only after the relevant factors have been combined.\n\nDistributivity and reordering finite sums preserve the result. Different orders bring different sets of variables together, changing table sizes and operation counts.",
+    "solution": "Distributivity and reordering finite sums preserve the result. Different orders bring different sets of variables together, changing table sizes and operation counts.",
     "pitfall": "Assuming all correct algorithms have identical costs"
   },
   {
@@ -98,7 +98,7 @@
       "$0.38$"
     ],
     "answer": "D",
-    "solution": "The joint mass of an assignment is the product of its local conditional probabilities. Fix observed values, add over alternatives for hidden variables and divide by the total mass of the evidence to obtain a conditional probability.\n\nThe two joint contributions are $0.3(0.8)=0.24$ and $0.7(0.2)=0.14$. Adding gives $0.38$.",
+    "solution": "The two joint contributions are $0.3(0.8)=0.24$ and $0.7(0.2)=0.14$. Adding gives $0.38$.",
     "pitfall": "Keeping only one parent configuration",
     "figure": {
       "path": "illustrations/A7-07.svg",
@@ -113,7 +113,7 @@
     "prompt": "Binary B is eliminated from two factors. For fixed $A=a,C=c$ the entries of $f(a,B)$ are $(2,5)$ and those of $g(B,c)$ are $(3,4)$, both in state order $0,1$. What is the resulting entry at $(a,c)$?",
     "options": [],
     "answer": "26",
-    "solution": "A factor has one entry per assignment to the variables in its scope. Multiplication takes the union of scopes, counting a shared variable once. Summing out a variable removes its dimension only after the relevant factors have been combined.\n\nThe terms for the two states are $2(3)$ and $5(4)$. Summing them gives $26$. Multiplying separate row sums would include mismatched states.",
+    "solution": "The terms for the two states are $2(3)$ and $5(4)$. Summing them gives $26$. Multiplying separate row sums would include mismatched states.",
     "pitfall": "Forming all cross-products"
   },
   {
@@ -129,7 +129,7 @@
       "B"
     ],
     "answer": "AB",
-    "solution": "The joint mass of an assignment is the product of its local conditional probabilities. Fix observed values, add over alternatives for hidden variables and divide by the total mass of the evidence to obtain a conditional probability.\n\nE sums out to one for each C. Then C is an unobserved leaf and sums out to one for each B. B still connects the query to observed D, whose likelihood cannot generally be discarded.",
+    "solution": "E sums out to one for each C. Then C is an unobserved leaf and sums out to one for each B. B still connects the query to observed D, whose likelihood cannot generally be discarded.",
     "pitfall": "Pruning an observed leaf",
     "figure": {
       "path": "illustrations/A7-09.svg",
@@ -149,7 +149,7 @@
       "$\\dfrac{3}{4}$"
     ],
     "answer": "D",
-    "solution": "The joint mass of an assignment is the product of its local conditional probabilities. Fix observed values, add over alternatives for hidden variables and divide by the total mass of the evidence to obtain a conditional probability.\n\nConditional independence lets the likelihood ratios multiply. Posterior odds are $(1/4)3(4)=3$, giving probability $3/(1+3)=3/4$.",
+    "solution": "Conditional independence lets the likelihood ratios multiply. Posterior odds are $(1/4)3(4)=3$, giving probability $3/(1+3)=3/4$.",
     "pitfall": "Reporting odds as a probability"
   },
   {
@@ -160,7 +160,7 @@
     "prompt": "All variables are binary. The only factors are $f(A,B)$, $g(B,C)$, $h(B,D)$ and $k(D,E)$. Eliminate B first. How many entries are in the dense product of all factors containing B immediately before summation?",
     "options": [],
     "answer": "16",
-    "solution": "A factor has one entry per assignment to the variables in its scope. Multiplication takes the union of scopes, counting a shared variable once. Summing out a variable removes its dimension only after the relevant factors have been combined.\n\nThe first three factors involve exactly A, B, C and D, giving $2^4=16$ entries. Summing over B later leaves only $8$ entries. The factor involving E is not in this product.",
+    "solution": "The first three factors involve exactly A, B, C and D, giving $2^4=16$ entries. Summing over B later leaves only $8$ entries. The factor involving E is not in this product.",
     "pitfall": "Counting only the post-sum table"
   },
   {
@@ -176,7 +176,7 @@
       "Eliminating B first produces a factor with scope containing only A."
     ],
     "answer": "ABD",
-    "solution": "A factor has one entry per assignment to the variables in its scope. Multiplication takes the union of scopes, counting a shared variable once. Summing out a variable removes its dimension only after the relevant factors have been combined.\n\nThe parent occurs in its prior and all four child tables. Its first product has $2^5=32$ entries. Each leaf instead sums to a unary factor on A. After three such eliminations the final product needs only A and E.",
+    "solution": "The parent occurs in its prior and all four child tables. Its first product has $2^5=32$ entries. Each leaf instead sums to a unary factor on A. After three such eliminations the final product needs only A and E.",
     "pitfall": "Inferring cost from the total number of variables alone",
     "figure": {
       "path": "illustrations/A7-12.svg",
@@ -196,7 +196,7 @@
       "$X=1$ with probability $0.60$"
     ],
     "answer": "A",
-    "solution": "The joint mass of an assignment is the product of its local conditional probabilities. Fix observed values, add over alternatives for hidden variables and divide by the total mass of the evidence to obtain a conditional probability.\n\nThe first row sums to $0.28+0.27=0.55$. The second sums to $0.40+0.05=0.45$. The largest individual cell belongs to the second row, but the first row wins after marginalization.",
+    "solution": "The first row sums to $0.28+0.27=0.55$. The second sums to $0.40+0.05=0.45$. The largest individual cell belongs to the second row, but the first row wins after marginalization.",
     "pitfall": "Taking the X coordinate of the joint mode",
     "figure": {
       "path": "illustrations/A7-13.svg",
@@ -211,7 +211,7 @@
     "prompt": "Five binary variables form an undirected cycle with a pairwise factor on each edge. Eliminate four variables to leave one query variable. Use dense tables, multiplying all incident factors before summation. Over all orders, what is the smallest possible peak number of entries in any pre-sum product?",
     "options": [],
     "answer": "8",
-    "solution": "A factor has one entry per assignment to the variables in its scope. Multiplication takes the union of scopes, counting a shared variable once. Summing out a variable removes its dimension only after the relevant factors have been combined.\n\nThe first product necessarily contains the eliminated variable and two neighbours, so at least $8$ entries are needed. The fill edge leaves a shorter cycle until only a triangle remains. No later step needs more than three variables.",
+    "solution": "The first product necessarily contains the eliminated variable and two neighbours, so at least $8$ entries are needed. The fill edge leaves a shorter cycle until only a triangle remains. No later step needs more than three variables.",
     "pitfall": "Forgetting that the eliminated variable is in the product",
     "figure": {
       "path": "illustrations/A7-14.svg",
@@ -231,7 +231,7 @@
       "$P(A=1\\mid C=1)=0.9$"
     ],
     "answer": "ABC",
-    "solution": "The joint mass of an assignment is the product of its local conditional probabilities. Fix observed values, add over alternatives for hidden variables and divide by the total mass of the evidence to obtain a conditional probability.\n\nFor A equal to $1$ the likelihood is $0.8(0.9)+0.2(0.1)=0.74$. For A equal to $0$ it is $0.26$. Their average is $0.5$. The joint mass is $0.5(0.74)=0.37$, yielding posterior $0.74$.",
+    "solution": "Average over the two possible states of $B$. When $A=1$, the chance that $C=1$ is $0.8(0.9)+0.2(0.1)=0.74$. When $A=0$, it is $0.2(0.9)+0.8(0.1)=0.26$. The two cases are equally likely, so $P(C=1)=(0.74+0.26)/2=0.5$.\n\nThe part of this probability coming from $A=1$ is $0.5(0.74)=0.37$. Dividing by $0.5$ gives $P(A=1\\mid C=1)=0.74$. The value $0.9$ describes the last link alone.",
     "pitfall": "Substituting the final transition probability for the posterior",
     "figure": {
       "path": "illustrations/A7-15.svg",

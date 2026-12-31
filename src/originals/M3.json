@@ -12,7 +12,7 @@
       "$\\sum e_i$"
     ],
     "answer": "AD",
-    "solution": "A line with intercept has prediction $a+bx$. At the least-squares optimum the residuals sum to zero, since otherwise shifting the line would reduce loss. Thus $\\bar y=a+b\\bar x$, which links the fitted line to the data totals.\n\nDifferentiating the sum of squared errors with respect to the intercept and the slope gives $\\sum_i e_i=0$ and $\\sum_i x_i e_i=0$. Since $\\hat y_i$ is a linear combination of $1$ and $x_i$, $\\sum_i \\hat y_i e_i=0$ as well. Consequently $\\sum_i y_i e_i=\\sum_i e_i^2$, which is positive unless the fit is exact.",
+    "solution": "Differentiating the sum of squared errors with respect to the intercept and the slope gives $\\sum_i e_i=0$ and $\\sum_i x_i e_i=0$. Since $\\hat y_i$ is a linear combination of $1$ and $x_i$, $\\sum_i \\hat y_i e_i=0$ as well. Consequently $\\sum_i y_i e_i=\\sum_i e_i^2$, which is positive unless the fit is exact.",
     "pitfall": "Assuming residuals are orthogonal to observed responses"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A fitted regression line predicts a response using $\\hat y=4-1.5x$. What response does the model predict for an input of $6$?",
     "options": [],
     "answer": "-5",
-    "solution": "A line with intercept has prediction $a+bx$. At the least-squares optimum the residuals sum to zero, since otherwise shifting the line would reduce loss. Thus $\\bar y=a+b\\bar x$, which links the fitted line to the data totals.\n\nThe intercept gives a starting value of $4$ at $x=0$. Each unit increase subtracts $1.5$, so six units give $4-1.5(6)=-5$.",
+    "solution": "The intercept gives a starting value of $4$ at $x=0$. Each unit increase subtracts $1.5$, so six units give $4-1.5(6)=-5$.",
     "pitfall": "Dropping the intercept"
   },
   {
@@ -39,7 +39,7 @@
       "Dimensionless"
     ],
     "answer": "B",
-    "solution": "A line with intercept has prediction $a+bx$. At the least-squares optimum the residuals sum to zero, since otherwise shifting the line would reduce loss. Thus $\\bar y=a+b\\bar x$, which links the fitted line to the data totals.\n\nA slope measures the change in predicted distance per unit increase in time. Dividing metres by hours gives metres per hour.",
+    "solution": "A slope measures the change in predicted distance per unit increase in time. Dividing metres by hours gives metres per hour.",
     "pitfall": "Using response units alone"
   },
   {
@@ -55,7 +55,7 @@
       "$3$"
     ],
     "answer": "A",
-    "solution": "Differentiating the squared residual sum with respect to the slope gives $\\sum_i x_i(y_i-\\hat y_i)=0$. With a fitted intercept the residuals also sum to zero, allowing the inputs to be centered. An origin constraint removes that freedom.\n\nThe first two points give $(9-5)/(3-1)=2$. Intercept $3$ also fits the third.",
+    "solution": "The first two points give $(9-5)/(3-1)=2$. Intercept $3$ also fits the third.",
     "pitfall": "Dividing output directly by input"
   },
   {
@@ -71,7 +71,7 @@
       "Residual sum of squares"
     ],
     "answer": "ABD",
-    "solution": "A line with intercept has prediction $a+bx$. At the least-squares optimum the residuals sum to zero, since otherwise shifting the line would reduce loss. Thus $\\bar y=a+b\\bar x$, which links the fitted line to the data totals.\n\nCentered responses are unchanged. The intercept rises by $5$ and each prediction rises by $5$, preserving errors.",
+    "solution": "Centered responses are unchanged. The intercept rises by $5$ and each prediction rises by $5$, preserving errors.",
     "pitfall": "Shifting residuals too"
   },
   {
@@ -82,7 +82,7 @@
     "prompt": "An OLS line with intercept has slope $3$. The sample means are $\\bar x=4,\\bar y=7$. Find the intercept.",
     "options": [],
     "answer": "-5",
-    "solution": "A line with intercept has prediction $a+bx$. At the least-squares optimum the residuals sum to zero, since otherwise shifting the line would reduce loss. Thus $\\bar y=a+b\\bar x$, which links the fitted line to the data totals.\n\nWith an intercept, the residuals of an ordinary least-squares fit sum to zero. Thus the mean fitted response equals the mean observed response. Substituting the slope gives $7=3(4)+b$, so $b=-5$.",
+    "solution": "With an intercept, the residuals of an ordinary least-squares fit sum to zero. Thus the mean fitted response equals the mean observed response. Substituting the slope gives $7=3(4)+b$, so $b=-5$.",
     "pitfall": "Reversing the means"
   },
   {
@@ -98,7 +98,7 @@
       "$-1$"
     ],
     "answer": "C",
-    "solution": "Differentiating the squared residual sum with respect to the slope gives $\\sum_i x_i(y_i-\\hat y_i)=0$. With a fitted intercept the residuals also sum to zero, allowing the inputs to be centered. An origin constraint removes that freedom.\n\nThe line is constrained to pass through the origin. Minimize $(4-b)^2+(3-2b)^2$. Setting the derivative $-2(4-b)-4(3-2b)$ to zero gives $10b=20$, hence $b=2$.",
+    "solution": "The line is constrained to pass through the origin. Minimize $(4-b)^2+(3-2b)^2$. Setting the derivative $-2(4-b)-4(3-2b)$ to zero gives $10b=20$, hence $b=2$.",
     "pitfall": "Fitting a free intercept"
   },
   {
@@ -114,7 +114,7 @@
       "The slope is negative."
     ],
     "answer": "CD",
-    "solution": "Differentiating the squared residual sum with respect to the slope gives $\\sum_i x_i(y_i-\\hat y_i)=0$. With a fitted intercept the residuals also sum to zero, allowing the inputs to be centered. An origin constraint removes that freedom.\n\nThe slope is $r s_y/s_x$, where $s_x$ and $s_y$ are the sample standard deviations. Its sign is negative, but its magnitude depends on their ratio. The explained fraction is $R^2=r^2=0.36$, so the residual fraction is $1-0.36=0.64$.",
+    "solution": "The slope is $r s_y/s_x$, where $s_x$ and $s_y$ are the sample standard deviations. Its sign is negative, but its magnitude depends on their ratio. The explained fraction is $R^2=r^2=0.36$, so the residual fraction is $1-0.36=0.64$.",
     "pitfall": "Confusing standardized and raw slopes"
   },
   {
@@ -125,7 +125,7 @@
     "prompt": "For observations $x=(0,1,2)$ and $y=(1,5,5)$, find the OLS slope with intercept.",
     "options": [],
     "answer": "2",
-    "solution": "Differentiating the squared residual sum with respect to the slope gives $\\sum_i x_i(y_i-\\hat y_i)=0$. With a fitted intercept the residuals also sum to zero, allowing the inputs to be centered. An origin constraint removes that freedom.\n\nCentered inputs are $-1,0,1$. Their dot product with $y$ is $4$ and squared norm is $2$. The slope is $4/2=2$.",
+    "solution": "Centered inputs are $-1,0,1$. Their dot product with $y$ is $4$ and squared norm is $2$. The slope is $4/2=2$.",
     "pitfall": "Using uncentered products"
   },
   {
@@ -141,7 +141,7 @@
       "$0.16$"
     ],
     "answer": "B",
-    "solution": "Differentiating the squared residual sum with respect to the slope gives $\\sum_i x_i(y_i-\\hat y_i)=0$. With a fitted intercept the residuals also sum to zero, allowing the inputs to be centered. An origin constraint removes that freedom.\n\nThe two fitted slopes are $r s_y/s_x$ and $r s_x/s_y$, where $s_x,s_y$ are the sample standard deviations. Their product is $r^2=2(0.32)=0.64$. Since both slopes are positive, $r=0.8$.",
+    "solution": "The two fitted slopes are $r s_y/s_x$ and $r s_x/s_y$, where $s_x,s_y$ are the sample standard deviations. Their product is $r^2=2(0.32)=0.64$. Since both slopes are positive, $r=0.8$.",
     "pitfall": "Expecting reciprocal slopes"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "At $x=(0,1,3,4)$ the first two residuals (observed minus fitted) of an OLS line with intercept are $2,-1$. Find the fourth residual.",
     "options": [],
     "answer": "4",
-    "solution": "A line with intercept has prediction $a+bx$. At the least-squares optimum the residuals sum to zero, since otherwise shifting the line would reduce loss. Thus $\\bar y=a+b\\bar x$, which links the fitted line to the data totals.\n\nLet the others be $a,b$. Then $a+b=-1$ and $3a+4b=1$. Subtract three times the first equation to get $b=4$.",
+    "solution": "Let the others be $a,b$. Then $a+b=-1$ and $3a+4b=1$. Subtract three times the first equation to get $b=4$.",
     "pitfall": "Using only the zero sum"
   },
   {
@@ -168,7 +168,7 @@
       "The training mean squared error stays the same."
     ],
     "answer": "ABD",
-    "solution": "A line with intercept has prediction $a+bx$. At the least-squares optimum the residuals sum to zero, since otherwise shifting the line would reduce loss. Thus $\\bar y=a+b\\bar x$, which links the fitted line to the data totals.\n\nThe objective doubles and the sample count doubles. The Gram matrix doubles, so each diagonal leverage halves. Nonzero RSS doubles.",
+    "solution": "Duplicating all rows doubles the squared loss at every coefficient vector. Hence the minimizing coefficients are unchanged and the minimum RSS doubles whenever it was positive. Dividing by twice as many rows restores the same training MSE.\n\nThe new Gram matrix is $2X^TX$. For a design row $x_i^T$ the new leverage is $x_i^T(2X^TX)^{-1}x_i=h_{ii}/2$.",
     "pitfall": "Confusing averaged and summed loss"
   },
   {
@@ -195,7 +195,7 @@
       "$0$"
     ],
     "answer": "B",
-    "solution": "Differentiating the squared residual sum with respect to the slope gives $\\sum_i x_i(y_i-\\hat y_i)=0$. With a fitted intercept the residuals also sum to zero, allowing the inputs to be centered. An origin constraint removes that freedom.\n\nFor $n$ old rows the new centered cross-product has leading term $3nt^2/(n+1)$ and the centered input sum of squares has leading term $nt^2/(n+1)$. Their ratio tends to $3$.",
+    "solution": "Let $n$ denote the old sample size. After appending the point, $\\sum x=t+O(1)$ and $\\sum y=3t+O(1)$. The new centered numerator of the slope is $$\\sum xy-\\frac{\\sum x\\sum y}{n+1}=3t^2-\\frac{3t^2}{n+1}+O(t).$$The denominator is similarly $t^2-t^2/(n+1)+O(t)$. Dividing both by $t^2$ gives the limiting ratio $[3n/(n+1)]/[n/(n+1)]=3$.",
     "pitfall": "Assuming one point has negligible influence"
   },
   {

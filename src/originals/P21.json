@@ -7,7 +7,7 @@
     "prompt": "Independent identically distributed measurements have standard deviation $12$. Find the standard deviation of their mean for a sample of $36$.",
     "options": [],
     "answer": "2",
-    "solution": "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nThe sum has variance $36(12^2)$. Dividing by $36^2$ for the mean gives variance $4$ and standard deviation $2$.",
+    "solution": "The sum has variance $36(12^2)$. Dividing by $36^2$ for the mean gives variance $4$ and standard deviation $2$.",
     "pitfall": "Dividing the standard deviation by the sample size"
   },
   {
@@ -23,7 +23,7 @@
       "$n\\bar X_n/\\sigma$"
     ],
     "answer": "B",
-    "solution": "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nThe mean has centre $\\mu$ and standard deviation $\\sigma/\\sqrt n$. Subtract the centre and divide by this standard deviation to obtain the classical CLT statistic.",
+    "solution": "The mean has centre $\\mu$ and standard deviation $\\sigma/\\sqrt n$. Subtract the centre and divide by this standard deviation to obtain the classical CLT statistic.",
     "pitfall": "Forgetting the shrinking spread of the mean"
   },
   {
@@ -39,7 +39,7 @@
       "Symmetric population"
     ],
     "answer": "ABC",
-    "solution": "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nThe classical formulation uses independent copies with a finite nonzero variance for standardization. For example, an exponential population satisfies these assumptions despite being skewed.",
+    "solution": "The classical formulation uses independent copies with a finite nonzero variance for standardization. For example, an exponential population satisfies these assumptions despite being skewed.",
     "pitfall": "Requiring symmetry of the original observations"
   },
   {
@@ -55,7 +55,7 @@
       "$N(5,400)$"
     ],
     "answer": "C",
-    "solution": "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nThe sum has mean $100(5)=500$ and variance $100(2^2)=400$. These are the matching parameters for a normal approximation.",
+    "solution": "The sum has mean $100(5)=500$ and variance $100(2^2)=400$. These are the matching parameters for a normal approximation.",
     "pitfall": "Putting the standard deviation into the variance slot"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A sample of $64$ independent readings has population mean $20$ and standard deviation $8$. Find the standardized value of a sample mean of $21.5$.",
     "options": [],
     "answer": "1.5",
-    "solution": "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nThe standard error is $8/\\sqrt{64}=1$. The observed mean is $1.5$ above the centre, giving $z=1.5$.",
+    "solution": "The standard error is $8/\\sqrt{64}=1$. The observed mean is $1.5$ above the centre, giving $z=1.5$.",
     "pitfall": "Standardizing a mean like a single observation"
   },
   {
@@ -82,7 +82,7 @@
       "The expected sample mean is unchanged."
     ],
     "answer": "ABD",
-    "solution": "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nThe sampling variance is $\\sigma^2/n$, so quadrupling size divides it by four and halves its square root. The underlying law and expected mean stay fixed.",
+    "solution": "The sampling variance is $\\sigma^2/n$, so quadrupling size divides it by four and halves its square root. The underlying law and expected mean stay fixed.",
     "pitfall": "Confusing sampling variability with population variability"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "For $100$ i.i.d. continuous lifetimes with mean $10$ and variance $25$, estimate $P(\\bar X>11)$ by the CLT. Use $\\Phi(2)=0.97725$. Give your estimate to five decimal places.",
     "options": [],
     "answer": "0.02275",
-    "solution": "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nThe standard error is $5/10=0.5$, so $11$ is two standard errors above $10$. The normal upper tail is $1-0.97725=0.02275$.",
+    "solution": "The standard error is $5/10=0.5$, so $11$ is two standard errors above $10$. The normal upper tail is $1-0.97725=0.02275$.",
     "pitfall": "Reporting the lower tail"
   },
   {
@@ -109,7 +109,7 @@
       "$1-\\Phi(1.9)$"
     ],
     "answer": "D",
-    "solution": "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nThe approximating mean and standard deviation are $50$ and $5$. Including $60$ moves the boundary down to $59.5$. The standardized threshold is $9.5/5=1.9$, and the upper tail is required.",
+    "solution": "The approximating mean and standard deviation are $50$ and $5$. Including $60$ moves the boundary down to $59.5$. The standardized threshold is $9.5/5=1.9$, and the upper tail is required.",
     "pitfall": "Shifting the inclusive cutoff upward"
   },
   {
@@ -125,7 +125,7 @@
       "The standardized sample mean converges in distribution to a standard normal."
     ],
     "answer": "ACD",
-    "solution": "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nNormal sums stay normal. A Bernoulli mean takes only the values $k/n$, which also disproves any universal finite threshold for exact normality. The classical CLT describes the standardized limit.",
+    "solution": "Normal sums stay normal. A Bernoulli mean takes only the values $k/n$, which also disproves any universal finite threshold for exact normality. The classical CLT describes the standardized limit.",
     "pitfall": "Treating a sample-size guideline as a theorem"
   },
   {
@@ -136,7 +136,7 @@
     "prompt": "An average of $64$ independent observations has individual variance $16$. A second independent average uses $36$ observations of individual variance $9$. Both populations have the same mean. Find the variance of the difference of the averages, assuming independence within both samples.",
     "options": [],
     "answer": "0.5",
-    "solution": "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nThe two sampling variances are $16/64=1/4$ and $9/36=1/4$. Independence makes the covariance term zero, so the difference has variance $1/2$.",
+    "solution": "The two sampling variances are $16/64=1/4$ and $9/36=1/4$. Independence makes the covariance term zero, so the difference has variance $1/2$.",
     "pitfall": "Subtracting variances when subtracting means"
   },
   {
@@ -152,7 +152,7 @@
       "$5$"
     ],
     "answer": "B",
-    "solution": "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nThe average is $U+\\bar\\epsilon_n$. Its variance is $1+4/n$, tending to $1$ because the same disturbance appears in every observation.",
+    "solution": "The average is $U+\\bar\\epsilon_n$. Its variance is $1+4/n$, tending to $1$ because the same disturbance appears in every observation.",
     "pitfall": "Treating the repeated disturbance as independent noise"
   },
   {
@@ -168,7 +168,7 @@
       "$\\bar X_n$ converges in probability to $\\mu$."
     ],
     "answer": "ABD",
-    "solution": "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nThe law of large numbers applies to both $X_i$ and $X_i^2$, so $S_n$ converges in probability to $\\sigma>0$. The probability of a zero sample standard deviation therefore tends to zero. Slutsky’s theorem allows $S_n$ to replace $\\sigma$ in the central limit theorem. For Bernoulli samples the finite-sample statistic has only finitely many possible values, ruling out an exact continuous Student law.",
+    "solution": "The law of large numbers applies to both $X_i$ and $X_i^2$, so $S_n$ converges in probability to $\\sigma>0$. The probability of a zero sample standard deviation therefore tends to zero. Slutsky’s theorem allows $S_n$ to replace $\\sigma$ in the central limit theorem. For Bernoulli samples the finite-sample statistic has only finitely many possible values, ruling out an exact continuous Student law.",
     "pitfall": "Confusing a limiting result with an exact finite-sample distribution"
   },
   {
@@ -184,7 +184,7 @@
       "$1$"
     ],
     "answer": "C",
-    "solution": "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nThe mean is one and the variance is $1-1/n$. The cutoff on the original scale is $1-\\sqrt{1-1/n}$, strictly between zero and one. Only zero successes qualify. Thus the probability is $(1-1/n)^n$, tending to $e^{-1}$. The usual fixed-parameter binomial CLT cannot be used because the expected count stays one.",
+    "solution": "The mean is one and the variance is $1-1/n$. The cutoff on the original scale is $1-\\sqrt{1-1/n}$, strictly between zero and one. Only zero successes qualify. Thus the probability is $(1-1/n)^n$, tending to $e^{-1}$. The usual fixed-parameter binomial CLT cannot be used because the expected count stays one.",
     "pitfall": "Ignoring how the success probability changes with sample size"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "Positive i.i.d. observations have mean $4$ and variance $16$. Find the variance of the limiting normal distribution of $\\sqrt n(\\sqrt{\\bar X_n}-2)$.",
     "options": [],
     "answer": "1",
-    "solution": "The sample mean fluctuates on scale $n^{-1/2}$. In a Taylor expansion around the population mean the linear term has that scale, whereas the squared deviation has scale $n^{-1}$. The first surviving derivative determines which scale matters.\n\nRationalize to obtain $\\sqrt n(\\bar X_n-4)/(\\sqrt{\\bar X_n}+2)$. The numerator has limiting variance $16$ by the CLT. The denominator tends in probability to $4$, so the limiting variance is $16/4^2=1$.",
+    "solution": "Rationalize to obtain $\\sqrt n(\\bar X_n-4)/(\\sqrt{\\bar X_n}+2)$. The numerator has limiting variance $16$ by the CLT. The denominator tends in probability to $4$, so the limiting variance is $16/4^2=1$.",
     "pitfall": "Dividing the variance by the limiting scale only once"
   },
   {
@@ -211,7 +211,7 @@
       "$\\sqrt n\\,\\bar X_n^2$ converges in probability to zero."
     ],
     "answer": "ACD",
-    "solution": "The sample mean fluctuates on scale $n^{-1/2}$. In a Taylor expansion around the population mean the linear term has that scale, whereas the squared deviation has scale $n^{-1}$. The first surviving derivative determines which scale matters.\n\nBy the CLT, $\\sqrt n\\bar X_n$ tends in law to a standard normal. Squaring gives a nondegenerate chi-squared limit. Also $E[T_n]=n(1/n)=1$. The last expression is $T_n/\\sqrt n$ and goes to zero in probability by Markov’s inequality.",
+    "solution": "Set $Z_n=\\sqrt n\\,\\bar X_n$. The central limit theorem gives $Z_n\\Rightarrow N(0,1)$. Squaring is continuous, so $T_n=Z_n^2\\Rightarrow\\chi_1^2$. Convergence in probability to zero would instead force a point mass at zero as the distributional limit.\n\nIndependence gives $\\operatorname{Var}(\\bar X_n)=1/n$, and the mean is zero. Thus $E[T_n]=n(1/n)=1$. For the smaller scaling, Markov’s inequality gives $P(T_n/\\sqrt n>\\varepsilon)\\le1/(\\varepsilon\\sqrt n)\\to0$ for every $\\varepsilon>0$.",
     "pitfall": "Assuming every transformation of a normal limit stays normal"
   }
 ]

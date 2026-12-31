@@ -12,7 +12,7 @@
       "Charu finished last among all entrants."
     ],
     "answer": "B",
-    "solution": "Convert each ordering rule into a precedence or a fixed block. Consecutive items move together, whereas a mere precedence requirement allows intervening items. Then account for any positions that are already occupied.\n\nThe two comparisons chain to put Asha ahead of Charu. There may be other entrants before or after this group.",
+    "solution": "The two comparisons chain to put Asha ahead of Charu. There may be other entrants before or after this group.",
     "pitfall": "Extending a partial ranking to the entire field"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "Dev is seventh from the front and ninth from the back of a single queue. How many people are in the queue?",
     "options": [],
     "answer": "15",
-    "solution": "Convert each ordering rule into a precedence or a fixed block. Consecutive items move together, whereas a mere precedence requirement allows intervening items. Then account for any positions that are already occupied.\n\nSix people stand ahead and eight behind. Including Dev gives $6+1+8=15$.",
+    "solution": "Six people stand ahead and eight behind. Including Dev gives $6+1+8=15$.",
     "pitfall": "Counting Dev twice"
   },
   {
@@ -39,7 +39,7 @@
       "Some plants are labelled."
     ],
     "answer": "ABD",
-    "solution": "A rule $P\\to Q$ rules out $P$ together with $\\neg Q$. It allows $Q$ without $P$. Following the rule forward or taking its contrapositive preserves exactly that distinction.\n\nAt least one orchid exists, and every orchid is labelled. The unlabelled plant cannot be an orchid, so at least one plant is not an orchid. The rule allows other species to carry labels too.",
+    "solution": "At least one orchid exists, and every orchid is labelled. The unlabelled plant cannot be an orchid, so at least one plant is not an orchid. The rule allows other species to carry labels too.",
     "pitfall": "Converting a one-way inclusion into equality"
   },
   {
@@ -55,7 +55,7 @@
       "YHMB"
     ],
     "answer": "C",
-    "solution": "The example advances each character independently. The last letter is the only boundary case because the alphabet is treated as a cycle.\n\nZ wraps to A. I, N and C advance to J, O and D respectively, giving AJOD.",
+    "solution": "The wrap occurs at the first letter of ZINC. Advancing Z gives A, then I becomes J, N becomes O and C becomes D. Reading the replacements in order gives AJOD.",
     "pitfall": "Forgetting the wrap at Z"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A machine applies the same rule $y=ax+b$ to each input. Inputs $2$ and $5$ yield $9$ and $21$ respectively. What is the output for input $8$?",
     "options": [],
     "answer": "33",
-    "solution": "Use the stated numerical restrictions to narrow the possibilities. A rule that fits an isolated pair still has to reproduce every other given value and respect any digit bounds.\n\nAn increase of three in x adds twelve to y. Moving from $5$ to $8$ repeats that increment and gives $21+12=33$.",
+    "solution": "An increase of three in x adds twelve to y. Moving from $5$ to $8$ repeats that increment and gives $21+12=33$.",
     "pitfall": "Assuming direct proportionality"
   },
   {
@@ -82,7 +82,7 @@
       "No opening is compatible with a record."
     ],
     "answer": "ABD",
-    "solution": "A rule $P\\to Q$ rules out $P$ together with $\\neg Q$. It allows $Q$ without $P$. Following the rule forward or taking its contrapositive preserves exactly that distinction.\n\nAn opening without a record violates the rule. A record without an opening is permitted because other triggers may operate.",
+    "solution": "An opening without a record violates the rule. A record without an opening is permitted because other triggers may operate.",
     "pitfall": "Treating a sufficient trigger as the only trigger"
   },
   {
@@ -98,7 +98,7 @@
       "S"
     ],
     "answer": "D",
-    "solution": "Convert each ordering rule into a precedence or a fixed block. Consecutive items move together, whereas a mere precedence requirement allows intervening items. Then account for any positions that are already occupied.\n\nIf PQ occupies seats two and three, S is forced to an end. With PQ in seats three and four, R must be first and S second.",
+    "solution": "If PQ occupies seats two and three, S is forced to an end. With PQ in seats three and four, R must be first and S second.",
     "pitfall": "Forgetting that S must be internal"
   },
   {
@@ -125,7 +125,7 @@
       "A is empty."
     ],
     "answer": "BCD",
-    "solution": "Fix one candidate outcome and evaluate every statement under that same assumption. A single conflict with the required number of truths or with an assigned role eliminates the whole case.\n\nOne of A’s and B’s inscriptions must be true. Hence C’s is false and the token is outside A. Either B or C then works.",
+    "solution": "One of A’s and B’s inscriptions must be true. Hence C’s is false and the token is outside A. Either B or C then works.",
     "pitfall": "Identifying a true inscription with the box holding the token"
   },
   {
@@ -141,7 +141,7 @@
       "$44$"
     ],
     "answer": "C",
-    "solution": "Use the stated numerical restrictions to narrow the possibilities. A rule that fits an isolated pair still has to reproduce every other given value and respect any digit bounds.\n\nThe differences are $4,6,8,10$. Their common increment is $2$, so the next difference is $12$ and the next term is $42$.",
+    "solution": "The differences are $4,6,8,10$. Their common increment is $2$, so the next difference is $12$ and the next term is $42$.",
     "pitfall": "Assuming a constant ratio"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "Four tasks A, B, C and D take one slot each in a four-slot schedule. A must precede C and B must precede D. How many valid schedules exist?",
     "options": [],
     "answer": "6",
-    "solution": "Convert each ordering rule into a precedence or a fixed block. Consecutive items move together, whereas a mere precedence requirement allows intervening items. Then account for any positions that are already occupied.\n\nChoose any two slots for A then C. The remaining two must contain B then D. There are $\\binom42=6$ schedules.",
+    "solution": "Choose any two slots for A then C. The remaining two must contain B then D. There are $\\binom42=6$ schedules.",
     "pitfall": "Treating precedence as adjacency"
   },
   {
@@ -168,7 +168,7 @@
       "No finalist was disqualified."
     ],
     "answer": "ABD",
-    "solution": "A rule $P\\to Q$ rules out $P$ together with $\\neg Q$. It allows $Q$ without $P$. Following the rule forward or taking its contrapositive preserves exactly that distinction.\n\nA disqualified applicant cannot have submitted a report and therefore cannot be a finalist. Reports from nonfinalists are permitted. Every finalist is protected by the second rule.",
+    "solution": "A disqualified applicant cannot have submitted a report and therefore cannot be a finalist. Reports from nonfinalists are permitted. Every finalist is protected by the second rule.",
     "pitfall": "Reversing the first statement"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "Six labelled people A through F sit around a round table. Rotations are identical and reflections are distinct. A must sit opposite B, and C must not sit next to D. How many arrangements are possible?",
     "options": [],
     "answer": "16",
-    "solution": "Convert each ordering rule into a precedence or a fixed block. Consecutive items move together, whereas a mere precedence requirement allows intervening items. Then account for any positions that are already occupied.\n\nThe empty seats form two adjacent pairs. Of $4!=24$ arrangements, $2(2)(2)=8$ put C and D together, choosing a pair, their order and the order of E and F. This leaves $16$.",
+    "solution": "The empty seats form two adjacent pairs. Of $4!=24$ arrangements, $2(2)(2)=8$ put C and D together, choosing a pair, their order and the order of E and F. This leaves $16$.",
     "pitfall": "Treating the vacant places as a single row"
   },
   {
@@ -211,7 +211,7 @@
       "There are two consistent assignments."
     ],
     "answer": "ABC",
-    "solution": "Fix one candidate outcome and evaluate every statement under that same assumption. A single conflict with the required number of truths or with an assigned role eliminates the whole case.\n\nP and Q have opposite types, as do Q and R. Thus P and R have the same type. R’s statement is true, forcing R and P to be truthful and Q to lie. The assignment is unique.",
+    "solution": "P and Q have opposite types, as do Q and R. Thus P and R have the same type. R’s statement is true, forcing R and P to be truthful and Q to lie. The assignment is unique.",
     "pitfall": "Leaving the third statement unchecked"
   }
 ]

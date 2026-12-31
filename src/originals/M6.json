@@ -12,7 +12,7 @@
       "Undefined"
     ],
     "answer": "C",
-    "solution": "For score $s$, the sigmoid gives $p=e^s/(1+e^s)$ and $1-p=1/(1+e^s)$. Dividing gives odds $e^s$. Adding a constant to the score therefore multiplies the odds by a fixed factor.\n\nThe logit is the natural logarithm of the odds. A logit of zero means the odds are $e^0=1$, so $p=1-p$ and $p=0.5$. The two classes are equally probable.",
+    "solution": "The logit is the natural logarithm of the odds. A logit of zero means the odds are $e^0=1$, so $p=1-p$ and $p=0.5$. The two classes are equally probable.",
     "pitfall": "Confusing scores with probabilities"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A binary logistic regression assigns probability $0.8$ to the positive class. What are the odds in favour of that class?",
     "options": [],
     "answer": "4",
-    "solution": "For score $s$, the sigmoid gives $p=e^s/(1+e^s)$ and $1-p=1/(1+e^s)$. Dividing gives odds $e^s$. Adding a constant to the score therefore multiplies the odds by a fixed factor.\n\nFor probability $p$, the odds in favour of the event are $p/(1-p)$. Here the positive and negative probabilities are $0.8$ and $0.2$, giving odds $0.8/0.2=4$.",
+    "solution": "For probability $p$, the odds in favour of the event are $p/(1-p)$. Here the positive and negative probabilities are $0.8$ and $0.2$, giving odds $0.8/0.2=4$.",
     "pitfall": "Returning the log odds"
   },
   {
@@ -39,7 +39,7 @@
       "For every finite real $z$, the value of $\\sigma(z)$ lies strictly between $0$ and $1$."
     ],
     "answer": "ABD",
-    "solution": "For score $s$, the sigmoid gives $p=e^s/(1+e^s)$ and $1-p=1/(1+e^s)$. Dividing gives odds $e^s$. Adding a constant to the score therefore multiplies the odds by a fixed factor.\n\nThe derivative $\\sigma(1-\\sigma)$ is positive but varies. Positive exponentials give the range and direct substitution gives symmetry.",
+    "solution": "The derivative $\\sigma(1-\\sigma)$ is positive but varies. Positive exponentials give the range and direct substitution gives symmetry.",
     "pitfall": "Including limiting endpoints"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "A model has logit $3x-12$. At what input is the predicted probability $0.5$?",
     "options": [],
     "answer": "4",
-    "solution": "For score $s$, the sigmoid gives $p=e^s/(1+e^s)$ and $1-p=1/(1+e^s)$. Dividing gives odds $e^s$. Adding a constant to the score therefore multiplies the odds by a fixed factor.\n\nThe sigmoid gives equal probabilities to the two classes when its input is zero. Setting the logit to zero gives $3x=12$, hence $x=4$.",
+    "solution": "The sigmoid gives equal probabilities to the two classes when its input is zero. Setting the logit to zero gives $3x=12$, hence $x=4$.",
     "pitfall": "Setting the score to $0.5$"
   },
   {
@@ -66,7 +66,7 @@
       "The boundary translates parallel to itself."
     ],
     "answer": "CD",
-    "solution": "For score $s$, the sigmoid gives $p=e^s/(1+e^s)$ and $1-p=1/(1+e^s)$. Dividing gives odds $e^s$. Adding a constant to the score therefore multiplies the odds by a fixed factor.\n\nThe score threshold increases from zero to $\\ln4$. No coefficient changes, so the normal and probabilities remain fixed.",
+    "solution": "The score threshold increases from zero to $\\ln4$. No coefficient changes, so the normal and probabilities remain fixed.",
     "pitfall": "Treating a cutoff as a model parameter"
   },
   {
@@ -82,7 +82,7 @@
       "Probability"
     ],
     "answer": "A",
-    "solution": "For score $s$, the sigmoid gives $p=e^s/(1+e^s)$ and $1-p=1/(1+e^s)$. Dividing gives odds $e^s$. Adding a constant to the score therefore multiplies the odds by a fixed factor.\n\nThe log odds rise by $\\ln3$. Exponentiating converts addition to multiplication of odds.",
+    "solution": "The log odds rise by $\\ln3$. Exponentiating converts addition to multiplication of odds.",
     "pitfall": "Reading an odds ratio as a risk ratio"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "A binary logistic model uses the logit $b+wx$. At the observation $x=4$, $y=1$, it predicts a positive-class probability of $0.25$. What is the derivative of this observation’s negative log likelihood with respect to $w$?",
     "options": [],
     "answer": "-3",
-    "solution": "For one label $y$ and score $s$ the negative log likelihood is $\\ln(1+e^s)-ys$. Its first derivative is $p-y$ and its second is $p(1-p)$. A weight gradient also includes the corresponding input by the chain rule.\n\nWrite $p=\\sigma(b+wx)$. The loss is $-y\\ln p-(1-y)\\ln(1-p)$. Using $dp/dw=p(1-p)x$ in the chain rule gives $(p-y)x=(0.25-1)4=-3$.",
+    "solution": "Write $p=\\sigma(b+wx)$. The loss is $-y\\ln p-(1-y)\\ln(1-p)$. Using $dp/dw=p(1-p)x$ in the chain rule gives $(p-y)x=(0.25-1)4=-3$.",
     "pitfall": "Using the ascent sign"
   },
   {
@@ -125,7 +125,7 @@
       "Convexity guarantees a finite minimizer."
     ],
     "answer": "AC",
-    "solution": "For one label $y$ and score $s$ the negative log likelihood is $\\ln(1+e^s)-ys$. Its first derivative is $p-y$ and its second is $p(1-p)$. A weight gradient also includes the corresponding input by the chain rule.\n\nThe Hessian is $X^TWX$ with positive diagonal weights $p_i(1-p_i)$. Separation may send the optimum to infinity. Stationary points minimize the loss.",
+    "solution": "The Hessian is $X^TWX$ with positive diagonal weights $p_i(1-p_i)$. Separation may send the optimum to infinity. Stationary points minimize the loss.",
     "pitfall": "Confusing curvature with existence"
   },
   {
@@ -141,7 +141,7 @@
       "Optimal coefficients are nonunique."
     ],
     "answer": "BCD",
-    "solution": "For one label $y$ and score $s$ the negative log likelihood is $\\ln(1+e^s)-ys$. Its first derivative is $p-y$ and its second is $p(1-p)$. A weight gradient also includes the corresponding input by the chain rule.\n\nOnly the slope sum matters. Strict convexity of loss in the logit vector forces a single optimal training logit vector. Finite probabilities give positive likelihood.",
+    "solution": "Only the slope sum matters. Strict convexity of loss in the logit vector forces a single optimal training logit vector. Finite probabilities give positive likelihood.",
     "pitfall": "Confusing uniqueness of scores and parameters"
   },
   {
@@ -157,7 +157,7 @@
       "For $w>0$, zero classification error implies $L(w)=0$."
     ],
     "answer": "B",
-    "solution": "For one label $y$ and score $s$ the negative log likelihood is $\\ln(1+e^s)-ys$. Its first derivative is $p-y$ and its second is $p(1-p)$. A weight gradient also includes the corresponding input by the chain rule.\n\nBoth correct-label probabilities equal $\\sigma(w)$, so $L(w)=2\\ln(1+e^{-w})$. The loss is positive at every finite $w$ and tends to zero as $w$ grows. Its derivative is $-2/(1+e^w)$, which is $-1$ at zero. A positive slope classifies both points correctly, even though neither correct-label probability equals one.",
+    "solution": "Both correct-label probabilities equal $\\sigma(w)$, so $L(w)=2\\ln(1+e^{-w})$. The loss is positive at every finite $w$ and tends to zero as $w$ grows. Its derivative is $-2/(1+e^w)$, which is $-1$ at zero. A positive slope classifies both points correctly, even though neither correct-label probability equals one.",
     "pitfall": "Stopping when classification error vanishes",
     "format": "MSQ"
   },
@@ -185,7 +185,7 @@
       "$0.8$"
     ],
     "answer": "C",
-    "solution": "For score $s$, the sigmoid gives $p=e^s/(1+e^s)$ and $1-p=1/(1+e^s)$. Dividing gives odds $e^s$. Adding a constant to the score therefore multiplies the odds by a fixed factor.\n\nSampling multiplies the odds by $4$. Population odds are $6/4=1.5$, giving probability $1.5/2.5=0.6$.",
+    "solution": "Sampling multiplies the odds by $4$. Population odds are $6/4=1.5$, giving probability $1.5/2.5=0.6$.",
     "pitfall": "Correcting probabilities instead of odds"
   },
   {
@@ -196,7 +196,7 @@
     "prompt": "For logit $wx$ without intercept, observations are $(1,1),(2,1),(-1,0)$. Starting at zero, find the slope after one full Newton step minimizing total log loss. Round to two decimals.",
     "options": [],
     "answer": "1.33",
-    "solution": "For one label $y$ and score $s$ the negative log likelihood is $\\ln(1+e^s)-ys$. Its first derivative is $p-y$ and its second is $p(1-p)$. A weight gradient also includes the corresponding input by the chain rule.\n\nAt zero all probabilities are $0.5$. Gradient is $-0.5-1-0.5=-2$ and curvature is $(1+4+1)/4=1.5$. The step yields $2/1.5=4/3$. Rounded to two decimals this gives $1.33$.",
+    "solution": "At zero all probabilities are $0.5$. Gradient is $-0.5-1-0.5=-2$ and curvature is $(1+4+1)/4=1.5$. The step yields $2/1.5=4/3$. Rounded to two decimals this gives $1.33$.",
     "pitfall": "Using the gradient alone"
   },
   {
@@ -212,7 +212,7 @@
       "$\\sum x_i(y_i-p_i)=2\\lambda w$"
     ],
     "answer": "BCD",
-    "solution": "For one label $y$ and score $s$ the negative log likelihood is $\\ln(1+e^s)-ys$. Its first derivative is $p-y$ and its second is $p(1-p)$. A weight gradient also includes the corresponding input by the chain rule.\n\nDifferentiate in the intercept and slopes separately. Each finite probability lies strictly inside the unit interval, so the fitted positive mass cannot equal zero or the sample size.",
+    "solution": "Differentiating with respect to the unpenalized intercept gives $\\sum_i(p_i-y_i)=0$. All logits are finite, so each $p_i$ lies strictly between zero and one. The observed count $\\sum_i y_i$ must therefore be between zero and the sample size, requiring both classes. No fitted probability equals its binary label.\n\nFor the slopes, stationarity gives $\\sum_i x_i(p_i-y_i)+2\\lambda w=0$. Moving the data term to the other side yields the equation in D.",
     "pitfall": "Penalizing the intercept in the score equation"
   }
 ]

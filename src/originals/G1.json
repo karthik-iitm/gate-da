@@ -28,7 +28,7 @@
       "are sitting"
     ],
     "answer": "A",
-    "solution": "Identify the word or phrase that controls agreement. Temporarily removing descriptions between the subject and verb makes the number of the subject easier to hear.\n\nThe head is the singular noun “box”. The plural “keys” belongs to the modifying phrase, so the habitual present form is “sits”.",
+    "solution": "The head is the singular noun “box”. The plural “keys” belongs to the modifying phrase, so the habitual present form is “sits”.",
     "pitfall": "Matching the nearest noun"
   },
   {
@@ -44,7 +44,7 @@
       "The bag is light."
     ],
     "answer": "AD",
-    "solution": "A word’s role depends on its position. Compare “a light coat”, “light the lamp” and “the light faded”. Only the first use describes a noun.\n\nThe word describes the bag and the breeze. It names an action in the request and a thing that faded in the other sentence.",
+    "solution": "In “a light breeze”, the word describes the breeze. In “the bag is light”, it still describes a noun, this time after the linking verb “is”. Both uses are adjectives. In “light the lamp” it commands an action, and in “the light faded” it names the thing that faded.",
     "pitfall": "Assuming the same word always has the same function"
   },
   {
@@ -60,7 +60,7 @@
       "by, with"
     ],
     "answer": "A",
-    "solution": "Substitute a full phrase for each blank. The relation being expressed, such as a comparison, a location or a duration, determines which preposition belongs there.\n\nA design differs from another design and conforms to a standard. “By” could introduce a measured difference, which the draft is not.",
+    "solution": "A design differs from another design and conforms to a standard. “By” could introduce a measured difference, which the draft is not.",
     "pitfall": "Choosing one preposition for both verbs"
   },
   {
@@ -76,7 +76,7 @@
       "have been working"
     ],
     "answer": "D",
-    "solution": "Place the reference time on a timeline first. A perfect construction looks back from that reference time. A continuous form emphasizes the duration of an activity leading up to it.\n\nThe present perfect continuous links Monday to the ongoing activity. The past perfect would require a past reference point.",
+    "solution": "The present perfect continuous links Monday to the ongoing activity. The past perfect would require a past reference point.",
     "pitfall": "Using the simple present for duration"
   },
   {
@@ -108,7 +108,7 @@
       "has left"
     ],
     "answer": "B",
-    "solution": "Place the reference time on a timeline first. A perfect construction looks back from that reference time. A continuous form emphasizes the duration of an activity leading up to it.\n\nThe past perfect marks a completed departure before another past event. Present and future forms change the time frame.",
+    "solution": "The past perfect marks a completed departure before another past event. Present and future forms change the time frame.",
     "pitfall": "Anchoring the departure to the present"
   },
   {
@@ -172,7 +172,7 @@
       "had caught, will be"
     ],
     "answer": "A",
-    "solution": "Place the reference time on a timeline first. A perfect construction looks back from that reference time. A continuous form emphasizes the duration of an activity leading up to it.\n\nAn unreal past condition takes “had caught”. Its imagined present result takes “would be”. A result completed in the past would require a different form.",
+    "solution": "An unreal past condition takes “had caught”. Its imagined present result takes “would be”. A result completed in the past would require a different form.",
     "pitfall": "Putting both clauses in the same time frame"
   },
   {
@@ -188,7 +188,7 @@
       "A number of seats are vacant."
     ],
     "answer": "ABD",
-    "solution": "Identify the word or phrase that controls agreement. Temporarily removing descriptions between the subject and verb makes the number of the subject easier to hear.\n\n“A number of” means several, while “the number” refers to one total. “Each” and “more than one” take singular verbs in these constructions.",
+    "solution": "“A number of” means several, while “the number” refers to one total. “Each” and “more than one” take singular verbs in these constructions.",
     "pitfall": "Matching every verb to seats"
   },
   {
@@ -236,7 +236,7 @@
       "Ravi was the only person to whom Mira sent the draft."
     ],
     "answer": "CD",
-    "solution": "Ask what alternative is being ruled out. “Only Ravi sent it” excludes other senders but allows Ravi to send it to several people.\n\nPlacing “only” before the recipient phrase or describing Ravi as the sole recipient excludes other recipients. Restricting the sender or the item leaves other recipients possible.",
+    "solution": "“Only Mira” rules out other senders, while “only the draft” rules out other items. Both statements could still be true if Mira sent the same draft to someone else. “Only to Ravi” and “the only person to whom Mira sent the draft” both rule out that possibility.",
     "pitfall": "Moving a focus word without tracking its scope"
   }
 ]

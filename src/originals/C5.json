@@ -7,7 +7,7 @@
     "prompt": "Find the constant term in the Maclaurin series of $3e^x+2\\cos x$.",
     "options": [],
     "answer": "5",
-    "solution": "In powers of $h=x-a$, the coefficient of $h^k$ is $f^{(k)}(a)/k!$. Differentiating $k$ times and setting $h=0$ explains the factorial. When multiplying series, the two chosen powers must add to $k$.\n\nThe constant term is the function value at zero. Both exponential and cosine equal one, so the result is $5$.",
+    "solution": "The constant term is the function value at zero. Both exponential and cosine equal one, so the result is $5$.",
     "pitfall": "Using the first derivative"
   },
   {
@@ -23,7 +23,7 @@
       "$3$"
     ],
     "answer": "D",
-    "solution": "In powers of $h=x-a$, the coefficient of $h^k$ is $f^{(k)}(a)/k!$. Differentiating $k$ times and setting $h=0$ explains the factorial. When multiplying series, the two chosen powers must add to $k$.\n\nThe cubic coefficient is $f^{(3)}(0)/3!=18/6=3$. Differentiating a cubic term three times multiplies its coefficient by six, which explains the factorial.",
+    "solution": "The cubic coefficient is $f^{(3)}(0)/3!=18/6=3$. Differentiating a cubic term three times multiplies its coefficient by six, which explains the factorial.",
     "pitfall": "Forgetting the factorial divisor"
   },
   {
@@ -39,7 +39,7 @@
       "$e^x$"
     ],
     "answer": "ABC",
-    "solution": "In powers of $h=x-a$, the coefficient of $h^k$ is $f^{(k)}(a)/k!$. Differentiating $k$ times and setting $h=0$ explains the factorial. When multiplying series, the two chosen powers must add to $k$.\n\nThe three even functions are analytic near zero and have vanishing odd coefficients. The exponential has linear coefficient one.",
+    "solution": "The three even functions are analytic near zero and have vanishing odd coefficients. The exponential has linear coefficient one.",
     "pitfall": "Confusing even powers with positive coefficients"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "Use the first-order Taylor polynomial of $\\sqrt x$ about $4$ to estimate $\\sqrt{4.2}$.",
     "options": [],
     "answer": "2.05",
-    "solution": "In powers of $h=x-a$, the coefficient of $h^k$ is $f^{(k)}(a)/k!$. Differentiating $k$ times and setting $h=0$ explains the factorial. When multiplying series, the two chosen powers must add to $k$.\n\nThe value at $4$ is $2$ and the derivative there is $1/4$. Adding $0.2/4$ gives $2.05$.",
+    "solution": "The value at $4$ is $2$ and the derivative there is $1/4$. Adding $0.2/4$ gives $2.05$.",
     "pitfall": "Using the input instead of its displacement"
   },
   {
@@ -66,7 +66,7 @@
       "$3$"
     ],
     "answer": "B",
-    "solution": "In powers of $h=x-a$, the coefficient of $h^k$ is $f^{(k)}(a)/k!$. Differentiating $k$ times and setting $h=0$ explains the factorial. When multiplying series, the two chosen powers must add to $k$.\n\nSubstitute $u=3x$ into $u-u^2/2+O(u^3)$. The quadratic term is $-9x^2/2$. Higher powers of $u$ contribute only degrees three and above, so the requested coefficient is $-9/2$.",
+    "solution": "Substitute $u=3x$ into $u-u^2/2+O(u^3)$. The quadratic term is $-9x^2/2$. Higher powers of $u$ contribute only degrees three and above, so the requested coefficient is $-9/2$.",
     "pitfall": "Scaling the quadratic term only once"
   },
   {
@@ -82,7 +82,7 @@
       "$P(0)=1$"
     ],
     "answer": "ABC",
-    "solution": "In powers of $h=x-a$, the coefficient of $h^k$ is $f^{(k)}(a)/k!$. Differentiating $k$ times and setting $h=0$ explains the factorial. When multiplying series, the two chosen powers must add to $k$.\n\nThe polynomial is $e[1+(x-1)+(x-1)^2/2]$. Its first two derivatives match at $1$. At zero it gives $e/2$, different from $1$.",
+    "solution": "The polynomial is $e[1+(x-1)+(x-1)^2/2]$. Its first two derivatives match at $1$. At zero it gives $e/2$, different from $1$.",
     "pitfall": "Expecting exact values away from the centre"
   },
   {
@@ -98,7 +98,7 @@
       "$2/3$"
     ],
     "answer": "A",
-    "solution": "In powers of $h=x-a$, the coefficient of $h^k$ is $f^{(k)}(a)/k!$. Differentiating $k$ times and setting $h=0$ explains the factorial. When multiplying series, the two chosen powers must add to $k$.\n\nThe term with index $k$ in the series for $e^u$ is $u^k/k!$. Substituting $u=2x^2$ gives a power of $x^{2k}$. Only $k=3$ contributes to $x^6$, with coefficient $2^3/3!=4/3$.",
+    "solution": "The term with index $k$ in the series for $e^u$ is $u^k/k!$. Substituting $u=2x^2$ gives a power of $x^{2k}$. Only $k=3$ contributes to $x^6$, with coefficient $2^3/3!=4/3$.",
     "pitfall": "Using the sixth exponential term"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "Find $\\lim_{x\\to0}6(x-\\sin x)/x^3$.",
     "options": [],
     "answer": "1",
-    "solution": "Write the target as an unknown polynomial through the required degree. Substitute into the defining identity and compare equal powers from lowest to highest. Lower coefficients can contribute to higher powers through products.\n\nThe sine expansion gives $x-\\sin x=x^3/6+O(x^5)$. Scaling and dividing leaves $1+O(x^2)$, tending to one.",
+    "solution": "The sine expansion gives $x-\\sin x=x^3/6+O(x^5)$. Scaling and dividing leaves $1+O(x^2)$, tending to one.",
     "pitfall": "Stopping at the linear term"
   },
   {
@@ -125,7 +125,7 @@
       "Its sum at $x=1/4$ is $2$."
     ],
     "answer": "ACD",
-    "solution": "Write the target as an unknown polynomial through the required degree. Substitute into the defining identity and compare equal powers from lowest to highest. Lower coefficients can contribute to higher powers through products.\n\nThe ratio is $2x$, requiring $\\lvert2x\\rvert<1$. At the negative endpoint the terms alternate without tending to zero. At $1/4$ the ratio is one half and the sum is $2$.",
+    "solution": "The ratio is $2x$, requiring $\\lvert2x\\rvert<1$. At the negative endpoint the terms alternate without tending to zero. At $1/4$ the ratio is one half and the sum is $2$.",
     "pitfall": "Including a boundary point without testing its terms"
   },
   {
@@ -136,7 +136,7 @@
     "prompt": "Find the fourth derivative of $e^x\\cos x$ at zero.",
     "options": [],
     "answer": "-4",
-    "solution": "In powers of $h=x-a$, the coefficient of $h^k$ is $f^{(k)}(a)/k!$. Differentiating $k$ times and setting $h=0$ explains the factorial. When multiplying series, the two chosen powers must add to $k$.\n\nThe coefficient of $x^4$ is $1/24-1/4+1/24=-1/6$ from the three even cosine terms. Multiply by $4!=24$ to get $-4$.",
+    "solution": "To get degree four in $e^x\\cos x$, pair the cosine terms of degrees $0,2,4$ with exponential terms of degrees $4,2,0$. The coefficient is $$1\\cdot\\frac1{24}-\\frac12\\cdot\\frac12+\\frac1{24}\\cdot1=-\\frac16.$$The fourth derivative at zero is $4!$ times this coefficient, giving $-4$.",
     "pitfall": "Returning the coefficient instead of the derivative"
   },
   {
@@ -152,7 +152,7 @@
       "$0.004$"
     ],
     "answer": "C",
-    "solution": "A Taylor polynomial records derivatives at one point. To control values away from that point one also needs a remainder estimate. A bound $M$ on the next derivative gives error at most $M|x-a|^{n+1}/(n+1)!$.\n\nTaylor’s remainder is bounded by $6(0.2)^3/3!=0.008$. The function $x^3$ attains equality, proving sharpness.",
+    "solution": "Taylor’s remainder is bounded by $6(0.2)^3/3!=0.008$. The function $x^3$ attains equality, proving sharpness.",
     "pitfall": "Ignoring the factorial in the error term"
   },
   {
@@ -168,7 +168,7 @@
       "$\\lim_{x\\to0}(f(x)-2)/x^2=-3$"
     ],
     "answer": "ABD",
-    "solution": "A Taylor polynomial records derivatives at one point. To control values away from that point one also needs a remainder estimate. A bound $M$ on the next derivative gives error at most $M|x-a|^{n+1}/(n+1)!$.\n\nDividing the increment by $x$ gives limit zero and dividing by $x^2$ gives $-3$. The negative leading term ensures a strict local maximum. An added $x^5$ term violates evenness while meeting the bound.",
+    "solution": "Dividing the increment by $x$ gives limit zero and dividing by $x^2$ gives $-3$. The negative leading term ensures a strict local maximum. An added $x^5$ term violates evenness while meeting the bound.",
     "pitfall": "Inferring global symmetry from the displayed terms"
   },
   {
@@ -179,7 +179,7 @@
     "prompt": "For the inverse $g$ of $f(x)=x+x^3$, find the coefficient of $y^5$ in the expansion of $g(y)$ about zero.",
     "options": [],
     "answer": "3",
-    "solution": "Write the target as an unknown polynomial through the required degree. Substitute into the defining identity and compare equal powers from lowest to highest. Lower coefficients can contribute to higher powers through products.\n\nThe inverse is odd and analytic near zero since $f'(0)=1$. Put $g=y+ay^3+by^5+O(y^7)$. Matching $g+g^3=y$ gives $a+1=0$ and $b+3a=0$. Hence $b=3$.",
+    "solution": "The inverse is odd and analytic near zero since $f'(0)=1$. Put $g=y+ay^3+by^5+O(y^7)$. Matching $g+g^3=y$ gives $a+1=0$ and $b+3a=0$. Hence $b=3$.",
     "pitfall": "Dropping the cross term in the cube"
   },
   {
@@ -195,7 +195,7 @@
       "$-1/8$"
     ],
     "answer": "B",
-    "solution": "Write the target as an unknown polynomial through the required degree. Substitute into the defining identity and compare equal powers from lowest to highest. Lower coefficients can contribute to higher powers through products.\n\nPut $u=\\cos x-1=-x^2/2+x^4/24+O(x^6)$. In $\\ln(1+u)=u-u^2/2+O(u^3)$ the coefficient is $1/24-1/8=-1/12$.",
+    "solution": "Put $u=\\cos x-1=-x^2/2+x^4/24+O(x^6)$. In $\\ln(1+u)=u-u^2/2+O(u^3)$ the coefficient is $1/24-1/8=-1/12$.",
     "pitfall": "Retaining only the linear logarithm term"
   },
   {
@@ -211,7 +211,7 @@
       "$f(x)=o(x^6)$ at zero."
     ],
     "answer": "BCD",
-    "solution": "A Taylor polynomial records derivatives at one point. To control values away from that point one also needs a remainder estimate. A bound $M$ on the next derivative gives error at most $M|x-a|^{n+1}/(n+1)!$.\n\nThe exponential decays faster than any power of $\\lvert x\\rvert$. Off zero each derivative is a polynomial in $1/x$ times the exponential. Successive difference quotients therefore tend to zero at zero. The zero series converges everywhere but misses every positive function value off zero.",
+    "solution": "The exponential decays faster than any power of $\\lvert x\\rvert$. Off zero each derivative is a polynomial in $1/x$ times the exponential. Successive difference quotients therefore tend to zero at zero. The zero series converges everywhere but misses every positive function value off zero.",
     "pitfall": "Assuming smoothness implies analyticity"
   }
 ]

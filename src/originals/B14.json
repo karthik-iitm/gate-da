@@ -12,7 +12,7 @@
       "Drill-down"
     ],
     "answer": "B",
-    "solution": "A detailed grouping keeps more coordinates of the original fact. Rolling up replaces some coordinates by coarser levels or ALL. Once two facts merge into a subtotal, their individual contributions cannot generally be recovered from that subtotal.\n\nA state combines several cities, so the result is coarser. Roll-up aggregates along the hierarchy.",
+    "solution": "A state combines several cities, so the result is coarser. Roll-up aggregates along the hierarchy.",
     "pitfall": "Reversing the direction"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A calendar hierarchy goes from day to month to quarter to year. How many adjacent upward steps take a day to its year?",
     "options": [],
     "answer": "3",
-    "solution": "A detailed grouping keeps more coordinates of the original fact. Rolling up replaces some coordinates by coarser levels or ALL. Once two facts merge into a subtotal, their individual contributions cannot generally be recovered from that subtotal.\n\nThe transitions are day to month, month to quarter and quarter to year. Four levels give three steps.",
+    "solution": "The transitions are day to month, month to quarter and quarter to year. Four levels give three steps.",
     "pitfall": "Counting level names"
   },
   {
@@ -39,7 +39,7 @@
       "Day to month"
     ],
     "answer": "ABC",
-    "solution": "A detailed grouping keeps more coordinates of the original fact. Rolling up replaces some coordinates by coarser levels or ALL. Once two facts merge into a subtotal, their individual contributions cannot generally be recovered from that subtotal.\n\nA year can split into quarters, a country into cities and a category into products. Day to month instead groups together days.",
+    "solution": "A year can split into quarters, a country into cities and a category into products. Day to month instead groups together days.",
     "pitfall": "Assuming every level change is drill-down"
   },
   {
@@ -55,7 +55,7 @@
       "City and state must be identical."
     ],
     "answer": "C",
-    "solution": "For direct summation each lower-level fact must reach exactly one intended parent. Missing links drop contributions, and multiple paths can repeat them. A time-dependent hierarchy also needs a rule specifying which date controls membership.\n\nEvery city has one parent, giving a function from city to state. No restriction forbids several cities in a state.",
+    "solution": "Every city has one parent, giving a function from city to state. No restriction forbids several cities in a state.",
     "pitfall": "Reversing a many-to-one map"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "The table maps stores to cities and regions. How many distinct groups remain after rolling all the way from store to region?",
     "options": [],
     "answer": "2",
-    "solution": "A detailed grouping keeps more coordinates of the original fact. Rolling up replaces some coordinates by coarser levels or ALL. Once two facts merge into a subtotal, their individual contributions cannot generally be recovered from that subtotal.\n\nAll five stores map to East or West. The four city names disappear from the grouping, leaving two regions.",
+    "solution": "All five stores map to East or West. The four city names disappear from the grouping, leaving two regions.",
     "pitfall": "Counting intermediate groups",
     "figure": {
       "path": "illustrations/B14-05.svg",
@@ -86,7 +86,7 @@
       "A product maps to two categories."
     ],
     "answer": "AD",
-    "solution": "For direct summation each lower-level fact must reach exactly one intended parent. Missing links drop contributions, and multiple paths can repeat them. A time-dependent hierarchy also needs a rule specifying which date controls membership.\n\nTwo parents violate uniqueness and zero violates coverage. Sharing a parent and having an unused parent are both allowed.",
+    "solution": "Two parents violate uniqueness and zero violates coverage. Sharing a parent and having an unused parent are both allowed.",
     "pitfall": "Requiring every parent to have one child"
   },
   {
@@ -102,7 +102,7 @@
       "Group by quarter and month number."
     ],
     "answer": "B",
-    "solution": "For direct summation each lower-level fact must reach exactly one intended parent. Missing links drop contributions, and multiple paths can repeat them. A time-dependent hierarchy also needs a rule specifying which date controls membership.\n\nThe year separates repeated month numbers. A month name alone merges January across years, and a quarter is coarser.",
+    "solution": "The year separates repeated month numbers. A month name alone merges January across years, and a quarter is coarser.",
     "pitfall": "Using nonunique level labels"
   },
   {
@@ -113,7 +113,7 @@
     "prompt": "A time hierarchy offers day, month, year and ALL. A location hierarchy offers city, state and ALL. How many level combinations can a report choose if it selects exactly one level per hierarchy?",
     "options": [],
     "answer": "12",
-    "solution": "A detailed grouping keeps more coordinates of the original fact. Rolling up replaces some coordinates by coarser levels or ALL. Once two facts merge into a subtotal, their individual contributions cannot generally be recovered from that subtotal.\n\nEach of four time levels combines with three location levels, giving $12$ groupings. The all-ALL case is included.",
+    "solution": "Each of four time levels combines with three location levels, giving $12$ groupings. The all-ALL case is included.",
     "pitfall": "Adding level counts"
   },
   {
@@ -129,7 +129,7 @@
       "Sales amounts are additive across children."
     ],
     "answer": "BCD",
-    "solution": "For direct summation each lower-level fact must reach exactly one intended parent. Missing links drop contributions, and multiple paths can repeat them. A time-dependent hierarchy also needs a rule specifying which date controls membership.\n\nUniqueness prevents repeated contributions and coverage prevents omissions. Additivity justifies summation. Unequal group sizes do not affect a sum.",
+    "solution": "Uniqueness prevents repeated contributions and coverage prevents omissions. Additivity justifies summation. Unequal group sizes do not affect a sum.",
     "pitfall": "Demanding balanced branches"
   },
   {
@@ -145,7 +145,7 @@
       "$120$"
     ],
     "answer": "C",
-    "solution": "For direct summation each lower-level fact must reach exactly one intended parent. Missing links drop contributions, and multiple paths can repeat them. A time-dependent hierarchy also needs a rule specifying which date controls membership.\n\nCategory totals are $120$ and $90$. Their sum $210$ exceeds the actual $120$ by $90$, exactly the duplicated amount.",
+    "solution": "Category totals are $120$ and $90$. Their sum $210$ exceeds the actual $120$ by $90$, exactly the duplicated amount.",
     "pitfall": "Subtracting the wrong baseline"
   },
   {
@@ -172,7 +172,7 @@
       "Grand total across years and regions"
     ],
     "answer": "ACD",
-    "solution": "A detailed grouping keeps more coordinates of the original fact. Rolling up replaces some coordinates by coarser levels or ALL. Once two facts merge into a subtotal, their individual contributions cannot generally be recovered from that subtotal.\n\nAdding whole cells recovers either margin and the grand total. Many different month allocations have the same yearly total, so exact drill-down is impossible.",
+    "solution": "Adding whole cells recovers either margin and the grand total. Many different month allocations have the same yearly total, so exact drill-down is impossible.",
     "pitfall": "Assuming drill-down can recreate lost detail"
   },
   {
@@ -188,7 +188,7 @@
       "Join every sale to the store’s region at the end of the reporting year."
     ],
     "answer": "C",
-    "solution": "For direct summation each lower-level fact must reach exactly one intended parent. Missing links drop contributions, and multiple paths can repeat them. A time-dependent hierarchy also needs a rule specifying which date controls membership.\n\nA dated mapping selects the applicable parent for each event. A fixed mapping rewrites one period, and joining every version duplicates revenue.",
+    "solution": "A dated mapping selects the applicable parent for each event. A fixed mapping rewrites one period, and joining every version duplicates revenue.",
     "pitfall": "Applying today’s hierarchy to historical facts"
   },
   {
@@ -199,7 +199,7 @@
     "prompt": "Time must roll from day to month to quarter to year. Location must roll from city to state to country. Each step advances exactly one dimension by one level. How many different sequences reach year and country?",
     "options": [],
     "answer": "10",
-    "solution": "A detailed grouping keeps more coordinates of the original fact. Rolling up replaces some coordinates by coarser levels or ALL. Once two facts merge into a subtotal, their individual contributions cannot generally be recovered from that subtotal.\n\nThere are three time moves and two location moves. Their internal orders are fixed. Choosing two location positions among five gives $\\binom52=10$.",
+    "solution": "There are three time moves and two location moves. Their internal orders are fixed. Choosing two location positions among five gives $\\binom52=10$.",
     "pitfall": "Permuting moves within one hierarchy"
   },
   {
@@ -215,7 +215,7 @@
       "Monthly totals alone always determine weekly totals."
     ],
     "answer": "ABC",
-    "solution": "A detailed grouping keeps more coordinates of the original fact. Rolling up replaces some coordinates by coarser levels or ALL. Once two facts merge into a subtotal, their individual contributions cannot generally be recovered from that subtotal.\n\nDaily rows retain both assignments. A crossing week can split differently between months while keeping its total. Similarly, redistributing sales inside one month changes weeks. A single parent month cannot represent both portions.",
+    "solution": "Daily rows retain both assignments. A crossing week can split differently between months while keeping its total. Similarly, redistributing sales inside one month changes weeks. A single parent month cannot represent both portions.",
     "pitfall": "Forcing independent calendars into one chain"
   }
 ]

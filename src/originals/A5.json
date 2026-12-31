@@ -12,7 +12,7 @@
       "$\\forall x(S(x)\\land R(x))$"
     ],
     "answer": "A",
-    "solution": "A universal statement has to survive every assignment to its bound variable. One counterexample refutes it. An existential statement needs one witness, which may depend on variables bound by surrounding universal quantifiers.\n\nThe rule restricts only people satisfying S. A universal conditional imposes R on those people while leaving others unrestricted.",
+    "solution": "The rule restricts only people satisfying S. A universal conditional imposes R on those people while leaving others unrestricted.",
     "pitfall": "Reversing the implication"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A labelled domain contains three elements. How many interpretations of one unary predicate are possible?",
     "options": [],
     "answer": "8",
-    "solution": "A binary relation is a table with one cell per ordered pair. A total function chooses exactly one output in each row. Surjectivity additionally requires every output column to be used, while symmetry links transposed cells.\n\nAn interpretation selects a subset of the domain. There are $2^3=8$ subsets, including the empty and full sets.",
+    "solution": "An interpretation selects a subset of the domain. There are $2^3=8$ subsets, including the empty and full sets.",
     "pitfall": "Excluding the empty predicate"
   },
   {
@@ -39,7 +39,7 @@
       "$\\forall x\\,P(x)$"
     ],
     "answer": "ABC",
-    "solution": "A universal statement has to survive every assignment to its bound variable. One counterexample refutes it. An existential statement needs one witness, which may depend on variables bound by surrounding universal quantifiers.\n\nThe given witness satisfies each predicate and their disjunction. Another element may fail P, so the universal conclusion need not hold.",
+    "solution": "The given witness satisfies each predicate and their disjunction. Another element may fail P, so the universal conclusion need not hold.",
     "pitfall": "Generalizing a single example"
   },
   {
@@ -55,7 +55,7 @@
       "$\\exists y\\forall x\\,\\neg R(x,y)$"
     ],
     "answer": "C",
-    "solution": "A universal statement has to survive every assignment to its bound variable. One counterexample refutes it. An existential statement needs one witness, which may depend on variables bound by surrounding universal quantifiers.\n\nFailure means there is some x for which no y works. Both quantifiers switch and the relation is negated.",
+    "solution": "Failure means there is some x for which no y works. Both quantifiers switch and the relation is negated.",
     "pitfall": "Swapping variable order"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "On a labelled domain of size $4$, how many ordered pairs must a reflexive binary relation contain at minimum?",
     "options": [],
     "answer": "4",
-    "solution": "A binary relation is a table with one cell per ordered pair. A total function chooses exactly one output in each row. Surjectivity additionally requires every output column to be used, while symmetry links transposed cells.\n\nEach element requires its own self-pair. The four diagonal pairs alone form a reflexive relation.",
+    "solution": "Each element requires its own self-pair. The four diagonal pairs alone form a reflexive relation.",
     "pitfall": "Including every off-diagonal pair"
   },
   {
@@ -82,7 +82,7 @@
       "$\\forall y\\exists x\\,R(x,y)$"
     ],
     "answer": "AB",
-    "solution": "A universal statement has to survive every assignment to its bound variable. One counterexample refutes it. An existential statement needs one witness, which may depend on variables bound by surrounding universal quantifiers.\n\nThe same y works for every x, including itself. A relation containing only one full column on two elements satisfies the premise but leaves the other column and its diagonal entry empty.",
+    "solution": "The same y works for every x, including itself. A relation containing only one full column on two elements satisfies the premise but leaves the other column and its diagonal entry empty.",
     "pitfall": "Assuming every element is a common witness"
   },
   {
@@ -98,7 +98,7 @@
       "Only $z$"
     ],
     "answer": "A",
-    "solution": "A universal statement has to survive every assignment to its bound variable. One counterexample refutes it. An existential statement needs one witness, which may depend on variables bound by surrounding universal quantifiers.\n\nThe existential quantifier controls only the second conjunct. The y in the first conjunct is free, as is z in the second. All occurrences of x are bound.",
+    "solution": "The existential quantifier controls only the second conjunct. The y in the first conjunct is free, as is z in the second. All occurrences of x are bound.",
     "pitfall": "Extending a quantifier beyond its parentheses"
   },
   {
@@ -125,7 +125,7 @@
       "Distributing $\\forall$ over $\\lor$"
     ],
     "answer": "AB",
-    "solution": "A universal statement has to survive every assignment to its bound variable. One counterexample refutes it. An existential statement needs one witness, which may depend on variables bound by surrounding universal quantifiers.\n\nUniversal conjunction and existential disjunction distribute. If one element satisfies only $P$ and the other only $Q$, separate existential witnesses need not coincide and a disjunction can cover everyone without either predicate doing so alone.",
+    "solution": "Universal conjunction and existential disjunction distribute. If one element satisfies only $P$ and the other only $Q$, separate existential witnesses need not coincide and a disjunction can cover everyone without either predicate doing so alone.",
     "pitfall": "Combining different witnesses into one"
   },
   {
@@ -141,7 +141,7 @@
       "$\\exists x\\forall y(P(x)\\to P(y))$"
     ],
     "answer": "C",
-    "solution": "A universal statement has to survive every assignment to its bound variable. One counterexample refutes it. An existential statement needs one witness, which may depend on variables bound by surrounding universal quantifiers.\n\nThe biconditional makes $P(y)$ true precisely for $y=x$. Taking $y=x$ gives existence, and every other $y$ must fail $P$. The pairwise implication alone allows an empty extension of $P$. Two existential variables may coincide or denote different witnesses. The implication $P(x)\\to P(y)$ can hold vacuously for a witness with $P(x)$ false.",
+    "solution": "The biconditional makes $P(y)$ true precisely for $y=x$. Taking $y=x$ gives existence, and every other $y$ must fail $P$. The pairwise implication alone allows an empty extension of $P$. Two existential variables may coincide or denote different witnesses. The implication $P(x)\\to P(y)$ can hold vacuously for a witness with $P(x)$ false.",
     "pitfall": "Expressing at most one instead of exactly one"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "On a labelled three-element domain, how many binary relations satisfy $\\forall x\\exists y\\,R(x,y)$? Self-pairs are allowed.",
     "options": [],
     "answer": "343",
-    "solution": "A binary relation is a table with one cell per ordered pair. A total function chooses exactly one output in each row. Surjectivity additionally requires every output column to be used, while symmetry links transposed cells.\n\nEach row independently selects a nonempty subset of three columns. This gives $(2^3-1)^3=343$. Columns need not be nonempty.",
+    "solution": "Each row independently selects a nonempty subset of three columns. This gives $(2^3-1)^3=343$. Columns need not be nonempty.",
     "pitfall": "Counting only functions"
   },
   {
@@ -168,7 +168,7 @@
       "Every element maps to itself after two applications of $f$."
     ],
     "answer": "BCD",
-    "solution": "A binary relation is a table with one cell per ordered pair. A total function chooses exactly one output in each row. Surjectivity additionally requires every output column to be used, while symmetry links transposed cells.\n\nSurjectivity implies injectivity on a finite set of equal size. If $f(f(x))=x$, equal images imply equal inputs. At most one preimage is injectivity itself. A constant map can have a fixed point without being injective.",
+    "solution": "Surjectivity implies injectivity on a finite set of equal size. If $f(f(x))=x$, equal images imply equal inputs. At most one preimage is injectivity itself. A constant map can have a fixed point without being injective.",
     "pitfall": "Using a single fixed point to infer a global property"
   },
   {
@@ -184,7 +184,7 @@
       "The smallest possible domain has three elements."
     ],
     "answer": "D",
-    "solution": "A universal statement has to survive every assignment to its bound variable. One counterexample refutes it. An existential statement needs one witness, which may depend on variables bound by surrounding universal quantifiers.\n\nFollowing edges must eventually repeat a vertex. Loops and two-cycles are forbidden, and a directed triangle works. Transitivity along any cycle would give a loop. A fourth vertex pointing into a triangle need not have an incoming edge. A directed four-cycle also satisfies the rules.",
+    "solution": "Following edges must eventually repeat a vertex. Loops and two-cycles are forbidden, and a directed triangle works. Transitivity along any cycle would give a loop. A fourth vertex pointing into a triangle need not have an incoming edge. A directed four-cycle also satisfies the rules.",
     "pitfall": "Assuming asymmetry also forbids longer cycles",
     "format": "MSQ"
   },
@@ -196,7 +196,7 @@
     "prompt": "How many symmetric binary relations on a labelled three-element set have no empty row? Diagonal entries are allowed.",
     "options": [],
     "answer": "45",
-    "solution": "A binary relation is a table with one cell per ordered pair. A total function chooses exactly one output in each row. Surjectivity additionally requires every output column to be used, while symmetry links transposed cells.\n\nThere are six independent entries on or above the diagonal. Fixing one empty row leaves three free entries, fixing two leaves one, and fixing all leaves none. The count is $64-3(8)+3(2)-1=45$.",
+    "solution": "There are six independent entries on or above the diagonal. Fixing one empty row leaves three free entries, fixing two leaves one, and fixing all leaves none. The count is $64-3(8)+3(2)-1=45$.",
     "pitfall": "Forgetting the column forced by a zero row"
   },
   {
@@ -212,7 +212,7 @@
       "The witness for $w$ may be represented by $g(x,z)$."
     ],
     "answer": "ACD",
-    "solution": "A universal statement has to survive every assignment to its bound variable. One counterexample refutes it. An existential statement needs one witness, which may depend on variables bound by surrounding universal quantifiers.\n\nThe first witness can depend on x. The second may depend on x and z, with the earlier choice already determined by x. Expanding a model by witness functions preserves satisfiability. Requiring $y=x$ on a two-element domain shows why a constant is insufficient.",
+    "solution": "The first witness can depend on x. The second may depend on x and z, with the earlier choice already determined by x. Expanding a model by witness functions preserves satisfiability. Requiring $y=x$ on a two-element domain shows why a constant is insufficient.",
     "pitfall": "Ignoring dependencies between quantifiers"
   }
 ]

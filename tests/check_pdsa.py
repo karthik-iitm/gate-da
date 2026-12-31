@@ -14,9 +14,13 @@ for q in rows.values():
         svg = ElementTree.parse(base/"public"/q["figure"]["path"]).getroot()
         assert svg.attrib["viewBox"]
 
+checked_nats = set()
+
 def check(name, value):
     q = rows[name]
     k = q["answer"]
+    if not q["options"]:
+        checked_nats.add(name)
     expected = q["options"][ord(k)-65].strip("$") if q["options"] else k
     assert str(value) == expected, (name, value, expected)
 
@@ -501,3 +505,96 @@ before=bfs(traversal_graph(15))[1]
 assert selected("D15-15")=={e for e in rows["D15-15"]["options"]
     if len(d:=bfs(traversal_graph(15,e))[1])==7 and d["G"]>before["G"]}
 print("BFS variants, DFS trees and reachability passed")
+
+# Track every numerical item, including small Python traces. Recreate the
+# operations here so running the test never executes code from question data.
+values = [2, 4, 6, 8, 10]
+check("D1-02", values[len(values)-2] - values[1])
+v = [2]
+for _ in range(2):
+    v[0] += 1
+check("D1-05", 9 + v[0])
+shared = []
+sums = []
+for target, x in [(shared, 2), ([], 5), (shared, 3)]:
+    target.append(x)
+    sums.append(sum(target))
+check("D1-08", sum(sums))
+matrix = [[0]*3]*3
+for i in range(3):
+    matrix[i][i] += i+1
+matrix[1] = list(matrix[1])
+matrix[0][2] += 4
+check("D1-11", sum(map(sum, matrix)))
+states = [0, 0]
+total = 0
+for index, x in [(0,1), (1,2), (0,3), (0,4)]:
+    states[index] = 2*states[index]+x
+    total += states[index]
+check("D1-14", total)
+check("D2-02", sum(x for x in [5,2,7,4,1] if x%2))
+check("D3-02", 1 + len(range(7, 0, -2)))
+check("D3-05", sum((-1)**i * int(x) for i,x in enumerate(reversed("5824"))))
+pending, expanded, calls = [10], set(), 0
+while pending:
+    n = pending.pop()
+    calls += 1
+    if n >= 2 and n not in expanded:
+        expanded.add(n)
+        pending.extend([n-2, n-1])
+check("D3-11", calls)
+stack = [7, 4]
+for _ in range(3):
+    stack.pop()
+    stack.extend([0, 0])
+check("D4-02", len(stack))
+for key, pushes in [("D4-05", "([{"), ("D4-08", "abcdef")]:
+    depth = peak = 0
+    for token in rows[key]["prompt"].split(chr(96))[1].split():
+        depth += 1 if token in pushes else -1
+        peak = max(depth, peak)
+    check(key, peak)
+check("D5-02", 4-2+3-1)
+line = deque([4,8,1,6,9])
+line.rotate(-17)
+check("D5-05", line[0])
+incoming, outgoing, operations = [], [], 0
+for arrivals, departures in [(8,3), (6,7)]:
+    incoming.extend(range(arrivals))
+    operations += arrivals
+    for _ in range(departures):
+        if not outgoing:
+            while incoming:
+                outgoing.append(incoming.pop())
+                operations += 2
+        outgoing.pop()
+        operations += 1
+check("D5-11", operations)
+children = {"A":"BC","B":"DE","C":"F","D":"G"}
+def edge_height(node):
+    return max((1+edge_height(child) for child in children.get(node,"")), default=0)
+check("D7-02", edge_height("A"))
+check("D12-02", len(range(1,18,2)))
+left, right = deque([1,3,5]), deque([2,4,6,8])
+comparisons = 0
+while left and right:
+    comparisons += 1
+    (left if left[0] < right[0] else right).popleft()
+check("D12-05", comparisons)
+check("D13-02", 19-1)
+check("D14-02", sum([3,3,3,3,2,2,1,1])//2)
+check("D14-05", (15-1)-9)
+forest = {v:{v} for v in "ABCDEF"}
+redundant = 0
+for u,v in "AB AC BC BD CE DE DF EF".split():
+    if v in forest[u]:
+        redundant += 1
+    else:
+        merged = forest[u] | forest[v]
+        for w in merged:
+            forest[w] = merged
+assert len(forest["A"]) == 6
+check("D14-08", redundant)
+check("D16-05", min(14, 7+4))
+assert checked_nats == {k for k,row in rows.items() if not row["options"]}
+print(f"All {len(checked_nats)} PDSA numerical keys checked")

@@ -23,7 +23,7 @@
     "prompt": "The only candidate keys of a relation are the attribute sets $\\{A,B\\}$ and $\\{B,C\\}$. How many distinct prime attributes does it have?",
     "options": [],
     "answer": "3",
-    "solution": "For a nontrivial dependency $X\\to A$, BCNF requires $X$ to be a superkey. Third normal form also accepts a prime $A$, meaning it belongs to some candidate key. A partial dependency uses only part of a candidate key.\n\nAn attribute is prime if it appears in any candidate key. The union is ABC, so B counts once.",
+    "solution": "An attribute is prime if it appears in any candidate key. The union is ABC, so B counts once.",
     "pitfall": "Taking the intersection"
   },
   {
@@ -39,7 +39,7 @@
       "Every attribute belongs to at least one candidate key."
     ],
     "answer": "ABC",
-    "solution": "For a nontrivial dependency $X\\to A$, BCNF requires $X$ to be a superkey. Third normal form also accepts a prime $A$, meaning it belongs to some candidate key. A partial dependency uses only part of a candidate key.\n\nBCNF requires the left side of each nontrivial functional dependency to be a superkey. Candidate keys qualify. If there are no nontrivial dependencies, the rule holds vacuously. For a counterexample to the prime-attribute claim, take $R(A,B,C)$ with $AB\\to C$ and $C\\to B$. Its keys are $AB$ and $AC$, yet $C$ does not determine $A$.",
+    "solution": "BCNF requires the left side of each nontrivial functional dependency to be a superkey. Candidate keys qualify. If there are no nontrivial dependencies, the rule holds vacuously. For a counterexample to the prime-attribute claim, take $R(A,B,C)$ with $AB\\to C$ and $C\\to B$. Its keys are $AB$ and $AC$, yet $C$ does not determine $A$.",
     "pitfall": "Applying the prime exception to BCNF"
   },
   {
@@ -55,7 +55,7 @@
       "BCNF"
     ],
     "answer": "B",
-    "solution": "For a nontrivial dependency $X\\to A$, BCNF requires $X$ to be a superkey. Third normal form also accepts a prime $A$, meaning it belongs to some candidate key. A partial dependency uses only part of a candidate key.\n\nStudent alone determines a nonprime field. This partial dependency violates second normal form, so only first normal form remains.",
+    "solution": "Student alone determines a nonprime field. This partial dependency violates second normal form, so only first normal form remains.",
     "pitfall": "Checking only the full key"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "For $R(A,B,C)$ with only $A\\to B$, consider the three splits AB with AC, AB with BC, and AC with BC. How many are guaranteed lossless?",
     "options": [],
     "answer": "1",
-    "solution": "In a binary decomposition the shared attributes are the join key. If they determine one whole side, that side cannot introduce alternative matches and the join is lossless. Preservation separately asks whether the projected rules imply the original dependencies.\n\nOnly the first split shares A, which determines AB. Neither B nor C determines a full side in the other splits.",
+    "solution": "A binary split is lossless if the shared attributes determine an entire side. For AB and AC, the overlap A determines AB by $A\\to B$. The other two overlaps are B and C, whose closures are just themselves. Neither determines a whole side, so exactly $1$ split is guaranteed lossless.",
     "pitfall": "Assuming any overlap suffices"
   },
   {
@@ -82,7 +82,7 @@
       "A is the sole candidate key."
     ],
     "answer": "ACD",
-    "solution": "For a nontrivial dependency $X\\to A$, BCNF requires $X$ to be a superkey. Third normal form also accepts a prime $A$, meaning it belongs to some candidate key. A partial dependency uses only part of a candidate key.\n\nA reaches all attributes and has no partial dependency here. B is not a superkey and C is nonprime, violating third normal form. Both rules remain local after splitting.",
+    "solution": "A reaches all attributes and has no partial dependency here. B is not a superkey and C is nonprime, violating third normal form. Both rules remain local after splitting.",
     "pitfall": "Overlooking transitive dependence",
     "figure": {
       "path": "illustrations/B8-06.svg",
@@ -102,7 +102,7 @@
       "3NF"
     ],
     "answer": "D",
-    "solution": "For a nontrivial dependency $X\\to A$, BCNF requires $X$ to be a superkey. Third normal form also accepts a prime $A$, meaning it belongs to some candidate key. A partial dependency uses only part of a candidate key.\n\nAB and AC are keys, making every attribute prime. The rule from C to B satisfies the prime exception in third normal form but violates BCNF since C cannot determine A.",
+    "solution": "AB and AC are keys, making every attribute prime. The rule from C to B satisfies the prime exception in third normal form but violates BCNF since C cannot determine A.",
     "pitfall": "Testing only the declared primary key"
   },
   {
@@ -113,7 +113,7 @@
     "prompt": "The shown relation is projected to AB and BC, then the projections are naturally joined. How many tuples in that join were absent originally?",
     "options": [],
     "answer": "3",
-    "solution": "In a binary decomposition the shared attributes are the join key. If they determine one whole side, that side cannot introduce alternative matches and the join is lossless. Preservation separately asks whether the projected rules imply the original dependencies.\n\nFor x there are three A values and two C values, giving six combinations instead of three. The y group stays unchanged. Three rows are spurious.",
+    "solution": "For x there are three A values and two C values, giving six combinations instead of three. The y group stays unchanged. Three rows are spurious.",
     "pitfall": "Counting duplicate projection values",
     "figure": {
       "path": "illustrations/B8-08.svg",
@@ -133,7 +133,7 @@
       "Both components are in BCNF."
     ],
     "answer": "BCD",
-    "solution": "In a binary decomposition the shared attributes are the join key. If they determine one whole side, that side cannot introduce alternative matches and the join is lossless. Preservation separately asks whether the projected rules imply the original dependencies.\n\nA determines both components and is a key in each. Transitivity supplies the AC rule. From B alone neither local rule yields C, so preservation fails.",
+    "solution": "A determines both components and is a key in each. Transitivity supplies the AC rule. From B alone neither local rule yields C, so preservation fails.",
     "pitfall": "Equating losslessness with preservation",
     "figure": {
       "path": "illustrations/B8-09.svg",
@@ -153,7 +153,7 @@
       "AB, BC, CD"
     ],
     "answer": "D",
-    "solution": "In a binary decomposition the shared attributes are the join key. If they determine one whole side, that side cannot introduce alternative matches and the join is lossless. Preservation separately asks whether the projected rules imply the original dependencies.\n\nSuccessive joins on B and C are lossless since each determines its next component. Each pair is in BCNF. The star loses local rules and the larger components retain violations.",
+    "solution": "Successive joins on B and C are lossless since each determines its next component. Each pair is in BCNF. The star loses local rules and the larger components retain violations.",
     "pitfall": "Choosing any lossless split",
     "figure": {
       "path": "illustrations/B8-10.svg",
@@ -168,7 +168,7 @@
     "prompt": "Apply standard third-normal-form synthesis to $R(A,B,C,D,E)$ with minimal cover $A\\to B,B\\to C,D\\to E$. Create one relation per rule and add a key relation if needed. How many relations result after removing contained schemas?",
     "options": [],
     "answer": "4",
-    "solution": "For a nontrivial dependency $X\\to A$, BCNF requires $X$ to be a superkey. Third normal form also accepts a prime $A$, meaning it belongs to some candidate key. A partial dependency uses only part of a candidate key.\n\nThe rules give AB, BC and DE. AD is the only key and occurs in none, so add AD. No schema contains another.",
+    "solution": "The dependencies produce $AB$, $BC$ and $DE$. Neither $A$ nor $D$ occurs on a right-hand side, so every key contains both. Starting with $AD$ yields $B$ and $E$, then $C$, proving $AD$ itself is a key. None of the three schemas contains it, so synthesis adds $AD$. All four schemas have distinct attribute pairs, leaving $4$ relations.",
     "pitfall": "Skipping the key relation"
   },
   {
@@ -184,7 +184,7 @@
       "$A\\to C$"
     ],
     "answer": "ABD",
-    "solution": "In a binary decomposition the shared attributes are the join key. If they determine one whole side, that side cannot introduce alternative matches and the join is lossless. Preservation separately asks whether the projected rules imply the original dependencies.\n\nThe original chain derives C and D from A. C still determines D. D alone has no outgoing rule, so it need not determine A.",
+    "solution": "The original chain derives C and D from A. C still determines D. D alone has no outgoing rule, so it need not determine A.",
     "pitfall": "Discarding implications through removed columns",
     "figure": {
       "path": "illustrations/B8-12.svg",
@@ -204,7 +204,7 @@
       "Four rows occur, with exactly two distinct values each of $A$ and $C$."
     ],
     "answer": "C",
-    "solution": "In a binary decomposition the shared attributes are the join key. If they determine one whole side, that side cannot introduce alternative matches and the join is lossless. Preservation separately asks whether the projected rules imply the original dependencies.\n\nFor fixed $b$, the join combines every distinct $A$ with every distinct $C$. With two distinct values on each side, there are four possible rows. If only two were present, the other two are new. If all four were present, none is new. One fixed $A$ or one fixed $C$ also gives no new combination, so the first two conditions cannot guarantee one.",
+    "solution": "For fixed $b$, the join combines every distinct $A$ with every distinct $C$. With two distinct values on each side, there are four possible rows. If only two were present, the other two are new. If all four were present, none is new. One fixed $A$ or one fixed $C$ also gives no new combination, so the first two conditions cannot guarantee one.",
     "pitfall": "Mistaking repeated B alone for a violation",
     "format": "MSQ"
   },
@@ -216,7 +216,7 @@
     "prompt": "For $R(A,B,C,D)$ with only $A\\to B$, count unordered splits into two three-attribute schemas whose union is R and whose join is guaranteed lossless.",
     "options": [],
     "answer": "2",
-    "solution": "In a binary decomposition the shared attributes are the join key. If they determine one whole side, that side cannot introduce alternative matches and the join is lossless. Preservation separately asks whether the projected rules imply the original dependencies.\n\nOnly B can be generated, so A must be shared and B must not be shared. The shared pair can be AC or AD. Each determines one unordered split.",
+    "solution": "The intersection of the two triples has size $3+3-4=2$. For losslessness it must determine one entire triple, so it must determine an attribute outside the intersection. Only $B$ can be obtained this way, and this requires a shared $A$.\n\nSharing $AC$ gives $ABC$ and $ACD$. Sharing $AD$ gives $ABD$ and $ACD$. Exchanging the order contributes no additional splits, so the count is $2$.",
     "pitfall": "Counting swapped components twice"
   },
   {
@@ -232,7 +232,7 @@
       "The projected rules imply $AB\\to C$."
     ],
     "answer": "ABC",
-    "solution": "In a binary decomposition the shared attributes are the join key. If they determine one whole side, that side cannot introduce alternative matches and the join is lossless. Preservation separately asks whether the projected rules imply the original dependencies.\n\nC determines BC, giving losslessness. BC has key C and AC has no nontrivial rule. Even adding AB yields no new nontrivial local rule, so AB cannot derive C locally.",
+    "solution": "The intersection is $C$, which determines the entire $BC$ component. This makes the binary join lossless. In $BC$ the determinant $C$ is a key, and $AC$ has no nontrivial projected dependency, so both are in BCNF.\n\nFor preservation, even allowing all three pairs $AB,AC,BC$ gives only $C\\to B$ as a nontrivial single-attribute consequence within a pair. Under these local rules $(AB)^+=\\{A,B\\}$. We cannot recover $C$ from $AB$, and adding singleton schemas cannot change that.",
     "pitfall": "Assuming all binary projections suffice"
   }
 ]
