@@ -12,7 +12,7 @@
       "Unordered heap"
     ],
     "answer": "D",
-    "solution": "Heap records have no required sort order. A free-space directory can point directly to a suitable page.",
+    "solution": "For unspanned storage subtract fixed page overhead first. Divide the remaining bytes by the record footprint, including per-record overhead, and round down for capacity. Round up when converting total records to pages because a partial page still takes a page.\n\nHeap records have no required sort order. A free-space directory can point directly to a suitable page.",
     "pitfall": "Confusing a heap file with a priority queue"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A page holds $4096$ bytes including a $96$-byte header. Records are $150$ bytes each and cannot span pages. There is no other overhead. How many fit?",
     "options": [],
     "answer": "26",
-    "solution": "The usable space is $4000$ bytes. Since $26(150)=3900$ and $27(150)=4050$, the capacity is $26$.",
+    "solution": "For unspanned storage subtract fixed page overhead first. Divide the remaining bytes by the record footprint, including per-record overhead, and round down for capacity. Round up when converting total records to pages because a partial page still takes a page.\n\nThe usable space is $4000$ bytes. Since $26(150)=3900$ and $27(150)=4050$, the capacity is $26$.",
     "pitfall": "Rounding to nearest"
   },
   {
@@ -39,7 +39,7 @@
       "A full scan reads $80$ pages."
     ],
     "answer": "ABD",
-    "solution": "Page position gives no key information. An early match is possible, but in the worst case every page must be inspected.",
+    "solution": "For unspanned storage subtract fixed page overhead first. Divide the remaining bytes by the record footprint, including per-record overhead, and round down for capacity. Round up when converting total records to pages because a partial page still takes a page.\n\nPage position gives no key information. An early match is possible, but in the worst case every page must be inspected.",
     "pitfall": "Assuming page numbers order the keys"
   },
   {
@@ -55,7 +55,7 @@
       "$100$"
     ],
     "answer": "A",
-    "solution": "Ten pages hold $100$ records. One more record requires its own page, giving $11$.",
+    "solution": "For unspanned storage subtract fixed page overhead first. Divide the remaining bytes by the record footprint, including per-record overhead, and round down for capacity. Round up when converting total records to pages because a partial page still takes a page.\n\nTen pages hold $100$ records. One more record requires its own page, giving $11$.",
     "pitfall": "Dropping a remainder"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A file packs $60$ unspanned records of $300$ bytes into $1024$-byte pages without headers. How many unused bytes are there in total?",
     "options": [],
     "answer": "2480",
-    "solution": "Each page holds three records and leaves $1024-900=124$ bytes. Twenty pages waste $20(124)=2480$ bytes.",
+    "solution": "For unspanned storage subtract fixed page overhead first. Divide the remaining bytes by the record footprint, including per-record overhead, and round down for capacity. Round up when converting total records to pages because a partial page still takes a page.\n\nEach page holds three records and leaves $1024-900=124$ bytes. Twenty pages waste $20(124)=2480$ bytes.",
     "pitfall": "Treating unused tails as contiguous"
   },
   {
@@ -82,7 +82,7 @@
       "Moving the record inside its page and updating the slot"
     ],
     "answer": "BCD",
-    "solution": "A slot can track a new offset on the same page. Moving away and removing the slot invalidates the original page and slot pair.",
+    "solution": "For unspanned storage subtract fixed page overhead first. Divide the remaining bytes by the record footprint, including per-record overhead, and round down for capacity. Round up when converting total records to pages because a partial page still takes a page.\n\nA slot can track a new offset on the same page. Moving away and removing the slot invalidates the original page and slot pair.",
     "pitfall": "Treating offsets as permanent IDs"
   },
   {
@@ -98,7 +98,7 @@
       "$7$"
     ],
     "answer": "D",
-    "solution": "The remaining sizes can be $127,63,31,15,7,3,1$. Probing each gives seven reads, since $127=2^7-1$.",
+    "solution": "A page read brings all its records into memory. Count distinct pages accessed, including any partly used page at either end. An ordered file permits locating the starting page before scanning the matching range.\n\nThe remaining sizes can be $127,63,31,15,7,3,1$. Probing each gives seven reads, since $127=2^7-1$.",
     "pitfall": "Omitting the final page"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "A $4096$-byte page reserves $64$ bytes for its header. Each $100$-byte record needs a separate $4$-byte slot. How many such records can be stored?",
     "options": [],
     "answer": "38",
-    "solution": "Usable space is $4032$ bytes. Each record consumes $104$ bytes, so $38$ need $3952$ while $39$ need $4056$.",
+    "solution": "For unspanned storage subtract fixed page overhead first. Divide the remaining bytes by the record footprint, including per-record overhead, and round down for capacity. Round up when converting total records to pages because a partial page still takes a page.\n\nUsable space is $4032$ bytes. Each record consumes $104$ bytes, so $38$ need $3952$ while $39$ need $4056$.",
     "pitfall": "Charging a single slot"
   },
   {
@@ -125,7 +125,7 @@
       "Spanning can reduce unused tails."
     ],
     "answer": "ACD",
-    "solution": "Fragments can fill otherwise wasted space and support long records. Reading across a boundary may cost extra. Exact fits need no fewer pages.",
+    "solution": "For unspanned storage subtract fixed page overhead first. Divide the remaining bytes by the record footprint, including per-record overhead, and round down for capacity. Round up when converting total records to pages because a partial page still takes a page.\n\nFragments can fill otherwise wasted space and support long records. Reading across a boundary may cost extra. Exact fits need no fewer pages.",
     "pitfall": "Assuming a strict saving"
   },
   {
@@ -141,7 +141,7 @@
       "$4$"
     ],
     "answer": "B",
-    "solution": "The target page is uniform from $1$ to $9$. Its mean position is $(1+9)/2=5$.",
+    "solution": "Equally full pages contain equal numbers of possible target keys. A target on page $j$ costs exactly $j$ reads, including that page, so the expectation is $(1+2+\\cdots+9)/9$.\n\nThe target page is uniform from $1$ to $9$. Its mean position is $(1+9)/2=5$.",
     "pitfall": "Starting the cost at zero"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "A packed byte stream contains $20$ records of $150$ bytes starting at a page boundary. Pages hold $400$ bytes without headers. How many records cross a page boundary?",
     "options": [],
     "answer": "5",
-    "solution": "The seven internal boundaries are multiples of $400$ through $2800$. Those at $1200$ and $2400$ are also multiples of $150$. Only the other five split records.",
+    "solution": "For unspanned storage subtract fixed page overhead first. Divide the remaining bytes by the record footprint, including per-record overhead, and round down for capacity. Round up when converting total records to pages because a partial page still takes a page.\n\nThe seven internal boundaries are multiples of $400$ through $2800$. Those at $1200$ and $2400$ are also multiples of $150$. Only the other five split records.",
     "pitfall": "Counting exact endpoints"
   },
   {
@@ -168,7 +168,7 @@
       "Replacing a non-key field by another value of the same length in a fixed-length record"
     ],
     "answer": "ABC",
-    "solution": "Insertion can displace a record into the next page. A change of key can move a record from the start to the end, and a packed deletion can pull records forward. An equal-length update to a non-key field can be made in place without disturbing order or page capacity.",
+    "solution": "A page read brings all its records into memory. Count distinct pages accessed, including any partly used page at either end. An ordered file permits locating the starting page before scanning the matching range.\n\nInsertion can displace a record into the next page. A change of key can move a record from the start to the end, and a packed deletion can pull records forward. An equal-length update to a non-key field can be made in place without disturbing order or page capacity.",
     "pitfall": "Ignoring packing requirements"
   },
   {
@@ -184,7 +184,7 @@
       "$4$"
     ],
     "answer": "C",
-    "solution": "Five rows fit before the boundary. The remaining $80$ exactly fill two more pages, for three total.",
+    "solution": "The first qualifying row counts toward the range. On the first page the usable positions are $36$ through $40$, giving $40-36+1$ rows. Only the leftover rows start at a fresh page boundary.\n\nFive rows fit before the boundary. The remaining $80$ exactly fill two more pages, for three total.",
     "pitfall": "Using a zero-based offset"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "A file has $960$ records of $100$ bytes, stored $8$ per page. A new layout uses $1024$-byte pages with $24$-byte headers and $5$-byte slots per record, without spanning. How many fewer pages does a full repack need?",
     "options": [],
     "answer": "13",
-    "solution": "The old layout needs $120$ pages. Each new page fits nine records because $9(105)=945$. The new count is $\\lceil960/9\\rceil=107$, saving $13$.",
+    "solution": "For unspanned storage subtract fixed page overhead first. Divide the remaining bytes by the record footprint, including per-record overhead, and round down for capacity. Round up when converting total records to pages because a partial page still takes a page.\n\nThe old layout needs $120$ pages. Each new page fits nine records because $9(105)=945$. The new count is $\\lceil960/9\\rceil=107$, saving $13$.",
     "pitfall": "Rounding down the file size"
   },
   {
@@ -211,7 +211,7 @@
       "Packing all large records first then all small ones by next-fit uses $15$ pages."
     ],
     "answer": "ABD",
-    "solution": "The byte total requires ten pages, attained by pairing sizes. Placing the large records first uses ten pages. The last page can also hold one small record. The nine remaining small records need five more pages. Alternating sizes uses ten.",
+    "solution": "For unspanned storage subtract fixed page overhead first. Divide the remaining bytes by the record footprint, including per-record overhead, and round down for capacity. Round up when converting total records to pages because a partial page still takes a page.\n\nThe byte total requires ten pages, attained by pairing sizes. Placing the large records first uses ten pages. The last page can also hold one small record. The nine remaining small records need five more pages. Alternating sizes uses ten.",
     "pitfall": "Assuming byte totals always determine packing"
   }
 ]

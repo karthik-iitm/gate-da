@@ -12,7 +12,7 @@
       "$6$"
     ],
     "answer": "B",
-    "solution": "SQL retains both occurrences of a by default. Together with b this gives three rows.",
+    "solution": "SQL retains repeated rows unless an operation removes them. Determine the rows entering each group after joins and filtering. COUNT(*) counts rows, COUNT of a column ignores nulls, and DISTINCT inside an aggregate removes repeated values.\n\nSQL retains both occurrences of a by default. Together with b this gives three rows.",
     "pitfall": "Applying relational set semantics",
     "figure": {
       "path": "illustrations/B5-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "What number does this query return on T? NULL denotes a missing value.\n`SELECT COUNT(x)\nFROM T`",
     "options": [],
     "answer": "3",
-    "solution": "Each non-null entry contributes one, including repeated values. The two occurrences of $5$ and one of $7$ give $3$.",
+    "solution": "SQL retains repeated rows unless an operation removes them. Determine the rows entering each group after joins and filtering. COUNT(*) counts rows, COUNT of a column ignores nulls, and DISTINCT inside an aggregate removes repeated values.\n\nEach non-null entry contributes one, including repeated values. The two occurrences of $5$ and one of $7$ give $3$.",
     "pitfall": "Deduplicating before counting",
     "figure": {
       "path": "illustrations/B5-02.svg",
@@ -47,7 +47,7 @@
       "$x\\ \\text{IS NULL}$"
     ],
     "answer": "CD",
-    "solution": "The null test succeeds and COALESCE substitutes zero. Comparing a missing value with itself yields UNKNOWN. The non-null test is false.",
+    "solution": "An ordinary comparison with NULL gives UNKNOWN. A WHERE filter keeps only TRUE, and negating UNKNOWN leaves it UNKNOWN. An existence test instead asks whether any row survived the inner filter.\n\nThe null test succeeds and COALESCE substitutes zero. Comparing a missing value with itself yields UNKNOWN. The non-null test is false.",
     "pitfall": "Treating UNKNOWN as TRUE"
   },
   {
@@ -63,7 +63,7 @@
       "All three labels"
     ],
     "answer": "C",
-    "solution": "The row with value $1$ disappears. Only a still has two rows, so the group test removes b and c.",
+    "solution": "SQL retains repeated rows unless an operation removes them. Determine the rows entering each group after joins and filtering. COUNT(*) counts rows, COUNT of a column ignores nulls, and DISTINCT inside an aggregate removes repeated values.\n\nThe row with value $1$ disappears. Only a still has two rows, so the group test removes b and c.",
     "pitfall": "Applying HAVING first",
     "figure": {
       "path": "illustrations/B5-04.svg",
@@ -78,7 +78,7 @@
     "prompt": "Column k in R contains $1,1,2,3$. In S it contains $1,1,1,2,4$. What does the query return?\n`SELECT COUNT(*)\nFROM R JOIN S\n  ON R.k = S.k`",
     "options": [],
     "answer": "7",
-    "solution": "Each row containing $1$ in R matches three rows in S. The two rows containing $2$, one in each table, contribute one more pair. The count is $2(3)+1=7$.",
+    "solution": "SQL retains repeated rows unless an operation removes them. Determine the rows entering each group after joins and filtering. COUNT(*) counts rows, COUNT of a column ignores nulls, and DISTINCT inside an aggregate removes repeated values.\n\nEach row containing $1$ in R matches three rows in S. The two rows containing $2$, one in each table, contribute one more pair. The count is $2(3)+1=7$.",
     "pitfall": "Counting shared keys only"
   },
   {
@@ -94,7 +94,7 @@
       "The count is $0$."
     ],
     "answer": "ACD",
-    "solution": "An ungrouped aggregate returns one row even on empty input. COUNT gives zero, while SUM and AVG give NULL when no non-null inputs exist.",
+    "solution": "SQL retains repeated rows unless an operation removes them. Determine the rows entering each group after joins and filtering. COUNT(*) counts rows, COUNT of a column ignores nulls, and DISTINCT inside an aggregate removes repeated values.\n\nAn ungrouped aggregate returns one row even on empty input. COUNT gives zero, while SUM and AVG give NULL when no non-null inputs exist.",
     "pitfall": "Assuming all aggregates have a zero identity"
   },
   {
@@ -110,7 +110,7 @@
       "$2$"
     ],
     "answer": "C",
-    "solution": "Key $1$ generates two matches. Keys $2$ and $3$ each generate one null-extended row because the flag condition belongs to ON. Total $4$.",
+    "solution": "SQL retains repeated rows unless an operation removes them. Determine the rows entering each group after joins and filtering. COUNT(*) counts rows, COUNT of a column ignores nulls, and DISTINCT inside an aggregate removes repeated values.\n\nKey $1$ generates two matches. Keys $2$ and $3$ each generate one null-extended row because the flag condition belongs to ON. Total $4$.",
     "pitfall": "Treating ON like WHERE after an outer join",
     "figure": {
       "path": "illustrations/B5-07.svg",
@@ -125,7 +125,7 @@
     "prompt": "R.x contains $1,2,3$ and S.x contains $2$ and NULL. What number is returned?\n`SELECT COUNT(*)\nFROM R\nWHERE x NOT IN (\n  SELECT x FROM S\n)`",
     "options": [],
     "answer": "0",
-    "solution": "For $2$ the predicate is false. For $1$ and $3$ the comparison against NULL prevents a TRUE result. No rows pass.",
+    "solution": "An ordinary comparison with NULL gives UNKNOWN. A WHERE filter keeps only TRUE, and negating UNKNOWN leaves it UNKNOWN. An existence test instead asks whether any row survived the inner filter.\n\nFor $2$ the predicate is false. For $1$ and $3$ the comparison against NULL prevents a TRUE result. No rows pass.",
     "pitfall": "Ignoring the unknown comparison"
   },
   {
@@ -141,7 +141,7 @@
       "The group for a has n equal to $2$."
     ],
     "answer": "ABC",
-    "solution": "The two NULL keys form one group with two non-null values. Group a has one non-null value and b has none. All three groups remain.",
+    "solution": "SQL retains repeated rows unless an operation removes them. Determine the rows entering each group after joins and filtering. COUNT(*) counts rows, COUNT of a column ignores nulls, and DISTINCT inside an aggregate removes repeated values.\n\nThe two NULL keys form one group with two non-null values. Group a has one non-null value and b has none. All three groups remain.",
     "pitfall": "Discarding rows with null grouping keys",
     "figure": {
       "path": "illustrations/B5-09.svg",
@@ -161,7 +161,7 @@
       "$1$"
     ],
     "answer": "D",
-    "solution": "The means for a, b and c are $5$, $5$ and $7$. Only the score $9$ strictly exceeds its own group mean.",
+    "solution": "SQL retains repeated rows unless an operation removes them. Determine the rows entering each group after joins and filtering. COUNT(*) counts rows, COUNT of a column ignores nulls, and DISTINCT inside an aggregate removes repeated values.\n\nThe means for a, b and c are $5$, $5$ and $7$. Only the score $9$ strictly exceeds its own group mean.",
     "pitfall": "Using the global average",
     "figure": {
       "path": "illustrations/B5-10.svg",
@@ -176,7 +176,7 @@
     "prompt": "T.x contains $9,9,7,7,4,2$. What value does the outer COUNT return?\n`SELECT COUNT(*) FROM T t\nWHERE 1 = (\n SELECT COUNT(DISTINCT u.x)\n FROM T u\n WHERE u.x > t.x\n)`",
     "options": [],
     "answer": "2",
-    "solution": "Only $7$ has one distinct larger score, namely $9$. Both copies qualify because the outer count preserves duplicates.",
+    "solution": "Compare each candidate against the rows selected by its subquery. A strict inequality excludes ties from the count of larger values, even though tied rows can each appear in the final output.\n\nOnly $7$ has one distinct larger score, namely $9$. Both copies qualify because the outer count preserves duplicates.",
     "pitfall": "Counting distinct values in the outer query"
   },
   {
@@ -192,7 +192,7 @@
       "It returns IDs without a match."
     ],
     "answer": "ACD",
-    "solution": "Existence depends only on whether a matching row survives. Duplicate witnesses and their projected values do not matter. A null reference cannot match a non-null ID.",
+    "solution": "An ordinary comparison with NULL gives UNKNOWN. A WHERE filter keeps only TRUE, and negating UNKNOWN leaves it UNKNOWN. An existence test instead asks whether any row survived the inner filter.\n\nExistence depends only on whether a matching row survives. Duplicate witnesses and their projected values do not matter. A null reference cannot match a non-null ID.",
     "pitfall": "Confusing NOT EXISTS with NOT IN"
   },
   {
@@ -208,7 +208,7 @@
       "Only a"
     ],
     "answer": "A",
-    "solution": "The inner test finds missing courses. Only b lacks a required course. The extra course of c creates no violation.",
+    "solution": "An ordinary comparison with NULL gives UNKNOWN. A WHERE filter keeps only TRUE, and negating UNKNOWN leaves it UNKNOWN. An existence test instead asks whether any row survived the inner filter.\n\nThe inner test finds missing courses. Only b lacks a required course. The extra course of c creates no violation.",
     "pitfall": "Demanding identical course sets",
     "figure": {
       "path": "illustrations/B5-13.svg",
@@ -223,7 +223,7 @@
     "prompt": "One order has two payment rows with amounts $30$ and $40$ and three item rows. Another has one payment of $20$ and two item rows. These are all rows. What sum is returned?\n`SELECT SUM(p.amount)\nFROM Payment p\nJOIN Item i\n ON p.oid = i.oid`",
     "options": [],
     "answer": "250",
-    "solution": "The first two payments occur three times each. The last occurs twice. This gives $3(30+40)+2(20)=250$.",
+    "solution": "SQL retains repeated rows unless an operation removes them. Determine the rows entering each group after joins and filtering. COUNT(*) counts rows, COUNT of a column ignores nulls, and DISTINCT inside an aggregate removes repeated values.\n\nThe first two payments occur three times each. The last occurs twice. This gives $3(30+40)+2(20)=250$.",
     "pitfall": "Summing payments before accounting for multiplicity"
   },
   {
@@ -239,7 +239,7 @@
       "For value $8$, n is $4$."
     ],
     "answer": "ACD",
-    "solution": "Each $8$ matches two rows, giving four pairs. The single $6$ matches three rows. Each $4$ matches all five, so their combined count is $10$.",
+    "solution": "Compare each candidate against the rows selected by its subquery. A strict inequality excludes ties from the count of larger values, even though tied rows can each appear in the final output.\n\nEach $8$ matches two rows, giving four pairs. The single $6$ matches three rows. Each $4$ matches all five, so their combined count is $10$.",
     "pitfall": "Forgetting duplicate left rows"
   }
 ]

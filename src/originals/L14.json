@@ -7,7 +7,7 @@
     "prompt": "What is the determinant of an order-$7$ unit lower triangular matrix?",
     "options": [],
     "answer": "1",
-    "solution": "The triangular determinant is the product of seven unit diagonal entries, hence $1$.",
+    "solution": "In unit-lower LU, $U$ records the rows left after elimination. The entries below the diagonal in $L$ record the multiples of earlier pivot rows needed to reconstruct each original row. A zero pivot may require row reordering.\n\nThe triangular determinant is the product of seven unit diagonal entries, hence $1$.",
     "pitfall": "Summing diagonal entries"
   },
   {
@@ -23,7 +23,7 @@
       "The inverse is upper triangular in every case."
     ],
     "answer": "ABC",
-    "solution": "A triangular determinant is the diagonal product. Forward solves on coordinate columns give zeros above the diagonal. A nontrivial lower shear retains a lower entry after inversion.",
+    "solution": "In unit-lower LU, $U$ records the rows left after elimination. The entries below the diagonal in $L$ record the multiples of earlier pivot rows needed to reconstruct each original row. A zero pivot may require row reordering.\n\nA triangular determinant is the diagonal product. Forward solves on coordinate columns give zeros above the diagonal. A nontrivial lower shear retains a lower entry after inversion.",
     "pitfall": "Assuming inversion transposes structure"
   },
   {
@@ -39,7 +39,7 @@
       "Solve $Ly=b$"
     ],
     "answer": "D",
-    "solution": "Set $y=Ux$. Then $Ly=b$ is solved by forward substitution before the upper solve.",
+    "solution": "In unit-lower LU, $U$ records the rows left after elimination. The entries below the diagonal in $L$ record the multiples of earlier pivot rows needed to reconstruct each original row. A zero pivot may require row reordering.\n\nSet $y=Ux$. Then $Ly=b$ is solved by forward substitution before the upper solve.",
     "pitfall": "Applying the rightmost factor first to the right side"
   },
   {
@@ -55,7 +55,7 @@
       "$P^2=I$ for every permutation"
     ],
     "answer": "AB",
-    "solution": "Permute both sides. A permutation has orthonormal rows and determinant equal to its reciprocal. Recover $A=P^TLU$, where a three-cycle differs from its transpose. Applying a three-cycle twice still moves the entries.",
+    "solution": "In unit-lower LU, $U$ records the rows left after elimination. The entries below the diagonal in $L$ record the multiples of earlier pivot rows needed to reconstruct each original row. A zero pivot may require row reordering.\n\nPermute both sides. A permutation has orthonormal rows and determinant equal to its reciprocal. Recover $A=P^TLU$, where a three-cycle differs from its transpose. Applying a three-cycle twice still moves the entries.",
     "pitfall": "Assuming every permutation undoes itself"
   },
   {
@@ -71,7 +71,7 @@
       "$2$"
     ],
     "answer": "C",
-    "solution": "Subtract twice the first row from the second. The last entry becomes $9-6=3$.",
+    "solution": "In unit-lower LU, $U$ records the rows left after elimination. The entries below the diagonal in $L$ record the multiples of earlier pivot rows needed to reconstruct each original row. A zero pivot may require row reordering.\n\nSubtract twice the first row from the second. The last entry becomes $9-6=3$.",
     "pitfall": "Keeping the original diagonal"
   },
   {
@@ -82,7 +82,7 @@
     "prompt": "Let $A=\\begin{pmatrix}4&3\\\\10&9\\end{pmatrix}$. In its factorization $A=LU$ without row swaps, $L$ is unit lower triangular and $U$ is upper triangular. Find $L_{21}$.",
     "options": [],
     "answer": "2.5",
-    "solution": "Matching column one gives $U_{11}=4$ and $4L_{21}=10$. Thus $L_{21}=2.5$. The first row of a unit lower triangular matrix starts with $1$ and has zeros elsewhere, so the first pivot of $U$ is unchanged.",
+    "solution": "In unit-lower LU, $U$ records the rows left after elimination. The entries below the diagonal in $L$ record the multiples of earlier pivot rows needed to reconstruct each original row. A zero pivot may require row reordering.\n\nMatching column one gives $U_{11}=4$ and $4L_{21}=10$. Thus $L_{21}=2.5$. The first row of a unit lower triangular matrix starts with $1$ and has zeros elsewhere, so the first pivot of $U$ is unchanged.",
     "pitfall": "Storing the negative elimination multiplier"
   },
   {
@@ -98,7 +98,7 @@
       "$\\begin{pmatrix}1&1\\\\1&0\\end{pmatrix}$"
     ],
     "answer": "B",
-    "solution": "The zero leading pivot cannot eliminate the $1$ below it. Every other candidate has a nonzero first pivot and nonzero determinant.",
+    "solution": "In unit-lower LU, $U$ records the rows left after elimination. The entries below the diagonal in $L$ record the multiples of earlier pivot rows needed to reconstruct each original row. A zero pivot may require row reordering.\n\nThe zero leading pivot cannot eliminate the $1$ below it. Every other candidate has a nonzero first pivot and nonzero determinant.",
     "pitfall": "Rejecting negative pivots"
   },
   {
@@ -114,7 +114,7 @@
       "Factors can be reused for new right sides."
     ],
     "answer": "ABD",
-    "solution": "The permutation and factors depend on the coefficient matrix. Two triangular substitutions process at most a quadratic number of entries per vector, requiring no inverse.",
+    "solution": "Substituting $A=LU$ into $Ax=b$ gives $L(Ux)=b$. Solve for $y=Ux$ from top to bottom first. With $y$ known, the upper triangular equations determine $x$ from bottom to top.\n\nThe permutation and factors depend on the coefficient matrix. Two triangular substitutions process at most a quadratic number of entries per vector, requiring no inverse.",
     "pitfall": "Repeating cubic factorization for every vector"
   },
   {
@@ -125,7 +125,7 @@
     "prompt": "Solve $Ly=(2,7,5)^T$ for $L$ with rows $(1,0,0),(3,1,0),(-1,4,1)$. Find $y_3$.",
     "options": [],
     "answer": "3",
-    "solution": "The first entries are $2$ and $7-6=1$. Then $-2+4+y_3=5$, so $y_3=3$.",
+    "solution": "Substituting $A=LU$ into $Ax=b$ gives $L(Ux)=b$. Solve for $y=Ux$ from top to bottom first. With $y$ known, the upper triangular equations determine $x$ from bottom to top.\n\nThe first entries are $2$ and $7-6=1$. Then $-2+4+y_3=5$, so $y_3=3$.",
     "pitfall": "Using the original second right-hand entry"
   },
   {
@@ -141,7 +141,7 @@
       "$2$"
     ],
     "answer": "D",
-    "solution": "Eliminate column one with multipliers $2$ and $3$. The second-column entries become $3$ and $6$, giving $L_{32}=6/3=2$.",
+    "solution": "In unit-lower LU, $U$ records the rows left after elimination. The entries below the diagonal in $L$ record the multiples of earlier pivot rows needed to reconstruct each original row. A zero pivot may require row reordering.\n\nEliminate column one with multipliers $2$ and $3$. The second-column entries become $3$ and $6$, giving $L_{32}=6/3=2$.",
     "pitfall": "Dividing unreduced entries"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "A nonsingular matrix of order $4$ has successive leading principal determinants $2,-6,24,120$. In its factorization $A=LU$ without row swaps, $L$ is unit lower triangular and $U$ is upper triangular. Find the sum of the diagonal entries of $U$.",
     "options": [],
     "answer": "0",
-    "solution": "Successive determinant ratios give $2,-3,-4,5$. Their sum is zero. These ratios are the pivots because each leading determinant is the product of the corresponding leading entries on the diagonal of $U$.",
+    "solution": "In unit-lower LU, $U$ records the rows left after elimination. The entries below the diagonal in $L$ record the multiples of earlier pivot rows needed to reconstruct each original row. A zero pivot may require row reordering.\n\nSuccessive determinant ratios give $2,-3,-4,5$. Their sum is zero. These ratios are the pivots because each leading determinant is the product of the corresponding leading entries on the diagonal of $U$.",
     "pitfall": "Summing minors directly"
   },
   {
@@ -168,7 +168,7 @@
       "Existence implies all leading principal minors are nonzero."
     ],
     "answer": "BCD",
-    "solution": "Nonzero leading minors give nonzero successive pivot ratios. Conversely each leading determinant multiplies nonzero pivots. Comparing two factorizations yields a unit lower matrix that is upper, hence identity. A coordinate swap obstructs existence.",
+    "solution": "In unit-lower LU, $U$ records the rows left after elimination. The entries below the diagonal in $L$ record the multiples of earlier pivot rows needed to reconstruct each original row. A zero pivot may require row reordering.\n\nNonzero leading minors give nonzero successive pivot ratios. Conversely each leading determinant multiplies nonzero pivots. Comparing two factorizations yields a unit lower matrix that is upper, hence identity. A coordinate swap obstructs existence.",
     "pitfall": "Ignoring leading submatrices"
   },
   {
@@ -184,7 +184,7 @@
       "$U=L^T$"
     ],
     "answer": "BC",
-    "solution": "Each pivot is a ratio of consecutive positive leading minors, starting with denominator $1$. Set $R=D^{-1}U$, which is unit upper triangular. Symmetry gives $LDR=R^TDL^T$. Uniqueness of the unit-lower LU decomposition gives $L=R^T$. Thus $U=DL^T$ and $A=(LD^{1/2})(LD^{1/2})^T$. For rows $(2,1),(1,2)$ the pivots are $2,3/2$, while the eigenvalues are $3$ and $1$. This also disproves $U=L^T$ in general.",
+    "solution": "In unit-lower LU, $U$ records the rows left after elimination. The entries below the diagonal in $L$ record the multiples of earlier pivot rows needed to reconstruct each original row. A zero pivot may require row reordering.\n\nEach pivot is a ratio of consecutive positive leading minors, starting with denominator $1$. Set $R=D^{-1}U$, which is unit upper triangular. Symmetry gives $LDR=R^TDL^T$. Uniqueness of the unit-lower LU decomposition gives $L=R^T$. Thus $U=DL^T$ and $A=(LD^{1/2})(LD^{1/2})^T$. For rows $(2,1),(1,2)$ the pivots are $2,3/2$, while the eigenvalues are $3$ and $1$. This also disproves $U=L^T$ in general.",
     "pitfall": "Omitting the diagonal scaling"
   },
   {
@@ -200,7 +200,7 @@
       "$21/8$"
     ],
     "answer": "B",
-    "solution": "The lower multiplier is $1/d_{k-1}$, so $d_k=3-1/d_{k-1}$. Starting at $3$ gives $8/3,21/8,55/21$.",
+    "solution": "Eliminating the subdiagonal one uses the previous pivot $d_{k-1}$. The superdiagonal entry of that pivot row is still one, so the next diagonal loses exactly the multiplier times one.\n\nThe lower multiplier is $1/d_{k-1}$, so $d_k=3-1/d_{k-1}$. Starting at $3$ gives $8/3,21/8,55/21$.",
     "pitfall": "Using the original diagonal as every denominator"
   },
   {
@@ -211,7 +211,7 @@
     "prompt": "The rows of $A$ are $(4,1,0)$, $(2,1,1)$ and $(1,3,2)$. Use partial pivoting to form $PA=LU$ with $L$ unit lower triangular and $U$ upper triangular. Find $4L_{21}$ in the final factorization.",
     "options": [],
     "answer": "1",
-    "solution": "The first multipliers are $1/2,1/4$. Updated column two has candidates $1/2,11/4$, forcing a swap. Swap the stored multipliers too, giving $4L_{21}=1$.",
+    "solution": "In unit-lower LU, $U$ records the rows left after elimination. The entries below the diagonal in $L$ record the multiples of earlier pivot rows needed to reconstruct each original row. A zero pivot may require row reordering.\n\nThe first multipliers are $1/2,1/4$. Updated column two has candidates $1/2,11/4$, forcing a swap. Swap the stored multipliers too, giving $4L_{21}=1$.",
     "pitfall": "Leaving earlier multipliers in place"
   }
 ]

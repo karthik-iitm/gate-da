@@ -12,7 +12,7 @@
       "$-1$"
     ],
     "answer": "A",
-    "solution": "Swapping the equal rows preserves the matrix and negates its determinant, forcing zero.",
+    "solution": "The determinant measures signed volume. A repeated direction collapses the volume, interchanging directions reverses its sign and scaling one direction scales the volume once. For a two-dimensional matrix the signed area is $ad-bc$.\n\nSwapping the equal rows preserves the matrix and negates its determinant, forcing zero.",
     "pitfall": "Assuming other rows can restore independence"
   },
   {
@@ -28,7 +28,7 @@
       "Double one row and halve a different row, then swap them"
     ],
     "answer": "BC",
-    "solution": "Transpose preserves the signed expansion. Row addition contributes a zero repeated-row term. Two swaps cancel their signs. The scaling factors cancel, leaving the sign change of one swap.",
+    "solution": "The determinant measures signed volume. A repeated direction collapses the volume, interchanging directions reverses its sign and scaling one direction scales the volume once. For a two-dimensional matrix the signed area is $ad-bc$.\n\nTranspose preserves the signed expansion. Row addition contributes a zero repeated-row term. Two swaps cancel their signs. The scaling factors cancel, leaving the sign change of one swap.",
     "pitfall": "Ignoring column swaps"
   },
   {
@@ -39,7 +39,7 @@
     "prompt": "Compute the determinant of the matrix with rows $(4,3),(2,5)$.",
     "options": [],
     "answer": "14",
-    "solution": "The signed products give $4\\cdot5-3\\cdot2=14$.",
+    "solution": "The determinant measures signed volume. A repeated direction collapses the volume, interchanging directions reverses its sign and scaling one direction scales the volume once. For a two-dimensional matrix the signed area is $ad-bc$.\n\nThe signed products give $4\\cdot5-3\\cdot2=14$.",
     "pitfall": "Adding diagonal products"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "If $A$ has order $3$ and determinant $4$, find $\\det(-2A)$.",
     "options": [],
     "answer": "-32",
-    "solution": "Each of three rows acquires factor $-2$, giving $(-2)^3\\cdot4=-32$.",
+    "solution": "The determinant measures signed volume. A repeated direction collapses the volume, interchanging directions reverses its sign and scaling one direction scales the volume once. For a two-dimensional matrix the signed area is $ad-bc$.\n\nEach of three rows acquires factor $-2$, giving $(-2)^3\\cdot4=-32$.",
     "pitfall": "Scaling just once"
   },
   {
@@ -66,7 +66,7 @@
       "$1/2$"
     ],
     "answer": "A",
-    "solution": "The determinant of a product is the product of the determinants. Transposition preserves the determinant and inversion takes its reciprocal, giving $\\det(A^TB^{-1})=6/3=2$.",
+    "solution": "The determinant measures signed volume. A repeated direction collapses the volume, interchanging directions reverses its sign and scaling one direction scales the volume once. For a two-dimensional matrix the signed area is $ad-bc$.\n\nThe determinant of a product is the product of the determinants. Transposition preserves the determinant and inversion takes its reciprocal, giving $\\det(A^TB^{-1})=6/3=2$.",
     "pitfall": "Inverting the wrong factor"
   },
   {
@@ -82,7 +82,7 @@
       "Trace vanishes."
     ],
     "answer": "ABC",
-    "solution": "A nontrivial kernel gives a column relation and a zero eigenvalue. The diagonal $(1,-1)$ has zero trace but is invertible.",
+    "solution": "The determinant measures signed volume. A repeated direction collapses the volume, interchanging directions reverses its sign and scaling one direction scales the volume once. For a two-dimensional matrix the signed area is $ad-bc$.\n\nA nontrivial kernel gives a column relation and a zero eigenvalue. The diagonal $(1,-1)$ has zero trace but is invertible.",
     "pitfall": "Using trace as a singularity test"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "Find the determinant with successive rows $(1,x,x^2)$ for $x=1,3,6$.",
     "options": [],
     "answer": "30",
-    "solution": "Subtract row one from both others. The remaining determinant is $2\\cdot35-5\\cdot8=30$.",
+    "solution": "The determinant measures signed volume. A repeated direction collapses the volume, interchanging directions reverses its sign and scaling one direction scales the volume once. For a two-dimensional matrix the signed area is $ad-bc$.\n\nSubtract row one from both others. The remaining determinant is $2\\cdot35-5\\cdot8=30$.",
     "pitfall": "Reversing row order"
   },
   {
@@ -109,7 +109,7 @@
       "$27$"
     ],
     "answer": "D",
-    "solution": "Use $\\operatorname{adj}A=3A^{-1}$. The determinant is $3^4/3=27$. The fourth power appears because multiplying the inverse by a scalar multiplies each of its four rows by that scalar.",
+    "solution": "The entries of the adjugate are signed minors of order $n-1$, transposed. They all vanish if the rank is below $n-1$. The identity $A\\operatorname{adj}(A)=\\det(A)I$ still holds for singular matrices.\n\nUse $\\operatorname{adj}A=3A^{-1}$. The determinant is $3^4/3=27$. The fourth power appears because multiplying the inverse by a scalar multiplies each of its four rows by that scalar.",
     "pitfall": "Forgetting inverse scaling"
   },
   {
@@ -125,7 +125,7 @@
       "$\\det(A^TA)\\ge0$"
     ],
     "answer": "ACD",
-    "solution": "Product and transpose rules give the square. A reflection has determinant $-1$ and Gram determinant $1$.",
+    "solution": "The determinant measures signed volume. A repeated direction collapses the volume, interchanging directions reverses its sign and scaling one direction scales the volume once. For a two-dimensional matrix the signed area is $ad-bc$.\n\nProduct and transpose rules give the square. A reflection has determinant $-1$ and Gram determinant $1$.",
     "pitfall": "Dropping the square"
   },
   {
@@ -141,7 +141,7 @@
       "$30$"
     ],
     "answer": "A",
-    "solution": "The cyclic row movement costs five swaps. Column reversal costs three swaps, exchanging the outside pair, then the next pair and the middle pair. The eight swaps together preserve sign. Negating one row changes $5$ to $-5$.",
+    "solution": "The determinant measures signed volume. A repeated direction collapses the volume, interchanging directions reverses its sign and scaling one direction scales the volume once. For a two-dimensional matrix the signed area is $ad-bc$.\n\nThe cyclic row movement costs five swaps. Column reversal costs three swaps, exchanging the outside pair, then the next pair and the middle pair. The eight swaps together preserve sign. Negating one row changes $5$ to $-5$.",
     "pitfall": "Counting six swaps"
   },
   {
@@ -157,7 +157,7 @@
       "$D(u+v)=D(u)D(v)$ for every pair $u,v$"
     ],
     "answer": "AC",
-    "solution": "Cofactor expansion gives $D(u)=\\sum_j c_j u_j$ with fixed coefficients, hence additivity and $D(3u)=3D(u)$. For a matrix of order $2$ with second row $(0,1)$, we have $D(u)=u_1$. Then $D(0,1)=0$ despite a nonzero input. Taking $u=v=(1,0)$ gives $2$ for the sum but $1$ for the product.",
+    "solution": "The determinant measures signed volume. A repeated direction collapses the volume, interchanging directions reverses its sign and scaling one direction scales the volume once. For a two-dimensional matrix the signed area is $ad-bc$.\n\nCofactor expansion gives $D(u)=\\sum_j c_j u_j$ with fixed coefficients, hence additivity and $D(3u)=3D(u)$. For a matrix of order $2$ with second row $(0,1)$, we have $D(u)=u_1$. Then $D(0,1)=0$ despite a nonzero input. Taking $u=v=(1,0)$ gives $2$ for the sum but $1$ for the product.",
     "pitfall": "Extending row linearity to the entire matrix"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "A matrix of order $5$ has $3$ on its diagonal and $1$ elsewhere. Find its determinant.",
     "options": [],
     "answer": "112",
-    "solution": "Write $2I+J$. The constant direction has eigenvalue $7$ and four perpendicular directions have eigenvalue $2$. Multiply $7\\cdot16$.",
+    "solution": "A rank-one update $uv^T$ acts only through the scalar $v^Tx$. On the kernel of $v^T$, $I+uv^T$ is the identity. The remaining determinant factor is $1+v^Tu$.\n\nWrite $2I+J$. The constant direction has eigenvalue $7$ and four perpendicular directions have eigenvalue $2$. Multiply $7\\cdot16$.",
     "pitfall": "Treating a dense matrix as triangular"
   },
   {
@@ -184,7 +184,7 @@
       "$7$"
     ],
     "answer": "B",
-    "solution": "Eliminate either diagonal block in $\\begin{pmatrix}I&A\\\\-B&I\\end{pmatrix}$ to equate the two unit-shift determinants. Scaling five rows then gives $2^5\\cdot7=224$.",
+    "solution": "A rank-one update $uv^T$ acts only through the scalar $v^Tx$. On the kernel of $v^T$, $I+uv^T$ is the identity. The remaining determinant factor is $1+v^Tu$.\n\nEliminate either diagonal block in $\\begin{pmatrix}I&A\\\\-B&I\\end{pmatrix}$ to equate the two unit-shift determinants. Scaling five rows then gives $2^5\\cdot7=224$.",
     "pitfall": "Using the smaller dimension for scaling"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "An order-$8$ matrix has diagonal $2$, both adjacent diagonals $-1$ and all remaining entries zero. Find its determinant.",
     "options": [],
     "answer": "9",
-    "solution": "Expand at the last row to obtain $D_n=2D_{n-1}-D_{n-2}$ with $D_0=1,D_1=2$. Consecutive differences stay $1$, giving $D_8=9$.",
+    "solution": "Let $D_n$ denote the determinant of the leading block of order $n$. In the last row, the diagonal contributes $2D_{n-1}$. The entry $-1$ immediately to its left has a negative cofactor sign. Its minor has just one nonzero entry in the last column, another $-1$, giving a net contribution of $-D_{n-2}$.\n\nRearrange the recurrence as $$D_n-D_{n-1}=D_{n-1}-D_{n-2}.$$Since $D_1=2$ and $D_2=4-1=3$, every step adds one. Thus $D_8=2+7=9$.",
     "pitfall": "Losing the cofactor sign"
   },
   {
@@ -211,7 +211,7 @@
       "Each column of $\\operatorname{adj}(A)$ belongs to $\\ker A$."
     ],
     "answer": "AD",
-    "solution": "Some order-four minor is nonzero. The product with the adjugate is zero, so its nonzero column space lies in a one-dimensional kernel. Rank is exactly one. For $A$ with ones directly above the diagonal and zeros elsewhere, the only nonzero adjugate entry is at $(1,5)$.",
+    "solution": "The entries of the adjugate are signed minors of order $n-1$, transposed. They all vanish if the rank is below $n-1$. The identity $A\\operatorname{adj}(A)=\\det(A)I$ still holds for singular matrices.\n\nSome order-four minor is nonzero. The product with the adjugate is zero, so its nonzero column space lies in a one-dimensional kernel. Rank is exactly one. For $A$ with ones directly above the diagonal and zeros elsewhere, the only nonzero adjugate entry is at $(1,5)$.",
     "pitfall": "Assuming singularity annihilates every cofactor"
   }
 ]

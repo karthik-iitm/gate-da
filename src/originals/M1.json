@@ -12,7 +12,7 @@
       "Predict whether it rains"
     ],
     "answer": "A",
-    "solution": "Rainfall amount is quantitative. The two label tasks are classification and grouping is clustering.",
+    "solution": "Regression predicts a numerical quantity for which the size of an error has meaning. Encoding labels as numbers would still leave a category prediction task.\n\nRainfall amount is quantitative. The two label tasks are classification and grouping is clustering.",
     "pitfall": "Confusing a numeric label with quantity"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A model predicts $7$ minutes for a trip lasting $11$ minutes. Find its squared error.",
     "options": [],
     "answer": "16",
-    "solution": "The residual is $11-7=4$. Squaring gives $16$.",
+    "solution": "The loss is $(y-\\hat y)^2$. Its units are squared and reversing the subtraction changes only the sign before squaring. Absolute loss would instead keep just the magnitude of the miss.\n\nThe residual is $11-7=4$. Squaring gives $16$.",
     "pitfall": "Reporting absolute error"
   },
   {
@@ -39,7 +39,7 @@
       "Find principal directions of unlabelled data"
     ],
     "answer": "AB",
-    "solution": "Prices and language tags supply target outputs. The other tasks use only input structure.",
+    "solution": "Classify a method by what it learns. A target supplied for each example supports supervised prediction. A model of how inputs arise within classes can also generate data, while a conditional model directly estimates labels given inputs.\n\nPrices and language tags supply target outputs. The other tasks use only input structure.",
     "pitfall": "Requiring categorical labels"
   },
   {
@@ -55,7 +55,7 @@
       "$10$"
     ],
     "answer": "B",
-    "solution": "Differentiating the sum gives $6c-24$. Its unique zero is $4$ and curvature is positive.",
+    "solution": "For squared loss, write $Y-c=(Y-\\mu)+(\\mu-c)$ with $\\mu=E[Y]$. The cross term averages to zero, so expected loss is $\\operatorname{Var}(Y)+(\\mu-c)^2$. This explains both the penalty for a miss and why the mean is optimal.\n\nDifferentiating the sum gives $6c-24$. Its unique zero is $4$ and curvature is positive.",
     "pitfall": "Using the median"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "Find the mean absolute error for residuals $-3,0,2,-7$.",
     "options": [],
     "answer": "3",
-    "solution": "The magnitudes sum to $12$. Divide by four observations to get $3$.",
+    "solution": "Moving a prediction right by a small amount increases absolute loss on observations to its left and decreases it on those to its right. A median balances the two sides for equal costs. Unequal costs shift that balance.\n\nThe magnitudes sum to $12$. Divide by four observations to get $3$.",
     "pitfall": "Cancelling signed errors"
   },
   {
@@ -82,7 +82,7 @@
       "The value $1.5$ is a valid class label."
     ],
     "answer": "BC",
-    "solution": "The codes are identifiers. Relabelling changes code distances but leaves class membership intact. Only the three labels are valid decisions.",
+    "solution": "Classify a method by what it learns. A target supplied for each example supports supervised prediction. A model of how inputs arise within classes can also generate data, while a conditional model directly estimates labels given inputs.\n\nThe codes are identifiers. Relabelling changes code distances but leaves class membership intact. Only the three labels are valid decisions.",
     "pitfall": "Interpreting identifiers as measurements"
   },
   {
@@ -98,7 +98,7 @@
       "Only $2$"
     ],
     "answer": "B",
-    "solution": "Between the middle values two distances increase and two decrease equally. Outside that interval moving inward decreases total loss.",
+    "solution": "Moving a prediction right by a small amount increases absolute loss on observations to its left and decreases it on those to its right. A median balances the two sides for equal costs. Unequal costs shift that balance.\n\nBetween the middle values two distances increase and two decrease equally. Outside that interval moving inward decreases total loss.",
     "pitfall": "Assuming a unique median"
   },
   {
@@ -114,7 +114,7 @@
       "The root mean squared error is multiplied by $3$."
     ],
     "answer": "BCD",
-    "solution": "Absolute values scale by $3$ and squares by $9$. Taking a square root restores factor $3$. Signed means acquire factor $-3$.",
+    "solution": "For squared loss, write $Y-c=(Y-\\mu)+(\\mu-c)$ with $\\mu=E[Y]$. The cross term averages to zero, so expected loss is $\\operatorname{Var}(Y)+(\\mu-c)^2$. This explains both the penalty for a miss and why the mean is optimal.\n\nAbsolute values scale by $3$ and squares by $9$. Taking a square root restores factor $3$. Signed means acquire factor $-3$.",
     "pitfall": "Ignoring the root"
   },
   {
@@ -125,7 +125,7 @@
     "prompt": "At a fixed input, $Y$ takes $2$ and $8$ with probabilities $0.75$ and $0.25$. Find the minimum expected squared loss.",
     "options": [],
     "answer": "6.75",
-    "solution": "The optimum is the mean $3.5$. The risk is $0.75(1.5)^2+0.25(4.5)^2=6.75$.",
+    "solution": "For squared loss, write $Y-c=(Y-\\mu)+(\\mu-c)$ with $\\mu=E[Y]$. The cross term averages to zero, so expected loss is $\\operatorname{Var}(Y)+(\\mu-c)^2$. This explains both the penalty for a miss and why the mean is optimal.\n\nThe optimum is the mean $3.5$. The risk is $0.75(1.5)^2+0.25(4.5)^2=6.75$.",
     "pitfall": "Returning the prediction"
   },
   {
@@ -141,7 +141,7 @@
       "$5$"
     ],
     "answer": "A",
-    "solution": "Between demand values the slope is $4F(c)-3$. It remains negative through cumulative mass $0.7$ and turns positive at $9$. Thus choose the $75$th percentile.",
+    "solution": "Moving a prediction right by a small amount increases absolute loss on observations to its left and decreases it on those to its right. A median balances the two sides for equal costs. Unequal costs shift that balance.\n\nBetween demand values the slope is $4F(c)-3$. It remains negative through cumulative mass $0.7$ and turns positive at $9$. Thus choose the $75$th percentile.",
     "pitfall": "Swapping costs"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "A constant $c$ minimizes $(c-1)^2+3(c-5)^2+4(c-8)^2$. Find $c$.",
     "options": [],
     "answer": "6",
-    "solution": "Setting the derivative to zero gives $8c=1+15+32=48$. Divide by total weight $8$.",
+    "solution": "Each weight acts like a repetition count. Differentiating the objective and dividing by two gives $(c-1)+3(c-5)+4(c-8)=0$. The positive quadratic coefficient guarantees a minimum.\n\nSetting the derivative to zero gives $8c=1+15+32=48$. Divide by total weight $8$.",
     "pitfall": "Dividing by sample count"
   },
   {
@@ -168,7 +168,7 @@
       "At $p=1$, the expected log loss is finite."
     ],
     "answer": "AB",
-    "solution": "The mean minimizes squared loss. Log risk has derivative $(p-0.7)/(p(1-p))$ inside the interval and diverges at $1$. Absolute loss selects the median $1$.",
+    "solution": "For squared loss, write $Y-c=(Y-\\mu)+(\\mu-c)$ with $\\mu=E[Y]$. The cross term averages to zero, so expected loss is $\\operatorname{Var}(Y)+(\\mu-c)^2$. This explains both the penalty for a miss and why the mean is optimal.\n\nThe mean minimizes squared loss. Log risk has derivative $(p-0.7)/(p(1-p))$ inside the interval and diverges at $1$. Absolute loss selects the median $1$.",
     "pitfall": "Confusing probability estimation with decisions"
   },
   {
@@ -179,7 +179,7 @@
     "prompt": "A binary feature takes its two values with equal probability. The corresponding conditional means of a response are $2$ and $10$, and its conditional variances are $3$ and $7$. Under squared loss, how much lower is the minimum expected loss when the feature is observed than when a single constant prediction must be used?",
     "options": [],
     "answer": "16",
-    "solution": "With the feature the risk is $5$. Without it add the variance of the conditional means, $(4^2+4^2)/2=16$. Only that extra term disappears.",
+    "solution": "For squared loss, write $Y-c=(Y-\\mu)+(\\mu-c)$ with $\\mu=E[Y]$. The cross term averages to zero, so expected loss is $\\operatorname{Var}(Y)+(\\mu-c)^2$. This explains both the penalty for a miss and why the mean is optimal.\n\nWith the feature the risk is $5$. Without it add the variance of the conditional means, $(4^2+4^2)/2=16$. Only that extra term disappears.",
     "pitfall": "Including irreducible variance"
   },
   {
@@ -195,7 +195,7 @@
       "The residual $Y-m$ is independent of $X$."
     ],
     "answer": "ABC",
-    "solution": "Since $E[Y-m\\mid X]=0$, the residual is orthogonal to every square-integrable function of $X$, including $g$ and $m-g$. Expanding $(Y-g)^2$ and taking expectations therefore gives an excess risk of $E[(m-g)^2]$. It vanishes only if $g=m$ almost surely. The conditional variance of the residual can still depend on $X$, so independence need not hold.",
+    "solution": "For squared loss, write $Y-c=(Y-\\mu)+(\\mu-c)$ with $\\mu=E[Y]$. The cross term averages to zero, so expected loss is $\\operatorname{Var}(Y)+(\\mu-c)^2$. This explains both the penalty for a miss and why the mean is optimal.\n\nSince $E[Y-m\\mid X]=0$, the residual is orthogonal to every square-integrable function of $X$, including $g$ and $m-g$. Expanding $(Y-g)^2$ and taking expectations therefore gives an excess risk of $E[(m-g)^2]$. It vanishes only if $g=m$ almost surely. The conditional variance of the residual can still depend on $X$, so independence need not hold.",
     "pitfall": "Equating orthogonality and independence"
   },
   {
@@ -211,7 +211,7 @@
       "$0$"
     ],
     "answer": "B",
-    "solution": "For $0<c<2$ the derivative sum is $2c-2$. It crosses zero at $1$. Each derivative is nondecreasing, so this is the unique minimum.",
+    "solution": "Moving a prediction right by a small amount increases absolute loss on observations to its left and decreases it on those to its right. A median balances the two sides for equal costs. Unequal costs shift that balance.\n\nFor $0<c<2$ the derivative sum is $2c-2$. It crosses zero at $1$. Each derivative is nondecreasing, so this is the unique minimum.",
     "pitfall": "Clipping the targets themselves"
   }
 ]

@@ -12,7 +12,7 @@
       "$6$"
     ],
     "answer": "D",
-    "solution": "The first pop removes $9$. The two pushes place $6$ above $8$, so $6$ leaves next.",
+    "solution": "Record the contents from bottom to top. Each push increases the height by one and each pop decreases it by one. Even with enough space, a requested item cannot leave while a later unremoved item covers it.\n\nThe first pop removes $9$. The two pushes place $6$ above $8$, so $6$ leaves next.",
     "pitfall": "Returning the first value pushed",
     "figure": {
       "path": "illustrations/D4-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "Starting from the stack shown, repeat the following operation three times. Pop one item and push two items. How many items remain? Assume unlimited capacity.",
     "options": [],
     "answer": "5",
-    "solution": "Each repetition adds one item overall. Starting at $2$ gives $2+3=5$.",
+    "solution": "Record the contents from bottom to top. Each push increases the height by one and each pop decreases it by one. Even with enough space, a requested item cannot leave while a later unremoved item covers it.\n\nEach repetition adds one item overall. Starting at $2$ gives $2+3=5$.",
     "pitfall": "Counting pushes without pops",
     "figure": {
       "path": "illustrations/D4-02.svg",
@@ -47,7 +47,7 @@
       "Pushing $3$ and immediately popping it restores the stack."
     ],
     "answer": "ABD",
-    "solution": "The top is $7$ with $1$ beneath it. Peeks never change the size. A matched push and pop restores all previous entries.",
+    "solution": "Record the contents from bottom to top. Each push increases the height by one and each pop decreases it by one. Even with enough space, a requested item cannot leave while a later unremoved item covers it.\n\nThe top is $7$ with $1$ beneath it. Peeks never change the size. A matched push and pop restores all previous entries.",
     "pitfall": "Treating peek as pop",
     "figure": {
       "path": "illustrations/D4-03.svg",
@@ -67,7 +67,7 @@
       "$-7$"
     ],
     "answer": "B",
-    "solution": "Subtracting gives $9-4=5$. Multiplying by $2$ gives $10$, then adding $3$ gives $13$.",
+    "solution": "A binary operator consumes the top two values and puts one result back, reducing depth by one. The first value popped is the right operand, which matters for subtraction and division.\n\nSubtracting gives $9-4=5$. Multiplying by $2$ gives $10$, then adding $3$ gives $13$.",
     "pitfall": "Reversing the operands"
   },
   {
@@ -78,7 +78,7 @@
     "prompt": "A parser pushes one entry for each opening bracket and pops on a matching close. Starting empty, what maximum stack size is reached while reading this string?\n`( [ ] { ( [ ] ) } )`",
     "options": [],
     "answer": "4",
-    "solution": "The successive depths are $1,2,1,2,3,4,3,2,1,0$. The inner square bracket produces the peak.",
+    "solution": "Record the contents from bottom to top. Each push increases the height by one and each pop decreases it by one. Even with enough space, a requested item cannot leave while a later unremoved item covers it.\n\nThe successive depths are $1,2,1,2,3,4,3,2,1,0$. The inner square bracket produces the peak.",
     "pitfall": "Counting every opening symbol regardless of closing symbols"
   },
   {
@@ -94,7 +94,7 @@
       "`RPPP`"
     ],
     "answer": "AC",
-    "solution": "A and C never have more removals than pushes in a prefix. B fails on its third operation and D fails immediately.",
+    "solution": "Record the contents from bottom to top. Each push increases the height by one and each pop decreases it by one. Even with enough space, a requested item cannot leave while a later unremoved item covers it.\n\nA and C never have more removals than pushes in a prefix. B fails on its third operation and D fails immediately.",
     "pitfall": "Checking just the final size"
   },
   {
@@ -110,7 +110,7 @@
       "$4$"
     ],
     "answer": "A",
-    "solution": "Push $1$ and $2$, pop $2$, then push $3$ and $4$. The three items $1$, $3$ and $4$ must coexist. Pop $4$ and $3$, push and pop $5$, then pop $1$.",
+    "solution": "Record the contents from bottom to top. Each push increases the height by one and each pop decreases it by one. Even with enough space, a requested item cannot leave while a later unremoved item covers it.\n\nPush $1$ and $2$, pop $2$, then push $3$ and $4$. The three items $1$, $3$ and $4$ must coexist. Pop $4$ and $3$, push and pop $5$, then pop $1$.",
     "pitfall": "Ignoring the item retained until the end"
   },
   {
@@ -121,7 +121,7 @@
     "prompt": "A postfix evaluator starts with an empty operand stack. It pushes each operand and replaces the top two values with one result at each binary operator. Assume all operations are defined. What minimum stack capacity is sufficient?\n`a b c * d e + / + f -`",
     "options": [],
     "answer": "4",
-    "solution": "The depths are $1,2,3,2,3,4,3,2,1,2,1$. The peak occurs immediately after reading $e$.",
+    "solution": "A binary operator consumes the top two values and puts one result back, reducing depth by one. The first value popped is the right operand, which matters for subtraction and division.\n\nThe depths are $1,2,3,2,3,4,3,2,1,2,1$. The peak occurs immediately after reading $e$.",
     "pitfall": "Counting the total number of operands"
   },
   {
@@ -137,7 +137,7 @@
       "$2,4,1,3$"
     ],
     "answer": "AC",
-    "solution": "A reverses two adjacent pairs. C pushes everything before popping. In B, $2$ blocks $1$ after $3$ leaves. In D, $3$ blocks $1$ after $4$ leaves.",
+    "solution": "Record the contents from bottom to top. Each push increases the height by one and each pop decreases it by one. Even with enough space, a requested item cannot leave while a later unremoved item covers it.\n\nA reverses two adjacent pairs. C pushes everything before popping. In B, $2$ blocks $1$ after $3$ leaves. In D, $3$ blocks $1$ after $4$ leaves.",
     "pitfall": "Assuming any permutation is possible"
   },
   {
@@ -153,7 +153,7 @@
       "`[3, 2, 1, 1, 0]`"
     ],
     "answer": "B",
-    "solution": "The second $3$ does not remove the first. At index $3$, the value $5$ resolves indices $2$, $1$ and $0$ at distances $1$, $2$ and $3$. Neither remaining entry is resolved.",
+    "solution": "The top of an auxiliary stack summarizes the unresolved prefix. When a new value rules out a candidate, that candidate can be removed permanently. A stored previous minimum or boundary becomes visible again after a pop.\n\nThe second $3$ does not remove the first. At index $3$, the value $5$ resolves indices $2$, $1$ and $0$ at distances $1$, $2$ and $3$. Neither remaining entry is resolved.",
     "pitfall": "Using a non-strict comparison"
   },
   {
@@ -164,7 +164,7 @@
     "prompt": "Five distinct items arrive in increasing order from $1$ to $5$. Pops may occur between successive pushes and after the final push. Each item must pass through one initially empty stack of capacity two. How many different complete output permutations are possible?",
     "options": [],
     "answer": "16",
-    "solution": "The first push is forced. Whenever one item is held and input remains, either pop then push, or push then pop. Both return to height one, consume one new item and produce different next outputs. There are four independent choices and one forced final pop, giving $2^4=16$ distinct outputs.",
+    "solution": "Record the contents from bottom to top. Each push increases the height by one and each pop decreases it by one. Even with enough space, a requested item cannot leave while a later unremoved item covers it.\n\nThe first push is forced. Whenever one item is held and input remains, either pop then push, or push then pop. Both return to height one, consume one new item and produce different next outputs. There are four independent choices and one forced final pop, giving $2^4=16$ distinct outputs.",
     "pitfall": "Counting unrestricted stack permutations"
   },
   {
@@ -180,7 +180,7 @@
       "The auxiliary values are nonincreasing from bottom to top."
     ],
     "answer": "ACD",
-    "solution": "Each surviving record represents a minimum at its depth. Equal values need duplicate records. A constant input fills both stacks equally, and each new record is no larger than its predecessor.",
+    "solution": "The top of an auxiliary stack summarizes the unresolved prefix. When a new value rules out a candidate, that candidate can be removed permanently. A stored previous minimum or boundary becomes visible again after a pop.\n\nEach surviving record represents a minimum at its depth. Equal values need duplicate records. A constant input fills both stacks equally, and each new record is no larger than its predecessor.",
     "pitfall": "Dropping equal minima"
   },
   {
@@ -196,7 +196,7 @@
       "$7$"
     ],
     "answer": "C",
-    "solution": "Push through $3$ and pop twice. Push through $5$ and pop twice. Push $6$ and $7$, then pop $7$. Now $6$ blocks $1$. The first five outputs are possible and no earlier move could have removed $6$ legally.",
+    "solution": "Record the contents from bottom to top. Each push increases the height by one and each pop decreases it by one. Even with enough space, a requested item cannot leave while a later unremoved item covers it.\n\nPush through $3$ and pop twice. Push through $5$ and pop twice. Push $6$ and $7$, then pop $7$. Now $6$ blocks $1$. The first five outputs are possible and no earlier move could have removed $6$ legally.",
     "pitfall": "Looking only at the next unread input"
   },
   {
@@ -207,7 +207,7 @@
     "prompt": "The bars shown have unit width. What is the largest area of an axis-aligned rectangle with base on the horizontal axis that fits under the histogram?",
     "options": [],
     "answer": "10",
-    "solution": "Heights $1$, $2$, $3$, $5$ and $6$ give best areas $6$, $8$, $6$, $10$ and $6$. The adjacent bars of heights $5$ and $6$ support a rectangle of width $2$ and height $5$.",
+    "solution": "For any chosen height, the widest feasible rectangle spans consecutive bars all reaching that height. Between two distinct bar heights, raising the rectangle to the next height preserves its width. Thus only actual bar heights need checking.\n\nHeights $1$, $2$, $3$, $5$ and $6$ give best areas $6$, $8$, $6$, $10$ and $6$. The adjacent bars of heights $5$ and $6$ support a rectangle of width $2$ and height $5$.",
     "pitfall": "Combining nonadjacent bars",
     "figure": {
       "path": "illustrations/D4-14.svg",
@@ -227,7 +227,7 @@
       "If $i=j-1$, no push can succeed without a preceding pop."
     ],
     "answer": "ACD",
-    "solution": "The two sizes are $i+1$ and $n-j$. Adding gives $n+i+1-j$. The unused interval lies strictly between the tops. Adjacent tops leave no space.",
+    "solution": "Record the contents from bottom to top. Each push increases the height by one and each pop decreases it by one. Even with enough space, a requested item cannot leave while a later unremoved item covers it.\n\nThe two sizes are $i+1$ and $n-j$. Adding gives $n+i+1-j$. The unused interval lies strictly between the tops. Adjacent tops leave no space.",
     "pitfall": "Omitting one occupied endpoint"
   }
 ]

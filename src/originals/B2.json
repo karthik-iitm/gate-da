@@ -12,7 +12,7 @@
       "$240$"
     ],
     "answer": "A",
-    "solution": "Degree counts attributes. The $80$ tuples give cardinality, while the three attributes give degree $3$.",
+    "solution": "A schema specifies the available columns and domains. Their Cartesian product lists possible tuples. A relation under set semantics chooses a subset of that list, so each possible tuple is either present once or absent.\n\nDegree counts attributes. The $80$ tuples give cardinality, while the three attributes give degree $3$.",
     "pitfall": "Counting rows"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A relation has two attributes with domain sizes $7$ and $4$. With no further constraints, how many distinct tuples are possible?",
     "options": [],
     "answer": "28",
-    "solution": "The Cartesian product has $7\\cdot4=28$ elements. A relation can contain any subset.",
+    "solution": "A schema specifies the available columns and domains. Their Cartesian product lists possible tuples. A relation under set semantics chooses a subset of that list, so each possible tuple is either present once or absent.\n\nThe Cartesian product has $7\\cdot4=28$ elements. A relation can contain any subset.",
     "pitfall": "Adding sizes"
   },
   {
@@ -39,7 +39,7 @@
       "Permuting rows"
     ],
     "answer": "ABD",
-    "solution": "Neither display order matters. Union with an existing member is idempotent. Removing a member changes the set.",
+    "solution": "A schema specifies the available columns and domains. Their Cartesian product lists possible tuples. A relation under set semantics chooses a subset of that list, so each possible tuple is either present once or absent.\n\nNeither display order matters. Union with an existing member is idempotent. Removing a member changes the set.",
     "pitfall": "Using SQL bag semantics"
   },
   {
@@ -55,7 +55,7 @@
       "Only the instance"
     ],
     "answer": "D",
-    "solution": "The new row changes the current set of tuples. The relation definition and degree remain fixed.",
+    "solution": "A schema specifies the available columns and domains. Their Cartesian product lists possible tuples. A relation under set semantics chooses a subset of that list, so each possible tuple is either present once or absent.\n\nThe new row changes the current set of tuples. The relation definition and degree remain fixed.",
     "pitfall": "Treating each update as a schema change"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A unary relation draws from a domain of four values. How many distinct instances exist, including the empty relation?",
     "options": [],
     "answer": "16",
-    "solution": "An instance is a subset. Four independent include-or-exclude choices give $2^4=16$.",
+    "solution": "A schema specifies the available columns and domains. Their Cartesian product lists possible tuples. A relation under set semantics chooses a subset of that list, so each possible tuple is either present once or absent.\n\nAn instance is a subset. Four independent include-or-exclude choices give $2^4=16$.",
     "pitfall": "Counting tuples instead of subsets"
   },
   {
@@ -82,7 +82,7 @@
       "$AC$"
     ],
     "answer": "BCD",
-    "solution": "Each two-column projection contains three different pairs. The first column repeats a. Snapshot uniqueness alone does not establish a schema key.",
+    "solution": "If an attribute set is unique, each combination of its values can label at most one row. This bounds the relation size by the size of that projected domain. A second uniqueness condition must hold on the same rows.\n\nEach two-column projection contains three different pairs. The first column repeats a. Snapshot uniqueness alone does not establish a schema key.",
     "pitfall": "Generalizing from one instance",
     "figure": {
       "path": "illustrations/B2-06.svg",
@@ -102,7 +102,7 @@
       "$30$"
     ],
     "answer": "B",
-    "solution": "Each of five A values permits at most one tuple. Repeating the same B and C for different A values attains $5$.",
+    "solution": "A schema specifies the available columns and domains. Their Cartesian product lists possible tuples. A relation under set semantics chooses a subset of that list, so each possible tuple is either present once or absent.\n\nEach of five A values permits at most one tuple. Repeating the same B and C for different A values attains $5$.",
     "pitfall": "Multiplying all domains"
   },
   {
@@ -113,7 +113,7 @@
     "prompt": "A binary relation draws from domains of sizes $2$ and $3$. How many distinct instances contain exactly two tuples?",
     "options": [],
     "answer": "15",
-    "solution": "There are six possible pairs. Choose two without replacement, giving $\\binom62=15$.",
+    "solution": "A schema specifies the available columns and domains. Their Cartesian product lists possible tuples. A relation under set semantics chooses a subset of that list, so each possible tuple is either present once or absent.\n\nThere are six possible pairs. Choose two without replacement, giving $\\binom62=15$.",
     "pitfall": "Counting ordered sequences"
   },
   {
@@ -129,7 +129,7 @@
       "$R\\times\\rho_{T(D,E)}(S)$"
     ],
     "answer": "BCD",
-    "solution": "No join, product or projection can produce a row from empty R. Subtracting an empty projection leaves the nonempty B projection of S.",
+    "solution": "A schema specifies the available columns and domains. Their Cartesian product lists possible tuples. A relation under set semantics chooses a subset of that list, so each possible tuple is either present once or absent.\n\nNo join, product or projection can produce a row from empty R. Subtracting an empty projection leaves the nonempty B projection of S.",
     "pitfall": "Confusing empty with unknown"
   },
   {
@@ -145,7 +145,7 @@
       "$8$"
     ],
     "answer": "A",
-    "solution": "Five distinct B values can be matched to five different A values. C can repeat, but a sixth row must repeat B.",
+    "solution": "If an attribute set is unique, each combination of its values can label at most one row. This bounds the relation size by the size of that projected domain. A second uniqueness condition must hold on the same rows.\n\nFive distinct B values can be matched to five different A values. C can repeat, but a sixth row must repeat B.",
     "pitfall": "Treating C as a key"
   },
   {
@@ -156,7 +156,7 @@
     "prompt": "For $R(A,B)$ the domain sizes are $3$ and $4$. A is a key but participation of its values is optional. How many instances are possible?",
     "options": [],
     "answer": "125",
-    "solution": "Each A can be absent or paired with one of four B values. The independent choices give $5^3=125$.",
+    "solution": "Imagine one slot for each possible A. A key constraint prohibits putting two different B values in one slot. Optional participation adds an empty choice, including the possibility that all slots are empty.\n\nEach A can be absent or paired with one of four B values. The independent choices give $5^3=125$.",
     "pitfall": "Counting only total functions"
   },
   {
@@ -172,7 +172,7 @@
       "$13$"
     ],
     "answer": "BCD",
-    "solution": "At least six pairs are needed to cover B. Cycle through all four A values for those six, then add arbitrary missing pairs up to $24$.",
+    "solution": "If an attribute set is unique, each combination of its values can label at most one row. This bounds the relation size by the size of that projected domain. A second uniqueness condition must hold on the same rows.\n\nAt least six pairs are needed to cover B. Cycle through all four A values for those six, then add arbitrary missing pairs up to $24$.",
     "pitfall": "Assuming every pair occurs"
   },
   {
@@ -188,7 +188,7 @@
       "$9$"
     ],
     "answer": "A",
-    "solution": "There are $12$ pairs. Four suffice by using every B once and cycling through A. Fewer cannot cover B. Thus $8$ can be deleted.",
+    "solution": "If an attribute set is unique, each combination of its values can label at most one row. This bounds the relation size by the size of that projected domain. A second uniqueness condition must hold on the same rows.\n\nThere are $12$ pairs. Four suffice by using every B once and cycling through A. Fewer cannot cover B. Thus $8$ can be deleted.",
     "pitfall": "Leaving a domain value uncovered"
   },
   {
@@ -199,7 +199,7 @@
     "prompt": "A binary relation has domains of sizes $4$ and $5$. Each column is individually unique. How many distinct instances have exactly three rows?",
     "options": [],
     "answer": "240",
-    "solution": "Select three values on each side and a bijection between them. This gives $\\binom43\\binom53 3!=240$.",
+    "solution": "If an attribute set is unique, each combination of its values can label at most one row. This bounds the relation size by the size of that projected domain. A second uniqueness condition must hold on the same rows.\n\nSelect three values on each side and a bijection between them. This gives $\\binom43\\binom53 3!=240$.",
     "pitfall": "Ignoring pairings"
   },
   {
@@ -215,7 +215,7 @@
       "Four rows are attainable."
     ],
     "answer": "BCD",
-    "solution": "There are only four AB pairs. Taking all four and setting $C=A\\oplus B$ makes every pair unique. Each pair projection must be full at size four, yet each single column repeats.",
+    "solution": "If an attribute set is unique, each combination of its values can label at most one row. This bounds the relation size by the size of that projected domain. A second uniqueness condition must hold on the same rows.\n\nThere are only four AB pairs. Taking all four and setting $C=A\\oplus B$ makes every pair unique. Each pair projection must be full at size four, yet each single column repeats.",
     "pitfall": "Equating pair uniqueness with individual uniqueness"
   }
 ]

@@ -104,6 +104,7 @@ export default function Home({ onReset }) {
                 Resume from the <a href="#Dashboard">Dashboard</a> or open{" "}
                 <a href="#Analytics">Analytics</a> to review topic performance.
                 Use <b>Show hint</b> in Practice, PYQs or untimed mock practice.
+                If you’re still stuck, choose <b>Show next hint</b> where available.
                 Opening a hint before your first check excludes the question
                 from first-try accuracy. A correct retry still counts as solved. Mark topics complete in the syllabus when you
                 finish studying them.

@@ -12,7 +12,7 @@
       "Median transaction size"
     ],
     "answer": "A",
-    "solution": "Quantities add across separate sales. Averages, rates and medians depend on the underlying distribution or weights.",
+    "solution": "A summary can be combined safely only if it preserves the information the final calculation needs. For instance a pooled average requires total and count, while adding distinct counts requires disjoint sets or information about overlap.\n\nQuantities add across separate sales. Averages, rates and medians depend on the underlying distribution or weights.",
     "pitfall": "Summing summary statistics"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A transaction contains $4$ units at $30$ each and $3$ units at $20$ each. What is the total sales amount before discounts?",
     "options": [],
     "answer": "180",
-    "solution": "The line amounts are $4(30)=120$ and $3(20)=60$. Together they give $180$.",
+    "solution": "A summary can be combined safely only if it preserves the information the final calculation needs. For instance a pooled average requires total and count, while adding distinct counts requires disjoint sets or information about overlap.\n\nThe line amounts are $4(30)=120$ and $3(20)=60$. Together they give $180$.",
     "pitfall": "Adding prices without quantities"
   },
   {
@@ -39,7 +39,7 @@
       "Adding daily balances gives the final balance."
     ],
     "answer": "ABC",
-    "solution": "Accounts can be combined at a common time. Daily balances repeatedly include carried funds. Their sum is not the closing stock, which is why time needs special treatment.",
+    "solution": "A summary can be combined safely only if it preserves the information the final calculation needs. For instance a pooled average requires total and count, while adding distinct counts requires disjoint sets or information about overlap.\n\nAccounts can be combined at a common time. Daily balances repeatedly include carried funds. Their sum is not the closing stock, which is why time needs special treatment.",
     "pitfall": "Adding a stock through time"
   },
   {
@@ -55,7 +55,7 @@
       "$300$"
     ],
     "answer": "B",
-    "solution": "The combined amount is $30(100)+10(200)=5000$. Divide by $40$ invoices to obtain $125$.",
+    "solution": "A summary can be combined safely only if it preserves the information the final calculation needs. For instance a pooled average requires total and count, while adding distinct counts requires disjoint sets or information about overlap.\n\nThe combined amount is $30(100)+10(200)=5000$. Divide by $40$ invoices to obtain $125$.",
     "pitfall": "Giving each branch equal weight"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "One shop served $70$ customers and another served $50$. Exactly $15$ distinct customers visited both. How many distinct customers did the two shops serve together?",
     "options": [],
     "answer": "105",
-    "solution": "The sum $120$ includes each shared visitor twice. Subtract the overlap of $15$ to get $105$.",
+    "solution": "A summary can be combined safely only if it preserves the information the final calculation needs. For instance a pooled average requires total and count, while adding distinct counts requires disjoint sets or information about overlap.\n\nThe sum $120$ includes each shared visitor twice. Subtract the overlap of $15$ to get $105$.",
     "pitfall": "Subtracting both copies"
   },
   {
@@ -82,7 +82,7 @@
       "MAX"
     ],
     "answer": "ACD",
-    "solution": "Sums combine by addition and extrema by the corresponding extremum. The mean of means is generally wrong when group sizes differ.",
+    "solution": "A summary can be combined safely only if it preserves the information the final calculation needs. For instance a pooled average requires total and count, while adding distinct counts requires disjoint sets or information about overlap.\n\nSums combine by addition and extrema by the corresponding extremum. The mean of means is generally wrong when group sizes differ.",
     "pitfall": "Classifying every aggregate as distributive"
   },
   {
@@ -98,7 +98,7 @@
       "$7.5$"
     ],
     "answer": "C",
-    "solution": "The channels contribute $55$ orders over $1000$ visits, giving $5.5$ percent. The simple mean of the two percentages weights channels equally.",
+    "solution": "A summary can be combined safely only if it preserves the information the final calculation needs. For instance a pooled average requires total and count, while adding distinct counts requires disjoint sets or information about overlap.\n\nThe channels contribute $55$ orders over $1000$ visits, giving $5.5$ percent. The simple mean of the two percentages weights channels equally.",
     "pitfall": "Averaging percentages",
     "figure": {
       "path": "illustrations/B15-07.svg",
@@ -113,7 +113,7 @@
     "prompt": "A group of four measurements has sum $20$ and sum of squares $120$. What is its population variance?",
     "options": [],
     "answer": "5",
-    "solution": "The mean is $5$ and the mean square is $30$. Subtracting the squared mean gives $30-25=5$.",
+    "solution": "For each group recover $S=n\\bar x$ and $Q=n(\\sigma^2+\\bar x^2)$ using population variance. Both sums add across disjoint groups. Subtracting the squared pooled mean from the pooled second moment includes between-group variation.\n\nThe mean is $5$ and the mean square is $30$. Subtracting the squared mean gives $30-25=5$.",
     "pitfall": "Using the sample denominator"
   },
   {
@@ -129,7 +129,7 @@
       "Mean"
     ],
     "answer": "BCD",
-    "solution": "The mean uses the first moment. RMS and variance use the second. For example, $(0,3,3)$ and $(1,1,4)$ have the same count, sum and sum of squares but have different medians.",
+    "solution": "A summary can be combined safely only if it preserves the information the final calculation needs. For instance a pooled average requires total and count, while adding distinct counts requires disjoint sets or information about overlap.\n\nThe mean uses the first moment. RMS and variance use the second. For example, $(0,3,3)$ and $(1,1,4)$ have the same count, sum and sum of squares but have different medians.",
     "pitfall": "Assuming two moments determine the distribution"
   },
   {
@@ -145,7 +145,7 @@
       "$80$ to $140$"
     ],
     "answer": "D",
-    "solution": "If all Tuesday users returned from Monday, the union has $80$. Disjoint days give $140$. Any intermediate overlap is possible.",
+    "solution": "A summary can be combined safely only if it preserves the information the final calculation needs. For instance a pooled average requires total and count, while adding distinct counts requires disjoint sets or information about overlap.\n\nIf all Tuesday users returned from Monday, the union has $80$. Disjoint days give $140$. Any intermediate overlap is possible.",
     "pitfall": "Assuming there are no returning users"
   },
   {
@@ -156,7 +156,7 @@
     "prompt": "For the rows shown, margin is profit divided by revenue. What is the overall margin as a percentage?",
     "options": [],
     "answer": "15",
-    "solution": "Total profit is $150$ and total revenue is $1000$. Multiplying their ratio by $100$ gives $15$ percent.",
+    "solution": "A summary can be combined safely only if it preserves the information the final calculation needs. For instance a pooled average requires total and count, while adding distinct counts requires disjoint sets or information about overlap.\n\nTotal profit is $150$ and total revenue is $1000$. Multiplying their ratio by $100$ gives $15$ percent.",
     "pitfall": "Weighting by profit",
     "figure": {
       "path": "illustrations/B15-11.svg",
@@ -176,7 +176,7 @@
       "AVG is algebraic using sum and count."
     ],
     "answer": "ACD",
-    "solution": "A median can require order information growing with input size. SUM merges directly and AVG needs two summaries. Distinct counts can overlap even when rows are disjoint.",
+    "solution": "A summary can be combined safely only if it preserves the information the final calculation needs. For instance a pooled average requires total and count, while adding distinct counts requires disjoint sets or information about overlap.\n\nA median can require order information growing with input size. SUM merges directly and AVG needs two summaries. Distinct counts can overlap even when rows are disjoint.",
     "pitfall": "Confusing disjoint rows with disjoint values"
   },
   {
@@ -192,7 +192,7 @@
       "$50$"
     ],
     "answer": "B",
-    "solution": "Both machines produce $120$ items each. The combined $240$ items over six hours yield $40$ per hour. Equal rate weights would ignore the unequal durations.",
+    "solution": "A summary can be combined safely only if it preserves the information the final calculation needs. For instance a pooled average requires total and count, while adding distinct counts requires disjoint sets or information about overlap.\n\nBoth machines produce $120$ items each. The combined $240$ items over six hours yield $40$ per hour. Equal rate weights would ignore the unequal durations.",
     "pitfall": "Adding rates of sequential stages"
   },
   {
@@ -203,7 +203,7 @@
     "prompt": "Two groups each have population variance $4$. The first has $3$ observations with mean $2$ and the second has $9$ observations with mean $6$. What is the population variance of all $12$ observations?",
     "options": [],
     "answer": "7",
-    "solution": "The pooled mean is $5$. Within-group variance contributes $4$. Between-group variance contributes $(3(2-5)^2+9(6-5)^2)/12=3$. The total is $7$.",
+    "solution": "For each group recover $S=n\\bar x$ and $Q=n(\\sigma^2+\\bar x^2)$ using population variance. Both sums add across disjoint groups. Subtracting the squared pooled mean from the pooled second moment includes between-group variation.\n\nThe pooled mean is $5$. Within-group variance contributes $4$. Between-group variance contributes $(3(2-5)^2+9(6-5)^2)/12=3$. The total is $7$.",
     "pitfall": "Pooling only the within-group variance"
   },
   {
@@ -219,7 +219,7 @@
       "Midrange, defined as the mean of the two global extremes"
     ],
     "answer": "ACD",
-    "solution": "The extrema give range and midrange. Sum and count give the mean. The groups $(0,1,3,4)$ and $(0,2,2,4)$ agree on every stored field but differ in squared sums, so variance is undetermined.",
+    "solution": "A summary can be combined safely only if it preserves the information the final calculation needs. For instance a pooled average requires total and count, while adding distinct counts requires disjoint sets or information about overlap.\n\nThe extrema give range and midrange. Sum and count give the mean. The groups $(0,1,3,4)$ and $(0,2,2,4)$ agree on every stored field but differ in squared sums, so variance is undetermined.",
     "pitfall": "Inferring spread from endpoints and a mean"
   }
 ]

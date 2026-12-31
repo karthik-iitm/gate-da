@@ -12,7 +12,7 @@
       "C"
     ],
     "answer": "D",
-    "solution": "After two horizontal steps the counter is on D, directly below C. One upward step then reaches C.",
+    "solution": "Track a point by its signed horizontal and vertical offsets from the relevant center or fold. A reflection reverses the perpendicular offset, while a quarter turn exchanges axes and reverses one sign.\n\nAfter two horizontal steps the counter is on D, directly below C. One upward step then reaches C.",
     "pitfall": "Counting the starting square as a step",
     "figure": {
       "path": "illustrations/G10-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "An arrow initially points north. It rotates clockwise through $90$ degrees at each step. How many steps are needed to point west for the first time?",
     "options": [],
     "answer": "3",
-    "solution": "The arrow first faces east, then south, then west. The first westward position occurs on step $3$.",
+    "solution": "Track a point by its signed horizontal and vertical offsets from the relevant center or fold. A reflection reverses the perpendicular offset, while a quarter turn exchanges axes and reverses one sign.\n\nThe arrow first faces east, then south, then west. The first westward position occurs on step $3$.",
     "pitfall": "Turning anticlockwise",
     "figure": {
       "path": "illustrations/G10-02.svg",
@@ -47,7 +47,7 @@
       "Lengths of corresponding edges"
     ],
     "answer": "ACD",
-    "solution": "Reflection preserves distances, including perpendicular distance from the mirror, and preserves area. A clockwise traversal becomes anticlockwise.",
+    "solution": "Track a point by its signed horizontal and vertical offsets from the relevant center or fold. A reflection reverses the perpendicular offset, while a quarter turn exchanges axes and reverses one sign.\n\nReflection preserves distances, including perpendicular distance from the mirror, and preserves area. A clockwise traversal becomes anticlockwise.",
     "pitfall": "Treating reflection as a rotation",
     "figure": {
       "path": "illustrations/G10-03.svg",
@@ -67,7 +67,7 @@
       "Row $1$, column $3$"
     ],
     "answer": "A",
-    "solution": "The original cell is in row $1$, column $2$. In a four-by-four grid the new position is $(c,5-r)$, giving $(2,4)$.",
+    "solution": "Track a point by its signed horizontal and vertical offsets from the relevant center or fold. A reflection reverses the perpendicular offset, while a quarter turn exchanges axes and reverses one sign.\n\nThe original cell is in row $1$, column $2$. In a four-by-four grid the new position is $(c,5-r)$, giving $(2,4)$.",
     "pitfall": "Using the anticlockwise rule",
     "figure": {
       "path": "illustrations/G10-04.svg",
@@ -82,7 +82,7 @@
     "prompt": "Each coloured unit square in the pattern is replaced by a solid square of side three units. How many coloured unit squares are in the enlarged pattern?",
     "options": [],
     "answer": "45",
-    "solution": "The five original cells each become a block of nine. The enlarged pattern has $5(3^2)=45$ coloured cells.",
+    "solution": "Separate the footprint from the height at each occupied position. Summing heights counts blocks. Counting positions meeting a height threshold gives one layer, and a side view instead records the tallest stack on each sight line.\n\nThe five original cells each become a block of nine. The enlarged pattern has $5(3^2)=45$ coloured cells.",
     "pitfall": "Scaling area by the length factor",
     "figure": {
       "path": "illustrations/G10-05.svg",
@@ -102,7 +102,7 @@
       "B and D"
     ],
     "answer": "ACD",
-    "solution": "The strip forms a ring, so faces two positions apart oppose each other. E and F close the top and bottom. B and E share an edge.",
+    "solution": "At a cube corner all three visible faces are adjacent in pairs. A face has exactly four neighbours, so once those are identified the one remaining face must be opposite.\n\nThe strip forms a ring, so faces two positions apart oppose each other. E and F close the top and bottom. B and E share an edge.",
     "pitfall": "Treating every separated pair as opposite",
     "figure": {
       "path": "illustrations/G10-06.svg",
@@ -122,7 +122,7 @@
       "Four holes at the corners"
     ],
     "answer": "C",
-    "solution": "The fold reverses horizontal position and preserves vertical position. Since the dot is off the crease, it produces two distinct holes at equal height.",
+    "solution": "Track a point by its signed horizontal and vertical offsets from the relevant center or fold. A reflection reverses the perpendicular offset, while a quarter turn exchanges axes and reverses one sign.\n\nThe fold reverses horizontal position and preserves vertical position. Since the dot is off the crease, it produces two distinct holes at equal height.",
     "pitfall": "Reflecting across the wrong axis",
     "figure": {
       "path": "illustrations/G10-07.svg",
@@ -137,7 +137,7 @@
     "prompt": "The diagram is a top view of stacks of unit cubes. Each number gives the height of that stack in cubes, and zero denotes an empty position. How many positions have stacks at least two cubes high?",
     "options": [],
     "answer": "5",
-    "solution": "The rows contain two, two and one stacks reaching at least two units. Five columns qualify in all.",
+    "solution": "Separate the footprint from the height at each occupied position. Summing heights counts blocks. Counting positions meeting a height threshold gives one layer, and a side view instead records the tallest stack on each sight line.\n\nThe rows contain two, two and one stacks reaching at least two units. Five columns qualify in all.",
     "pitfall": "Summing the heights",
     "figure": {
       "path": "illustrations/G10-08.svg",
@@ -157,7 +157,7 @@
       "A, B and E"
     ],
     "answer": "CD",
-    "solution": "The opposite pairs are A with C, B with D and E with F. A triple meeting at a corner contains neither both members of a pair nor a repeated face. The triples ABE and CDF qualify.",
+    "solution": "At a cube corner all three visible faces are adjacent in pairs. A face has exactly four neighbours, so once those are identified the one remaining face must be opposite.\n\nThe opposite pairs are A with C, B with D and E with F. A triple meeting at a corner contains neither both members of a pair nor a repeated face. The triples ABE and CDF qualify.",
     "pitfall": "Checking only adjacency in the flat net",
     "figure": {
       "path": "illustrations/G10-09.svg",
@@ -177,7 +177,7 @@
       "A reflection across the rising diagonal"
     ],
     "answer": "C",
-    "solution": "The two reflections negate the horizontal and vertical offsets in turn. This is a $180$-degree rotation. The marked point is away from both diagonals and axes, so the other motions differ.",
+    "solution": "Track a point by its signed horizontal and vertical offsets from the relevant center or fold. A reflection reverses the perpendicular offset, while a quarter turn exchanges axes and reverses one sign.\n\nThe two reflections negate the horizontal and vertical offsets in turn. This is a $180$-degree rotation. The marked point is away from both diagonals and axes, so the other motions differ.",
     "pitfall": "Treating two reflections as one reflection",
     "figure": {
       "path": "illustrations/G10-10.svg",
@@ -192,7 +192,7 @@
     "prompt": "A solid cuboid measuring $5\\times4\\times3$ unit cubes is painted on every outer face and then separated into unit cubes. How many cubes have exactly two painted faces?",
     "options": [],
     "answer": "24",
-    "solution": "There are four edges of each length. Excluding corners gives $4[(5-2)+(4-2)+(3-2)]=24$. Interior face cubes have only one painted side.",
+    "solution": "Separate the footprint from the height at each occupied position. Summing heights counts blocks. Counting positions meeting a height threshold gives one layer, and a side view instead records the tallest stack on each sight line.\n\nThere are four edges of each length. Excluding corners gives $4[(5-2)+(4-2)+(3-2)]=24$. Interior face cubes have only one painted side.",
     "pitfall": "Including corners with three painted faces",
     "figure": {
       "path": "illustrations/G10-11.svg",
@@ -212,7 +212,7 @@
       "There are only two distinct holes."
     ],
     "answer": "ABC",
-    "solution": "The first unfolding creates a reflected pair and the second mirrors both. The four positions have independent signs for the two offsets, giving a rectangle and equal distances to the centre.",
+    "solution": "Track a point by its signed horizontal and vertical offsets from the relevant center or fold. A reflection reverses the perpendicular offset, while a quarter turn exchanges axes and reverses one sign.\n\nThe first unfolding creates a reflected pair and the second mirrors both. The four positions have independent signs for the two offsets, giving a rectangle and equal distances to the centre.",
     "pitfall": "Reflecting only the original punch during the second unfolding",
     "figure": {
       "path": "illustrations/G10-12.svg",
@@ -232,7 +232,7 @@
       "$2,1,2$"
     ],
     "answer": "B",
-    "solution": "A taller stack hides shorter ones along the same line of sight. The column maxima are $3$, $4$ and $2$. Adding heights would stack cubes that are actually behind one another.",
+    "solution": "Separate the footprint from the height at each occupied position. Summing heights counts blocks. Counting positions meeting a height threshold gives one layer, and a side view instead records the tallest stack on each sight line.\n\nA taller stack hides shorter ones along the same line of sight. The column maxima are $3$, $4$ and $2$. Adding heights would stack cubes that are actually behind one another.",
     "pitfall": "Summing instead of taking maxima",
     "figure": {
       "path": "illustrations/G10-13.svg",
@@ -247,7 +247,7 @@
     "prompt": "The front silhouette requires column heights $3$, $2$ and $1$. The side silhouette requires row heights $2$ and $3$. Each position on a $2\\times3$ base is either empty or holds a solid vertical stack of unit cubes. Each silhouette reports the maximum stack height along its line of sight. What is the smallest possible number of cubes?",
     "options": [],
     "answer": "6",
-    "solution": "The front alone requires at least $3+2+1=6$ cubes. Put the height-three stack in the row needing three, the height-two stack in the other row, and the single cube in either. Both profiles are met.",
+    "solution": "Separate the footprint from the height at each occupied position. Summing heights counts blocks. Counting positions meeting a height threshold gives one layer, and a side view instead records the tallest stack on each sight line.\n\nThe front alone requires at least $3+2+1=6$ cubes. Put the height-three stack in the row needing three, the height-two stack in the other row, and the single cube in either. Both profiles are met.",
     "pitfall": "Adding requirements from perpendicular views",
     "figure": {
       "path": "illustrations/G10-14.svg",
@@ -267,7 +267,7 @@
       "At least two squares must remain uncovered in any nonoverlapping domino placement."
     ],
     "answer": "ABD",
-    "solution": "Both removed corners have the same colour. Starting from equal counts this leaves an excess of two of the other colour. Each domino removes one of each, so the imbalance cannot disappear.",
+    "solution": "Colour the board like a chessboard. Each domino crosses one shared side and therefore covers one square of each colour. Equal colour totals are a necessary condition for a complete tiling.\n\nBoth removed corners have the same colour. Starting from equal counts this leaves an excess of two of the other colour. Each domino removes one of each, so the imbalance cannot disappear.",
     "pitfall": "Checking only whether the remaining area is even",
     "figure": {
       "path": "illustrations/G10-15.svg",

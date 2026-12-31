@@ -12,7 +12,7 @@
       "$3$"
     ],
     "answer": "C",
-    "solution": "MIN can hold the left branch to $3$ and the right to $5$. MAX chooses the larger guarantee, $5$.",
+    "solution": "Back up a game value from the leaves toward the root. At each level use the player about to move there. MAX can secure its largest child value, while MIN can force the smallest. A random opponent would require a weighted average instead.\n\nMIN can hold the left branch to $3$ and the right to $5$. MAX chooses the larger guarantee, $5$.",
     "pitfall": "Selecting the highest leaf directly",
     "figure": {
       "path": "illustrations/A3-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "At a MIN node, terminal successors give MAX the utilities $7,-2,9,0$. What value is backed up to the parent?",
     "options": [],
     "answer": "-2",
-    "solution": "MIN chooses the least utility for MAX, which is $-2$. No sign change is needed because the payoffs use one perspective.",
+    "solution": "Back up a game value from the leaves toward the root. At each level use the player about to move there. MAX can secure its largest child value, while MIN can force the smallest. A random opponent would require a weighted average instead.\n\nMIN chooses the least utility for MAX, which is $-2$. No sign change is needed because the payoffs use one perspective.",
     "pitfall": "Negating the minimum"
   },
   {
@@ -43,7 +43,7 @@
       "MIN chooses the child with the lowest average terminal utility in its subtree."
     ],
     "answer": "ABC",
-    "solution": "Values represent the payoff to MAX. At each node, take the maximum or minimum of the child values according to the player to move. This models optimal responses. Averaging leaves instead would depend on how many leaves each continuation has.",
+    "solution": "Back up a game value from the leaves toward the root. At each level use the player about to move there. MAX can secure its largest child value, while MIN can force the smallest. A random opponent would require a weighted average instead.\n\nValues represent the payoff to MAX. At each node, take the maximum or minimum of the child values according to the player to move. This models optimal responses. Averaging leaves instead would depend on how many leaves each continuation has.",
     "pitfall": "Averaging over possible replies when the opponent chooses strategically"
   },
   {
@@ -59,7 +59,7 @@
       "L"
     ],
     "answer": "A",
-    "solution": "The guaranteed values are $1$, $4$ and $3$. The middle action protects MAX against the opponent’s best response.",
+    "solution": "Back up a game value from the leaves toward the root. At each level use the player about to move there. MAX can secure its largest child value, while MIN can force the smallest. A random opponent would require a weighted average instead.\n\nThe guaranteed values are $1$, $4$ and $3$. The middle action protects MAX against the opponent’s best response.",
     "pitfall": "Optimizing the most favourable response",
     "figure": {
       "path": "illustrations/A3-04.svg",
@@ -74,7 +74,7 @@
     "prompt": "In a complete game tree each nonterminal position has $3$ legal moves and every game ends after $4$ moves. Without pruning or state reuse, how many terminal evaluations does minimax perform?",
     "options": [],
     "answer": "81",
-    "solution": "There are three choices at each of four plies, giving $3^4=81$ leaves. Internal backups do not evaluate terminal positions.",
+    "solution": "Back up a game value from the leaves toward the root. At each level use the player about to move there. MAX can secure its largest child value, while MIN can force the smallest. A random opponent would require a weighted average instead.\n\nThere are three choices at each of four plies, giving $3^4=81$ leaves. Internal backups do not evaluate terminal positions.",
     "pitfall": "Counting internal nodes as leaves"
   },
   {
@@ -90,7 +90,7 @@
       "Raise leaf $2$ to $10$."
     ],
     "answer": "BC",
-    "solution": "The current minima are $2$ and $4$. Raising either limiting leaf to $5$ makes its branch worth $5$. Raising a nonlimiting leaf leaves both minima unchanged.",
+    "solution": "Back up a game value from the leaves toward the root. At each level use the player about to move there. MAX can secure its largest child value, while MIN can force the smallest. A random opponent would require a weighted average instead.\n\nThe current minima are $2$ and $4$. Raising either limiting leaf to $5$ makes its branch worth $5$. Raising a nonlimiting leaf leaves both minima unchanged.",
     "pitfall": "Assuming every improved leaf helps MAX",
     "figure": {
       "path": "illustrations/A3-06.svg",
@@ -110,7 +110,7 @@
       "$4$"
     ],
     "answer": "D",
-    "solution": "The first subtree establishes $5$. Seeing $3$ at the next MIN node caps that branch at $3$, so its second leaf, number $4$, is skipped.",
+    "solution": "An explored child gives MAX a lower bound and MIN an upper bound. Once a MIN branch is already no better than an alternative secured by MAX, exploring more children can only keep or lower its value. The symmetric argument applies at MAX.\n\nThe first subtree establishes $5$. Seeing $3$ at the next MIN node caps that branch at $3$, so its second leaf, number $4$, is skipped.",
     "pitfall": "Skipping the leaf that establishes the cutoff",
     "figure": {
       "path": "illustrations/A3-07.svg",
@@ -125,7 +125,7 @@
     "prompt": "Run alpha-beta left to right on this MAX-rooted tree with initial bounds $\\alpha=-\\infty$ and $\\beta=+\\infty$. Cut off whenever $\\alpha\\ge\\beta$. How many leaves are evaluated?",
     "options": [],
     "answer": "5",
-    "solution": "The left subtree takes two evaluations and sets alpha to $4$. The middle subtree stops after its first $4$. Both right leaves are needed. Total $2+1+2=5$.",
+    "solution": "An explored child gives MAX a lower bound and MIN an upper bound. Once a MIN branch is already no better than an alternative secured by MAX, exploring more children can only keep or lower its value. The symmetric argument applies at MAX.\n\nThe left subtree takes two evaluations and sets alpha to $4$. The middle subtree stops after its first $4$. Both right leaves are needed. Total $2+1+2=5$.",
     "pitfall": "Using strict inequality for cutoffs",
     "figure": {
       "path": "illustrations/A3-08.svg",
@@ -145,7 +145,7 @@
       "The chosen move when several optimal moves tie"
     ],
     "answer": "BD",
-    "solution": "Reordering can establish useful bounds earlier or expose a different tied action first. It changes neither the payoff rules nor the root minimax value.",
+    "solution": "An explored child gives MAX a lower bound and MIN an upper bound. Once a MIN branch is already no better than an alternative secured by MAX, exploring more children can only keep or lower its value. The symmetric argument applies at MAX.\n\nReordering can establish useful bounds earlier or expose a different tied action first. It changes neither the payoff rules nor the root minimax value.",
     "pitfall": "Assuming all aspects of the traversal are invariant"
   },
   {
@@ -161,7 +161,7 @@
       "$5$"
     ],
     "answer": "B",
-    "solution": "The four bottom MIN nodes give $3,5,2,4$. MAX then gives $5$ and $4$. The root takes the smaller value, $4$.",
+    "solution": "Back up a game value from the leaves toward the root. At each level use the player about to move there. MAX can secure its largest child value, while MIN can force the smallest. A random opponent would require a weighted average instead.\n\nThe four bottom MIN nodes give $3,5,2,4$. MAX then gives $5$ and $4$. The root takes the smaller value, $4$.",
     "pitfall": "Starting backups with the root player"
   },
   {
@@ -172,7 +172,7 @@
     "prompt": "A MAX root has four MIN children, each with five terminal children. Every leaf utility is distinct. With ideal move ordering and an initially unbounded window, what is the least number of leaf evaluations needed by ordinary alpha-beta?",
     "options": [],
     "answer": "8",
-    "solution": "Evaluate the best MIN branch first. Its five leaves are required. For each of the three remaining branches put its minimum first, proving it cannot beat the incumbent in one evaluation. Total $5+3=8$.",
+    "solution": "An explored child gives MAX a lower bound and MIN an upper bound. Once a MIN branch is already no better than an alternative secured by MAX, exploring more children can only keep or lower its value. The symmetric argument applies at MAX.\n\nEvaluate the best MIN branch first. Its five leaves are required. For each of the three remaining branches put its minimum first, proving it cannot beat the incumbent in one evaluation. Total $5+3=8$.",
     "pitfall": "Expecting a cutoff in the first subtree"
   },
   {
@@ -188,7 +188,7 @@
       "Increasing depth by one always improves the selected move’s true value."
     ],
     "answer": "ABC",
-    "solution": "Alpha-beta preserves the value of the tree it receives. Exact boundary values propagate exactly. Approximation errors may reverse action rankings, even at a deeper boundary.",
+    "solution": "Back up a game value from the leaves toward the root. At each level use the player about to move there. MAX can secure its largest child value, while MIN can force the smallest. A random opponent would require a weighted average instead.\n\nAlpha-beta preserves the value of the tree it receives. Exact boundary values propagate exactly. Approximation errors may reverse action rankings, even at a deeper boundary.",
     "pitfall": "Assuming more depth always repairs a poor evaluation"
   },
   {
@@ -204,7 +204,7 @@
       "$5$"
     ],
     "answer": "B",
-    "solution": "Against MIN the best guarantee is $5$. Under uniform replies the means are $7$ and $6$, so MAX switches to the left. The gain is $7-5=2$.",
+    "solution": "Back up a game value from the leaves toward the root. At each level use the player about to move there. MAX can secure its largest child value, while MIN can force the smallest. A random opponent would require a weighted average instead.\n\nAgainst MIN the best guarantee is $5$. Under uniform replies the means are $7$ and $6$, so MAX switches to the left. The gain is $7-5=2$.",
     "pitfall": "Keeping the original move fixed",
     "figure": {
       "path": "illustrations/A3-13.svg",
@@ -219,7 +219,7 @@
     "prompt": "A MAX root has two MIN children. The left one is searched first and returns $6$. The right child’s four leaf utilities $2,5,8,9$ are visited in uniformly random order. With standard alpha–beta pruning and initially unbounded root limits, what is the expected number of right-side leaf evaluations? Round to three decimal places.",
     "options": [],
     "answer": "1.667",
-    "solution": "The left branch sets $\\alpha=6$. On the right, the first value at most $6$ ends the search. One leaf is always examined. A second is needed if the first is high, with probability $2/4$. A third is needed if both high values come first, with probability $(2/4)(1/3)$. No fourth leaf is needed. The mean is $1+1/2+1/6=5/3\\approx1.667$.",
+    "solution": "An explored child gives MAX a lower bound and MIN an upper bound. Once a MIN branch is already no better than an alternative secured by MAX, exploring more children can only keep or lower its value. The symmetric argument applies at MAX.\n\nThe left branch sets $\\alpha=6$. On the right, the first value at most $6$ ends the search. One leaf is always examined. A second is needed if the first is high, with probability $2/4$. A third is needed if both high values come first, with probability $(2/4)(1/3)$. No fourth leaf is needed. The mean is $1+1/2+1/6=5/3\\approx1.667$.",
     "pitfall": "Averaging the best and worst orders"
   },
   {
@@ -235,7 +235,7 @@
       "The true value could be negative."
     ],
     "answer": "BCD",
-    "solution": "The first value bounds the minimum from above, already below the ancestor’s guarantee. A later child could lower it below zero. The cutoff proves enough for the root without proving equality.",
+    "solution": "An explored child gives MAX a lower bound and MIN an upper bound. Once a MIN branch is already no better than an alternative secured by MAX, exploring more children can only keep or lower its value. The symmetric argument applies at MAX.\n\nThe first value bounds the minimum from above, already below the ancestor’s guarantee. A later child could lower it below zero. The cutoff proves enough for the root without proving equality.",
     "pitfall": "Treating a cutoff bound as an exact value"
   }
 ]

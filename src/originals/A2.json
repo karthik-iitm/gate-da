@@ -12,7 +12,7 @@
       "B"
     ],
     "answer": "D",
-    "solution": "The $g+h$ priorities are $9,8,10,12$ respectively. B has the unique minimum even though C has the cheapest prefix.",
+    "solution": "A* compares the cost already incurred $g$ plus estimated cost remaining $h$. Greedy search compares $h$ alone. When a second path reaches a stored state, its remaining estimate stays the same but its path cost can improve.\n\nThe $g+h$ priorities are $9,8,10,12$ respectively. B has the unique minimum even though C has the cheapest prefix.",
     "pitfall": "Minimizing only the prefix cost"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A directed edge from U to V costs $4$ and $h(V)=7$. What is the largest $h(U)$ allowed by consistency on this edge alone?",
     "options": [],
     "answer": "11",
-    "solution": "Consistency requires $h(U)\\le4+h(V)=11$. Equality is allowed.",
+    "solution": "Consistency limits how much the heuristic may drop along one edge. Since $g$ rises by the edge cost, $g+h$ cannot fall along a consistent path. Summing those edge bounds to a goal with zero estimate gives admissibility.\n\nConsistency requires $h(U)\\le4+h(V)=11$. Equality is allowed.",
     "pitfall": "Subtracting the step cost"
   },
   {
@@ -39,7 +39,7 @@
       "$9$"
     ],
     "answer": "ABC",
-    "solution": "Admissibility requires an estimate no greater than the optimum. Values $0$, $7$ and $8$ meet this condition, while $9$ overestimates.",
+    "solution": "Consistency limits how much the heuristic may drop along one edge. Since $g$ rises by the edge cost, $g+h$ cannot fall along a consistent path. Summing those edge bounds to a goal with zero estimate gives admissibility.\n\nAdmissibility requires an estimate no greater than the optimum. Values $0$, $7$ and $8$ meet this condition, while $9$ overestimates.",
     "pitfall": "Requiring strict underestimation"
   },
   {
@@ -55,7 +55,7 @@
       "B and C"
     ],
     "answer": "D",
-    "solution": "Greedy search prefers the smaller estimate at B. A* compares $7+2=9$ with $1+4=5$ and chooses C.",
+    "solution": "A* compares the cost already incurred $g$ plus estimated cost remaining $h$. Greedy search compares $h$ alone. When a second path reaches a stored state, its remaining estimate stays the same but its path cost can improve.\n\nGreedy search prefers the smaller estimate at B. A* compares $7+2=9$ with $1+4=5$ and chooses C.",
     "pitfall": "Using the same priority for both searches",
     "figure": {
       "path": "illustrations/A2-04.svg",
@@ -70,7 +70,7 @@
     "prompt": "A robot moves one square horizontally or vertically at cost $2$. Ignoring obstacles, what is the exact cost from $(2,7)$ to $(8,4)$?",
     "options": [],
     "answer": "18",
-    "solution": "Six horizontal and three vertical steps suffice and are necessary. The cost is $2(6+3)=18$.",
+    "solution": "Consistency limits how much the heuristic may drop along one edge. Since $g$ rises by the edge cost, $g+h$ cannot fall along a consistent path. Summing those edge bounds to a goal with zero estimate gives admissibility.\n\nSix horizontal and three vertical steps suffice and are necessary. The cost is $2(6+3)=18$.",
     "pitfall": "Allowing diagonal moves"
   },
   {
@@ -86,7 +86,7 @@
       "$2\\min(h_1,h_2)$"
     ],
     "answer": "AC",
-    "solution": "Both the maximum and the mean stay below or at the common upper bound. If both estimates equal a positive true cost, the sum and twice the minimum double it.",
+    "solution": "Consistency limits how much the heuristic may drop along one edge. Since $g$ rises by the edge cost, $g+h$ cannot fall along a consistent path. Summing those edge bounds to a goal with zero estimate gives admissibility.\n\nBoth the maximum and the mean stay below or at the common upper bound. If both estimates equal a positive true cost, the sum and twice the minimum double it.",
     "pitfall": "Adding overlapping lower bounds"
   },
   {
@@ -102,7 +102,7 @@
       "CE"
     ],
     "answer": "C",
-    "solution": "The drop from B to E is $4-1=3$, exceeding cost $2$. All remaining drops are at most their edge weights.",
+    "solution": "Consistency limits how much the heuristic may drop along one edge. Since $g$ rises by the edge cost, $g+h$ cannot fall along a consistent path. Summing those edge bounds to a goal with zero estimate gives admissibility.\n\nThe drop from B to E is $4-1=3$, exceeding cost $2$. All remaining drops are at most their edge weights.",
     "pitfall": "Checking only edges into the goal",
     "figure": {
       "path": "illustrations/A2-07.svg",
@@ -117,7 +117,7 @@
     "prompt": "A* starts at A with goal F. The estimates in alphabetical order are $(4,2,4,1,3,0)$. Test the goal on removal. How many non-goal nodes are expanded?",
     "options": [],
     "answer": "3",
-    "solution": "After A, B has priority $4$ and C has $5$. B generates D at priority $4$, then D generates F at $4$. A, B and D are expanded before F is removed.",
+    "solution": "A* compares the cost already incurred $g$ plus estimated cost remaining $h$. Greedy search compares $h$ alone. When a second path reaches a stored state, its remaining estimate stays the same but its path cost can improve.\n\nAfter A, B has priority $4$ and C has $5$. B generates D at priority $4$, then D generates F at $4$. A, B and D are expanded before F is removed.",
     "pitfall": "Counting all generated vertices",
     "figure": {
       "path": "illustrations/A2-08.svg",
@@ -137,7 +137,7 @@
       "Along any path, $g+h$ never decreases."
     ],
     "answer": "CD",
-    "solution": "Rearranging consistency gives nondecreasing path priorities. Summing to a goal bounds the initial estimate by that path’s cost. A constant zero heuristic shows that strict decrease and equal path costs are unnecessary.",
+    "solution": "Consistency limits how much the heuristic may drop along one edge. Since $g$ rises by the edge cost, $g+h$ cannot fall along a consistent path. Summing those edge bounds to a goal with zero estimate gives admissibility.\n\nRearranging consistency gives nondecreasing path priorities. Summing to a goal bounds the initial estimate by that path’s cost. A constant zero heuristic shows that strict decrease and equal path costs are unnecessary.",
     "pitfall": "Confusing monotonicity of the priority with that of the estimate"
   },
   {
@@ -153,7 +153,7 @@
       "$S_1\\subsetneq S_2$"
     ],
     "answer": "A",
-    "solution": "If $g+h_2<C^*$, then $g+h_1\\le g+h_2<C^*$. The sets may coincide when the estimates agree. They can differ when only the smaller estimate passes the threshold.",
+    "solution": "Consistency limits how much the heuristic may drop along one edge. Since $g$ rises by the edge cost, $g+h$ cannot fall along a consistent path. Summing those edge bounds to a goal with zero estimate gives admissibility.\n\nIf $g+h_2<C^*$, then $g+h_1\\le g+h_2<C^*$. The sets may coincide when the estimates agree. They can differ when only the smaller estimate passes the threshold.",
     "pitfall": "Claiming a strict improvement from weak dominance"
   },
   {
@@ -164,7 +164,7 @@
     "prompt": "For goal F, the heuristic estimates before scaling are $(10,6,8,4,2,0)$ in alphabetical order. Multiply every estimate by the same nonnegative factor. What is the largest factor giving consistency on every edge?",
     "options": [],
     "answer": "0.5",
-    "solution": "If the scale factor is $k$, consistency on edge $u\\to v$ requires $k(h(u)-h(v))\\le c(u,v)$. Only positive drops bound $k$ from above. For AB, AC, BD, CE, DF and EF respectively the bounds are $0.75,2,1,0.5,0.75,1$. The smallest is $0.5$ on CE, so any larger factor fails there.",
+    "solution": "Consistency limits how much the heuristic may drop along one edge. Since $g$ rises by the edge cost, $g+h$ cannot fall along a consistent path. Summing those edge bounds to a goal with zero estimate gives admissibility.\n\nIf the scale factor is $k$, consistency on edge $u\\to v$ requires $k(h(u)-h(v))\\le c(u,v)$. Only positive drops bound $k$ from above. For AB, AC, BD, CE, DF and EF respectively the bounds are $0.75,2,1,0.5,0.75,1$. The smallest is $0.5$ on CE, so any larger factor fails there.",
     "pitfall": "Checking only the start estimate",
     "figure": {
       "path": "illustrations/A2-11.svg",
@@ -184,7 +184,7 @@
       "A cheaper path to an expanded state is impossible."
     ],
     "answer": "AC",
-    "solution": "Inconsistency allows an expensive route to be expanded before a cheaper route reaches the same state. Reopening restores an optimal-prefix frontier node with priority at most the optimal cost. A generated goal can still cost more than that bound.",
+    "solution": "A* compares the cost already incurred $g$ plus estimated cost remaining $h$. Greedy search compares $h$ alone. When a second path reaches a stored state, its remaining estimate stays the same but its path cost can improve.\n\nInconsistency allows an expensive route to be expanded before a cheaper route reaches the same state. Reopening restores an optimal-prefix frontier node with priority at most the optimal cost. A generated goal can still cost more than that bound.",
     "pitfall": "Assuming admissibility alone justifies permanent closure"
   },
   {
@@ -200,7 +200,7 @@
       "$6$"
     ],
     "answer": "C",
-    "solution": "B closes at cost $4$ and generates D at $6$. C also has priority $6$. Regardless of tie order, its improvement to B is rejected. D reaches F at $9$. The optimal cost $7$ would require reopening B.",
+    "solution": "Consistency limits how much the heuristic may drop along one edge. Since $g$ rises by the edge cost, $g+h$ cannot fall along a consistent path. Summing those edge bounds to a goal with zero estimate gives admissibility.\n\nB closes at cost $4$ and generates D at $6$. C also has priority $6$. Regardless of tie order, its improvement to B is rejected. D reaches F at $9$. The optimal cost $7$ would require reopening B.",
     "pitfall": "Reporting the optimal cost instead of the implementation’s result",
     "figure": {
       "path": "illustrations/A2-13.svg",
@@ -215,7 +215,7 @@
     "prompt": "A finite search tree has an optimal solution cost of $24$. Every edge cost is nonnegative. The search removes a node minimizing $g+1.5h$, where $g$ is the cost so far and $h$ estimates the remaining cost. Goals are tested on removal. The heuristic is admissible and zero at goals. What is the smallest universal upper bound on the returned cost if ties may favour a goal?",
     "options": [],
     "answer": "36",
-    "solution": "Until a goal is removed, some frontier node lies on an optimal path. At that node $h\\le 24-g$, so its priority is at most $36-0.5g\\le36$. A goal has priority equal to its cost. For equality, let the root lead directly to a goal of cost $36$ and also via a zero-cost edge to a node with $h=24$ and a remaining cost of $24$. Both priorities are $36$, so the more expensive goal can be chosen first.",
+    "solution": "A* compares the cost already incurred $g$ plus estimated cost remaining $h$. Greedy search compares $h$ alone. When a second path reaches a stored state, its remaining estimate stays the same but its path cost can improve.\n\nUntil a goal is removed, some frontier node lies on an optimal path. At that node $h\\le 24-g$, so its priority is at most $36-0.5g\\le36$. A goal has priority equal to its cost. For equality, let the root lead directly to a goal of cost $36$ and also via a zero-cost edge to a node with $h=24$ and a remaining cost of $24$. Both priorities are $36$, so the more expensive goal can be chosen first.",
     "pitfall": "Assuming admissibility guarantees exact optimality after weighting"
   },
   {
@@ -231,7 +231,7 @@
       "All paths retain their original numerical costs."
     ],
     "answer": "ABC",
-    "solution": "Consistency gives $c'\\ge0$. Intermediate estimates cancel, leaving $g+h(V)-h(S)$. The last term is constant across frontier paths, preserving the A* ordering. The numerical change need not be zero.",
+    "solution": "Consistency limits how much the heuristic may drop along one edge. Since $g$ rises by the edge cost, $g+h$ cannot fall along a consistent path. Summing those edge bounds to a goal with zero estimate gives admissibility.\n\nConsistency gives $c'\\ge0$. Intermediate estimates cancel, leaving $g+h(V)-h(S)$. The last term is constant across frontier paths, preserving the A* ordering. The numerical change need not be zero.",
     "pitfall": "Reversing the potential difference"
   }
 ]

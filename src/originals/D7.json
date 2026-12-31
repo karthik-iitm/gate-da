@@ -12,7 +12,7 @@
       "A, D, E, F"
     ],
     "answer": "B",
-    "solution": "B has two children and C has one. A is the root with two children. Only D, E and F have none.",
+    "solution": "Every nonroot node has exactly one parent. Thus a tree on $n$ nodes has $n-1$ parent-child edges, and counting child links over all nodes must give the same total. Grouping nodes by depth gives a second way to count them.\n\nB has two children and C has one. A is the root with two children. Only D, E and F have none.",
     "pitfall": "Excluding the only child of a parent",
     "figure": {
       "path": "illustrations/D7-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "What is the height of the tree shown? Measure height by the number of edges on a longest root-to-leaf path.",
     "options": [],
     "answer": "3",
-    "solution": "The path from A through B and D to G uses $3$ edges. No branch goes deeper.",
+    "solution": "Every nonroot node has exactly one parent. Thus a tree on $n$ nodes has $n-1$ parent-child edges, and counting child links over all nodes must give the same total. Grouping nodes by depth gives a second way to count them.\n\nThe path from A through B and D to G uses $3$ edges. No branch goes deeper.",
     "pitfall": "Counting levels instead of edges",
     "figure": {
       "path": "illustrations/D7-02.svg",
@@ -47,7 +47,7 @@
       "A is the lowest common ancestor of D and F."
     ],
     "answer": "BCD",
-    "solution": "D lies below B and F below C, so their first common ancestor is A. E is a child of B and G a child of C. B and F have different parents.",
+    "solution": "Every nonroot node has exactly one parent. Thus a tree on $n$ nodes has $n-1$ parent-child edges, and counting child links over all nodes must give the same total. Grouping nodes by depth gives a second way to count them.\n\nD lies below B and F below C, so their first common ancestor is A. E is a child of B and G a child of C. B and F have different parents.",
     "pitfall": "Treating nodes in different generations as siblings",
     "figure": {
       "path": "illustrations/D7-03.svg",
@@ -67,7 +67,7 @@
       "D B E A C G"
     ],
     "answer": "D",
-    "solution": "The left subtree contributes D B E, then A is visited. C has only a right child, giving C G at the end.",
+    "solution": "Preorder visits a root before its two subtrees, inorder places it between them and postorder visits it last. In a search tree with distinct keys, inorder also places the keys in increasing order.\n\nThe left subtree contributes D B E, then A is visited. C has only a right child, giving C G at the end.",
     "pitfall": "Visiting the sole child before its parent regardless of side",
     "figure": {
       "path": "illustrations/D7-04.svg",
@@ -82,7 +82,7 @@
     "prompt": "A complete binary tree has $86$ nodes. Levels fill from left to right, and all but the last level are full. How many nodes have no children?",
     "options": [],
     "answer": "43",
-    "solution": "Node $i$ has a left child if $2i\\le86$. There are $43$ internal nodes, leaving $86-43=43$ leaves.",
+    "solution": "Every nonroot node has exactly one parent. Thus a tree on $n$ nodes has $n-1$ parent-child edges, and counting child links over all nodes must give the same total. Grouping nodes by depth gives a second way to count them.\n\nNode $i$ has a left child if $2i\\le86$. There are $43$ internal nodes, leaving $86-43=43$ leaves.",
     "pitfall": "Counting only the nodes on the deepest level"
   },
   {
@@ -98,7 +98,7 @@
       "The inorder successor of $8$ is $12$."
     ],
     "answer": "AC",
-    "solution": "The key $5$ lies between $3$ and $6$. The search for $10$ goes right at $8$, then left at $12$. The minimum of the right subtree is $10$, and $13$ follows $8$, $12$, $14$ to the vacant left link.",
+    "solution": "Preorder visits a root before its two subtrees, inorder places it between them and postorder visits it last. In a search tree with distinct keys, inorder also places the keys in increasing order.\n\nThe key $5$ lies between $3$ and $6$. The search for $10$ goes right at $8$, then left at $12$. The minimum of the right subtree is $10$, and $13$ follows $8$, $12$, $14$ to the vacant left link.",
     "pitfall": "Using only the immediate right child as the successor",
     "figure": {
       "path": "illustrations/D7-06.svg",
@@ -118,7 +118,7 @@
       "F C D E B A"
     ],
     "answer": "A",
-    "solution": "A separates D B E from F C. The left subtree has root B with children D and E. The right subtree has root C with left child F. Visit each root last to obtain D E B F C A.",
+    "solution": "Preorder visits a root before its two subtrees, inorder places it between them and postorder visits it last. In a search tree with distinct keys, inorder also places the keys in increasing order.\n\nA separates D B E from F C. The left subtree has root B with children D and E. The right subtree has root C with left child F. Visit each root last to obtain D E B F C A.",
     "pitfall": "Reversing preorder without swapping subtree order"
   },
   {
@@ -129,7 +129,7 @@
     "prompt": "A nonempty binary tree has $41$ nodes, of which $12$ have exactly one child. How many leaves does it have?",
     "options": [],
     "answer": "15",
-    "solution": "There are $40$ edges. If $b$ nodes have two children, then $12+2b=40$, so $b=14$. The remaining $41-12-14=15$ nodes are leaves.",
+    "solution": "Every nonroot node has exactly one parent. Thus a tree on $n$ nodes has $n-1$ parent-child edges, and counting child links over all nodes must give the same total. Grouping nodes by depth gives a second way to count them.\n\nThere are $40$ edges. If $b$ nodes have two children, then $12+2b=40$, so $b=14$. The remaining $41-12-14=15$ nodes are leaves.",
     "pitfall": "Assuming all internal nodes have two children"
   },
   {
@@ -145,7 +145,7 @@
       "Inorder and postorder."
     ],
     "answer": "BD",
-    "solution": "Inorder splits the labels into left and right subtrees once the root is known. The first preorder label or last postorder label identifies the root. Apply the same argument recursively. A root with one child gives identical preorder, postorder and level-order data whether that child is on the left or right. Inorder distinguishes those two trees.",
+    "solution": "Preorder visits a root before its two subtrees, inorder places it between them and postorder visits it last. In a search tree with distinct keys, inorder also places the keys in increasing order.\n\nInorder splits the labels into left and right subtrees once the root is known. The first preorder label or last postorder label identifies the root. Apply the same argument recursively. A root with one child gives identical preorder, postorder and level-order data whether that child is on the left or right. Inorder distinguishes those two trees.",
     "pitfall": "Assuming any two traversals suffice"
   },
   {
@@ -161,7 +161,7 @@
       "$12$"
     ],
     "answer": "C",
-    "solution": "The key $4$ must lead. The left subsequence starts with $2$ and allows $1$ and $3$ in either order. The lone right key $5$ can occupy any of four remaining positions. Thus there are $2\\cdot4=8$ orders.",
+    "solution": "Preorder visits a root before its two subtrees, inorder places it between them and postorder visits it last. In a search tree with distinct keys, inorder also places the keys in increasing order.\n\nThe key $4$ must lead. The left subsequence starts with $2$ and allows $1$ and $3$ in either order. The lone right key $5$ can occupy any of four remaining positions. Thus there are $2\\cdot4=8$ orders.",
     "pitfall": "Forcing the two subtrees to be built consecutively",
     "figure": {
       "path": "illustrations/D7-10.svg",
@@ -176,7 +176,7 @@
     "prompt": "What is the minimum possible sum of all node depths in a binary tree with $20$ nodes? The root has depth $0$.",
     "options": [],
     "answer": "54",
-    "solution": "Fill depths $0$ through $3$ with $1,2,4,8$ nodes. The remaining $5$ must go at depth $4$ or deeper. Placing them at depth $4$ attains $2+8+24+20=54$. Any tree with a vacant shallower position and a deeper leaf can be improved by moving that leaf up.",
+    "solution": "Every nonroot node has exactly one parent. Thus a tree on $n$ nodes has $n-1$ parent-child edges, and counting child links over all nodes must give the same total. Grouping nodes by depth gives a second way to count them.\n\nFill depths $0$ through $3$ with $1,2,4,8$ nodes. The remaining $5$ must go at depth $4$ or deeper. Placing them at depth $4$ attains $2+8+24+20=54$. Any tree with a vacant shallower position and a deeper leaf can be improved by moving that leaf up.",
     "pitfall": "Counting depth from one"
   },
   {
@@ -192,7 +192,7 @@
       "The root key is $20$."
     ],
     "answer": "BCD",
-    "solution": "The key $20$ rises and $40$ becomes its right child. The subtree rooted at $30$ becomes the left subtree of $40$. Key order is unchanged. The path through $20$, $40$, $70$ and $80$ now has $3$ edges instead of the original maximum of $2$.",
+    "solution": "Preorder visits a root before its two subtrees, inorder places it between them and postorder visits it last. In a search tree with distinct keys, inorder also places the keys in increasing order.\n\nThe key $20$ rises and $40$ becomes its right child. The subtree rooted at $30$ becomes the left subtree of $40$. Key order is unchanged. The path through $20$, $40$, $70$ and $80$ now has $3$ edges instead of the original maximum of $2$.",
     "pitfall": "Forgetting to reattach the middle subtree",
     "figure": {
       "path": "illustrations/D7-12.svg",
@@ -212,7 +212,7 @@
       "$8$"
     ],
     "answer": "D",
-    "solution": "A has subtrees rooted at B and D. B has only C. D has only E, which has only F. Each of the three single-child links may independently go left or right. This yields $2^3=8$ trees.",
+    "solution": "Preorder visits a root before its two subtrees, inorder places it between them and postorder visits it last. In a search tree with distinct keys, inorder also places the keys in increasing order.\n\nA has subtrees rooted at B and D. B has only C. D has only E, which has only F. Each of the three single-child links may independently go left or right. This yields $2^3=8$ trees.",
     "pitfall": "Treating a whole chain as one orientation choice"
   },
   {
@@ -223,7 +223,7 @@
     "prompt": "In the tree shown, how many unordered pairs of distinct vertices have a unique simple path containing exactly three edges? Paths may travel up or down the tree.",
     "options": [],
     "answer": "8",
-    "solution": "For a central edge $uv$, there are $(\\deg u-1)(\\deg v-1)$ choices. Edges AB and AC contribute $2$ each and BD contributes $4$. Edges incident to leaves contribute zero. The sum is $8$.",
+    "solution": "Every nonroot node has exactly one parent. Thus a tree on $n$ nodes has $n-1$ parent-child edges, and counting child links over all nodes must give the same total. Grouping nodes by depth gives a second way to count them.\n\nFor a central edge $uv$, there are $(\\deg u-1)(\\deg v-1)$ choices. Edges AB and AC contribute $2$ each and BD contributes $4$. Edges incident to leaves contribute zero. The sum is $8$.",
     "pitfall": "Counting the two directions of a path separately",
     "figure": {
       "path": "illustrations/D7-14.svg",
@@ -243,7 +243,7 @@
       "The height is at least $3$ and at most $7$."
     ],
     "answer": "BD",
-    "solution": "There are $14$ edges, hence $15$ nodes and $8$ leaves. Height $h$ allows at most $2^h-1$ internal nodes, and no path uses more than seven internal nodes. A chain of internal nodes gives only one sibling pair of leaves. For the depth claim, let $I$ and $L$ be the sums of internal and leaf depths. Each internal node at depth $d$ contributes $2(d+1)$ to the sum of its children’s depths. Summing counts every node except the root, whose depth is zero. Thus $I+L=2I+14$, giving $L=I+14$.",
+    "solution": "Every nonroot node has exactly one parent. Thus a tree on $n$ nodes has $n-1$ parent-child edges, and counting child links over all nodes must give the same total. Grouping nodes by depth gives a second way to count them.\n\nThere are $14$ edges, hence $15$ nodes and $8$ leaves. Height $h$ allows at most $2^h-1$ internal nodes, and no path uses more than seven internal nodes. A chain of internal nodes gives only one sibling pair of leaves. For the depth claim, let $I$ and $L$ be the sums of internal and leaf depths. Each internal node at depth $d$ contributes $2(d+1)$ to the sum of its children’s depths. Summing counts every node except the root, whose depth is zero. Thus $I+L=2I+14$, giving $L=I+14$.",
     "pitfall": "Assuming full trees must also be balanced"
   }
 ]

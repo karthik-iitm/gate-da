@@ -7,7 +7,7 @@
     "prompt": "Evaluate $2x^2+4xy+3y^2$ at $(2,-1)$.",
     "options": [],
     "answer": "3",
-    "solution": "The mixed term has a negative sign because the coordinates have opposite signs. The value is $\\begin{aligned}&2(2)^2+4(2)(-1)+3(-1)^2\\\\&=8-8+3=3\\end{aligned}$.",
+    "solution": "The scalar $x^TAx$ equals its transpose $x^TA^Tx$, so only $(A+A^T)/2$ contributes. In a symmetric matrix each off-diagonal entry occurs twice in the mixed term.\n\nThe mixed term has a negative sign because the coordinates have opposite signs. The value is $\\begin{aligned}&2(2)^2+4(2)(-1)+3(-1)^2\\\\&=8-8+3=3\\end{aligned}$.",
     "pitfall": "Losing the negative sign"
   },
   {
@@ -23,7 +23,7 @@
       "$6$"
     ],
     "answer": "A",
-    "solution": "Both off-diagonal entries contribute to $xy$. Their equal values sum to $6$. Each entry therefore equals $3$. Using $6$ in both positions would produce $12xy$.",
+    "solution": "The scalar $x^TAx$ equals its transpose $x^TA^Tx$, so only $(A+A^T)/2$ contributes. In a symmetric matrix each off-diagonal entry occurs twice in the mixed term.\n\nBoth off-diagonal entries contribute to $xy$. Their equal values sum to $6$. Each entry therefore equals $3$. Using $6$ in both positions would produce $12xy$.",
     "pitfall": "Counting the mixed term once"
   },
   {
@@ -39,7 +39,7 @@
       "$x^2+y^2$"
     ],
     "answer": "BD",
-    "solution": "Positive weighted squares vanish only at zero. The difference square vanishes on a line and the product takes both signs.",
+    "solution": "The scalar $x^TAx$ equals its transpose $x^TA^Tx$, so only $(A+A^T)/2$ contributes. In a symmetric matrix each off-diagonal entry occurs twice in the mixed term.\n\nPositive weighted squares vanish only at zero. The difference square vanishes on a line and the product takes both signs.",
     "pitfall": "Confusing nonnegative with positive definite"
   },
   {
@@ -55,7 +55,7 @@
       "$Kx=0$"
     ],
     "answer": "AB",
-    "solution": "Transpose the scalar expression. The skew contribution equals its negative. A planar quarter turn is skew but moves every nonzero input. For $A=0$ a quarter turn satisfies $K^2=-I$, changing the squared expression at every nonzero input.",
+    "solution": "The scalar $x^TAx$ equals its transpose $x^TA^Tx$, so only $(A+A^T)/2$ contributes. In a symmetric matrix each off-diagonal entry occurs twice in the mixed term.\n\nTranspose the scalar expression. The skew contribution equals its negative. A planar quarter turn is skew but moves every nonzero input. For $A=0$ a quarter turn satisfies $K^2=-I$, changing the squared expression at every nonzero input.",
     "pitfall": "Confusing a zero form with the zero map"
   },
   {
@@ -71,7 +71,7 @@
       "Identically zero"
     ],
     "answer": "C",
-    "solution": "Unit eigenvectors for the extreme eigenvalues give negative and positive values. A zero eigenvalue does not remove either sign.",
+    "solution": "The scalar $x^TAx$ equals its transpose $x^TA^Tx$, so only $(A+A^T)/2$ contributes. In a symmetric matrix each off-diagonal entry occurs twice in the mixed term.\n\nUnit eigenvectors for the extreme eigenvalues give negative and positive values. A zero eigenvalue does not remove either sign.",
     "pitfall": "Focusing only on singularity"
   },
   {
@@ -82,7 +82,7 @@
     "prompt": "Find the maximum of $3x^2+8y^2$ on $x^2+y^2=1$.",
     "options": [],
     "answer": "8",
-    "solution": "The constraint gives $x^2=1-y^2$. The expression becomes $3+5y^2$, which is at most $8$ because $y^2\\le1$. Both $(0,1)$ and $(0,-1)$ attain $8$.",
+    "solution": "The scalar $x^TAx$ equals its transpose $x^TA^Tx$, so only $(A+A^T)/2$ contributes. In a symmetric matrix each off-diagonal entry occurs twice in the mixed term.\n\nThe constraint gives $x^2=1-y^2$. The expression becomes $3+5y^2$, which is at most $8$ because $y^2\\le1$. Both $(0,1)$ and $(0,-1)$ attain $8$.",
     "pitfall": "Adding both coefficients"
   },
   {
@@ -98,7 +98,7 @@
       "Every diagonal entry is strictly positive."
     ],
     "answer": "BC",
-    "solution": "Coordinate restrictions remain semidefinite. In an eigenbasis zero total forces every positive component to vanish. The form $(x-y)^2$ has a negative cross coefficient. The zero matrix disproves strict positivity.",
+    "solution": "The scalar $x^TAx$ equals its transpose $x^TA^Tx$, so only $(A+A^T)/2$ contributes. In a symmetric matrix each off-diagonal entry occurs twice in the mixed term.\n\nCoordinate restrictions remain semidefinite. In an eigenbasis zero total forces every positive component to vanish. The form $(x-y)^2$ has a negative cross coefficient. The zero matrix disproves strict positivity.",
     "pitfall": "Confusing entry signs with spectral signs"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "Find the minimum over real $x,y$ of $x^2+2xy+3y^2-4x$.",
     "options": [],
     "answer": "-6",
-    "solution": "Rewrite as $(x+y-2)^2+2(y+1)^2-6$. Both squares vanish at $(3,-1)$. Since squares cannot be negative and both can attain zero together, the global minimum is $-6$.",
+    "solution": "The scalar $x^TAx$ equals its transpose $x^TA^Tx$, so only $(A+A^T)/2$ contributes. In a symmetric matrix each off-diagonal entry occurs twice in the mixed term.\n\nRewrite as $(x+y-2)^2+2(y+1)^2-6$. Both squares vanish at $(3,-1)$. Since squares cannot be negative and both can attain zero together, the global minimum is $-6$.",
     "pitfall": "Optimizing one variable alone"
   },
   {
@@ -125,7 +125,7 @@
       "$-2\\le a\\le2$"
     ],
     "answer": "A",
-    "solution": "Write $(y+ax)^2+(4-a^2)x^2$. Strict positivity requires $4-a^2>0$. To see necessity, take $y=-ax$ with $x$ nonzero. At either endpoint this gives zero, so the endpoints are excluded.",
+    "solution": "The scalar $x^TAx$ equals its transpose $x^TA^Tx$, so only $(A+A^T)/2$ contributes. In a symmetric matrix each off-diagonal entry occurs twice in the mixed term.\n\nWrite $(y+ax)^2+(4-a^2)x^2$. Strict positivity requires $4-a^2>0$. To see necessity, take $y=-ax$ with $x$ nonzero. At either endpoint this gives zero, so the endpoints are excluded.",
     "pitfall": "Including singular endpoints"
   },
   {
@@ -141,7 +141,7 @@
       "Largest eigenvalue"
     ],
     "answer": "AC",
-    "solution": "The substitution $x\\mapsto Sx$ preserves dimensions of positive subspaces. Invertible factors preserve rank and determinant gains a positive square. Scaling changes trace in general. With $A=I$ and $S=2I$, each eigenvalue grows from $1$ to $4$.",
+    "solution": "The scalar $x^TAx$ equals its transpose $x^TA^Tx$, so only $(A+A^T)/2$ contributes. In a symmetric matrix each off-diagonal entry occurs twice in the mixed term.\n\nThe substitution $x\\mapsto Sx$ preserves dimensions of positive subspaces. Invertible factors preserve rank and determinant gains a positive square. Scaling changes trace in general. With $A=I$ and $S=2I$, each eigenvalue grows from $1$ to $4$.",
     "pitfall": "Confusing congruence and similarity"
   },
   {
@@ -157,7 +157,7 @@
       "$-3$"
     ],
     "answer": "D",
-    "solution": "The three inequalities are $11-3t\\ge0,3+t\\ge0,27+5t\\ge0$. Their intersection starts at $-3$.",
+    "solution": "On an eigenvector of $A$ with eigenvalue $\\lambda$ the new matrix acts by $\\lambda^2+t\\lambda+2$. Symmetry makes nonnegativity of all these factors sufficient. The negative eigenvalue gives an upper bound and the positive ones give lower bounds.\n\nThe three inequalities are $11-3t\\ge0,3+t\\ge0,27+5t\\ge0$. Their intersection starts at $-3$.",
     "pitfall": "Taking the weaker lower bound"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "Minimize $x^2+2y^2+2z^2$ subject to $x+y+z=6$. Give the minimum.",
     "options": [],
     "answer": "18",
-    "solution": "Weighted Cauchy gives $36\\le(1+1/2+1/2)(x^2+2y^2+2z^2)$. Equality at $(3,1.5,1.5)$ gives $18$.",
+    "solution": "Write $x+y+z$ as the dot product of $(x,\\sqrt2y,\\sqrt2z)$ and $(1,1/\\sqrt2,1/\\sqrt2)$. The first squared norm is the objective. Equality in Cauchy–Schwarz requires proportional vectors, hence $x=2y=2z$.\n\nWeighted Cauchy gives $36\\le(1+1/2+1/2)(x^2+2y^2+2z^2)$. Equality at $(3,1.5,1.5)$ gives $18$.",
     "pitfall": "Choosing equal coordinates despite different costs"
   },
   {
@@ -179,7 +179,7 @@
     "prompt": "Find the largest real $t$ such that $x^2+4y^2-t(x+2y)^2\\ge0$ for all real inputs.",
     "options": [],
     "answer": "0.5",
-    "solution": "Set $u=x,v=2y$. Then $(u+v)^2\\le2(u^2+v^2)$ with equality for equal nonzero terms. Hence $t\\le1/2$ is sharp.",
+    "solution": "In orthonormal eigenvector coordinates a symmetric quadratic form becomes $\\sum_i\\lambda_i c_i^2$. For a unit vector the weights $c_i^2$ sum to one, so extreme values come from the smallest and largest permitted eigenvalues.\n\nSet $u=x,v=2y$. Then $(u+v)^2\\le2(u^2+v^2)$ with equality for equal nonzero terms. Hence $t\\le1/2$ is sharp.",
     "pitfall": "Missing the equality direction"
   },
   {
@@ -195,7 +195,7 @@
       "If $b$ lies in the image of $A$, a minimum exists."
     ],
     "answer": "BCD",
-    "solution": "For $Az=b$, complete the square about $z$. Kernel shifts preserve the value and gradients vanish at minima. Otherwise $b$ has a nonzero kernel component along which the linear term drives the loss down. Explicitly, if $Az=b$ then $F(x)=(x-z)^TA(x-z)-z^TAz$. Otherwise take the nonzero kernel component $u$ of $b$ and let $x=tu$. Then $F(tu)=-2t\\Vert u\\Vert^2$.",
+    "solution": "In orthonormal eigenvector coordinates a symmetric quadratic form becomes $\\sum_i\\lambda_i c_i^2$. For a unit vector the weights $c_i^2$ sum to one, so extreme values come from the smallest and largest permitted eigenvalues.\n\nFor $Az=b$, complete the square about $z$. Kernel shifts preserve the value and gradients vanish at minima. Otherwise $b$ has a nonzero kernel component along which the linear term drives the loss down. Explicitly, if $Az=b$ then $F(x)=(x-z)^TA(x-z)-z^TAz$. Otherwise take the nonzero kernel component $u$ of $b$ and let $x=tu$. Then $F(tu)=-2t\\Vert u\\Vert^2$.",
     "pitfall": "Forgetting flat directions"
   },
   {
@@ -211,7 +211,7 @@
       "$18$"
     ],
     "answer": "C",
-    "solution": "Complete the pair by a unit vector $w$. The sum is trace minus $w^TAw$, at most $14-1=13$, attained along the top two eigendirections.",
+    "solution": "In orthonormal eigenvector coordinates a symmetric quadratic form becomes $\\sum_i\\lambda_i c_i^2$. For a unit vector the weights $c_i^2$ sum to one, so extreme values come from the smallest and largest permitted eigenvalues.\n\nComplete the pair by a unit vector $w$. The sum is trace minus $w^TAw$, at most $14-1=13$, attained along the top two eigendirections.",
     "pitfall": "Using the same eigenvector twice"
   }
 ]

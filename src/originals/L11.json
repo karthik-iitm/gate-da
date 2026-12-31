@@ -12,7 +12,7 @@
       "$5$"
     ],
     "answer": "C",
-    "solution": "The characteristic polynomial is $(t-2)(t-3)$ from the triangular diagonal. The roots are $2$ and $3$. Of these only $3$ is listed.",
+    "solution": "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nThe characteristic polynomial is $(t-2)(t-3)$ from the triangular diagonal. The roots are $2$ and $3$. Of these only $3$ is listed.",
     "pitfall": "Reading an off-diagonal entry"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "If $A(2,1)^T=(10,5)^T$, find the associated eigenvalue.",
     "options": [],
     "answer": "5",
-    "solution": "We have $(10,5)^T=5(2,1)^T$. The matrix scales this nonzero vector by $5$, so its associated eigenvalue is $5$.",
+    "solution": "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nWe have $(10,5)^T=5(2,1)^T$. The matrix scales this nonzero vector by $5$, so its associated eigenvalue is $5$.",
     "pitfall": "Using a single output coordinate"
   },
   {
@@ -39,7 +39,7 @@
       "$(A-I)v=3v$"
     ],
     "answer": "ABD",
-    "solution": "Apply linearity and substitute $Av=4v$. Eigenvectors must be nonzero even though zero satisfies the equation.",
+    "solution": "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nApply linearity and substitute $Av=4v$. Eigenvectors must be nonzero even though zero satisfies the equation.",
     "pitfall": "Including the zero vector"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "A matrix of order $3$ has trace $12$ and two eigenvalues $2$ and $7$ counted with multiplicity. Find the third.",
     "options": [],
     "answer": "3",
-    "solution": "Eigenvalues counted with multiplicity sum to trace. Subtract $2+7$ from $12$. The remaining eigenvalue is $12-9=3$.",
+    "solution": "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nEigenvalues counted with multiplicity sum to trace. Subtract $2+7$ from $12$. The remaining eigenvalue is $12-9=3$.",
     "pitfall": "Using the determinant"
   },
   {
@@ -66,7 +66,7 @@
       "$-1$"
     ],
     "answer": "D",
-    "solution": "Apply the matrix to $v$ to get $(3A+5I)v=3(-2v)+5v=-v$. The multiplier of $v$, and hence the eigenvalue, is $-1$.",
+    "solution": "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nApply the matrix to $v$ to get $(3A+5I)v=3(-2v)+5v=-v$. The multiplier of $v$, and hence the eigenvalue, is $-1$.",
     "pitfall": "Shifting before scaling"
   },
   {
@@ -82,7 +82,7 @@
       "The matrix must be invertible."
     ],
     "answer": "AC",
-    "solution": "Distinct roots give three independent directions, exhausting the space. A nonsymmetric triangular matrix with distinct diagonal entries disproves symmetry. The diagonal matrix with entries $0,1,2$ is singular despite distinct roots.",
+    "solution": "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nDistinct roots give three independent directions, exhausting the space. A nonsymmetric triangular matrix with distinct diagonal entries disproves symmetry. The diagonal matrix with entries $0,1,2$ is singular despite distinct roots.",
     "pitfall": "Assuming an eigenbasis is orthonormal"
   },
   {
@@ -98,7 +98,7 @@
       "An orthonormal eigenbasis exists."
     ],
     "answer": "BCD",
-    "solution": "The spectral theorem gives an orthonormal basis. Symmetry implies $(\\lambda-\\mu)u^Tv=0$. For the identity any nonzero vector qualifies, including nonorthogonal pairs.",
+    "solution": "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nThe spectral theorem gives an orthonormal basis. Symmetry implies $(\\lambda-\\mu)u^Tv=0$. For the identity any nonzero vector qualifies, including nonorthogonal pairs.",
     "pitfall": "Ignoring repeated eigenvalues"
   },
   {
@@ -114,7 +114,7 @@
       "$7$"
     ],
     "answer": "A",
-    "solution": "An eigenvector for $2$ contributes $2+1/2=5/2$. The other possible value is $5+1/5$. Indeed, if $(A+A^{-1})x=tx$ with $x\\ne0$, then $(A^2-tA+I)x=0$. Factoring the polynomial over $\\mathbb C$ shows that one of its roots must be an eigenvalue of $A$.",
+    "solution": "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nAn eigenvector for $2$ contributes $2+1/2=5/2$. The other possible value is $5+1/5$. Indeed, if $(A+A^{-1})x=tx$ with $x\\ne0$, then $(A^2-tA+I)x=0$. Factoring the polynomial over $\\mathbb C$ shows that one of its roots must be an eigenvalue of $A$.",
     "pitfall": "Pairing different eigenvectors"
   },
   {
@@ -125,7 +125,7 @@
     "prompt": "For $A=\\begin{pmatrix}3&1&0\\\\0&3&1\\\\0&0&3\\end{pmatrix}$ find the dimension of the eigenspace for $3$.",
     "options": [],
     "answer": "1",
-    "solution": "The shifted equation forces the second and third coordinates to zero. Only the first is free.",
+    "solution": "A repeated root counts occurrences in the characteristic polynomial. The number of independent eigenvectors for that root is instead $\\dim\\ker(A-\\lambda I)$. Diagonalization requires the two counts to agree for every root.\n\nThe shifted equation forces the second and third coordinates to zero. Only the first is free.",
     "pitfall": "Using algebraic multiplicity"
   },
   {
@@ -141,7 +141,7 @@
       "$(A-2I)^2=0$"
     ],
     "answer": "AC",
-    "solution": "Rank-nullity gives just two independent eigenvectors. Cayley–Hamilton gives the fourth power. A nilpotent shift of size $3$ plus a zero block has rank $2$ and nonzero square. Diagonalization would require four independent eigenvectors for $2$. Explicitly, take $A=2I+N$, where $Ne_3=e_2$, $Ne_2=e_1$ and $Ne_1=Ne_4=0$. Then $N^2e_3=e_1$.",
+    "solution": "A repeated root counts occurrences in the characteristic polynomial. The number of independent eigenvectors for that root is instead $\\dim\\ker(A-\\lambda I)$. Diagonalization requires the two counts to agree for every root.\n\nRank-nullity gives just two independent eigenvectors. Cayley–Hamilton gives the fourth power. A nilpotent shift of size $3$ plus a zero block has rank $2$ and nonzero square. Diagonalization would require four independent eigenvectors for $2$. Explicitly, take $A=2I+N$, where $Ne_3=e_2$, $Ne_2=e_1$ and $Ne_1=Ne_4=0$. Then $N^2e_3=e_1$.",
     "pitfall": "Inferring block lengths from block count alone"
   },
   {
@@ -157,7 +157,7 @@
       "Both $2$ and $3$ must be eigenvalues of $A$."
     ],
     "answer": "C",
-    "solution": "Its minimal polynomial divides $(t-2)(t-3)$, which has distinct real roots. A scalar $2I$ needs only one root. A triangular matrix with diagonal $2$,$3$ and a nonzero upper entry need not be symmetric.",
+    "solution": "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nIts minimal polynomial divides $(t-2)(t-3)$, which has distinct real roots. A scalar $2I$ needs only one root. A triangular matrix with diagonal $2$,$3$ and a nonzero upper entry need not be symmetric.",
     "pitfall": "Assuming every annihilator root occurs",
     "format": "MSQ"
   },
@@ -169,7 +169,7 @@
     "prompt": "A $2\\times2$ matrix $A$ has trace $5$ and determinant $3$. Find $\\operatorname{tr}(A^3)$.",
     "options": [],
     "answer": "80",
-    "solution": "For roots $a,b$, the sum of cubes is $(a+b)^3-3ab(a+b)=125-45=80$. This trace identity remains valid for repeated or complex eigenvalues because the trace counts eigenvalues with multiplicity.",
+    "solution": "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nFor roots $a,b$, the sum of cubes is $(a+b)^3-3ab(a+b)=125-45=80$. This trace identity remains valid for repeated or complex eigenvalues because the trace counts eigenvalues with multiplicity.",
     "pitfall": "Cubing the trace"
   },
   {
@@ -180,7 +180,7 @@
     "prompt": "A real symmetric matrix $A$ of order $10$ satisfies $A^2=I$ and $\\operatorname{tr}A=-2$. Find the multiplicity of the eigenvalue $+1$.",
     "options": [],
     "answer": "4",
-    "solution": "Since $A^2=I$, every eigenvalue satisfies $\\lambda^2=1$. If $k$ eigenvalues are $+1$, the other $10-k$ are $-1$. Their sum is the trace, so $k-(10-k)=-2$, yielding $k=4$.",
+    "solution": "A repeated root counts occurrences in the characteristic polynomial. The number of independent eigenvectors for that root is instead $\\dim\\ker(A-\\lambda I)$. Diagonalization requires the two counts to agree for every root.\n\nSince $A^2=I$, every eigenvalue satisfies $\\lambda^2=1$. If $k$ eigenvalues are $+1$, the other $10-k$ are $-1$. Their sum is the trace, so $k-(10-k)=-2$, yielding $k=4$.",
     "pitfall": "Counting negative roots"
   },
   {
@@ -196,7 +196,7 @@
       "Every eigenvector of $A^2$ is an eigenvector of $A$."
     ],
     "answer": "BC",
-    "solution": "Squaring the diagonal merges the two sign eigenspaces and retains the basis. A sum of nonzero vectors from opposite signs is an eigenvector only after squaring. The two resulting eigenvalues are $4$ and $9$.",
+    "solution": "A repeated root counts occurrences in the characteristic polynomial. The number of independent eigenvectors for that root is instead $\\dim\\ker(A-\\lambda I)$. Diagonalization requires the two counts to agree for every root.\n\nSquaring the diagonal merges the two sign eigenspaces and retains the basis. A sum of nonzero vectors from opposite signs is an eigenvector only after squaring. The two resulting eigenvalues are $4$ and $9$.",
     "pitfall": "Assuming polynomial maps preserve distinctness"
   },
   {
@@ -212,7 +212,7 @@
       "$2$"
     ],
     "answer": "A",
-    "solution": "Subtract identity. The remaining rank-one map kills exactly the hyperplane $v^Tx=0$, of dimension $3$. Its square vanishes but it is nonzero.",
+    "solution": "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nSubtract identity. The remaining rank-one map kills exactly the hyperplane $v^Tx=0$, of dimension $3$. Its square vanishes but it is nonzero.",
     "pitfall": "Equating repeated roots with independent directions"
   }
 ]

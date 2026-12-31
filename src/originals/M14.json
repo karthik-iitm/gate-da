@@ -7,7 +7,7 @@
     "prompt": "A neuron takes a scalar input $x$, has weight $2$ and bias $-7$, and uses a ReLU activation. What is its output for $x=2$?",
     "options": [],
     "answer": "0",
-    "solution": "The weighted input including bias is $2(2)-7=-3$. Applying $\\operatorname{ReLU}(z)=\\max(0,z)$ gives an output of $0$.",
+    "solution": "An affine layer computes a weighted sum plus bias. A ReLU passes a positive sum unchanged and replaces a negative sum by zero. On an interval with fixed active units the whole ReLU network therefore reduces to an affine map.\n\nThe weighted input including bias is $2(2)-7=-3$. Applying $\\operatorname{ReLU}(z)=\\max(0,z)$ gives an output of $0$.",
     "pitfall": "Returning the preactivation"
   },
   {
@@ -23,7 +23,7 @@
       "Identity"
     ],
     "answer": "BC",
-    "solution": "ReLU changes slope and sigmoid saturates. Identity and pure scaling are linear maps.",
+    "solution": "An affine layer computes a weighted sum plus bias. A ReLU passes a positive sum unchanged and replaces a negative sum by zero. On an interval with fixed active units the whole ReLU network therefore reduces to an affine map.\n\nReLU changes slope and sigmoid saturates. Identity and pure scaling are linear maps.",
     "pitfall": "Judging ReLU on its positive half only"
   },
   {
@@ -39,7 +39,7 @@
       "$15$"
     ],
     "answer": "D",
-    "solution": "Each of the three outputs has four incoming weights and one bias. Counting all trainable scalars gives $3(4+1)=15$.",
+    "solution": "An affine layer computes a weighted sum plus bias. A ReLU passes a positive sum unchanged and replaces a negative sum by zero. On an interval with fixed active units the whole ReLU network therefore reduces to an affine map.\n\nEach of the three outputs has four incoming weights and one bias. Counting all trainable scalars gives $3(4+1)=15$.",
     "pitfall": "Counting one bias per input"
   },
   {
@@ -55,7 +55,7 @@
       "A narrow hidden layer can limit the rank of the linear part."
     ],
     "answer": "ABD",
-    "solution": "Composing affine maps multiplies their linear parts and accumulates offsets. Rank cannot exceed an intermediate width. A threshold on an affine score cannot separate XOR.",
+    "solution": "An affine layer computes a weighted sum plus bias. A ReLU passes a positive sum unchanged and replaces a negative sum by zero. On an interval with fixed active units the whole ReLU network therefore reduces to an affine map.\n\nComposing affine maps multiplies their linear parts and accumulates offsets. Rank cannot exceed an intermediate width. A threshold on an affine score cannot separate XOR.",
     "pitfall": "Assuming depth alone creates nonlinear boundaries"
   },
   {
@@ -71,7 +71,7 @@
       "$1$"
     ],
     "answer": "C",
-    "solution": "Exponentiation gives weights $(1,2,1)$. Normalize by their sum $4$. The middle class receives $2/4=0.5$.",
+    "solution": "Softmax divides each exponentiated score by the sum of all exponentiated scores. Adding a common shift multiplies both numerator and denominator by the same factor, leaving every probability unchanged.\n\nExponentiation gives weights $(1,2,1)$. Normalize by their sum $4$. The middle class receives $2/4=0.5$.",
     "pitfall": "Applying independent sigmoids"
   },
   {
@@ -82,7 +82,7 @@
     "prompt": "For $x=3$, let $h_1=\\max(0,x-1)$ and $h_2=\\max(0,4-x)$. Find $2h_1-3h_2+1$.",
     "options": [],
     "answer": "2",
-    "solution": "The hidden activations are $2$ and $1$. The output is $4-3+1=2$.",
+    "solution": "An affine layer computes a weighted sum plus bias. A ReLU passes a positive sum unchanged and replaces a negative sum by zero. On an interval with fixed active units the whole ReLU network therefore reduces to an affine map.\n\nThe hidden activations are $2$ and $1$. The output is $4-3+1=2$.",
     "pitfall": "Applying a hidden activation to the output"
   },
   {
@@ -98,7 +98,7 @@
       "$6$"
     ],
     "answer": "B",
-    "solution": "The hidden value is $2$ and output is $6$. The active ReLU has derivative one, so the derivative is $6(3)(2)=36$.",
+    "solution": "Each connection uses a weight and each biased output unit adds one intercept. When several connections share a parameter it is counted once, but a change affects every use, so the derivative sums contributions from all those paths.\n\nThe hidden value is $2$ and output is $6$. The active ReLU has derivative one, so the derivative is $6(3)(2)=36$.",
     "pitfall": "Dropping the input factor"
   },
   {
@@ -114,7 +114,7 @@
       "Adding one common constant preserves probabilities."
     ],
     "answer": "ABD",
-    "solution": "A common shift multiplies all exponentials by the same factor, which cancels. Scaling changes logit differences unless they vanish. Equal weights normalize uniformly.",
+    "solution": "Softmax divides each exponentiated score by the sum of all exponentiated scores. Adding a common shift multiplies both numerator and denominator by the same factor, leaving every probability unchanged.\n\nA common shift multiplies all exponentials by the same factor, which cancels. Scaling changes logit differences unless they vanish. Equal weights normalize uniformly.",
     "pitfall": "Confusing shifts with scaling"
   },
   {
@@ -125,7 +125,7 @@
     "prompt": "A dense layer with $5$ input coordinates, $4$ output units and one bias per unit is applied separately to two vectors using the same parameters. The two outputs are concatenated and passed to a scalar affine output layer with a bias. How many distinct trainable scalars are there?",
     "options": [],
     "answer": "33",
-    "solution": "The shared map costs $5(4)+4=24$ once. Concatenation gives eight inputs and one final bias, adding $9$. The total is $24+8+1=33$. Sharing means that the first map is counted only once.",
+    "solution": "Each connection uses a weight and each biased output unit adds one intercept. When several connections share a parameter it is counted once, but a change affects every use, so the derivative sums contributions from all those paths.\n\nThe shared map costs $5(4)+4=24$ once. Concatenation gives eight inputs and one final bias, adding $9$. The total is $24+8+1=33$. Sharing means that the first map is counted only once.",
     "pitfall": "Counting shared weights twice"
   },
   {
@@ -141,7 +141,7 @@
       "Only at $1$"
     ],
     "answer": "D",
-    "solution": "The successive slopes are $0$, $1$, $-1$, $0$ across knots $0$, $1$, $2$. The function rises from zero to one then returns to zero.",
+    "solution": "An affine layer computes a weighted sum plus bias. A ReLU passes a positive sum unchanged and replaces a negative sum by zero. On an interval with fixed active units the whole ReLU network therefore reduces to an affine map.\n\nThe successive slopes are $0$, $1$, $-1$, $0$ across knots $0$, $1$, $2$. The function rises from zero to one then returns to zero.",
     "pitfall": "Ignoring cancellation past the knots"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "A scalar weight $w$ occurs twice in $y=w\\operatorname{ReLU}(3w-1)$. Find $dy/dw$ at $w=2$.",
     "options": [],
     "answer": "11",
-    "solution": "Near $2$ the unit is active, so $y=3w^2-w$. The derivative $6w-1$ gives $11$. Both occurrences contribute.",
+    "solution": "Each connection uses a weight and each biased output unit adds one intercept. When several connections share a parameter it is counted once, but a change affects every use, so the derivative sums contributions from all those paths.\n\nNear $2$ the unit is active, so $y=3w^2-w$. The derivative $6w-1$ gives $11$. Both occurrences contribute.",
     "pitfall": "Differentiating only the outer weight"
   },
   {
@@ -168,7 +168,7 @@
       "They must have zero gradients."
     ],
     "answer": "BC",
-    "solution": "Permuting the two units leaves the network unchanged. At identical parameters their computed derivatives match under the same activation derivative convention. Equal updates preserve symmetry without requiring zero gradients.",
+    "solution": "An affine layer computes a weighted sum plus bias. A ReLU passes a positive sum unchanged and replaces a negative sum by zero. On an interval with fixed active units the whole ReLU network therefore reduces to an affine map.\n\nPermuting the two units leaves the network unchanged. At identical parameters their computed derivatives match under the same activation derivative convention. Equal updates preserve symmetry without requiring zero gradients.",
     "pitfall": "Assuming backpropagation automatically breaks symmetry"
   },
   {
@@ -184,7 +184,7 @@
       "The gradient with respect to the new output weight always equals the old one."
     ],
     "answer": "AB",
-    "solution": "Positive homogeneity cancels the scale in the output. Incoming squares scale by $c^2$ and the outgoing square by $1/c^2$. The activation multiplying the output gradient scales by $c$.",
+    "solution": "An affine layer computes a weighted sum plus bias. A ReLU passes a positive sum unchanged and replaces a negative sum by zero. On an interval with fixed active units the whole ReLU network therefore reduces to an affine map.\n\nPositive homogeneity cancels the scale in the output. Incoming squares scale by $c^2$ and the outgoing square by $1/c^2$. The activation multiplying the output gradient scales by $c$.",
     "pitfall": "Confusing functional equivalence with identical optimization dynamics"
   },
   {
@@ -200,7 +200,7 @@
       "$6$"
     ],
     "answer": "B",
-    "solution": "Each unit adds at most one breakpoint. Six distinct thresholds with positive output weights and unit input weights make all six slope changes visible, yielding seven intervals.",
+    "solution": "An affine layer computes a weighted sum plus bias. A ReLU passes a positive sum unchanged and replaces a negative sum by zero. On an interval with fixed active units the whole ReLU network therefore reduces to an affine map.\n\nEach unit adds at most one breakpoint. Six distinct thresholds with positive output weights and unit input weights make all six slope changes visible, yielding seven intervals.",
     "pitfall": "Counting all activation patterns as feasible on a line"
   },
   {
@@ -211,7 +211,7 @@
     "prompt": "Let $h_1=\\max(0,2x-1)$, $h_2=\\max(0,3-x)$ and $f=\\max(0,3h_1-h_2)+2h_2$. Find $f'(1)$.",
     "options": [],
     "answer": "5",
-    "solution": "At $1$ the hidden values are $1$ and $2$ and the outer argument is $1$. All gates are active. Thus $f=3h_1+h_2$ locally, giving $6-1=5$.",
+    "solution": "An affine layer computes a weighted sum plus bias. A ReLU passes a positive sum unchanged and replaces a negative sum by zero. On an interval with fixed active units the whole ReLU network therefore reduces to an affine map.\n\nAt $1$ the hidden values are $1$ and $2$ and the outer argument is $1$. All gates are active. Thus $f=3h_1+h_2$ locally, giving $6-1=5$.",
     "pitfall": "Dropping a path through the second unit"
   }
 ]

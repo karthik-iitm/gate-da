@@ -12,7 +12,7 @@
       "$12$"
     ],
     "answer": "D",
-    "solution": "Each main has three choices, so the four disjoint groups contain $4(3)=12$ meals.",
+    "solution": "Distinguish outcomes by their final arrangement. Choices for separate stages multiply, disjoint cases add and exchanging indistinguishable copies creates no new arrangement. Restrictions on a particular slot are easiest to impose before filling the rest.\n\nEach main has three choices, so the four disjoint groups contain $4(3)=12$ meals.",
     "pitfall": "Adding choices made together"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "The first term of an arithmetic sequence is $7$ and its common difference is $4$. What is the 20th term?",
     "options": [],
     "answer": "83",
-    "solution": "Nineteen steps separate the first and twentieth terms. Thus $7+19(4)=83$.",
+    "solution": "The term in position $n$ equals the initial term plus the first $n-1$ increments. Constant increments contribute $(n-1)d$, while consecutive odd increments can be summed by the difference of successive squares.\n\nNineteen steps separate the first and twentieth terms. Thus $7+19(4)=83$.",
     "pitfall": "Taking twenty increments"
   },
   {
@@ -39,7 +39,7 @@
       "Arrange three distinct books in a row."
     ],
     "answer": "BCD",
-    "solution": "The counts are $3!=6$, $\\binom42=6$ and $3(2)=6$ for the books, pair and officers. EYE has only $3!/2!=3$ distinct orders.",
+    "solution": "Distinguish outcomes by their final arrangement. Choices for separate stages multiply, disjoint cases add and exchanging indistinguishable copies creates no new arrangement. Restrictions on a particular slot are easiest to impose before filling the rest.\n\nThe counts are $3!=6$, $\\binom42=6$ and $3(2)=6$ for the books, pair and officers. EYE has only $3!/2!=3$ distinct orders.",
     "pitfall": "Counting identical letters as distinct"
   },
   {
@@ -55,7 +55,7 @@
       "$6$"
     ],
     "answer": "D",
-    "solution": "The tail is half the sum S. Therefore $S=3+S/2$, giving $S=6$. The ratio has magnitude below one.",
+    "solution": "For $|r|<1$, subtracting $rS$ from $S=a+ar+ar^2+\\cdots$ cancels the entire tail, leaving $(1-r)S=a$. When coefficients vary, the same shift leaves their consecutive differences.\n\nThe tail is half the sum S. Therefore $S=3+S/2$, giving $S=6$. The ratio has magnitude below one.",
     "pitfall": "Using the ratio as the first term"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "How many distinct strings can be formed by using all letters of LEVEL exactly once?",
     "options": [],
     "answer": "30",
-    "solution": "L and E occur twice each. Dividing all labelled orders by both repeat factors gives $5!/(2!2!)=30$.",
+    "solution": "Distinguish outcomes by their final arrangement. Choices for separate stages multiply, disjoint cases add and exchanging indistinguishable copies creates no new arrangement. Restrictions on a particular slot are easiest to impose before filling the rest.\n\nL and E occur twice each. Dividing all labelled orders by both repeat factors gives $5!/(2!2!)=30$.",
     "pitfall": "Correcting only one repeated letter"
   },
   {
@@ -82,7 +82,7 @@
       "$8!/(5!3!)$"
     ],
     "answer": "BCD",
-    "solution": "Choosing three members is equivalent to excluding five. The factorial expression divides ordered selections by the six possible orders of each committee.",
+    "solution": "Distinguish outcomes by their final arrangement. Choices for separate stages multiply, disjoint cases add and exchanging indistinguishable copies creates no new arrangement. Restrictions on a particular slot are easiest to impose before filling the rest.\n\nChoosing three members is equivalent to excluding five. The factorial expression divides ordered selections by the six possible orders of each committee.",
     "pitfall": "Leaving in the ordering factor"
   },
   {
@@ -98,7 +98,7 @@
       "$48$"
     ],
     "answer": "D",
-    "solution": "Treat the two designated people as one block, leaving five units. Fix the block to remove rotations and order the other four people clockwise in $4!$ ways. Either member of the block can be first clockwise. Since reflections count separately, the result is $2(4!)=48$.",
+    "solution": "Distinguish outcomes by their final arrangement. Choices for separate stages multiply, disjoint cases add and exchanging indistinguishable copies creates no new arrangement. Restrictions on a particular slot are easiest to impose before filling the rest.\n\nTreat the two designated people as one block, leaving five units. Fix the block to remove rotations and order the other four people clockwise in $4!$ ways. Either member of the block can be first clockwise. Since reflections count separately, the result is $2(4!)=48$.",
     "pitfall": "Fixing the pair’s internal order"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "Evaluate the following finite sum, including the factor outside the summation.$$110\\sum_{k=1}^{10}\\frac{1}{k(k+1)}$$",
     "options": [],
     "answer": "100",
-    "solution": "The term equals $1/k-1/(k+1)$. Only $1-1/11$ survives, so multiplication by $110$ gives $100$.",
+    "solution": "Writing out the first two differences reveals the cancellation. The negative part of one term is the positive part of its successor. Only the initial positive term and final negative term survive.\n\nThe term equals $1/k-1/(k+1)$. Only $1-1/11$ survives, so multiplication by $110$ gives $100$.",
     "pitfall": "Stopping at denominator $10$"
   },
   {
@@ -125,7 +125,7 @@
       "Exactly $1$ team contains neither."
     ],
     "answer": "ABD",
-    "solution": "Both leave three choices for the last seat. Neither forces all three others. Exactly one gives $2\\binom32=6$. Thus nine teams contain at least one.",
+    "solution": "Distinguish outcomes by their final arrangement. Choices for separate stages multiply, disjoint cases add and exchanging indistinguishable copies creates no new arrangement. Restrictions on a particular slot are easiest to impose before filling the rest.\n\nBoth leave three choices for the last seat. Neither forces all three others. Exactly one gives $2\\binom32=6$. Thus nine teams contain at least one.",
     "pitfall": "Counting teams containing both twice"
   },
   {
@@ -141,7 +141,7 @@
       "$48$"
     ],
     "answer": "C",
-    "solution": "Ending in zero allows $4(3)(2)=24$. Ending in $2$ or $4$ allows $2(3)(3)(2)=36$, since the leading digit cannot be zero. Total $60$.",
+    "solution": "Distinguish outcomes by their final arrangement. Choices for separate stages multiply, disjoint cases add and exchanging indistinguishable copies creates no new arrangement. Restrictions on a particular slot are easiest to impose before filling the rest.\n\nEnding in zero allows $4(3)(2)=24$. Ending in $2$ or $4$ allows $2(3)(3)(2)=36$, since the leading digit cannot be zero. Total $60$.",
     "pitfall": "Allowing leading zero"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "Eight chairs are in a row. In how many ways can three chairs be marked so no two marked chairs are adjacent?",
     "options": [],
     "answer": "20",
-    "solution": "For positions $i<j<k$ subtract $0$, $1$ and $2$ respectively. The resulting positions are any three distinct increasing values from $1$ through $6$. Thus $\\binom63=20$.",
+    "solution": "Mandatory separation uses space that cannot be freely assigned. Reserve the gaps first, or place the separating objects and choose the spaces around them. Both exterior spaces count when an end position is permitted.\n\nFor positions $i<j<k$ subtract $0$, $1$ and $2$ respectively. The resulting positions are any three distinct increasing values from $1$ through $6$. Thus $\\binom63=20$.",
     "pitfall": "Reserving an unnecessary end gap"
   },
   {
@@ -168,7 +168,7 @@
       "$\\sum_{n=1}^\\infty 1/[n(n+1)]$"
     ],
     "answer": "BCD",
-    "solution": "The geometric series converges. The alternating unit terms never approach zero. The series with terms $1/[n(n+1)]$ telescopes, and $1/n^2\\le 2/[n(n+1)]$ bounds the square reciprocals by a convergent series.",
+    "solution": "For $|r|<1$, subtracting $rS$ from $S=a+ar+ar^2+\\cdots$ cancels the entire tail, leaving $(1-r)S=a$. When coefficients vary, the same shift leaves their consecutive differences.\n\nThe geometric series converges. The alternating unit terms never approach zero. The series with terms $1/[n(n+1)]$ telescopes, and $1/n^2\\le 2/[n(n+1)]$ bounds the square reciprocals by a convergent series.",
     "pitfall": "Assuming alternating signs ensure convergence"
   },
   {
@@ -184,7 +184,7 @@
       "$180$"
     ],
     "answer": "B",
-    "solution": "There are $3^5$ unrestricted assignments. Subtract $3(2^5)$ for missing workers and add back the three single-worker cases. The result is $150$.",
+    "solution": "Distinguish outcomes by their final arrangement. Choices for separate stages multiply, disjoint cases add and exchanging indistinguishable copies creates no new arrangement. Restrictions on a particular slot are easiest to impose before filling the rest.\n\nThere are $3^5$ unrestricted assignments. Subtract $3(2^5)$ for missing workers and add back the three single-worker cases. The result is $150$.",
     "pitfall": "Failing to restore doubly subtracted assignments"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "What is the exact value of the following series?$$\\sum_{n=1}^{\\infty}\\frac{3n}{2^n}$$",
     "options": [],
     "answer": "6",
-    "solution": "Let $S=\\sum_{n=1}^{\\infty}n/2^n$. This series converges because the ratio of successive terms tends to $1/2$. Shifting the terms of $S/2$ by one position gives$$S-\\frac S2=\\frac12+\\frac14+\\frac18+\\cdots=1.$$Thus $S=2$ and the requested sum is $3S=6$.",
+    "solution": "For $|r|<1$, subtracting $rS$ from $S=a+ar+ar^2+\\cdots$ cancels the entire tail, leaving $(1-r)S=a$. When coefficients vary, the same shift leaves their consecutive differences.\n\nLet $S=\\sum_{n=1}^{\\infty}n/2^n$. This series converges because the ratio of successive terms tends to $1/2$. Shifting the terms of $S/2$ by one position gives$$S-\\frac S2=\\frac12+\\frac14+\\frac18+\\cdots=1.$$Thus $S=2$ and the requested sum is $3S=6$.",
     "pitfall": "Applying the geometric formula directly to changing numerators"
   },
   {
@@ -211,7 +211,7 @@
       "Exactly $17$ paths avoid $(2,1)$."
     ],
     "answer": "ACD",
-    "solution": "All paths number $\\binom73=35$. Through the point there are $\\binom31\\binom42=18$, leaving $17$. Moving right twice from the point and then up twice avoids $(3,2)$.",
+    "solution": "Distinguish outcomes by their final arrangement. Choices for separate stages multiply, disjoint cases add and exchanging indistinguishable copies creates no new arrangement. Restrictions on a particular slot are easiest to impose before filling the rest.\n\nAll paths number $\\binom73=35$. Through the point there are $\\binom31\\binom42=18$, leaving $17$. Moving right twice from the point and then up twice avoids $(3,2)$.",
     "pitfall": "Adding independent segment counts"
   }
 ]

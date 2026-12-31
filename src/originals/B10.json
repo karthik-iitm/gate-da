@@ -12,7 +12,7 @@
       "Unordered hash index"
     ],
     "answer": "B",
-    "solution": "A B+ tree descends to the starting leaf and follows ordered leaf links. Hash bucket positions do not encode key order.",
+    "solution": "Hashing uses a key to choose a bucket. It need not place nearby keys together. Ordered indexes preserve key order, so after finding a lower bound a scan can continue through adjacent keys until the upper bound.\n\nA B+ tree descends to the starting leaf and follows ordered leaf links. Hash bucket positions do not encode key order.",
     "pitfall": "Equating equality access with ordered access"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A file uses buckets numbered $0$ through $10$ with $h(k)=k\\bmod 11$. Which bucket receives key $94$?",
     "options": [],
     "answer": "6",
-    "solution": "Since $94=8(11)+6$, the remainder and bucket number are $6$.",
+    "solution": "The modulo operation removes as many complete groups of $11$ as possible. The leftover must be in $[0,10]$, the valid bucket range.\n\nSince $94=8(11)+6$, the remainder and bucket number are $6$.",
     "pitfall": "Returning the quotient"
   },
   {
@@ -39,7 +39,7 @@
       "Internal separators must each have their own data record stored inside the internal node."
     ],
     "answer": "ABC",
-    "solution": "The balanced tree places data entries at one leaf depth. Internal keys route searches and leaf links support scans. Separators can duplicate leaf keys.",
+    "solution": "An internal node with $f$ child pointers needs $f-1$ separating keys. A leaf holds data entries instead. Count capacity at each level separately, rounding the number of required parent nodes upward when children do not divide evenly.\n\nThe balanced tree places data entries at one leaf depth. Internal keys route searches and leaf links support scans. Separators can duplicate leaf keys.",
     "pitfall": "Confusing B and B+ trees"
   },
   {
@@ -55,7 +55,7 @@
       "P"
     ],
     "answer": "A",
-    "solution": "Page R starts at $44$ and the next page starts at $50$. A present $46$ would therefore lie in R.",
+    "solution": "An internal node with $f$ child pointers needs $f-1$ separating keys. A leaf holds data entries instead. Count capacity at each level separately, rounding the number of required parent nodes upward when children do not divide evenly.\n\nPage R starts at $44$ and the next page starts at $50$. A present $46$ would therefore lie in R.",
     "pitfall": "Choosing the next greater entry",
     "figure": {
       "path": "illustrations/B10-04.svg",
@@ -70,7 +70,7 @@
     "prompt": "An internal node with p pointers stores $p-1$ keys. There are $500$ usable bytes, each pointer takes $8$ bytes and each key takes $12$. What is the largest p?",
     "options": [],
     "answer": "25",
-    "solution": "The size is $8p+12(p-1)=20p-12$. Requiring at most $500$ gives $p\\le25.6$, so $25$ pointers fit.",
+    "solution": "An internal node with $f$ child pointers needs $f-1$ separating keys. A leaf holds data entries instead. Count capacity at each level separately, rounding the number of required parent nodes upward when children do not divide evenly.\n\nThe size is $8p+12(p-1)=20p-12$. Requiring at most $500$ gives $p\\le25.6$, so $25$ pointers fit.",
     "pitfall": "Forgetting pointer bytes"
   },
   {
@@ -86,7 +86,7 @@
       "$20$ and $26$"
     ],
     "answer": "ABC",
-    "solution": "Differences of $15$, $5$ and $10$ are divisible by $5$. The remaining difference of $6$ changes the remainder.",
+    "solution": "Hashing uses a key to choose a bucket. It need not place nearby keys together. Ordered indexes preserve key order, so after finding a lower bound a scan can continue through adjacent keys until the upper bound.\n\nDifferences of $15$, $5$ and $10$ are divisible by $5$. The remaining difference of $6$ changes the remainder.",
     "pitfall": "Treating collisions as duplicate keys"
   },
   {
@@ -102,7 +102,7 @@
       "$4$"
     ],
     "answer": "B",
-    "solution": "Key $35$ lies between $20$ and $50$, so the middle leaf is read. Following its pointer costs one more read. The cached root adds no disk access.",
+    "solution": "An internal node with $f$ child pointers needs $f-1$ separating keys. A leaf holds data entries instead. Count capacity at each level separately, rounding the number of required parent nodes upward when children do not divide evenly.\n\nKey $35$ lies between $20$ and $50$, so the middle leaf is read. Following its pointer costs one more read. The cached root adds no disk access.",
     "pitfall": "Stopping at the leaf",
     "figure": {
       "path": "illustrations/B10-07.svg",
@@ -117,7 +117,7 @@
     "prompt": "A B+ tree has exactly three levels including root and leaves. Internal nodes including the root have at most $6$ children. Each leaf holds at most $8$ entries. What is the largest possible entry count?",
     "options": [],
     "answer": "288",
-    "solution": "Two branching steps yield $6^2=36$ leaves. At eight entries each the capacity is $288$.",
+    "solution": "An internal node with $f$ child pointers needs $f-1$ separating keys. A leaf holds data entries instead. Count capacity at each level separately, rounding the number of required parent nodes upward when children do not divide evenly.\n\nTwo branching steps yield $6^2=36$ leaves. At eight entries each the capacity is $288$.",
     "pitfall": "Counting separators as data"
   },
   {
@@ -133,7 +133,7 @@
       "Department lies between two specified departments inclusive."
     ],
     "answer": "BCD",
-    "solution": "A department, a suffix within one department, and consecutive whole departments are contiguous. A fixed salary can recur in separated departmental blocks.",
+    "solution": "Hashing uses a key to choose a bucket. It need not place nearby keys together. Ordered indexes preserve key order, so after finding a lower bound a scan can continue through adjacent keys until the upper bound.\n\nA department, a suffix within one department, and consecutive whole departments are contiguous. A fixed salary can recur in separated departmental blocks.",
     "pitfall": "Ignoring leading columns"
   },
   {
@@ -149,7 +149,7 @@
       "$4$"
     ],
     "answer": "A",
-    "solution": "Eleven keys require four pages. One is primary, leaving three overflow pages to inspect.",
+    "solution": "Pack the records as $3+3+3+2$. The last page matters even though it is partly empty, since a missing key cannot be ruled out until that page has also been checked.\n\nEleven keys require four pages. One is primary, leaving three overflow pages to inspect.",
     "pitfall": "Including the primary page"
   },
   {
@@ -160,7 +160,7 @@
     "prompt": "A packed B+ index needs one entry for each of $1200$ records. Each leaf holds $30$ entries and internal fanout is at most $8$. With the fewest pages at every level, how many index pages are needed, including the root?",
     "options": [],
     "answer": "46",
-    "solution": "There are $40$ leaves, then $5$ parents, then one root. Their total is $46$. Data pages are separate.",
+    "solution": "An internal node with $f$ child pointers needs $f-1$ separating keys. A leaf holds data entries instead. Count capacity at each level separately, rounding the number of required parent nodes upward when children do not divide evenly.\n\nThere are $40$ leaves, then $5$ parents, then one root. Their total is $46$. Data pages are separate.",
     "pitfall": "Counting only leaves"
   },
   {
@@ -176,7 +176,7 @@
       "The tree height can increase if splits propagate to the root."
     ],
     "answer": "ACD",
-    "solution": "The new right child requires a pointer and a routing copy. Both leaves together retain every entry. Overflow can propagate until a split creates a new root.",
+    "solution": "An internal node with $f$ child pointers needs $f-1$ separating keys. A leaf holds data entries instead. Count capacity at each level separately, rounding the number of required parent nodes upward when children do not divide evenly.\n\nThe new right child requires a pointer and a routing copy. Both leaves together retain every entry. Overflow can propagate until a split creates a new root.",
     "pitfall": "Deleting the copied separator"
   },
   {
@@ -192,7 +192,7 @@
       "It keeps $8$ entries."
     ],
     "answer": "D",
-    "solution": "The two child buckets need depth $3$, already covered by the directory. The two old aliases separate without doubling.",
+    "solution": "Hashing uses a key to choose a bucket. It need not place nearby keys together. Ordered indexes preserve key order, so after finding a lower bound a scan can continue through adjacent keys until the upper bound.\n\nThe two child buckets need depth $3$, already covered by the directory. The two old aliases separate without doubling.",
     "pitfall": "Doubling on every split"
   },
   {
@@ -203,7 +203,7 @@
     "prompt": "A B+ tree has four levels including root and leaves. The root has at least two children, every other internal node at least four, and every leaf at least three data entries. What is the minimum number of data entries?",
     "options": [],
     "answer": "96",
-    "solution": "The three branching steps yield at least $2(4)(4)=32$ leaves. Three entries per leaf give $96$, attained at minimum occupancy.",
+    "solution": "An internal node with $f$ child pointers needs $f-1$ separating keys. A leaf holds data entries instead. Count capacity at each level separately, rounding the number of required parent nodes upward when children do not divide evenly.\n\nThe three branching steps yield at least $2(4)(4)=32$ leaves. Three entries per leaf give $96$, attained at minimum occupancy.",
     "pitfall": "Applying the root bound to every level"
   },
   {
@@ -219,7 +219,7 @@
       "An unclustered layout can require $100$ pages."
     ],
     "answer": "ACD",
-    "solution": "Capacity forces ten pages. Scattered rows may occupy one each. In a packed run the first partial page can add one page beyond ten, so the exact count depends on alignment.",
+    "solution": "Hashing uses a key to choose a bucket. It need not place nearby keys together. Ordered indexes preserve key order, so after finding a lower bound a scan can continue through adjacent keys until the upper bound.\n\nCapacity forces ten pages. Scattered rows may occupy one each. In a packed run the first partial page can add one page beyond ten, so the exact count depends on alignment.",
     "pitfall": "Ignoring the first-page offset"
   }
 ]

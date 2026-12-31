@@ -12,7 +12,7 @@
       "None"
     ],
     "answer": "B",
-    "solution": "The visits after each move are B, C and D. The head A requires no move.",
+    "solution": "A pointer holds a node identity. Changing a link changes the route followed from that node. Saving the old successor before rewiring keeps the unprocessed suffix reachable, even during a reversal.\n\nThe visits after each move are B, C and D. The head A requires no move.",
     "pitfall": "Counting the head as a move",
     "figure": {
       "path": "illustrations/D6-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "A nonempty singly linked list has $17$ nodes and ends at a null pointer. How many next fields contain a non-null address?",
     "options": [],
     "answer": "16",
-    "solution": "Every node except the tail points to another node, so $17-1=16$ fields are non-null.",
+    "solution": "A pointer holds a node identity. Changing a link changes the route followed from that node. Saving the old successor before rewiring keeps the unprocessed suffix reachable, even during a reversal.\n\nEvery node except the tail points to another node, so $17-1=16$ fields are non-null.",
     "pitfall": "Counting a null pointer as a link to a node"
   },
   {
@@ -43,7 +43,7 @@
       "P points to X."
     ],
     "answer": "AB",
-    "solution": "The order becomes X, P, Q, R. Only the head reference and the new node’s next field need setting. P still points to Q. Q continues to point to R.",
+    "solution": "A pointer holds a node identity. Changing a link changes the route followed from that node. Saving the old successor before rewiring keeps the unprocessed suffix reachable, even during a reversal.\n\nThe order becomes X, P, Q, R. Only the head reference and the new node’s next field need setting. P still points to Q. Q continues to point to R.",
     "pitfall": "Reversing the direction of the new link",
     "figure": {
       "path": "illustrations/D6-03.svg",
@@ -63,7 +63,7 @@
       "A B D E"
     ],
     "answer": "D",
-    "solution": "The first line redirects B to D, bypassing C. The second moves the local reference to D without modifying the chain.",
+    "solution": "A pointer holds a node identity. Changing a link changes the route followed from that node. Saving the old successor before rewiring keeps the unprocessed suffix reachable, even during a reversal.\n\nThe first line redirects B to D, bypassing C. The second moves the local reference to D without modifying the chain.",
     "pitfall": "Interpreting a local assignment as another deletion",
     "figure": {
       "path": "illustrations/D6-04.svg",
@@ -78,7 +78,7 @@
     "prompt": "Initially an empty singly linked list has only a head pointer. To append, start at the head and follow links until the last node is reached. Over $10$ appends, how many moves from one node to another occur? Exclude null checks.",
     "options": [],
     "answer": "36",
-    "solution": "The empty case and the singleton case require no moves. For existing lengths $2$ through $9$, the costs are $1$ through $8$. Their sum is $8\\cdot9/2=36$.",
+    "solution": "A pointer holds a node identity. Changing a link changes the route followed from that node. Saving the old successor before rewiring keeps the unprocessed suffix reachable, even during a reversal.\n\nThe empty case and the singleton case require no moves. For existing lengths $2$ through $9$, the costs are $1$ through $8$. Their sum is $8\\cdot9/2=36$.",
     "pitfall": "Counting the test at the last node as a move"
   },
   {
@@ -94,7 +94,7 @@
       "Insert a new node at the head."
     ],
     "answer": "ABD",
-    "solution": "Insertion at either end uses a stored reference. Removing the head uses its next field. Removing the tail requires its predecessor, which can cost a full forward scan.",
+    "solution": "A pointer holds a node identity. Changing a link changes the route followed from that node. Saving the old successor before rewiring keeps the unprocessed suffix reachable, even during a reversal.\n\nInsertion at either end uses a stored reference. Removing the head uses its next field. Removing the tail requires its predecessor, which can cost a full forward scan.",
     "pitfall": "Assuming a tail pointer supports backward traversal"
   },
   {
@@ -110,7 +110,7 @@
       "None"
     ],
     "answer": "A",
-    "solution": "After each round the pairs are (B, C), (C, E) and (D, None). The last jump is allowed because E has a successor. This version selects the second middle node.",
+    "solution": "Track each cursor by the number of links it has followed. Equal speeds preserve a gap along a shared path, while unequal speeds change it by the speed difference. On a cycle only the gap modulo the cycle length matters.\n\nAfter each round the pairs are (B, C), (C, E) and (D, None). The last jump is allowed because E has a successor. This version selects the second middle node.",
     "pitfall": "Stopping a round too early on even lengths",
     "figure": {
       "path": "illustrations/D6-07.svg",
@@ -125,7 +125,7 @@
     "prompt": "Two increasing lists contain the values $(1,4,7,10)$ and $(2,3,8,9,11)$. Repeatedly compare their first remaining values and take the smaller. Attach the remainder without comparisons once a list runs out. How many key comparisons occur?",
     "options": [],
     "answer": "8",
-    "solution": "The compared selections are $1,2,3,4,7,8,9,10$. Taking $10$ exhausts the first list. The remaining $11$ is attached directly.",
+    "solution": "Track each cursor by the number of links it has followed. Equal speeds preserve a gap along a shared path, while unequal speeds change it by the speed difference. On a cycle only the gap modulo the cycle length matters.\n\nThe compared selections are $1,2,3,4,7,8,9,10$. Taking $10$ exhausts the first list. The remaining $11$ is attached directly.",
     "pitfall": "Charging a comparison for the last remaining value"
   },
   {
@@ -141,7 +141,7 @@
       "X is reachable from both heads."
     ],
     "answer": "BD",
-    "solution": "There is one U. The new paths are A, B, U, X and C, U, X. Both paths bypass V and retain U in common.",
+    "solution": "Track each cursor by the number of links it has followed. Equal speeds preserve a gap along a shared path, while unequal speeds change it by the speed difference. On a cycle only the gap modulo the cycle length matters.\n\nThere is one U. The new paths are A, B, U, X and C, U, X. Both paths bypass V and retain U in common.",
     "pitfall": "Treating a shared node as a copied node",
     "figure": {
       "path": "illustrations/D6-09.svg",
@@ -161,7 +161,7 @@
       "C B A and A"
     ],
     "answer": "D",
-    "solution": "Three nodes move to the reversed prefix, giving C, B, A. A now points to None. The original head still points to A, while cur points to D.",
+    "solution": "A pointer holds a node identity. Changing a link changes the route followed from that node. Saving the old successor before rewiring keeps the unprocessed suffix reachable, even during a reversal.\n\nThree nodes move to the reversed prefix, giving C, B, A. A now points to None. The original head still points to A, while cur points to D.",
     "pitfall": "Confusing the head reference with the moving cursor",
     "figure": {
       "path": "illustrations/D6-10.svg",
@@ -176,7 +176,7 @@
     "prompt": "A list has $7$ nodes before the entry to a cycle of length $5$. Two pointers start at the head. Each round they move $1$ and $2$ links respectively before testing for equality. Number the rounds starting at $1$. In which round do the pointers first coincide after moving?",
     "options": [],
     "answer": "10",
-    "solution": "The slower pointer reaches the cycle at round $7$. After $t$ rounds the lead is $t$ links. Equality needs a multiple of $5$ with $t\\ge7$, first achieved at $10$.",
+    "solution": "Track each cursor by the number of links it has followed. Equal speeds preserve a gap along a shared path, while unequal speeds change it by the speed difference. On a cycle only the gap modulo the cycle length matters.\n\nThe slower pointer reaches the cycle at round $7$. After $t$ rounds the lead is $t$ links. Equality needs a multiple of $5$ with $t\\ge7$, first achieved at $10$.",
     "pitfall": "Using the cycle length alone"
   },
   {
@@ -192,7 +192,7 @@
       "The previous field of F."
     ],
     "answer": "AD",
-    "solution": "The result is A, B, E, C, D, F. B points forward to E and F points back to D. The previous fields of B and D still point to A and C respectively.",
+    "solution": "A pointer holds a node identity. Changing a link changes the route followed from that node. Saving the old successor before rewiring keeps the unprocessed suffix reachable, even during a reversal.\n\nThe result is A, B, E, C, D, F. B points forward to E and F points back to D. The previous fields of B and D still point to A and C respectively.",
     "pitfall": "Rewriting the links internal to the moved block"
   },
   {
@@ -208,7 +208,7 @@
       "$17$"
     ],
     "answer": "C",
-    "solution": "The first pointer travels $7$ links to null, switches in one update, then traverses $7$ private nodes. The second uses $10+1+4$ updates. Both arrive at the shared entry after $15$ updates. Their unequal initial distances prevent earlier equality.",
+    "solution": "Track each cursor by the number of links it has followed. Equal speeds preserve a gap along a shared path, while unequal speeds change it by the speed difference. On a cycle only the gap modulo the cycle length matters.\n\nThe first pointer travels $7$ links to null, switches in one update, then traverses $7$ private nodes. The second uses $10+1+4$ updates. Both arrive at the shared entry after $15$ updates. Their unequal initial distances prevent earlier equality.",
     "pitfall": "Switching heads in the same update that reaches null"
   },
   {
@@ -219,7 +219,7 @@
     "prompt": "A list initially contains $1,2,\\ldots,12$ in order. A fold rebuilds the list by alternately removing the first and last remaining nodes, starting with the first, and appending them to a new list. Fold the result again. What value occupies position $8$, with positions starting at $1$?",
     "options": [],
     "answer": "5",
-    "solution": "Position $8$ is the fourth selection from the back of the first output, hence its ninth entry. The ninth entry of the first fold is the fifth selection from the original front, which is $5$.",
+    "solution": "Track each cursor by the number of links it has followed. Equal speeds preserve a gap along a shared path, while unequal speeds change it by the speed difference. On a cycle only the gap modulo the cycle length matters.\n\nPosition $8$ is the fourth selection from the back of the first output, hence its ninth entry. The ninth entry of the first fold is the fifth selection from the original front, which is $5$.",
     "pitfall": "Using the original list for both folds"
   },
   {
@@ -235,7 +235,7 @@
       "The chains starting at prev and cur are disjoint."
     ],
     "answer": "AD",
-    "solution": "One node moves from the unprocessed suffix to the front of the reversed prefix. Saving its successor preserves the suffix. The original head becomes the tail of the reversed prefix and cannot reach the other processed nodes once two have moved. The suffix is never reversed in advance.",
+    "solution": "A pointer holds a node identity. Changing a link changes the route followed from that node. Saving the old successor before rewiring keeps the unprocessed suffix reachable, even during a reversal.\n\nOne node moves from the unprocessed suffix to the front of the reversed prefix. Saving its successor preserves the suffix. The original head becomes the tail of the reversed prefix and cannot reach the other processed nodes once two have moved. The suffix is never reversed in advance.",
     "pitfall": "Assuming head follows prev"
   }
 ]

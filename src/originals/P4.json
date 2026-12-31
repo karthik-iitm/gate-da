@@ -12,7 +12,7 @@
       "$0.625$"
     ],
     "answer": "B",
-    "solution": "Conditioning leaves $32$ equally likely records. Exactly $12$ qualify, giving $\\frac{12}{32}=\\frac38=0.375$.",
+    "solution": "Given evidence $E$, all outcomes outside $E$ drop out. The remaining mass is $P(E)$, so the fraction satisfying the target $A$ is $P(A\\cap E)/P(E)$. Counting works directly when the elementary outcomes have equal weights.\n\nConditioning leaves $32$ equally likely records. Exactly $12$ qualify, giving $\\frac{12}{32}=\\frac38=0.375$.",
     "pitfall": "Dividing by all $80$ records"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A delivery is local with probability $0.7$. Given that it is local, it arrives early with probability $0.4$. Find the probability that it is both local and early.",
     "options": [],
     "answer": "0.28",
-    "solution": "Write $L$ for local and $E$ for early. The multiplication rule gives $P(L\\cap E)=P(L)P(E\\mid L)$. Substituting gives $0.7(0.4)=0.28$. No independence assumption is needed.",
+    "solution": "Given evidence $E$, all outcomes outside $E$ drop out. The remaining mass is $P(E)$, so the fraction satisfying the target $A$ is $P(A\\cap E)/P(E)$. Counting works directly when the elementary outcomes have equal weights.\n\nWrite $L$ for local and $E$ for early. The multiplication rule gives $P(L\\cap E)=P(L)P(E\\mid L)$. Substituting gives $0.7(0.4)=0.28$. No independence assumption is needed.",
     "pitfall": "Reporting the conditional probability alone"
   },
   {
@@ -39,7 +39,7 @@
       "$P(A)=0.3$"
     ],
     "answer": "AC",
-    "solution": "Within $B$, the two complementary outcomes sum to one. Multiplying by $P(B)$ gives the intersection. For a counterexample to both remaining claims, put $A\\subset B$ with probabilities $0.15$ and $0.5$. Then $P(B\\mid A)=1$.",
+    "solution": "Given evidence $E$, all outcomes outside $E$ drop out. The remaining mass is $P(E)$, so the fraction satisfying the target $A$ is $P(A\\cap E)/P(E)$. Counting works directly when the elementary outcomes have equal weights.\n\nWithin $B$, the two complementary outcomes sum to one. Multiplying by $P(B)$ gives the intersection. For a counterexample to both remaining claims, put $A\\subset B$ with probabilities $0.15$ and $0.5$. Then $P(B\\mid A)=1$.",
     "pitfall": "Reversing the conditioning event"
   },
   {
@@ -55,7 +55,7 @@
       "$\\dfrac25$"
     ],
     "answer": "D",
-    "solution": "The ordered pairs are $(2,6),(3,5),(4,4),(5,3),(6,2)$. They have equal probability, and two contain a six. The answer is $\\frac25$.",
+    "solution": "Given evidence $E$, all outcomes outside $E$ drop out. The remaining mass is $P(E)$, so the fraction satisfying the target $A$ is $P(A\\cap E)/P(E)$. Counting works directly when the elementary outcomes have equal weights.\n\nThe ordered pairs are $(2,6),(3,5),(4,4),(5,3),(6,2)$. They have equal probability, and two contain a six. The answer is $\\frac25$.",
     "pitfall": "Giving unordered pairs equal weight"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A service sends $30\\%$ of jobs to a fast queue and the rest to a standard queue. Their respective timeout probabilities are $0.02$ and $0.08$. Find the overall timeout probability.",
     "options": [],
     "answer": "0.062",
-    "solution": "The two routes partition the jobs. Their timeout contributions are $0.3(0.02)=0.006$ and $0.7(0.08)=0.056$. Adding gives $0.062$.",
+    "solution": "Branch on the first stage that determines the later probabilities. A path has probability $P(A)P(B\\mid A)$ because only the fraction $P(B\\mid A)$ of paths reaching $A$ continue to $B$.\n\nThe two routes partition the jobs. Their timeout contributions are $0.3(0.02)=0.006$ and $0.7(0.08)=0.056$. Adding gives $0.062$.",
     "pitfall": "Weighting the queues equally"
   },
   {
@@ -82,7 +82,7 @@
       "$P(Y=0\\mid X=1)=\\dfrac37$"
     ],
     "answer": "BCD",
-    "solution": "Summing over the other variable gives $P(X=1)=0.7$ and $P(Y=1)=0.6$. The conditional probabilities are $\\frac{0.2}{0.6}=\\frac13$ and $\\frac{0.3}{0.7}=\\frac37$.",
+    "solution": "Given evidence $E$, all outcomes outside $E$ drop out. The remaining mass is $P(E)$, so the fraction satisfying the target $A$ is $P(A\\cap E)/P(E)$. Counting works directly when the elementary outcomes have equal weights.\n\nSumming over the other variable gives $P(X=1)=0.7$ and $P(Y=1)=0.6$. The conditional probabilities are $\\frac{0.2}{0.6}=\\frac13$ and $\\frac{0.3}{0.7}=\\frac37$.",
     "pitfall": "Using the wrong marginal as denominator"
   },
   {
@@ -98,7 +98,7 @@
       "$\\dfrac47$"
     ],
     "answer": "A",
-    "solution": "Red-blue and blue-red have equal probability since each order has $4\\cdot3$ choices. Both leave three red and two blue tokens. Average the two matching probabilities to get $\\frac12(\\frac35+\\frac25)=\\frac12$.",
+    "solution": "Given evidence $E$, all outcomes outside $E$ drop out. The remaining mass is $P(E)$, so the fraction satisfying the target $A$ is $P(A\\cap E)/P(E)$. Counting works directly when the elementary outcomes have equal weights.\n\nRed-blue and blue-red have equal probability since each order has $4\\cdot3$ choices. Both leave three red and two blue tokens. Average the two matching probabilities to get $\\frac12(\\frac35+\\frac25)=\\frac12$.",
     "pitfall": "Assuming the first token must have been red"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "A ticket is urgent with probability $p$. It is escalated with probability $0.85$ if urgent and $0.10$ otherwise. Overall, $55\\%$ of tickets are escalated. Find $p$.",
     "options": [],
     "answer": "0.6",
-    "solution": "Split the escalation probability by urgency.$$0.55=0.85p+0.10(1-p).$$Subtracting $0.10$ gives $0.75p=0.45$, so $p=0.6$.",
+    "solution": "Branch on the first stage that determines the later probabilities. A path has probability $P(A)P(B\\mid A)$ because only the fraction $P(B\\mid A)$ of paths reaching $A$ continue to $B$.\n\nSplit the escalation probability by urgency.$$0.55=0.85p+0.10(1-p).$$Subtracting $0.10$ gives $0.75p=0.45$, so $p=0.6$.",
     "pitfall": "Forgetting that the nonurgent proportion decreases with $p$"
   },
   {
@@ -125,7 +125,7 @@
       "$P(A\\mid B\\cap U)=\\dfrac12$"
     ],
     "answer": "ABD",
-    "solution": "The union has mass $0.5+0.4-0.2=0.7$. Dividing the masses of $A$ and the overlap by $0.7$ gives $\\frac57$ and $\\frac27$. The complement within $U$ has probability $\\frac27$. Since $B\\cap U=B$, the final conditional is $0.2/0.4=0.5$.",
+    "solution": "Given evidence $E$, all outcomes outside $E$ drop out. The remaining mass is $P(E)$, so the fraction satisfying the target $A$ is $P(A\\cap E)/P(E)$. Counting works directly when the elementary outcomes have equal weights.\n\nThe union has mass $0.5+0.4-0.2=0.7$. Dividing the masses of $A$ and the overlap by $0.7$ gives $\\frac57$ and $\\frac27$. The complement within $U$ has probability $\\frac27$. Since $B\\cap U=B$, the final conditional is $0.2/0.4=0.5$.",
     "pitfall": "Using the unconditional complement inside the union"
   },
   {
@@ -141,7 +141,7 @@
       "$\\dfrac6{11}$"
     ],
     "answer": "C",
-    "solution": "Exclude the all-zero string and four strings with one set bit. This leaves $16-5=11$ equally likely strings. If $X=Y=1$, the other two bits are unrestricted, giving four strings. If $X=Y=0$, both remaining bits must be one. Hence the probability is $\\frac{4+1}{11}=\\frac5{11}$.",
+    "solution": "Given evidence $E$, all outcomes outside $E$ drop out. The remaining mass is $P(E)$, so the fraction satisfying the target $A$ is $P(A\\cap E)/P(E)$. Counting works directly when the elementary outcomes have equal weights.\n\nExclude the all-zero string and four strings with one set bit. This leaves $16-5=11$ equally likely strings. If $X=Y=1$, the other two bits are unrestricted, giving four strings. If $X=Y=0$, both remaining bits must be one. Hence the probability is $\\frac{4+1}{11}=\\frac5{11}$.",
     "pitfall": "Using independence after selection without checking it"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "Let $A,B,C$ denote the events that a candidate passes each of three stages of a test, respectively. Suppose $P(A)=0.8$, $P(B\\mid A)=0.75$ and $P(C\\mid A\\cap B)=0.5$. Given that the candidate failed at least one stage, let $p$ be the conditional probability that they passed both of the first two stages. Enter $7p$.",
     "options": [],
     "answer": "3",
-    "solution": "The probability of passing A and B is $0.8(0.75)=0.6$. Passing all three has probability $0.3$. Among the mass $1-0.3=0.7$ failing at least one stage, $0.6-0.3=0.3$ passed A and B. The conditional is $\\frac37$, so the requested value is $3$.",
+    "solution": "Branch on the first stage that determines the later probabilities. A path has probability $P(A)P(B\\mid A)$ because only the fraction $P(B\\mid A)$ of paths reaching $A$ continue to $B$.\n\nThe probability of passing A and B is $0.8(0.75)=0.6$. Passing all three has probability $0.3$. Among the mass $1-0.3=0.7$ failing at least one stage, $0.6-0.3=0.3$ passed A and B. The conditional is $\\frac37$, so the requested value is $3$.",
     "pitfall": "Including candidates who passed all three in the numerator"
   },
   {
@@ -168,7 +168,7 @@
       "$P(H_2)$ is uniquely determined."
     ],
     "answer": "BC",
-    "solution": "Write $p_i=P(H_i)$. Subtracting $0.4\\sum_i p_i$ from the total probability equation gives $-0.3p_1+0.5p_3=0$. Thus the outer weights are in ratio $5:3$ and their weighted mean is $\\frac{5(0.1)+3(0.9)}8=0.4$. Their combined weight can be any number strictly between zero and one.",
+    "solution": "Branch on the first stage that determines the later probabilities. A path has probability $P(A)P(B\\mid A)$ because only the fraction $P(B\\mid A)$ of paths reaching $A$ continue to $B$.\n\nWrite $p_i=P(H_i)$. Subtracting $0.4\\sum_i p_i$ from the total probability equation gives $-0.3p_1+0.5p_3=0$. Thus the outer weights are in ratio $5:3$ and their weighted mean is $\\frac{5(0.1)+3(0.9)}8=0.4$. Their combined weight can be any number strictly between zero and one.",
     "pitfall": "Assuming equal weights for the outer groups"
   },
   {
@@ -184,7 +184,7 @@
       "$\\dfrac34$"
     ],
     "answer": "B",
-    "solution": "The game ends at the first head from toss two onward. HH can win only at toss two, with probability $\\frac14$. The probability of an even finish is$$\\frac12+\\frac18+\\frac1{32}+\\cdots=\\frac{1/2}{1-1/4}=\\frac23.$$The required ratio is $\\frac{1/4}{2/3}=\\frac38$.",
+    "solution": "Branch on the first stage that determines the later probabilities. A path has probability $P(A)P(B\\mid A)$ because only the fraction $P(B\\mid A)$ of paths reaching $A$ continue to $B$.\n\nThe game ends at the first head from toss two onward. HH can win only at toss two, with probability $\\frac14$. The probability of an even finish is$$\\frac12+\\frac18+\\frac1{32}+\\cdots=\\frac{1/2}{1-1/4}=\\frac23.$$The required ratio is $\\frac{1/4}{2/3}=\\frac38$.",
     "pitfall": "Allowing an earlier head after the first toss without stopping"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "Four independent fair six-sided dice are rolled. Given that the maximum is exactly four, let $p$ be the probability that exactly two dice show four. Find $175p$.",
     "options": [],
     "answer": "54",
-    "solution": "The number of ordered outcomes with maximum four is $4^4-3^4=175$. Choose the two positions of the fours and fill each other position from $\\{1,2,3\\}$. This gives $\\binom42 3^2=54$ outcomes, so $175p=54$.",
+    "solution": "Given evidence $E$, all outcomes outside $E$ drop out. The remaining mass is $P(E)$, so the fraction satisfying the target $A$ is $P(A\\cap E)/P(E)$. Counting works directly when the elementary outcomes have equal weights.\n\nThe number of ordered outcomes with maximum four is $4^4-3^4=175$. Choose the two positions of the fours and fill each other position from $\\{1,2,3\\}$. This gives $\\binom42 3^2=54$ outcomes, so $175p=54$.",
     "pitfall": "Conditioning on a maximum of at most four"
   },
   {
@@ -211,7 +211,7 @@
       "At $q=0$, $P(X=1\\mid Y=1,S)=0$."
     ],
     "answer": "ABD",
-    "solution": "After conditioning, the four weights are divided by $2+q$. The joint mass for $11$ equals the product of the two marginals when $q(2+q)=(q+1/2)^2$, giving $q=1/4$. The marginal is $1-\\frac{3/2}{2+q}$, strictly increasing. With $q=0$ the pair $11$ cannot be accepted, while $01$ can.",
+    "solution": "Given evidence $E$, all outcomes outside $E$ drop out. The remaining mass is $P(E)$, so the fraction satisfying the target $A$ is $P(A\\cap E)/P(E)$. Counting works directly when the elementary outcomes have equal weights.\n\nAfter conditioning, the four weights are divided by $2+q$. The joint mass for $11$ equals the product of the two marginals when $q(2+q)=(q+1/2)^2$, giving $q=1/4$. The marginal is $1-\\frac{3/2}{2+q}$, strictly increasing. With $q=0$ the pair $11$ cannot be accepted, while $01$ can.",
     "pitfall": "Assuming a symmetric selection rule preserves independence"
   }
 ]

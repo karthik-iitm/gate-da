@@ -12,7 +12,7 @@
       "$125$"
     ],
     "answer": "A",
-    "solution": "Five parts weigh $250$ grams, so one part weighs $50$ grams. Two parts weigh $100$ grams.",
+    "solution": "A fraction needs a reference quantity. An increase by proportion $p$ multiplies the current value by $1+p$ and a decrease multiplies by $1-p$. Recovering the earlier amount requires dividing by the multiplier.\n\nFive parts weigh $250$ grams, so one part weighs $50$ grams. Two parts weigh $100$ grams.",
     "pitfall": "Using the total number of parts as the flour share"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A fare rises from $80$ to $92$ rupees. What is the percentage increase?",
     "options": [],
     "answer": "15",
-    "solution": "The extra $12$ rupees divided by $80$ gives $0.15$, or $15$ percent.",
+    "solution": "A fraction needs a reference quantity. An increase by proportion $p$ multiplies the current value by $1+p$ and a decrease multiplies by $1-p$. Recovering the earlier amount requires dividing by the multiplier.\n\nThe extra $12$ rupees divided by $80$ gives $0.15$, or $15$ percent.",
     "pitfall": "Dividing by the new fare"
   },
   {
@@ -39,7 +39,7 @@
       "$2^{-3}$"
     ],
     "answer": "ABD",
-    "solution": "One eighth equals the reciprocal of $2^3$ and equals $12.5$ percent. One eightieth is ten times smaller.",
+    "solution": "A fraction needs a reference quantity. An increase by proportion $p$ multiplies the current value by $1+p$ and a decrease multiplies by $1-p$. Recovering the earlier amount requires dividing by the multiplier.\n\nOne eighth equals the reciprocal of $2^3$ and equals $12.5$ percent. One eightieth is ten times smaller.",
     "pitfall": "Moving the decimal one place too far"
   },
   {
@@ -55,7 +55,7 @@
       "$1000$"
     ],
     "answer": "C",
-    "solution": "The estimate is $50(20)/5=200$. The small rounding changes cannot bring it close to another listed value.",
+    "solution": "A fraction needs a reference quantity. An increase by proportion $p$ multiplies the current value by $1+p$ and a decrease multiplies by $1-p$. Recovering the earlier amount requires dividing by the multiplier.\n\nThe estimate is $50(20)/5=200$. The small rounding changes cannot bring it close to another listed value.",
     "pitfall": "Ignoring the denominator"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A pump fills $18$ litres in $45$ seconds at a constant rate. How many litres does it deliver in $4$ minutes?",
     "options": [],
     "answer": "96",
-    "solution": "The rate is $18/45=0.4$ litres per second. Four minutes give $240(0.4)=96$ litres.",
+    "solution": "Convert each time to work per common time unit. A full job taking $t$ hours contributes $1/t$ job per hour. Simultaneous contributions add and a drain contributes a negative rate.\n\nThe rate is $18/45=0.4$ litres per second. Four minutes give $240(0.4)=96$ litres.",
     "pitfall": "Mixing minutes and seconds"
   },
   {
@@ -82,7 +82,7 @@
       "$x^2+x$"
     ],
     "answer": "ABC",
-    "solution": "Quotients subtract exponents, nested powers multiply them and a reciprocal reverses the sign. At $x=1$ the sum is $2$ instead of $1$.",
+    "solution": "For positive bases, taking logarithms converts products into sums and powers into multipliers. With a fixed valid logarithm base, equal logs imply equal positive arguments. Check positivity again after solving.\n\nQuotients subtract exponents, nested powers multiply them and a reciprocal reverses the sign. At $x=1$ the sum is $2$ instead of $1$.",
     "pitfall": "Applying multiplication rules to addition"
   },
   {
@@ -98,7 +98,7 @@
       "A decrease of $8$ percent"
     ],
     "answer": "B",
-    "solution": "The price goes from $100$ to $120$ and then to $96$. The second change uses the higher base, leaving a loss of $4$ percent.",
+    "solution": "A fraction needs a reference quantity. An increase by proportion $p$ multiplies the current value by $1+p$ and a decrease multiplies by $1-p$. Recovering the earlier amount requires dividing by the multiplier.\n\nThe price goes from $100$ to $120$ and then to $96$. The second change uses the higher base, leaving a loss of $4$ percent.",
     "pitfall": "Cancelling equal percentage points"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "If $\\log_2(x-1)+\\log_2(x+1)=3$ for real x, what is x?",
     "options": [],
     "answer": "3",
-    "solution": "The product $(x-1)(x+1)$ equals $8$, so $x^2=9$. Both arguments must be positive, forcing $x>1$ and hence $x=3$.",
+    "solution": "For positive bases, taking logarithms converts products into sums and powers into multipliers. With a fixed valid logarithm base, equal logs imply equal positive arguments. Check positivity again after solving.\n\nThe product $(x-1)(x+1)$ equals $8$, so $x^2=9$. Both arguments must be positive, forcing $x>1$ and hence $x=3$.",
     "pitfall": "Retaining an invalid negative root"
   },
   {
@@ -125,7 +125,7 @@
       "Add a mixture with milk fraction $2/3$."
     ],
     "answer": "ACD",
-    "solution": "The starting fraction is $3/5$. Both pure milk and a two-thirds mixture exceed it. Removing only water also raises it. Substitution with water dilutes it.",
+    "solution": "A fraction needs a reference quantity. An increase by proportion $p$ multiplies the current value by $1+p$ and a decrease multiplies by $1-p$. Recovering the earlier amount requires dividing by the multiplier.\n\nThe starting fraction is $3/5$. Both pure milk and a two-thirds mixture exceed it. Removing only water also raises it. Substitution with water dilutes it.",
     "pitfall": "Comparing added volumes without concentrations"
   },
   {
@@ -141,7 +141,7 @@
       "$\\dfrac{20}{3}$"
     ],
     "answer": "C",
-    "solution": "Together they complete $4(1/12+1/18)=5/9$. A needs $12(4/9)=16/3$ more hours.",
+    "solution": "Convert each time to work per common time unit. A full job taking $t$ hours contributes $1/t$ job per hour. Simultaneous contributions add and a drain contributes a negative rate.\n\nTogether they complete $4(1/12+1/18)=5/9$. A needs $12(4/9)=16/3$ more hours.",
     "pitfall": "Reporting the total elapsed time"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "A two-digit number exceeds the number obtained by reversing its digits by $27$. Its digits sum to $11$. What is the original number?",
     "options": [],
     "answer": "74",
-    "solution": "If the digits are a and b, $9(a-b)=27$ and $a+b=11$. Thus $a=7,b=4$, giving $74$.",
+    "solution": "The original number is $10a+b$ and its reversal is $10b+a$. Their difference cancels most of each digit’s place value, leaving a multiple of nine.\n\nIf the digits are a and b, $9(a-b)=27$ and $a+b=11$. Thus $a=7,b=4$, giving $74$.",
     "pitfall": "Reversing the subtraction order"
   },
   {
@@ -168,7 +168,7 @@
       "$\\log_a(b+1)-1$"
     ],
     "answer": "ABC",
-    "solution": "By change of base, $\\log_a b=\\ln b/\\ln a=1/\\log_b a$. Squaring both arguments multiplies both logarithms by $2$, leaving the ratio unchanged. At $a=b=2$, the last expression is $\\log_2 3-1$, which differs from $1$.",
+    "solution": "For positive bases, taking logarithms converts products into sums and powers into multipliers. With a fixed valid logarithm base, equal logs imply equal positive arguments. Check positivity again after solving.\n\nBy change of base, $\\log_a b=\\ln b/\\ln a=1/\\log_b a$. Squaring both arguments multiplies both logarithms by $2$, leaving the ratio unchanged. At $a=b=2$, the last expression is $\\log_2 3-1$, which differs from $1$.",
     "pitfall": "Splitting a logarithm across addition"
   },
   {
@@ -184,7 +184,7 @@
       "$58$"
     ],
     "answer": "B",
-    "solution": "For marked price M and cost C, $0.9(0.8)M=1.08C$. Hence $M/C=1.5$, a markup of $50$ percent.",
+    "solution": "A fraction needs a reference quantity. An increase by proportion $p$ multiplies the current value by $1+p$ and a decrease multiplies by $1-p$. Recovering the earlier amount requires dividing by the multiplier.\n\nFor marked price M and cost C, $0.9(0.8)M=1.08C$. Hence $M/C=1.5$, a markup of $50$ percent.",
     "pitfall": "Adding the discounts"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "A vessel holds $81$ litres of pure juice. Three times in succession, $27$ litres of the well-mixed contents are removed and replaced with water. How many litres of juice remain?",
     "options": [],
     "answer": "24",
-    "solution": "Each round leaves two thirds of the juice present. The remaining volume is $81(2/3)^3=24$ litres.",
+    "solution": "A fraction needs a reference quantity. An increase by proportion $p$ multiplies the current value by $1+p$ and a decrease multiplies by $1-p$. Recovering the earlier amount requires dividing by the multiplier.\n\nEach round leaves two thirds of the juice present. The remaining volume is $81(2/3)^3=24$ litres.",
     "pitfall": "Removing the same amount of pure juice each time"
   },
   {
@@ -211,7 +211,7 @@
       "Their sum is $4$."
     ],
     "answer": "ABC",
-    "solution": "Put $t=\\log_2 x$. Then $2^{t^2}=2^4$, so $t=\\pm2$. The values are $4$ and $1/4$, with product $1$ and sum $17/4$.",
+    "solution": "For positive bases, taking logarithms converts products into sums and powers into multipliers. With a fixed valid logarithm base, equal logs imply equal positive arguments. Check positivity again after solving.\n\nPut $t=\\log_2 x$. Then $2^{t^2}=2^4$, so $t=\\pm2$. The values are $4$ and $1/4$, with product $1$ and sum $17/4$.",
     "pitfall": "Discarding negative values of the logarithm"
   }
 ]

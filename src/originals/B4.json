@@ -12,7 +12,7 @@
       "All values of A"
     ],
     "answer": "B",
-    "solution": "For each binding, t names one tuple and the dot selects a component.",
+    "solution": "Fix a proposed output tuple first. Free variables supply that tuple, while quantified variables are used only to test its membership. Several different witnesses for the same output still contribute just one result under set semantics.\n\nFor each binding, t names one tuple and the dot selects a component.",
     "pitfall": "Reading a field as a column"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "The table is $R(A,B)$. How many tuples t satisfy $R(t)\\land t.B>3$?",
     "options": [],
     "answer": "2",
-    "solution": "Both q and r have value $5$. The boundary value $3$ is excluded and the two tuples remain distinct.",
+    "solution": "Fix a proposed output tuple first. Free variables supply that tuple, while quantified variables are used only to test its membership. Several different witnesses for the same output still contribute just one result under set semantics.\n\nBoth q and r have value $5$. The boundary value $3$ is excluded and the two tuples remain distinct.",
     "pitfall": "Counting distinct B values",
     "figure": {
       "path": "illustrations/B4-02.svg",
@@ -43,7 +43,7 @@
       "A universal test over empty R succeeds."
     ],
     "answer": "BCD",
-    "solution": "An existential needs at least one witness. A universal fails exactly when a counterexample exists, so it holds on the empty relation.",
+    "solution": "Fix a proposed output tuple first. Free variables supply that tuple, while quantified variables are used only to test its membership. Several different witnesses for the same output still contribute just one result under set semantics.\n\nAn existential needs at least one witness. A universal fails exactly when a counterexample exists, so it holds on the empty relation.",
     "pitfall": "Requiring nonempty universal ranges"
   },
   {
@@ -59,7 +59,7 @@
       "$\\exists e(E(e)\\land M(s,e))$"
     ],
     "answer": "C",
-    "solution": "A student is unenrolled precisely if no matching row exists. Finding a row for someone else says nothing about that student.",
+    "solution": "Fix a proposed output tuple first. Free variables supply that tuple, while quantified variables are used only to test its membership. Several different witnesses for the same output still contribute just one result under set semantics.\n\nA student is unenrolled precisely if no matching row exists. Finding a row for someone else says nothing about that student.",
     "pitfall": "Moving negation inside without switching quantifiers"
   },
   {
@@ -70,7 +70,7 @@
     "prompt": "How many tuple variables occur free in $R(t)\\land\\exists u(S(u)\\land u.A=t.A)\\land T(v)$?",
     "options": [],
     "answer": "2",
-    "solution": "Only u is quantified. The variables t and v remain free, irrespective of how often t occurs.",
+    "solution": "Fix a proposed output tuple first. Free variables supply that tuple, while quantified variables are used only to test its membership. Several different witnesses for the same output still contribute just one result under set semantics.\n\nOnly u is quantified. The variables t and v remain free, irrespective of how often t occurs.",
     "pitfall": "Counting occurrences"
   },
   {
@@ -86,7 +86,7 @@
       "$R(t)\\land\\neg S(t)$"
     ],
     "answer": "BCD",
-    "solution": "Positive membership or equality to a stored unary value bounds the answers. The unrestricted complement contains infinitely many fresh values.",
+    "solution": "Fix a proposed output tuple first. Free variables supply that tuple, while quantified variables are used only to test its membership. Several different witnesses for the same output still contribute just one result under set semantics.\n\nPositive membership or equality to a stored unary value bounds the answers. The unrestricted complement contains infinitely many fresh values.",
     "pitfall": "Assuming every negation is unsafe"
   },
   {
@@ -102,7 +102,7 @@
       "All $12$ suppliers currently qualify."
     ],
     "answer": "D",
-    "solution": "A supplier fails only if a required part is missing from its supplies. With no parts there is no such witness, so every listed supplier qualifies, including any newly added one. If a single part is added with no supply records, every supplier fails.",
+    "solution": "For $\\forall x\\,\\exists y$ a different witness may work for each $x$. For $\\exists y\\,\\forall x$ one witness has to work throughout. A universal condition fails exactly when there is a counterexample.\n\nA supplier fails only if a required part is missing from its supplies. With no parts there is no such witness, so every listed supplier qualifies, including any newly added one. If a single part is added with no supply records, every supplier fails.",
     "pitfall": "Taking candidates from supply records",
     "format": "MSQ"
   },
@@ -114,7 +114,7 @@
     "prompt": "How many rows t in R satisfy that no row u in R has $u.B>t.B$?",
     "options": [],
     "answer": "2",
-    "solution": "Both b and d have the maximum $9$. Neither has a strictly larger competitor.",
+    "solution": "Fix a proposed output tuple first. Free variables supply that tuple, while quantified variables are used only to test its membership. Several different witnesses for the same output still contribute just one result under set semantics.\n\nBoth b and d have the maximum $9$. Neither has a strictly larger competitor.",
     "pitfall": "Selecting one arbitrary maximum",
     "figure": {
       "path": "illustrations/B4-08.svg",
@@ -134,7 +134,7 @@
       "Every course was completed by someone."
     ],
     "answer": "ABC",
-    "solution": "A common course supplies a witness for everyone, as does universal completion. Negating an unserved student gives the target directly. One student could cover all courses while another did none.",
+    "solution": "For $\\forall x\\,\\exists y$ a different witness may work for each $x$. For $\\exists y\\,\\forall x$ one witness has to work throughout. A universal condition fails exactly when there is a counterexample.\n\nA common course supplies a witness for everyone, as does universal completion. Negating an unserved student gives the target directly. One student could cover all courses while another did none.",
     "pitfall": "Exchanging the two ranges"
   },
   {
@@ -150,7 +150,7 @@
       "$\\neg\\exists u(R(u)\\land P(u))$"
     ],
     "answer": "B",
-    "solution": "The only violation is membership in R together with a false predicate. Excluding every such witness also handles empty R.",
+    "solution": "For $\\forall x\\,\\exists y$ a different witness may work for each $x$. For $\\exists y\\,\\forall x$ one witness has to work throughout. A universal condition fails exactly when there is a counterexample.\n\nThe only violation is membership in R together with a false predicate. Excluding every such witness also handles empty R.",
     "pitfall": "Using conjunction to restrict a universal"
   },
   {
@@ -161,7 +161,7 @@
     "prompt": "For each row $t$ of $R$, the query requires exactly one other row $u$ with $u.B=t.B$. How many rows satisfy this requirement?",
     "options": [],
     "answer": "2",
-    "solution": "A group of size two gives one other row per member. Only x has that size, contributing two rows.",
+    "solution": "Group by B. If the group containing $t$ has size $k$, excluding $t$ leaves $k-1$ witnesses. Exactly one witness means $k-1=1$.\n\nA group of size two gives one other row per member. Only x has that size, contributing two rows.",
     "pitfall": "Counting the row itself",
     "figure": {
       "path": "illustrations/B4-11.svg",
@@ -181,7 +181,7 @@
       "$R(t)\\land\\forall u(S(u)\\to R(u))$"
     ],
     "answer": "BD",
-    "solution": "The complement can acquire fresh values. An unrestricted universal over R can change from true to false. The other tests depend only on stored tuples.",
+    "solution": "Fix a proposed output tuple first. Free variables supply that tuple, while quantified variables are used only to test its membership. Several different witnesses for the same output still contribute just one result under set semantics.\n\nThe complement can acquire fresh values. An unrestricted universal over R can change from true to false. The other tests depend only on stored tuples.",
     "pitfall": "Checking only whether output values are stored"
   },
   {
@@ -197,7 +197,7 @@
       "a and b"
     ],
     "answer": "D",
-    "solution": "The cycle between a and b satisfies both tests. For c the successor d leads to b, and for d the successor b leads to a. Neither returns to its required origin.",
+    "solution": "For $\\forall x\\,\\exists y$ a different witness may work for each $x$. For $\\exists y\\,\\forall x$ one witness has to work throughout. A universal condition fails exactly when there is a counterexample.\n\nThe cycle between a and b satisfies both tests. For c the successor d leads to b, and for d the successor b leads to a. Neither returns to its required origin.",
     "pitfall": "Testing only reachability",
     "figure": {
       "path": "illustrations/B4-13.svg",
@@ -212,7 +212,7 @@
     "prompt": "Each letter in the Skills column represents one skill. For example, PQ means that the person has both P and Q. How many ordered pairs of people $(x,y)$ have the property that $y$ has every skill of $x$ and at least one additional skill?",
     "options": [],
     "answer": "7",
-    "solution": "Person a contributes four pairs. Each of b, c and e contributes one pair with d. The total is $7$.",
+    "solution": "A valid pair points from the smaller skill set to a strict superset. Equal sets fail even for two distinct people. Once a pair works its reverse cannot, so count possible second people separately for each first person.\n\nPerson a contributes four pairs. Each of b, c and e contributes one pair with d. The total is $7$.",
     "pitfall": "Counting equal sets as strict",
     "figure": {
       "path": "illustrations/B4-14.svg",
@@ -232,7 +232,7 @@
       "P implies Q when Y is a singleton."
     ],
     "answer": "BCD",
-    "solution": "A shared witness works separately for each x. Either singleton removes the choice that separates the statements. On a two-by-two diagonal each x has a different witness and none is shared.",
+    "solution": "For $\\forall x\\,\\exists y$ a different witness may work for each $x$. For $\\exists y\\,\\forall x$ one witness has to work throughout. A universal condition fails exactly when there is a counterexample.\n\nA shared witness works separately for each x. Either singleton removes the choice that separates the statements. On a two-by-two diagonal each x has a different witness and none is shared.",
     "pitfall": "Assuming equal sizes force a common witness"
   }
 ]

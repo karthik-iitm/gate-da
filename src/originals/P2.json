@@ -12,7 +12,7 @@
       "$\\{H,TH,TTH,TTT\\}$"
     ],
     "answer": "D",
-    "solution": "Heads ends the experiment immediately. The first head may occur on toss one, two or three. If all three tosses are tails the experiment also stops. These four possibilities give exactly the set in D.",
+    "solution": "Divide the space into both events, either event alone and neither. Their masses are nonnegative and sum to one. In particular, disjoint events contribute no shared mass.\n\nHeads ends the experiment immediately. The first head may occur on toss one, two or three. If all three tosses are tails the experiment also stops. These four possibilities give exactly the set in D.",
     "pitfall": "Continuing to record tosses after the stopping rule is met"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A randomly selected record has at least one missing field with probability $0.18$. What is the probability that all its fields are present?",
     "options": [],
     "answer": "0.82",
-    "solution": "Every record either has a missing field or is complete. The events are disjoint and exhaustive, so the required probability is $1-0.18=0.82$.",
+    "solution": "Divide the space into both events, either event alone and neither. Their masses are nonnegative and sum to one. In particular, disjoint events contribute no shared mass.\n\nEvery record either has a missing field or is complete. The events are disjoint and exhaustive, so the required probability is $1-0.18=0.82$.",
     "pitfall": "Interpreting at least one missing field as exactly one"
   },
   {
@@ -39,7 +39,7 @@
       "$P(A)\\le P(\\Omega)$"
     ],
     "answer": "ABD",
-    "solution": "The empty event has mass zero and $\\Omega$ has mass one. Every event is contained in $\\Omega$, and an event and its complement partition $\\Omega$. Option C fails for $A=B=\\Omega$, where the proposed sum is two.",
+    "solution": "Divide the space into both events, either event alone and neither. Their masses are nonnegative and sum to one. In particular, disjoint events contribute no shared mass.\n\nThe empty event has mass zero and $\\Omega$ has mass one. Every event is contained in $\\Omega$, and an event and its complement partition $\\Omega$. Option C fails for $A=B=\\Omega$, where the proposed sum is two.",
     "pitfall": "Adding probabilities of overlapping events without a correction"
   },
   {
@@ -55,7 +55,7 @@
       "$0.40$"
     ],
     "answer": "D",
-    "solution": "The union has probability $0.45+0.35-0.20=0.60$. Its complement has probability $1-0.60=0.40$.",
+    "solution": "Divide the space into both events, either event alone and neither. Their masses are nonnegative and sum to one. In particular, disjoint events contribute no shared mass.\n\nThe union has probability $0.45+0.35-0.20=0.60$. Its complement has probability $1-0.60=0.40$.",
     "pitfall": "Subtracting both marginal probabilities directly from one"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A device returns one of $1,2,3,4$. The probability of returning $k$ is proportional to $k$. Find the probability of an even return value.",
     "options": [],
     "answer": "0.6",
-    "solution": "The weights sum to $1+2+3+4=10$. Even outcomes have combined weight $2+4=6$, giving $6/10=0.6$.",
+    "solution": "Divide the space into both events, either event alone and neither. Their masses are nonnegative and sum to one. In particular, disjoint events contribute no shared mass.\n\nThe weights sum to $1+2+3+4=10$. Even outcomes have combined weight $2+4=6$, giving $6/10=0.6$.",
     "pitfall": "Assuming that the four outcomes have equal probabilities"
   },
   {
@@ -82,7 +82,7 @@
       "$P(A\\setminus B)=0.3$"
     ],
     "answer": "ACD",
-    "solution": "Disjointness gives $B\\subseteq A^c$ and $A\\setminus B=A$. Their union has probability $0.7$, so neither occurs with probability $0.3$. By De Morgan’s law, $A^c\\cup B^c=(A\\cap B)^c=\\Omega$.",
+    "solution": "Divide the space into both events, either event alone and neither. Their masses are nonnegative and sum to one. In particular, disjoint events contribute no shared mass.\n\nDisjointness gives $B\\subseteq A^c$ and $A\\setminus B=A$. Their union has probability $0.7$, so neither occurs with probability $0.3$. By De Morgan’s law, $A^c\\cup B^c=(A\\cap B)^c=\\Omega$.",
     "pitfall": "Exchanging the union and intersection of the complements"
   },
   {
@@ -98,7 +98,7 @@
       "$0.63$"
     ],
     "answer": "D",
-    "solution": "Both occur with probability $1-0.52-0.18=0.30$. A alone has probability $0.49-0.30=0.19$, leaving $0.52-0.19=0.33$ for B alone. Adding back the overlap gives $P(B)=0.63$.",
+    "solution": "A point in both events contributes twice to $P(A)+P(B)$, once to the union and zero to the event that exactly one occurs. The overlap cannot exceed the smaller event, and the union cannot exceed one.\n\nBoth occur with probability $1-0.52-0.18=0.30$. A alone has probability $0.49-0.30=0.19$, leaving $0.52-0.19=0.33$ for B alone. Adding back the overlap gives $P(B)=0.63$.",
     "pitfall": "Reporting the probability of B alone"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "Among $200$ applicants, $90$ know Python, $80$ know SQL and $70$ know R. The numbers who know both Python and SQL, both Python and R, and both SQL and R are $35$, $30$ and $25$, respectively. Each pairwise count includes the $15$ who know all three languages. How many applicants know none of the three?",
     "options": [],
     "answer": "35",
-    "solution": "The sum of individual counts is $240$. Subtracting all pair counts removes $90$ but also leaves each triple member counted zero times. Add back $15$ to get $240-90+15=165$ in the union. Thus $200-165=35$ know none.",
+    "solution": "A point in both events contributes twice to $P(A)+P(B)$, once to the union and zero to the event that exactly one occurs. The overlap cannot exceed the smaller event, and the union cannot exceed one.\n\nThe sum of individual counts is $240$. Subtracting all pair counts removes $90$ but also leaves each triple member counted zero times. Add back $15$ to get $240-90+15=165$ in the union. Thus $200-165=35$ know none.",
     "pitfall": "Reading inclusive pair counts as counts of exactly two languages"
   },
   {
@@ -125,7 +125,7 @@
       "$0.20$"
     ],
     "answer": "ABC",
-    "solution": "Write $x=P(A\\cap B)$. The other masses are $0.7-x$, $0.6-x$ and $x-0.3$. They are all nonnegative exactly when $0.3\\le x\\le0.6$. Each value in this interval gives a valid distribution, including both endpoints.",
+    "solution": "A point in both events contributes twice to $P(A)+P(B)$, once to the union and zero to the event that exactly one occurs. The overlap cannot exceed the smaller event, and the union cannot exceed one.\n\nWrite $x=P(A\\cap B)$. The other masses are $0.7-x$, $0.6-x$ and $x-0.3$. They are all nonnegative exactly when $0.3\\le x\\le0.6$. Each value in this interval gives a valid distribution, including both endpoints.",
     "pitfall": "Assuming the product of the marginals is the only possible value"
   },
   {
@@ -141,7 +141,7 @@
       "$0.5$"
     ],
     "answer": "B",
-    "solution": "Let $p_i$ be the probability of exactly $i$ triggers. The sum of marginals counts each outcome once per trigger. Subtract the union to obtain $p_2+2p_3=1.7-0.9=0.8$. Hence $p_2=0.4$ and $p_1=0.9-0.4-0.2=0.3$.",
+    "solution": "A point in both events contributes twice to $P(A)+P(B)$, once to the union and zero to the event that exactly one occurs. The overlap cannot exceed the smaller event, and the union cannot exceed one.\n\nLet $p_i$ be the probability of exactly $i$ triggers. The sum of marginals counts each outcome once per trigger. Subtract the union to obtain $p_2+2p_3=1.7-0.9=0.8$. Hence $p_2=0.4$ and $p_1=0.9-0.4-0.2=0.3$.",
     "pitfall": "Counting a triple trigger only once in the excess over the union"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "Events $A,B,C$ have probabilities $0.6,0.5,0.4$, respectively. Also $P(A\\cap B)=0.3$ and $P(B\\cap C)=0.2$. What is the smallest possible value of $P(A\\cup B\\cup C)$?",
     "options": [],
     "answer": "0.8",
-    "solution": "The union already includes $A\\cup B$, of mass $0.6+0.5-0.3=0.8$. To attain this bound put $0.2$ of C inside B and the remaining $0.2$ inside $A\\setminus B$, which has capacity $0.3$. C then adds no mass outside the union.",
+    "solution": "A point in both events contributes twice to $P(A)+P(B)$, once to the union and zero to the event that exactly one occurs. The overlap cannot exceed the smaller event, and the union cannot exceed one.\n\nThe union already includes $A\\cup B$, of mass $0.6+0.5-0.3=0.8$. To attain this bound put $0.2$ of C inside B and the remaining $0.2$ inside $A\\setminus B$, which has capacity $0.3$. C then adds no mass outside the union.",
     "pitfall": "Giving a lower bound without checking that it can be achieved"
   },
   {
@@ -168,7 +168,7 @@
       "Every outcome in $B$ also belongs to $A$."
     ],
     "answer": "ABC",
-    "solution": "The extra part $B\\setminus A$ has zero mass, so the intersection has mass $0.4$. The union of $A^c$ and B then has mass $0.4+0.4-0=0.8$. For a counterexample to option D, use a uniform point on $[0,1]$ with $A=[0,0.6]$ and $B=[0,0.4]\\cup\\{1\\}$. The extra point has probability zero.",
+    "solution": "Divide the space into both events, either event alone and neither. Their masses are nonnegative and sum to one. In particular, disjoint events contribute no shared mass.\n\nThe extra part $B\\setminus A$ has zero mass, so the intersection has mass $0.4$. The union of $A^c$ and B then has mass $0.4+0.4-0=0.8$. For a counterexample to option D, use a uniform point on $[0,1]$ with $A=[0,0.6]$ and $B=[0,0.4]\\cup\\{1\\}$. The extra point has probability zero.",
     "pitfall": "Equating a zero-probability event with the empty set"
   },
   {
@@ -184,7 +184,7 @@
       "$[0,0.25]$"
     ],
     "answer": "C",
-    "solution": "The three single-only masses are $t-0.15,t-0.10,t-0.05$. Thus $t\\ge0.15$. The pair-only masses are $0.35-t,0.30-t,0.25-t$, giving $t\\le0.25$. Inclusion and exclusion leaves $0.40-t$ for none. These seven masses together with $t$ sum to one and are nonnegative throughout the stated interval.",
+    "solution": "A point in both events contributes twice to $P(A)+P(B)$, once to the union and zero to the event that exactly one occurs. The overlap cannot exceed the smaller event, and the union cannot exceed one.\n\nThe three single-only masses are $t-0.15,t-0.10,t-0.05$. Thus $t\\ge0.15$. The pair-only masses are $0.35-t,0.30-t,0.25-t$, giving $t\\le0.25$. Inclusion and exclusion leaves $0.40-t$ for none. These seven masses together with $t$ sum to one and are nonnegative throughout the stated interval.",
     "pitfall": "Checking only the upper bound from the smallest pairwise overlap"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "Four sensors each trigger with probability $0.6$. The probability that all four trigger is $0.1$. What is the maximum possible probability that exactly two trigger?",
     "options": [],
     "answer": "0.7",
-    "solution": "Let $x$ be the probability of two triggers. The expected count is $4(0.6)=2.4$. Outside the two- and four-trigger cases there are at most three triggers. Hence$$2.4\\le 2x+4(0.1)+3(0.9-x)=3.1-x.$$Thus $x\\le0.7$. Assign probabilities $0.7,0.2,0.1$ to counts two, three and four. For each count choose the triggering subset uniformly. By symmetry every sensor has probability $2.4/4=0.6$, attaining $0.7$.",
+    "solution": "A point in both events contributes twice to $P(A)+P(B)$, once to the union and zero to the event that exactly one occurs. The overlap cannot exceed the smaller event, and the union cannot exceed one.\n\nLet $x$ be the probability of two triggers. The expected count is $4(0.6)=2.4$. Outside the two- and four-trigger cases there are at most three triggers. Hence$$2.4\\le 2x+4(0.1)+3(0.9-x)=3.1-x.$$Thus $x\\le0.7$. Assign probabilities $0.7,0.2,0.1$ to counts two, three and four. For each count choose the triggering subset uniformly. By symmetry every sensor has probability $2.4/4=0.6$, attaining $0.7$.",
     "pitfall": "Forgetting to verify all four marginal probabilities in the extremal construction"
   },
   {
@@ -211,7 +211,7 @@
       "$0.75$"
     ],
     "answer": "CD",
-    "solution": "Set $U=A\\triangle B$ and $V=B\\triangle C$. Disagreement with B cancels when both comparisons disagree, so $A\\triangle C=U\\triangle V$. The overlap $t=P(U\\cap V)$ ranges from $0.20$ to $0.55$. Thus $1.20-2t$ ranges from $0.10$ to $0.80$. Every such overlap is realizable by taking $B=\\varnothing$, $A=U$ and $C=V$.",
+    "solution": "A point in both events contributes twice to $P(A)+P(B)$, once to the union and zero to the event that exactly one occurs. The overlap cannot exceed the smaller event, and the union cannot exceed one.\n\nSet $U=A\\triangle B$ and $V=B\\triangle C$. Disagreement with B cancels when both comparisons disagree, so $A\\triangle C=U\\triangle V$. The overlap $t=P(U\\cap V)$ ranges from $0.20$ to $0.55$. Thus $1.20-2t$ ranges from $0.10$ to $0.80$. Every such overlap is realizable by taking $B=\\varnothing$, $A=U$ and $C=V$.",
     "pitfall": "Using only the triangle inequality and overlooking the upper bound from total mass"
   }
 ]

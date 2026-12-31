@@ -7,7 +7,7 @@
     "prompt": "A density is $f(x)=cx$ for $0<x<2$ and zero elsewhere. Find $c$.",
     "options": [],
     "answer": "0.5",
-    "solution": "The area must be one. Since $\\int_0^2 cx\\,dx=2c$, normalization requires $c=1/2$. This choice also makes the density nonnegative.",
+    "solution": "Probability measures area. On a short interval of width $\\Delta x$ the mass is approximately $f(x)\\Delta x$ at a continuity point. Integrating gives the exact mass, so a density height alone need not be below one.\n\nThe area must be one. Since $\\int_0^2 cx\\,dx=2c$, normalization requires $c=1/2$. This choice also makes the density nonnegative.",
     "pitfall": "Setting the peak height equal to one"
   },
   {
@@ -23,7 +23,7 @@
       "$E[X]=0.125$"
     ],
     "answer": "BCD",
-    "solution": "Height times width gives total area $4(1/4)=1$. A single point has zero area. The interval up to $0.1$ has area $0.4$, and symmetry places the mean at $1/8$.",
+    "solution": "Probability measures area. On a short interval of width $\\Delta x$ the mass is approximately $f(x)\\Delta x$ at a continuity point. Integrating gives the exact mass, so a density height alone need not be below one.\n\nHeight times width gives total area $4(1/4)=1$. A single point has zero area. The interval up to $0.1$ has area $0.4$, and symmetry places the mean at $1/8$.",
     "pitfall": "Reading a density height as a point probability"
   },
   {
@@ -39,7 +39,7 @@
       "$x^2$"
     ],
     "answer": "C",
-    "solution": "The first function is negative below $1/2$. The second and fourth integrate to $3/2$ and $1/3$. The third is nonnegative and its integral is $6(1/2-1/3)=1$.",
+    "solution": "Probability measures area. On a short interval of width $\\Delta x$ the mass is approximately $f(x)\\Delta x$ at a continuity point. Integrating gives the exact mass, so a density height alone need not be below one.\n\nThe first function is negative below $1/2$. The second and fourth integrate to $3/2$ and $1/3$. The third is nonnegative and its integral is $6(1/2-1/3)=1$.",
     "pitfall": "Checking only the sign of a candidate",
     "format": "MSQ"
   },
@@ -56,7 +56,7 @@
       "$\\dfrac18$"
     ],
     "answer": "A",
-    "solution": "An antiderivative is $x^3$. Subtracting its values at the endpoints gives $1-(1/2)^3=7/8$.",
+    "solution": "Probability measures area. On a short interval of width $\\Delta x$ the mass is approximately $f(x)\\Delta x$ at a continuity point. Integrating gives the exact mass, so a density height alone need not be below one.\n\nAn antiderivative is $x^3$. Subtracting its values at the endpoints gives $1-(1/2)^3=7/8$.",
     "pitfall": "Reporting the mass below the lower endpoint"
   },
   {
@@ -67,7 +67,7 @@
     "prompt": "A density equals $c$ on $(0,1)$ and $2c$ on $(1,3)$ and is zero elsewhere. Find $P(X>2)$.",
     "options": [],
     "answer": "0.4",
-    "solution": "The two rectangles have areas $c$ and $4c$, so $c=1/5$. Above $2$ the remaining width is one and the height is $2/5$, giving probability $0.4$.",
+    "solution": "Probability measures area. On a short interval of width $\\Delta x$ the mass is approximately $f(x)\\Delta x$ at a continuity point. Integrating gives the exact mass, so a density height alone need not be below one.\n\nThe two rectangles have areas $c$ and $4c$, so $c=1/5$. Above $2$ the remaining width is one and the height is $2/5$, giving probability $0.4$.",
     "pitfall": "Ignoring interval widths when normalizing"
   },
   {
@@ -83,7 +83,7 @@
       "$P(X>1/2)=1/8$"
     ],
     "answer": "ABD",
-    "solution": "Symmetry gives mean zero and half the mass on each side. The right tail above $1/2$ is a triangle with base and height $1/2$, hence area $1/8$. Removing both tails leaves $3/4$ in the middle.",
+    "solution": "Probability measures area. On a short interval of width $\\Delta x$ the mass is approximately $f(x)\\Delta x$ at a continuity point. Integrating gives the exact mass, so a density height alone need not be below one.\n\nSymmetry gives mean zero and half the mass on each side. The right tail above $1/2$ is a triangle with base and height $1/2$, hence area $1/8$. Removing both tails leaves $3/4$ in the middle.",
     "pitfall": "Assuming equal-length intervals carry equal mass"
   },
   {
@@ -99,7 +99,7 @@
       "$2(1-y)$"
     ],
     "answer": "D",
-    "solution": "Fix $y$. The admissible $x$ values run from $y$ to $1$, giving $f_Y(y)=\\int_y^1 2\\,dx=2(1-y)$. This integrates to one.",
+    "solution": "Draw the support and fix one coordinate. Only the part of that slice lying inside the support contributes. Integrating over it removes the other coordinate, and the resulting marginal provides the weights for the outer integral.\n\nFix $y$. The admissible $x$ values run from $y$ to $1$, giving $f_Y(y)=\\int_y^1 2\\,dx=2(1-y)$. This integrates to one.",
     "pitfall": "Integrating over the vertical slice for fixed $x$"
   },
   {
@@ -110,7 +110,7 @@
     "prompt": "A point is distributed with constant density over $0<x<1,\\ 0<y<x^2$. Find $E[X]$.",
     "options": [],
     "answer": "0.75",
-    "solution": "The region has area $\\int_0^1 x^2\\,dx=1/3$, so the joint density is $3$. Each vertical slice has length $x^2$. Thus $f_X(x)=3x^2$ and $E[X]=\\int_0^1 3x^3\\,dx=3/4$.",
+    "solution": "Draw the support and fix one coordinate. Only the part of that slice lying inside the support contributes. Integrating over it removes the other coordinate, and the resulting marginal provides the weights for the outer integral.\n\nThe region has area $\\int_0^1 x^2\\,dx=1/3$, so the joint density is $3$. Each vertical slice has length $x^2$. Thus $f_X(x)=3x^2$ and $E[X]=\\int_0^1 3x^3\\,dx=3/4$.",
     "pitfall": "Assuming a constant joint density implies a uniform marginal"
   },
   {
@@ -126,7 +126,7 @@
       "$E[X]=7/12$"
     ],
     "answer": "ACD",
-    "solution": "Integrating out $y$ gives $x+1/2$. Symmetry gives the same marginal form for $Y$ and divides the mass equally across the diagonal. The product $(x+1/2)(y+1/2)$ differs from $x+y$ on a region of positive area. Finally $E[X]=1/3+1/4=7/12$.",
+    "solution": "Draw the support and fix one coordinate. Only the part of that slice lying inside the support contributes. Integrating over it removes the other coordinate, and the resulting marginal provides the weights for the outer integral.\n\nIntegrating out $y$ gives $x+1/2$. Symmetry gives the same marginal form for $Y$ and divides the mass equally across the diagonal. The product $(x+1/2)(y+1/2)$ differs from $x+y$ on a region of positive area. Finally $E[X]=1/3+1/4=7/12$.",
     "pitfall": "Inferring independence from identical marginals"
   },
   {
@@ -142,7 +142,7 @@
       "$\\sqrt y$"
     ],
     "answer": "B",
-    "solution": "The event $Y\\le y$ corresponds to $-\\sqrt y\\le X\\le\\sqrt y$. The odd term cancels on this interval, leaving probability $\\sqrt y$. Differentiation gives $1/(2\\sqrt y)$.",
+    "solution": "Probability measures area. On a short interval of width $\\Delta x$ the mass is approximately $f(x)\\Delta x$ at a continuity point. Integrating gives the exact mass, so a density height alone need not be below one.\n\nThe event $Y\\le y$ corresponds to $-\\sqrt y\\le X\\le\\sqrt y$. The odd term cancels on this interval, leaving probability $\\sqrt y$. Differentiation gives $1/(2\\sqrt y)$.",
     "pitfall": "Using only the positive square root"
   },
   {
@@ -153,7 +153,7 @@
     "prompt": "The joint density is constant on $0<x<1,\\ x^2<y<x$ and zero elsewhere. Find $f_Y(1/4)$ using the continuous marginal density.",
     "options": [],
     "answer": "1.5",
-    "solution": "The support area is $\\int_0^1(x-x^2)\\,dx=1/6$. For a given $y$, solve both inequalities to get $y<x<\\sqrt y$. Thus $f_Y(y)=6(\\sqrt y-y)$, giving $6(1/2-1/4)=1.5$.",
+    "solution": "Draw the support and fix one coordinate. Only the part of that slice lying inside the support contributes. Integrating over it removes the other coordinate, and the resulting marginal provides the weights for the outer integral.\n\nThe support area is $\\int_0^1(x-x^2)\\,dx=1/6$. For a given $y$, solve both inequalities to get $y<x<\\sqrt y$. Thus $f_Y(y)=6(\\sqrt y-y)$, giving $6(1/2-1/4)=1.5$.",
     "pitfall": "Using the original vertical slice length after switching variables"
   },
   {
@@ -169,7 +169,7 @@
       "For $a=1/2$, $E[X]=1/3$."
     ],
     "answer": "ACD",
-    "solution": "The integral from zero converges to $1/(1-a)$ for $a<1$. It diverges logarithmically at $1$ and as a power for larger $a$. Thus $c=1-a$. At $a=1/2$ the density diverges near zero but the mean is $\\frac12\\int_0^1\\sqrt x\\,dx=1/3$.",
+    "solution": "Probability measures area. On a short interval of width $\\Delta x$ the mass is approximately $f(x)\\Delta x$ at a continuity point. Integrating gives the exact mass, so a density height alone need not be below one.\n\nThe integral from zero converges to $1/(1-a)$ for $a<1$. It diverges logarithmically at $1$ and as a power for larger $a$. Thus $c=1-a$. At $a=1/2$ the density diverges near zero but the mean is $\\frac12\\int_0^1\\sqrt x\\,dx=1/3$.",
     "pitfall": "Confusing an infinite limiting height with infinite area"
   },
   {
@@ -185,7 +185,7 @@
       "$P(R<X)=2/3$"
     ],
     "answer": "BCD",
-    "solution": "Substituting $y=rx$ gives Jacobian $x$. The new joint density is $8rx^3=(2r)(4x^3)$ on the unit square. Both factors integrate to one, proving independence and identifying the marginals. Hence $P(R<X)=\\int_0^1 x^2(4x^3)\\,dx=2/3$.",
+    "solution": "Draw the support and fix one coordinate. Only the part of that slice lying inside the support contributes. Integrating over it removes the other coordinate, and the resulting marginal provides the weights for the outer integral.\n\nSubstituting $y=rx$ gives Jacobian $x$. The new joint density is $8rx^3=(2r)(4x^3)$ on the unit square. Both factors integrate to one, proving independence and identifying the marginals. Hence $P(R<X)=\\int_0^1 x^2(4x^3)\\,dx=2/3$.",
     "pitfall": "Forgetting the Jacobian when rescaling the second coordinate"
   },
   {
@@ -196,7 +196,7 @@
     "prompt": "Independent $X,Y$ each have density $2x$ on $(0,1)$ and zero elsewhere. For the continuous density of $S=X+Y$, find $12f_S(3/2)$.",
     "options": [],
     "answer": "13",
-    "solution": "Both $x$ and $3/2-x$ must lie in $(0,1)$, restricting $x$ to $(1/2,1)$. Convolution gives$$\\begin{aligned}f_S(3/2)&=\\int_{1/2}^1 4x(3/2-x)\\,dx\\\\&=\\left[3x^2-\\tfrac43x^3\\right]_{1/2}^1\\\\&=13/12.\\end{aligned}$$Multiplying by $12$ gives $13$.",
+    "solution": "Draw the support and fix one coordinate. Only the part of that slice lying inside the support contributes. Integrating over it removes the other coordinate, and the resulting marginal provides the weights for the outer integral.\n\nBoth $x$ and $3/2-x$ must lie in $(0,1)$, restricting $x$ to $(1/2,1)$. Convolution gives$$\\begin{aligned}f_S(3/2)&=\\int_{1/2}^1 4x(3/2-x)\\,dx\\\\&=\\left[3x^2-\\tfrac43x^3\\right]_{1/2}^1\\\\&=13/12.\\end{aligned}$$Multiplying by $12$ gives $13$.",
     "pitfall": "Integrating over the entire support of the first variable"
   },
   {
@@ -212,7 +212,7 @@
       "$\\dfrac14$"
     ],
     "answer": "A",
-    "solution": "The product ranges from $-1$ to $1$, so nonnegativity requires $\\lvert a\\rvert\\le1$. Its integral vanishes over the square, making every such choice normalized. On the lower-left quarter, $\\int_0^{1/2}(2x-1)\\,dx=-1/4$. The probability is $1/4+a/16$, maximized at $a=1$.",
+    "solution": "The interaction term is a product of a function of $x$ and a function of $y$. Its integral over a rectangle is the product of two single integrals. Each factor has integral zero on the whole unit interval but a negative integral on its lower half.\n\nThe product ranges from $-1$ to $1$, so nonnegativity requires $\\lvert a\\rvert\\le1$. Its integral vanishes over the square, making every such choice normalized. On the lower-left quarter, $\\int_0^{1/2}(2x-1)\\,dx=-1/4$. The probability is $1/4+a/16$, maximized at $a=1$.",
     "pitfall": "Multiplying the uniform marginal probabilities without establishing independence"
   }
 ]

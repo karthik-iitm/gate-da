@@ -12,7 +12,7 @@
       "$0.4$"
     ],
     "answer": "D",
-    "solution": "Divide by the marginal density of the observed variable. The conditional density is $0.12/0.3=0.4$.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nDivide by the marginal density of the observed variable. The conditional density is $0.12/0.3=0.4$.",
     "pitfall": "Multiplying the two density values"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A point $(X,Y)$ is uniformly distributed over the triangle $0<x<y<1$. At $Y=0.8$, what is the length of the interval of possible values of $X$?",
     "options": [],
     "answer": "0.8",
-    "solution": "Substitution in the support inequalities leaves $0<x<0.8$. The length is $0.8-0=0.8$.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nSubstitution in the support inequalities leaves $0<x<0.8$. The length is $0.8-0=0.8$.",
     "pitfall": "Using the interval above the observed value"
   },
   {
@@ -39,7 +39,7 @@
       "$g(x)f_Y(y)=f_{X,Y}(x,y)$"
     ],
     "answer": "ABD",
-    "solution": "The denominator is positive and equals the integral of the numerator over $x$. Thus the ratio is nonnegative and integrates to one. Multiplication recovers the joint density. A uniform slice of width $1/2$ has height $2$, so the proposed upper bound fails.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nThe denominator is positive and equals the integral of the numerator over $x$. Thus the ratio is nonnegative and integrates to one. Multiplication recovers the joint density. A uniform slice of width $1/2$ has height $2$, so the proposed upper bound fails.",
     "pitfall": "Imposing the upper bound for probabilities on a density"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "The joint density is $2$ on $0<y<x<1$ and zero elsewhere. Given $X=0.6$, find $P(Y<0.15\\mid X=0.6)$ using the normalized slice.",
     "options": [],
     "answer": "0.25",
-    "solution": "The slice has constant height on $(0,0.6)$. Normalization gives density $1/0.6$. The required mass is $0.15/0.6=0.25$.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nThe slice has constant height on $(0,0.6)$. Normalization gives density $1/0.6$. The required mass is $0.15/0.6=0.25$.",
     "pitfall": "Integrating the joint height without normalizing the slice"
   },
   {
@@ -66,7 +66,7 @@
       "$1$"
     ],
     "answer": "A",
-    "solution": "Integrating over $x$ gives $f_Y(y)=2y$. Dividing $4xy$ by $2y$ leaves $2x$, independent of the observed value.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nIntegrating over $x$ gives $f_Y(y)=2y$. Dividing $4xy$ by $2y$ leaves $2x$, independent of the observed value.",
     "pitfall": "Dividing by the marginal of the variable being predicted"
   },
   {
@@ -82,7 +82,7 @@
       "The conditional probability of $Y=1/2$ is zero."
     ],
     "answer": "BCD",
-    "solution": "The width is $3/4$, so the density is $4/3$. The midpoint is $(1/4+1)/2=5/8$. The portion above $1/2$ has relative length $(1/2)/(3/4)=2/3$. A single point has zero mass.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nThe width is $3/4$, so the density is $4/3$. The midpoint is $(1/4+1)/2=5/8$. The portion above $1/2$ has relative length $(1/2)/(3/4)=2/3$. A single point has zero mass.",
     "pitfall": "Using the interval width as its density"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "On the unit square the joint density is $x+y$ and it vanishes elsewhere. Using the density ratio, find $12E[X\\mid Y=1/2]$.",
     "options": [],
     "answer": "7",
-    "solution": "At $y=1/2$ the slice $x+1/2$ integrates to one. Its first moment is $\\int_0^1 x(x+1/2)\\,dx=1/3+1/4=7/12$. Multiplication by $12$ gives $7$.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nAt $y=1/2$ the slice $x+1/2$ integrates to one. Its first moment is $\\int_0^1 x(x+1/2)\\,dx=1/3+1/4=7/12$. Multiplication by $12$ gives $7$.",
     "pitfall": "Evaluating the density at the midpoint instead of taking its moment"
   },
   {
@@ -109,7 +109,7 @@
       "$3x$"
     ],
     "answer": "B",
-    "solution": "Holding $y$ fixed gives marginal density $\\int_y^1 3x\\,dx=3(1-y^2)/2$. The ratio of $3x$ to this value is $2x/(1-y^2)$.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nHolding $y$ fixed gives marginal density $\\int_y^1 3x\\,dx=3(1-y^2)/2$. The ratio of $3x$ to this value is $2x/(1-y^2)$.",
     "pitfall": "Assuming every triangular support gives a uniform conditional density"
   },
   {
@@ -125,7 +125,7 @@
       "$Y/X$ is independent of $X$."
     ],
     "answer": "ACD",
-    "solution": "Multiplying $2x$ by $1/x$ gives $2$ on the triangle. Integrating over $y<x<1$ gives $f_Y(y)=2(1-y)$. The conditional mean $x/2$ averages to $1/3$. Given any $x$, the ratio $Y/x$ is uniform on $(0,1)$, so its distribution does not depend on $x$.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nMultiplying $2x$ by $1/x$ gives $2$ on the triangle. Integrating over $y<x<1$ gives $f_Y(y)=2(1-y)$. The conditional mean $x/2$ averages to $1/3$. Given any $x$, the ratio $Y/x$ is uniform on $(0,1)$, so its distribution does not depend on $x$.",
     "pitfall": "Dropping the support restriction after cancelling the factors"
   },
   {
@@ -141,7 +141,7 @@
       "$\\dfrac12$"
     ],
     "answer": "C",
-    "solution": "At $y=3/5$ the constraint becomes $4/5<\\lvert x\\rvert<\\sqrt{91}/5$. The two intervals have total length $2(\\sqrt{91}-4)/5$. Only the positive interval extends beyond $1$, with eligible length $(\\sqrt{91}-5)/5$. Dividing gives the third expression.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nAt $y=3/5$ the constraint becomes $4/5<\\lvert x\\rvert<\\sqrt{91}/5$. The two intervals have total length $2(\\sqrt{91}-4)/5$. Only the positive interval extends beyond $1$, with eligible length $(\\sqrt{91}-5)/5$. Dividing gives the third expression.",
     "pitfall": "Including the missing central segment in the denominator"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "A random point $(X,Y)$ has density $2$ over $0<x<y<1$ and zero elsewhere. Given $Y>1/2$, find $9E[X\\mid Y>1/2]$.",
     "options": [],
     "answer": "3.5",
-    "solution": "For fixed $y$, $X$ is uniform on $(0,y)$ and $f_Y(y)=2y$. The conditioning event has probability $1-1/4=3/4$. The conditional mean is$$\\frac{\\int_{1/2}^1 (y/2)(2y)\\,dy}{3/4}=\\frac{7}{18}.$$Multiplying by $9$ gives $3.5$.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nFor fixed $y$, $X$ is uniform on $(0,y)$ and $f_Y(y)=2y$. The conditioning event has probability $1-1/4=3/4$. The conditional mean is$$\\frac{\\int_{1/2}^1 (y/2)(2y)\\,dy}{3/4}=\\frac{7}{18}.$$Multiplying by $9$ gives $3.5$.",
     "pitfall": "Replacing the event by a single value of the conditioning variable"
   },
   {
@@ -168,7 +168,7 @@
       "For $0<x<1$, the conditional variance of $Y$ given $X=x$ is $(1-x)^2/12$ under the normalized slice law."
     ],
     "answer": "ABD",
-    "solution": "Given $X=x$, the slice is uniform from zero to $1-x$, with variance $(1-x)^2/12$. Its changing length rules out independence of $Y$ and $X$. Rescaling to unit length gives the same uniform conditional law for $R$ at each $x$, proving both uniformity and independence.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nGiven $X=x$, the slice is uniform from zero to $1-x$, with variance $(1-x)^2/12$. Its changing length rules out independence of $Y$ and $X$. Rescaling to unit length gives the same uniform conditional law for $R$ at each $x$, proving both uniformity and independence.",
     "pitfall": "Attributing independence of the rescaled ratio to the original coordinates"
   },
   {
@@ -179,7 +179,7 @@
     "prompt": "Independent $X,Y$ have respective densities $2x$ and $1$ on $(0,1)$ and zero elsewhere. Let $S=X+Y$. Using the joint density of $(X,S)$, find $9E[X\\mid S=3/2]$.",
     "options": [],
     "answer": "7",
-    "solution": "Substitute $y=s-x$ with unit absolute Jacobian. At $s=3/2$, both coordinates lie in the unit interval only when $1/2<x<1$. The conditional density is proportional to $2x$, so$$E[X\\mid S=3/2]=\\frac{\\int_{1/2}^1 2x^2\\,dx}{\\int_{1/2}^1 2x\\,dx}=\\frac79.$$The scaled answer is $7$.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nSubstitute $y=s-x$ with unit absolute Jacobian. At $s=3/2$, both coordinates lie in the unit interval only when $1/2<x<1$. The conditional density is proportional to $2x$, so$$E[X\\mid S=3/2]=\\frac{\\int_{1/2}^1 2x^2\\,dx}{\\int_{1/2}^1 2x\\,dx}=\\frac79.$$The scaled answer is $7$.",
     "pitfall": "Assuming exchangeability solely because the variables have identical supports"
   },
   {
@@ -195,7 +195,7 @@
       "$\\dfrac12$"
     ],
     "answer": "D",
-    "solution": "The joint density is $1/x$ for $y<x<1$. On a fixed horizontal slice, normalize by $\\int_y^1 dx/x=-\\ln y$. The mass above $\\sqrt y$ is therefore$$\\frac{-\\ln(\\sqrt y)}{-\\ln y}=\\frac12.$$The geometric midpoint splits the conditional mass equally.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nThe joint density is $1/x$ for $y<x<1$. On a fixed horizontal slice, normalize by $\\int_y^1 dx/x=-\\ln y$. The mass above $\\sqrt y$ is therefore$$\\frac{-\\ln(\\sqrt y)}{-\\ln y}=\\frac12.$$The geometric midpoint splits the conditional mass equally.",
     "pitfall": "Assuming the reverse conditional law is uniform"
   },
   {
@@ -211,7 +211,7 @@
       "$X$ and $Y$ are independent."
     ],
     "answer": "ABD",
-    "solution": "Since the conditional law of $Y$ is the same for every $x$, averaging gives $f_Y(y)=2y$ and independence follows. The other conditional gives $f_X(x)=3x^2$. Their product is $6x^2y$. Thus $P(X<Y)=\\int_0^1 y^3(2y)\\,dy=2/5$. The conditional mean of $X$ is $\\int_0^1 3x^3\\,dx=3/4$.",
+    "solution": "Fixing a coordinate cuts the joint density down to a slice. The slice usually has total mass different from one. Dividing by its integral rescales the relative heights into a conditional density.\n\nSince the conditional law of $Y$ is the same for every $x$, averaging gives $f_Y(y)=2y$ and independence follows. The other conditional gives $f_X(x)=3x^2$. Their product is $6x^2y$. Thus $P(X<Y)=\\int_0^1 y^3(2y)\\,dy=2/5$. The conditional mean of $X$ is $\\int_0^1 3x^3\\,dx=3/4$.",
     "pitfall": "Confusing which variable has the quadratic density"
   }
 ]

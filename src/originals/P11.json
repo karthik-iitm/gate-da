@@ -12,7 +12,7 @@
       "$P(B>0)=0.35$"
     ],
     "answer": "ABD",
-    "solution": "Only $0$ and $1$ are possible. The success mass is $0.35$ and the remaining mass is $0.65$. Since $B^2=B$, both expectations equal $0.35$.",
+    "solution": "For independent equal-probability trials, one particular pattern with $k$ successes has probability $p^k(1-p)^{n-k}$. Choosing the success positions adds the factor $\\binom nk$. Given the total, all those patterns are equally likely.\n\nOnly $0$ and $1$ are possible. The success mass is $0.35$ and the remaining mass is $0.65$. Since $B^2=B$, both expectations equal $0.35$.",
     "pitfall": "Squaring the mean to obtain the second moment"
   },
   {
@@ -28,7 +28,7 @@
       "$9$"
     ],
     "answer": "C",
-    "solution": "Each cache indicator has expectation $0.25$. The expectation of the sum is $12(0.25)=3$.",
+    "solution": "For independent equal-probability trials, one particular pattern with $k$ successes has probability $p^k(1-p)^{n-k}$. Choosing the success positions adds the factor $\\binom nk$. Given the total, all those patterns are equally likely.\n\nEach cache indicator has expectation $0.25$. The expectation of the sum is $12(0.25)=3$.",
     "pitfall": "Calculating the variance instead of the mean"
   },
   {
@@ -39,7 +39,7 @@
     "prompt": "A fair coin is tossed independently five times. Find the probability of zero heads.",
     "options": [],
     "answer": "0.03125",
-    "solution": "Zero heads requires five tails. Independence gives $(1/2)^5=1/32=0.03125$.",
+    "solution": "For independent equal-probability trials, one particular pattern with $k$ successes has probability $p^k(1-p)^{n-k}$. Choosing the success positions adds the factor $\\binom nk$. Given the total, all those patterns are equally likely.\n\nZero heads requires five tails. Independence gives $(1/2)^5=1/32=0.03125$.",
     "pitfall": "Counting the all-heads outcome as well"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "Four independent transmissions each succeed with probability $0.8$. Find the probability that exactly two succeed.",
     "options": [],
     "answer": "0.1536",
-    "solution": "There are $\\binom42=6$ choices of successful positions. Each sequence has probability $0.8^2(0.2)^2=0.0256$. Multiplying gives $0.1536$.",
+    "solution": "For independent equal-probability trials, one particular pattern with $k$ successes has probability $p^k(1-p)^{n-k}$. Choosing the success positions adds the factor $\\binom nk$. Given the total, all those patterns are equally likely.\n\nThere are $\\binom42=6$ choices of successful positions. Each sequence has probability $0.8^2(0.2)^2=0.0256$. Multiplying gives $0.1536$.",
     "pitfall": "Computing the probability of one specific ordering"
   },
   {
@@ -66,7 +66,7 @@
       "The number of red cards in four independent draws with replacement from a deck of two red and two black cards."
     ],
     "answer": "AD",
-    "solution": "The first and last experiments each give four independent trials with constant success probability one half. Without replacement exactly two cards are red. Identical copies give only zero or four ones.",
+    "solution": "For independent equal-probability trials, one particular pattern with $k$ successes has probability $p^k(1-p)^{n-k}$. Choosing the success positions adds the factor $\\binom nk$. Given the total, all those patterns are equally likely.\n\nThe first and last experiments each give four independent trials with constant success probability one half. Without replacement exactly two cards are red. Identical copies give only zero or four ones.",
     "pitfall": "Checking each marginal success probability but ignoring dependence"
   },
   {
@@ -82,7 +82,7 @@
       "$0.064$"
     ],
     "answer": "B",
-    "solution": "No sensor detects the signal with probability $0.4^3=0.064$. Its complement has probability $1-0.064=0.936$.",
+    "solution": "For independent equal-probability trials, one particular pattern with $k$ successes has probability $p^k(1-p)^{n-k}$. Choosing the success positions adds the factor $\\binom nk$. Given the total, all those patterns are equally likely.\n\nNo sensor detects the signal with probability $0.4^3=0.064$. Its complement has probability $1-0.064=0.936$.",
     "pitfall": "Computing the probability that all sensors detect the signal"
   },
   {
@@ -98,7 +98,7 @@
       "$E[X(X-1)]=33.6$"
     ],
     "answer": "BCD",
-    "solution": "Divide the variance by the mean to get $1-p=0.6$. Thus $p=0.4$ and $n=6/0.4=15$. All failures have probability $0.6^{15}$. The ordered success pairs have mean $15(14)(0.4)^2=33.6$.",
+    "solution": "For independent equal-probability trials, one particular pattern with $k$ successes has probability $p^k(1-p)^{n-k}$. Choosing the success positions adds the factor $\\binom nk$. Given the total, all those patterns are equally likely.\n\nDivide the variance by the mean to get $1-p=0.6$. Thus $p=0.4$ and $n=6/0.4=15$. All failures have probability $0.6^{15}$. The ordered success pairs have mean $15(14)(0.4)^2=33.6$.",
     "pitfall": "Reading the variance-to-mean ratio as the success probability"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "Let $X\\sim\\operatorname{Bin}(8,p)$ with $0<p<1$. If $P(X=3)=P(X=4)$, find $9p$.",
     "options": [],
     "answer": "4",
-    "solution": "Divide the mass at $4$ by the mass at $3$. The common factors cancel, leaving $\\frac54\\frac{p}{1-p}=1$. Thus $5p=4(1-p)$, giving $9p=4$.",
+    "solution": "For independent equal-probability trials, one particular pattern with $k$ successes has probability $p^k(1-p)^{n-k}$. Choosing the success positions adds the factor $\\binom nk$. Given the total, all those patterns are equally likely.\n\nDivide the mass at $4$ by the mass at $3$. The common factors cancel, leaving $\\frac54\\frac{p}{1-p}=1$. Thus $5p=4(1-p)$, giving $9p=4$.",
     "pitfall": "Using the ratio of consecutive powers without the binomial coefficients"
   },
   {
@@ -125,7 +125,7 @@
       "$\\dfrac{18}{35}$"
     ],
     "answer": "D",
-    "solution": "All $\\binom73=35$ placements of three successes are equally likely after conditioning. Choose two positions among the first four and one among the last three, giving $\\binom42\\binom31=18$ favourable placements.",
+    "solution": "For independent equal-probability trials, one particular pattern with $k$ successes has probability $p^k(1-p)^{n-k}$. Choosing the success positions adds the factor $\\binom nk$. Given the total, all those patterns are equally likely.\n\nAll $\\binom73=35$ placements of three successes are equally likely after conditioning. Choose two positions among the first four and one among the last three, giving $\\binom42\\binom31=18$ favourable placements.",
     "pitfall": "Using the unconditional binomial probability for the first four"
   },
   {
@@ -141,7 +141,7 @@
       "$\\dfrac58$"
     ],
     "answer": "A",
-    "solution": "Condition on the inspected positions. The remaining five statuses are still independent with defect probability $\\frac14$. This is true for every inspected subset. Exactly one of the five must be defective, giving $5(\\frac14)(\\frac34)^4=\\frac{405}{1024}$.",
+    "solution": "A binary indicator $I$ satisfies $I^2=I$. Hence its mean and second moment both equal its success probability $p$, giving variance $p-p^2$. When combining indicators, shared random inputs can introduce covariance.\n\nCondition on the inspected positions. The remaining five statuses are still independent with defect probability $\\frac14$. This is true for every inspected subset. Exactly one of the five must be defective, giving $5(\\frac14)(\\frac34)^4=\\frac{405}{1024}$.",
     "pitfall": "Treating the original number of defects as fixed"
   },
   {
@@ -157,7 +157,7 @@
       "$\\operatorname{Var}(S)=0.57$"
     ],
     "answer": "ACD",
-    "solution": "The means sum to $1.5$ and the variances to $0.16+0.25+0.16=0.57$. A binomial with three trials and parameter $0.5$ has variance $0.75$. Complementing all three bits reverses their parameter list, leaving the distribution of the sum unchanged. Thus $S$ and $3-S$ have the same law.",
+    "solution": "Equal mean does not make the count binomial. For independent trials the variance is $\\sum_i p_i-\\sum_i p_i^2$. Holding the first sum fixed, unequal rates increase the sum of squares by $\\sum_i(p_i-\\bar p)^2$ compared with equal rates.\n\nThe means sum to $1.5$ and the variances to $0.16+0.25+0.16=0.57$. A binomial with three trials and parameter $0.5$ has variance $0.75$. Complementing all three bits reverses their parameter list, leaving the distribution of the sum unchanged. Thus $S$ and $3-S$ have the same law.",
     "pitfall": "Replacing unequal probabilities by their average in the binomial formula"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "Independent attempts succeed with probability $\\frac12$. What is the smallest number of attempts needed for the probability of at least two successes to be at least $0.95$?",
     "options": [],
     "answer": "8",
-    "solution": "With $n$ attempts the probability of zero or one success is $(1+n)/2^n$. At seven attempts this is $8/128>0.05$. At eight it is $9/256<0.05$. Since extra attempts cannot reduce the number of successes, eight is minimal.",
+    "solution": "Each length-$n$ history has probability $2^{-n}$. Missing the target means either all failures (one history) or exactly one success (choose its position in $n$ ways). The allowed probability of missing is $1-0.95=0.05$.\n\nWith $n$ attempts the probability of zero or one success is $(1+n)/2^n$. At seven attempts this is $8/128>0.05$. At eight it is $9/256<0.05$. Since extra attempts cannot reduce the number of successes, eight is minimal.",
     "pitfall": "Testing only whether the probability of zero successes is small"
   },
   {
@@ -184,7 +184,7 @@
       "$\\dfrac{45}4$"
     ],
     "answer": "B",
-    "solution": "There are $64-1-6-15=42$ equally likely strings with at least three successes. Count ordered pairs of successes over them. Choose two ordered positions in $6\\cdot5$ ways. The other four positions need at least one success, giving $2^4-1=15$ choices. The mean is $30(15)/42=75/7$.",
+    "solution": "For independent equal-probability trials, one particular pattern with $k$ successes has probability $p^k(1-p)^{n-k}$. Choosing the success positions adds the factor $\\binom nk$. Given the total, all those patterns are equally likely.\n\nThere are $64-1-6-15=42$ equally likely strings with at least three successes. Count ordered pairs of successes over them. Choose two ordered positions in $6\\cdot5$ ways. The other four positions need at least one success, giving $2^4-1=15$ choices. The mean is $30(15)/42=75/7$.",
     "pitfall": "Including strings with only the two designated successes"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "Eight independent fair bits form a line. Let $T$ count the seven adjacent pairs in which both bits are one, counting overlaps. Find $16\\operatorname{Var}(T)$.",
     "options": [],
     "answer": "33",
-    "solution": "Each pair indicator has variance $(1/4)(3/4)=3/16$. Disjoint pairs are independent. The six neighbouring indicator pairs each have covariance $1/8-1/16=1/16$ because both require three ones. Thus$$16\\operatorname{Var}(T)=7(3)+2(6)=33.$$",
+    "solution": "A binary indicator $I$ satisfies $I^2=I$. Hence its mean and second moment both equal its success probability $p$, giving variance $p-p^2$. When combining indicators, shared random inputs can introduce covariance.\n\nEach pair indicator has variance $(1/4)(3/4)=3/16$. Disjoint pairs are independent. The six neighbouring indicator pairs each have covariance $1/8-1/16=1/16$ because both require three ones. Thus$$16\\operatorname{Var}(T)=7(3)+2(6)=33.$$",
     "pitfall": "Modelling the overlapping pair indicators as seven independent trials"
   },
   {
@@ -211,7 +211,7 @@
       "$S\\sim\\operatorname{Bin}(n,p)$ implies every $p_i=p$."
     ],
     "answer": "ABD",
-    "solution": "Subtracting $\\sum_i p_i(1-p_i)$ from $np(1-p)$ gives $\\sum_i(p_i-p)^2$. This proves the bound and the equality condition. A binomial count has exactly that upper variance, so it forces equal parameters. For the zero-count claim take $p_1=0,p_2=1$ with $n=2$. The probability is zero while $(1-p)^2=1/4$.",
+    "solution": "Equal mean does not make the count binomial. For independent trials the variance is $\\sum_i p_i-\\sum_i p_i^2$. Holding the first sum fixed, unequal rates increase the sum of squares by $\\sum_i(p_i-\\bar p)^2$ compared with equal rates.\n\nSubtracting $\\sum_i p_i(1-p_i)$ from $np(1-p)$ gives $\\sum_i(p_i-p)^2$. This proves the bound and the equality condition. A binomial count has exactly that upper variance, so it forces equal parameters. For the zero-count claim take $p_1=0,p_2=1$ with $n=2$. The probability is zero while $(1-p)^2=1/4$.",
     "pitfall": "Assuming independent trials automatically have the same parameter"
   }
 ]

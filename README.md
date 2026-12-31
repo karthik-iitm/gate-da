@@ -40,9 +40,9 @@ Project credits
 Use the sidebar on desktop or the menu on your phone. The site uses the Emerald theme and starts in your device’s preferred light or dark mode. Use the sun or moon button at the top right to switch modes. This browser remembers your choice.
 
 1. **Choose a topic.** Search the Syllabus or filter Practice by subject, topic, difficulty or format. Choose Originals or PYQs to narrow the list.
-2. **Try a question.** Pick one option for MCQ, select all correct options for MSQ (one or more) or enter a number for NAT. Choose **Check answer** to see the result and worked solution. Jump between questions using the numbered palette.
+2. **Try a question.** Pick one option for MCQ, select all correct options for MSQ (one or more) or enter a number for NAT. Choose **Check answer** to see the result and worked solution. Follow the reasoning through the calculation, then check the common mistake. Jump between questions using the numbered palette.
 3. **Review and retry.** Choose **Save** to add a question to Bookmarks. Incorrect answers stay in Mistakes even after a successful retry.
-4. **Track progress.** Resume from the Dashboard and review topic performance in Analytics. A correct retry counts as solved. Hints are available in Practice, PYQs and untimed mock practice. Opening a hint before your first answer check excludes that question from first-try accuracy. Hints on retries leave the original result intact. Mark topics complete in the Syllabus as you finish them.
+4. **Track progress.** Resume from the Dashboard and review topic performance in Analytics. A correct retry counts as solved. Choose **Show hint** in Practice, PYQs or untimed mock practice. If you’re still stuck, choose **Show next hint** where available. Opening a hint before your first answer check excludes that question from first-try accuracy. Hints on retries leave the original result intact. Mark topics complete in the Syllabus as you finish them.
 5. **Take a mock.** Open Mock papers and choose Practice or Exam. The first 10 questions cover General Aptitude. The remaining 55 mix technical subjects.
 
 **Progress and bookmarks stay in this browser on this device.** To reset everything, select **Clear all site data** at the bottom of Home and confirm. This also removes mock attempts, results and your theme preference.

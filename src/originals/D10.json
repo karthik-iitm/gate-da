@@ -12,7 +12,7 @@
       "$17$"
     ],
     "answer": "B",
-    "solution": "The floor of $7/2$ is $3$. The value at index $3$ is $11$. Index $4$ would be the upper midpoint.",
+    "solution": "With candidate interval $[l,r)$, the midpoint $m$ splits the candidates. When $m$ is too small, discard it with $l=m+1$. If it might be the desired boundary, keep it as a possible answer by setting $r=m$ in a lower-bound search.\n\nThe floor of $7/2$ is $3$. The value at index $3$ is $11$. Index $4$ would be the upper midpoint.",
     "pitfall": "Choosing the upper middle element",
     "figure": {
       "path": "illustrations/D10-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "Search the array shown for $29$ by binary search with inclusive bounds and a floor midpoint. On a mismatch, discard the midpoint and the impossible half. How many entries are examined?",
     "options": [],
     "answer": "3",
-    "solution": "The first probe is $12$ at index $3$. Searching indices $4$ through $6$ gives $23$ at index $5$, then $29$ at index $6$. There are three probes.",
+    "solution": "With candidate interval $[l,r)$, the midpoint $m$ splits the candidates. When $m$ is too small, discard it with $l=m+1$. If it might be the desired boundary, keep it as a possible answer by setting $r=m$ in a lower-bound search.\n\nThe first probe is $12$ at index $3$. Searching indices $4$ through $6$ gives $23$ at index $5$, then $29$ at index $6$. There are three probes.",
     "pitfall": "Counting only failed probes",
     "figure": {
       "path": "illustrations/D10-02.svg",
@@ -47,7 +47,7 @@
       "On equality the middle entry must be the first match."
     ],
     "answer": "AB",
-    "solution": "All earlier entries are at most the middle value. Duplicates preserve that property but can place another match before the midpoint. Unequal halves work for arbitrary lengths.",
+    "solution": "With candidate interval $[l,r)$, the midpoint $m$ splits the candidates. When $m$ is too small, discard it with $l=m+1$. If it might be the desired boundary, keep it as a possible answer by setting $r=m$ in a lower-bound search.\n\nAll earlier entries are at most the middle value. Duplicates preserve that property but can place another match before the midpoint. Unequal halves work for arbitrary lengths.",
     "pitfall": "Assuming a successful probe identifies the leftmost copy"
   },
   {
@@ -63,7 +63,7 @@
       "$8$, $16$, $12$, $8$"
     ],
     "answer": "A",
-    "solution": "The midpoint indices are $3$, $5$ and $4$. After inspecting $12$ the upper bound becomes $3$ while the lower bound is $4$, ending the search.",
+    "solution": "With candidate interval $[l,r)$, the midpoint $m$ splits the candidates. When $m$ is too small, discard it with $l=m+1$. If it might be the desired boundary, keep it as a possible answer by setting $r=m$ in a lower-bound search.\n\nThe midpoint indices are $3$, $5$ and $4$. After inspecting $12$ the upper bound becomes $3$ while the lower bound is $4$, ending the search.",
     "pitfall": "Reusing a discarded midpoint",
     "figure": {
       "path": "illustrations/D10-04.svg",
@@ -78,7 +78,7 @@
     "prompt": "For the array shown, return the smallest zero-based index whose value is at least $6$. If none exists return the length. What is the result?",
     "options": [],
     "answer": "3",
-    "solution": "Indices $0$ through $2$ contain values below $6$. The first qualifying value occurs at index $3$. Later equal entries do not change the boundary.",
+    "solution": "With candidate interval $[l,r)$, the midpoint $m$ splits the candidates. When $m$ is too small, discard it with $l=m+1$. If it might be the desired boundary, keep it as a possible answer by setting $r=m$ in a lower-bound search.\n\nIndices $0$ through $2$ contain values below $6$. The first qualifying value occurs at index $3$. Later equal entries do not change the boundary.",
     "pitfall": "Returning an arbitrary match",
     "figure": {
       "path": "illustrations/D10-05.svg",
@@ -98,7 +98,7 @@
       "Index $r$ is a candidate."
     ],
     "answer": "ABC",
-    "solution": "The candidates run from $l$ through $r-1$, so their count is $r-l$. The floor midpoint lies at least at $l$ and strictly below $r$.",
+    "solution": "With candidate interval $[l,r)$, the midpoint $m$ splits the candidates. When $m$ is too small, discard it with $l=m+1$. If it might be the desired boundary, keep it as a possible answer by setting $r=m$ in a lower-bound search.\n\nThe candidates run from $l$ through $r-1$, so their count is $r-l$. The floor midpoint lies at least at $l$ and strictly below $r$.",
     "pitfall": "Including the right endpoint"
   },
   {
@@ -114,7 +114,7 @@
       "$5$"
     ],
     "answer": "D",
-    "solution": "Equality moves the lower bound right. The tested indices are $3$, $5$ and $4$. The final boundary is $5$, the first index with a value strictly above the target.",
+    "solution": "With candidate interval $[l,r)$, the midpoint $m$ splits the candidates. When $m$ is too small, discard it with $l=m+1$. If it might be the desired boundary, keep it as a possible answer by setting $r=m$ in a lower-bound search.\n\nEquality moves the lower bound right. The tested indices are $3$, $5$ and $4$. The final boundary is $5$, the first index with a value strictly above the target.",
     "pitfall": "Reading a less-than-or-equal test as strict",
     "figure": {
       "path": "illustrations/D10-07.svg",
@@ -129,7 +129,7 @@
     "prompt": "A binary search probes one array entry at a time and receives a three-way comparison result. It must confirm a hit by equality and detect absent keys. What is the largest number of distinct sorted entries for which at most $6$ probes suffice in the worst case?",
     "options": [],
     "answer": "63",
-    "solution": "Each probe confirms one key and leaves two unresolved branches. Six levels can hold $1+2+4+8+16+32=63$ keys. Midpoint search on that many entries attains the bound.",
+    "solution": "A midpoint comparison can finish one key and send smaller and larger keys to separate subtrees. Thus at most $1,2,4,\\ldots$ keys can finish at successive depths, for total capacity $2^h-1$ in $h$ comparisons.\n\nEach probe confirms one key and leaves two unresolved branches. Six levels can hold $1+2+4+8+16+32=63$ keys. Midpoint search on that many entries attains the bound.",
     "pitfall": "Counting failure leaves as stored keys"
   },
   {
@@ -145,7 +145,7 @@
       "The value of hi is always a valid list index."
     ],
     "answer": "BC",
-    "solution": "A low probe certifies its entire prefix as below $x$. The other branch certifies the suffix starting at the probe as at least $x$. The unresolved region may contain other values. Initially hi equals the length, beyond the last index.",
+    "solution": "With candidate interval $[l,r)$, the midpoint $m$ splits the candidates. When $m$ is too small, discard it with $l=m+1$. If it might be the desired boundary, keep it as a possible answer by setting $r=m$ in a lower-bound search.\n\nA low probe certifies its entire prefix as below $x$. The other branch certifies the suffix starting at the probe as at least $x$. The unresolved region may contain other values. Initially hi equals the length, beyond the last index.",
     "pitfall": "Assigning properties of discarded regions to the live interval"
   },
   {
@@ -161,7 +161,7 @@
       "$[2,5,8],\\ x=2$"
     ],
     "answer": "C",
-    "solution": "With two candidates the floor midpoint is the lower bound. For target $5$ the first entry $2$ is smaller, so the assignment leaves the interval unchanged forever. The singleton skips the loop and the other two inputs reduce hi to zero.",
+    "solution": "With candidate interval $[l,r)$, the midpoint $m$ splits the candidates. When $m$ is too small, discard it with $l=m+1$. If it might be the desired boundary, keep it as a possible answer by setting $r=m$ in a lower-bound search.\n\nWith two candidates the floor midpoint is the lower bound. For target $5$ the first entry $2$ is smaller, so the assignment leaves the interval unchanged forever. The singleton skips the loop and the other two inputs reduce hi to zero.",
     "pitfall": "Assuming each midpoint update shortens the interval",
     "format": "MSQ"
   },
@@ -173,7 +173,7 @@
     "prompt": "A binary search over $15$ distinct sorted keys uses inclusive bounds, a floor midpoint and stops at equality. Each key is equally likely to be requested. What is the total number of probes across $15$ searches, one for each key?",
     "options": [],
     "answer": "49",
-    "solution": "There are $1$, $2$, $4$ and $8$ keys requiring $1$, $2$, $3$ and $4$ probes respectively. The total is $1+4+12+32=49$. Dividing by $15$ would give the mean instead.",
+    "solution": "A midpoint comparison can finish one key and send smaller and larger keys to separate subtrees. Thus at most $1,2,4,\\ldots$ keys can finish at successive depths, for total capacity $2^h-1$ in $h$ comparisons.\n\nThere are $1$, $2$, $4$ and $8$ keys requiring $1$, $2$, $3$ and $4$ probes respectively. The total is $1+4+12+32=49$. Dividing by $15$ would give the mean instead.",
     "pitfall": "Charging the maximum depth to every key"
   },
   {
@@ -189,7 +189,7 @@
       "$U(b)-L(a)$ counts values in $[a,b]$."
     ],
     "answer": "ACD",
-    "solution": "Inclusive lower endpoints start at $L$, exclusive ones at $U$. The upper boundary is the first excluded index. Thus $U(b)-U(a)$ counts $(a,b]$ instead of $[a,b)$. The other three use the correct boundaries.",
+    "solution": "With candidate interval $[l,r)$, the midpoint $m$ splits the candidates. When $m$ is too small, discard it with $l=m+1$. If it might be the desired boundary, keep it as a possible answer by setting $r=m$ in a lower-bound search.\n\nInclusive lower endpoints start at $L$, exclusive ones at $U$. The upper boundary is the first excluded index. Thus $U(b)-U(a)$ counts $(a,b]$ instead of $[a,b)$. The other three use the correct boundaries.",
     "pitfall": "Ignoring duplicates at an endpoint"
   },
   {
@@ -205,7 +205,7 @@
       "$3$"
     ],
     "answer": "D",
-    "solution": "The first midpoint has value $2$, so hi becomes $3$. At indices $1$ and $2$, the values $21$ and $26$ exceed $2$. The lower bound advances to $2$ then $3$. The returned index is $3$.",
+    "solution": "With candidate interval $[l,r)$, the midpoint $m$ splits the candidates. When $m$ is too small, discard it with $l=m+1$. If it might be the desired boundary, keep it as a possible answer by setting $r=m$ in a lower-bound search.\n\nThe first midpoint has value $2$, so hi becomes $3$. At indices $1$ and $2$, the values $21$ and $26$ exceed $2$. The lower bound advances to $2$ then $3$. The returned index is $3$.",
     "pitfall": "Returning the minimum value rather than its index",
     "figure": {
       "path": "illustrations/D10-13.svg",
@@ -220,7 +220,7 @@
     "prompt": "An oracle on nonnegative integer indices is false below $37$ and true from $37$ onwards. A search probes $1,2,4,8,\\ldots$ until the first true result. With the last false and first true indices as bounds, it then probes their floor midpoint, replacing the bound with the same truth value, until they are adjacent. How many oracle calls occur in total?",
     "options": [],
     "answer": "12",
-    "solution": "The seven doubling probes end at $64$ with $32$ known false. The midpoint probes are $48$, $40$, $36$, $38$ and $37$. The final bounds are $36$ and $37$, for $7+5=12$ calls.",
+    "solution": "Doubling brackets the first true value without scanning every index. Once the bounds have opposite truth values, each midpoint test preserves that property. Adjacent bounds certify that no earlier true position is possible.\n\nThe seven doubling probes end at $64$ with $32$ known false. The midpoint probes are $48$, $40$, $36$, $38$ and $37$. The final bounds are $36$ and $37$, for $7+5=12$ calls.",
     "pitfall": "Counting a repeated check of the final boundary"
   },
   {
@@ -236,7 +236,7 @@
       "Binary search can find the least feasible integer capacity between the longest job and the total duration, inclusive."
     ],
     "answer": "CD",
-    "solution": "After each group the greedy method has covered at least as many jobs as any other partition with the same number of groups, by induction on the cuts. Feasibility persists as capacity grows. The total always fits one group. For $(4,4,4)$ and $k=2$, the average bound is $6$ but a group must hold two jobs, requiring $8$.",
+    "solution": "With candidate interval $[l,r)$, the midpoint $m$ splits the candidates. When $m$ is too small, discard it with $l=m+1$. If it might be the desired boundary, keep it as a possible answer by setting $r=m$ in a lower-bound search.\n\nAfter each group the greedy method has covered at least as many jobs as any other partition with the same number of groups, by induction on the cuts. Feasibility persists as capacity grows. The total always fits one group. For $(4,4,4)$ and $k=2$, the average bound is $6$ but a group must hold two jobs, requiring $8$.",
     "pitfall": "Assuming indivisible jobs can be balanced exactly"
   }
 ]

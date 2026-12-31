@@ -12,7 +12,7 @@
       "$7$"
     ],
     "answer": "B",
-    "solution": "Take $1$ from the lower run and $2$ from the upper run. The next comparison is between $6$ and $4$, so $4$ is third.",
+    "solution": "In two sorted runs only the current heads can supply the next minimum. Taking the left head on equality preserves original order. If the right head is strictly smaller, it precedes every remaining left element in sorted order.\n\nTake $1$ from the lower run and $2$ from the upper run. The next comparison is between $6$ and $4$, so $4$ is third.",
     "pitfall": "Advancing both cursors after each comparison",
     "figure": {
       "path": "illustrations/D12-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "Bottom-up merge sort starts with $18$ singleton runs. How many two-run merges occur in the first pass?",
     "options": [],
     "answer": "9",
-    "solution": "Each merge consumes two singleton runs. All $18$ entries pair up, producing $18/2=9$ merges.",
+    "solution": "In two sorted runs only the current heads can supply the next minimum. Taking the left head on equality preserves original order. If the right head is strictly smaller, it precedes every remaining left element in sorted order.\n\nEach merge consumes two singleton runs. All $18$ entries pair up, producing $18/2=9$ merges.",
     "pitfall": "Counting the entries instead of the pairs"
   },
   {
@@ -43,7 +43,7 @@
       "The output is nondecreasing."
     ],
     "answer": "BD",
-    "solution": "One of the two front keys is always minimal. Each selection consumes one record. When only one run remains it is already ordered, regardless of its length.",
+    "solution": "In two sorted runs only the current heads can supply the next minimum. Taking the left head on equality preserves original order. If the right head is strictly smaller, it precedes every remaining left element in sorted order.\n\nOne of the two front keys is always minimal. Each selection consumes one record. When only one run remains it is already ordered, regardless of its length.",
     "pitfall": "Assuming the two runs must be balanced"
   },
   {
@@ -59,7 +59,7 @@
       "A B C E F G D"
     ],
     "answer": "A",
-    "solution": "The records with key $2$ must remain B, C, E. Those with key $5$ must remain D, G. Inserting A and F by key gives A B C E F D G.",
+    "solution": "In two sorted runs only the current heads can supply the next minimum. Taking the left head on equality preserves original order. If the right head is strictly smaller, it precedes every remaining left element in sorted order.\n\nThe records with key $2$ must remain B, C, E. Those with key $5$ must remain D, G. Inserting A and F by key gives A B C E F D G.",
     "pitfall": "Resolving only the first tie stably",
     "figure": {
       "path": "illustrations/D12-04.svg",
@@ -74,7 +74,7 @@
     "prompt": "Merge these runs by comparing the two current front keys once per selection until one run empties. How many key comparisons occur? Copying a remaining suffix costs no comparisons.",
     "options": [],
     "answer": "5",
-    "solution": "The compared selections produce $1,2,3,4,5$. The first run is now empty. Both $6$ and $8$ are copied without further comparisons.",
+    "solution": "Each comparison outputs one element. Once a run empties, the remainder is copied without further key comparisons. For nonempty lengths $a,b$, exhausting the shorter run immediately costs $\\min(a,b)$ and leaving just one element costs $a+b-1$.\n\nThe compared selections produce $1,2,3,4,5$. The first run is now empty. Both $6$ and $8$ are copied without further comparisons.",
     "pitfall": "Charging a comparison for each output item",
     "figure": {
       "path": "illustrations/D12-05.svg",
@@ -94,7 +94,7 @@
       "Six runs remain after one pass."
     ],
     "answer": "ACD",
-    "solution": "Successive run counts are $11,6,3,2,1$. After two passes the lengths are $4,4,3$, since the last run contains only three entries.",
+    "solution": "Each comparison outputs one element. Once a run empties, the remainder is copied without further key comparisons. For nonempty lengths $a,b$, exhausting the shorter run immediately costs $\\min(a,b)$ and leaving just one element costs $a+b-1$.\n\nSuccessive run counts are $11,6,3,2,1$. After two passes the lengths are $4,4,3$, since the last run contains only three entries.",
     "pitfall": "Discarding the unpaired suffix"
   },
   {
@@ -110,7 +110,7 @@
       "$8$"
     ],
     "answer": "C",
-    "solution": "Count the upper-run entries larger than each lower-run entry. For $1$ there are four, for $6$ there are two, and for $9$ there is one. Each inversion has exactly one lower-run endpoint, so the sum $4+2+1=7$ counts each pair once.",
+    "solution": "In two sorted runs only the current heads can supply the next minimum. Taking the left head on equality preserves original order. If the right head is strictly smaller, it precedes every remaining left element in sorted order.\n\nCount the upper-run entries larger than each lower-run entry. For $1$ there are four, for $6$ there are two, and for $9$ there is one. Each inversion has exactly one lower-run endpoint, so the sum $4+2+1=7$ counts each pair once.",
     "pitfall": "Counting just one inversion for each winning comparison",
     "figure": {
       "path": "illustrations/D12-07.svg",
@@ -125,7 +125,7 @@
     "prompt": "Top-down merge sort divides $32$ distinct keys into equal halves at every split. Every merge compares front keys until one half empties, even if the runs are already ordered. What is the minimum possible total number of key comparisons?",
     "options": [],
     "answer": "80",
-    "solution": "A merge of two length-$m$ runs needs at least $m$ comparisons. Sorted input achieves this throughout. Each of the five merge levels therefore needs $16$ comparisons, giving $80$.",
+    "solution": "Each comparison outputs one element. Once a run empties, the remainder is copied without further key comparisons. For nonempty lengths $a,b$, exhausting the shorter run immediately costs $\\min(a,b)$ and leaving just one element costs $a+b-1$.\n\nA merge of two length-$m$ runs needs at least $m$ comparisons. Sorted input achieves this throughout. Each of the five merge levels therefore needs $16$ comparisons, giving $80$.",
     "pitfall": "Assuming a sorted input bypasses every merge"
   },
   {
@@ -141,7 +141,7 @@
       "The relative order of records within each input is preserved."
     ],
     "answer": "AD",
-    "solution": "Either branch emits a minimum key. Each cursor moves only forwards and neither input is written. Equality takes the right record first, reversing ties across runs.",
+    "solution": "In two sorted runs only the current heads can supply the next minimum. Taking the left head on equality preserves original order. If the right head is strictly smaller, it precedes every remaining left element in sorted order.\n\nEither branch emits a minimum key. Each cursor moves only forwards and neither input is written. Equality takes the right record first, reversing ties across runs.",
     "pitfall": "Confusing order within a run with global stability"
   },
   {
@@ -157,7 +157,7 @@
       "$15$"
     ],
     "answer": "C",
-    "solution": "Sorting $3$ costs at most $1+2=3$ comparisons. Sorting $4$ costs $1+1+3=5$. The final merge needs at most $6$. Interleaving ranks at each split attains all three maxima, giving $14$.",
+    "solution": "Each comparison outputs one element. Once a run empties, the remainder is copied without further key comparisons. For nonempty lengths $a,b$, exhausting the shorter run immediately costs $\\min(a,b)$ and leaving just one element costs $a+b-1$.\n\nSorting $3$ costs at most $1+2=3$ comparisons. Sorting $4$ costs $1+1+3=5$. The final merge needs at most $6$. Interleaving ranks at each split attains all three maxima, giving $14$.",
     "pitfall": "Charging seven comparisons for the last merge"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "Four sorted files have lengths $3$, $5$, $8$ and $11$. Any two may be merged at a cost equal to their combined length. The resulting file may participate in later merges. What is the minimum total cost to obtain one file?",
     "options": [],
     "answer": "51",
-    "solution": "The two shortest files can be placed as deepest siblings in an optimal merge tree by exchanging heavier leaves with lighter ones. Merge $3$ and $5$, then the two files of size $8$, then $16$ and $11$. The cost is $8+16+27=51$.",
+    "solution": "Each comparison outputs one element. Once a run empties, the remainder is copied without further key comparisons. For nonempty lengths $a,b$, exhausting the shorter run immediately costs $\\min(a,b)$ and leaving just one element costs $a+b-1$.\n\nThe two shortest files can be placed as deepest siblings in an optimal merge tree by exchanging heavier leaves with lighter ones. Merge $3$ and $5$, then the two files of size $8$, then $16$ and $11$. The cost is $8+16+27=51$.",
     "pitfall": "Charging only the size of the final output"
   },
   {
@@ -184,7 +184,7 @@
       "The overall peak auxiliary storage is $\\Theta(n)$."
     ],
     "answer": "ABD",
-    "solution": "The tree has $n$ leaves and $n-1$ internal calls. At most $k+1$ frames coexist. Their logarithmic storage plus one length-$n$ buffer is linear.",
+    "solution": "In two sorted runs only the current heads can supply the next minimum. Taking the left head on equality preserves original order. If the right head is strictly smaller, it precedes every remaining left element in sorted order.\n\nThe tree has $n$ leaves and $n-1$ internal calls. At most $k+1$ frames coexist. Their logarithmic storage plus one length-$n$ buffer is linear.",
     "pitfall": "Summing allocations across time to estimate peak space"
   },
   {
@@ -200,7 +200,7 @@
       "$20$"
     ],
     "answer": "D",
-    "solution": "If the last two letters agree, the other run ran out before the sixth comparison. If they differ, each run still has one key after five comparisons. Choose the final two letters as AB or BA. The prefix must contain two As and three Bs, so there are $2\\binom{5}{2}=20$ possibilities. Each is realizable by distributing the seven keys in ascending order according to its letters.",
+    "solution": "Each comparison outputs one element. Once a run empties, the remainder is copied without further key comparisons. For nonempty lengths $a,b$, exhausting the shorter run immediately costs $\\min(a,b)$ and leaving just one element costs $a+b-1$.\n\nIf the last two letters agree, the other run ran out before the sixth comparison. If they differ, each run still has one key after five comparisons. Choose the final two letters as AB or BA. The prefix must contain two As and three Bs, so there are $2\\binom{5}{2}=20$ possibilities. Each is realizable by distributing the seven keys in ascending order according to its letters.",
     "pitfall": "Counting every interleaving as a worst case"
   },
   {
@@ -211,7 +211,7 @@
     "prompt": "Two ascending runs of lengths $2$ and $3$ contain five distinct keys. Each choice of two ranks for the shorter run is equally likely. A merge compares the front keys once per selection until one run empties. What is the expected number of comparisons? Give the exact decimal.",
     "options": [],
     "answer": "3.5",
-    "solution": "The short run occupies ranks $1$ and $2$ in one case, costing $2$. Two choices end it at rank $3$, and one more has the long run finish at rank $3$. The other six cost $4$. The mean is $(2+3\\cdot3+6\\cdot4)/10=3.5$.",
+    "solution": "Each comparison outputs one element. Once a run empties, the remainder is copied without further key comparisons. For nonempty lengths $a,b$, exhausting the shorter run immediately costs $\\min(a,b)$ and leaving just one element costs $a+b-1$.\n\nThe short run occupies ranks $1$ and $2$ in one case, costing $2$. Two choices end it at rank $3$, and one more has the long run finish at rank $3$. The other six cost $4$. The mean is $(2+3\\cdot3+6\\cdot4)/10=3.5$.",
     "pitfall": "Averaging the minimum and maximum without counting their frequencies"
   },
   {
@@ -227,7 +227,7 @@
       "The worst-case running time becomes $\\Theta(n)$."
     ],
     "answer": "AC",
-    "solution": "Every internal call performs a boundary test. On sorted input all $n-1$ tests succeed and the recursion takes linear time. Leaving equal keys in place preserves left-before-right order. Reverse-sorted distinct input still requires linear merge work per level.",
+    "solution": "In two sorted runs only the current heads can supply the next minimum. Taking the left head on equality preserves original order. If the right head is strictly smaller, it precedes every remaining left element in sorted order.\n\nEvery internal call performs a boundary test. On sorted input all $n-1$ tests succeed and the recursion takes linear time. Leaving equal keys in place preserves left-before-right order. Reverse-sorted distinct input still requires linear merge work per level.",
     "pitfall": "Assuming the shortcut eliminates the recursive calls"
   }
 ]

@@ -469,6 +469,9 @@ article[role="status"] strong,
 article[role="status"] h3 {
   font-family: var(--body), sans-serif;
 }
+.solutionStep + .solutionStep {
+  margin-top: 0.85em;
+}
 article.good strong {
   color: var(--green);
 }
@@ -853,4 +856,15 @@ article.bad strong {
   background: var(--tint);
   color: var(--ink);
   line-height: 1.6;
+}
+
+.hintStep + .hintStep {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.hintStep strong {
+  display: block;
+  color: var(--green);
+  font-size: 13px;
 }

@@ -12,7 +12,7 @@
       "E and F"
     ],
     "answer": "B",
-    "solution": "A discovers B and C. They discover D and E in the next layer. F needs one more edge from E.",
+    "solution": "With marking on discovery, BFS gives a vertex its distance when it first enters the queue. Children of an earlier parent enter before new children of a later parent. A shared neighbour is claimed by the first parent to reach it.\n\nA discovers B and C. They discover D and E in the next layer. F needs one more edge from E.",
     "pitfall": "Counting neighbours instead of distance layers",
     "figure": {
       "path": "illustrations/D15-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "Consider the unweighted, undirected graph shown. How many vertices, including A itself, can a search starting at A reach?",
     "options": [],
     "answer": "6",
-    "solution": "From A the search reaches B and C, then D and F, and finally E via D. G is isolated.",
+    "solution": "With marking on discovery, BFS gives a vertex its distance when it first enters the queue. Children of an earlier parent enter before new children of a later parent. A shared neighbour is claimed by the first parent to reach it.\n\nFrom A the search reaches B and C, then D and F, and finally E via D. G is isolated.",
     "pitfall": "Ignoring isolated vertices",
     "figure": {
       "path": "illustrations/D15-02.svg",
@@ -47,7 +47,7 @@
       "F and E have the same distance from A."
     ],
     "answer": "AC",
-    "solution": "B and C both enter the queue before E, in either order. Whichever is processed first discovers E. F is one edge farther than E.",
+    "solution": "With marking on discovery, BFS gives a vertex its distance when it first enters the queue. Children of an earlier parent enter before new children of a later parent. A shared neighbour is claimed by the first parent to reach it.\n\nB and C both enter the queue before E, in either order. Whichever is processed first discovers E. F is one edge farther than E.",
     "pitfall": "Assuming a fixed order within a layer",
     "figure": {
       "path": "illustrations/D15-03.svg",
@@ -67,7 +67,7 @@
       "D, E, F"
     ],
     "answer": "D",
-    "solution": "Processing A enqueues B and C. Processing B appends D and E. C skips E because it is already marked, then appends F. D has yet to be processed.",
+    "solution": "With marking on discovery, BFS gives a vertex its distance when it first enters the queue. Children of an earlier parent enter before new children of a later parent. A shared neighbour is claimed by the first parent to reach it.\n\nProcessing A enqueues B and C. Processing B appends D and E. C skips E because it is already marked, then appends F. D has yet to be processed.",
     "pitfall": "Adding an already discovered neighbour twice",
     "figure": {
       "path": "illustrations/D15-04.svg",
@@ -82,7 +82,7 @@
     "prompt": "Consider the unweighted, undirected graph shown. Run recursive depth-first search (DFS) from A. How many edges are on the active recursion path when E is first entered? Scan neighbours in alphabetical order.",
     "options": [],
     "answer": "3",
-    "solution": "The first calls follow A, B, D, E. Four active calls give three edges. The shorter route through C has not yet been explored.",
+    "solution": "Both searches follow reachable edges, but DFS finishes a vertex only after exhausting its unexplored descendants. This distinguishes the set reached from the order of discovery and the order of return.\n\nThe first calls follow A, B, D, E. Four active calls give three edges. The shorter route through C has not yet been explored.",
     "pitfall": "Treating a DFS path as a shortest path",
     "figure": {
       "path": "illustrations/D15-05.svg",
@@ -102,7 +102,7 @@
       "There are four tree edges."
     ],
     "answer": "ABD",
-    "solution": "The components are {A,B,D}, {C,E,F} and {G}. Their first vertices are A, C and G. The trees use $2$, $2$ and $0$ edges.",
+    "solution": "Both searches follow reachable edges, but DFS finishes a vertex only after exhausting its unexplored descendants. This distinguishes the set reached from the order of discovery and the order of return.\n\nThe components are {A,B,D}, {C,E,F} and {G}. Their first vertices are A, C and G. The trees use $2$, $2$ and $0$ edges.",
     "pitfall": "Starting another search inside a visited component",
     "figure": {
       "path": "illustrations/D15-06.svg",
@@ -122,7 +122,7 @@
       "$6$"
     ],
     "answer": "C",
-    "solution": "D and F each have one shortest prefix. E has two, via B or C. All three predecessors are two edges from A, giving $1+2+1=4$.",
+    "solution": "With marking on discovery, BFS gives a vertex its distance when it first enters the queue. Children of an earlier parent enter before new children of a later parent. A shared neighbour is claimed by the first parent to reach it.\n\nD and F each have one shortest prefix. E has two, via B or C. All three predecessors are two edges from A, giving $1+2+1=4$.",
     "pitfall": "Counting final edges instead of entire paths",
     "figure": {
       "path": "illustrations/D15-07.svg",
@@ -137,7 +137,7 @@
     "prompt": "Consider the unweighted, undirected graph shown. Run recursive DFS from A. Assign finishing numbers $1,2,\\ldots$ to vertices as their recursive calls return, starting with the first call to finish. What number does the call for B receive? Scan neighbours in alphabetical order.",
     "options": [],
     "answer": "6",
-    "solution": "D returns first. From E the calls for C and then the F branch finish. The return order is D, C, G, F, E, B, A.",
+    "solution": "Both searches follow reachable edges, but DFS finishes a vertex only after exhausting its unexplored descendants. This distinguishes the set reached from the order of discovery and the order of return.\n\nD returns first. From E the calls for C and then the F branch finish. The return order is D, C, G, F, E, B, A.",
     "pitfall": "Confusing discovery with completion",
     "figure": {
       "path": "illustrations/D15-08.svg",
@@ -157,7 +157,7 @@
       "A C B D E F"
     ],
     "answer": "AC",
-    "solution": "With B first, D and E must both precede F. With C first, E and F must both precede D. A and C respect these constraints and give realizable orders.",
+    "solution": "With marking on discovery, BFS gives a vertex its distance when it first enters the queue. Children of an earlier parent enter before new children of a later parent. A shared neighbour is claimed by the first parent to reach it.\n\nWith B first, D and E must both precede F. With C first, E and F must both precede D. A and C respect these constraints and give realizable orders.",
     "pitfall": "Interleaving neighbours discovered by separate queue removals",
     "figure": {
       "path": "illustrations/D15-09.svg",
@@ -177,7 +177,7 @@
       "G"
     ],
     "answer": "B",
-    "solution": "Breadth-first search discovers C directly from A and E from C. Depth-first search follows A–B–D–E–C, so E becomes the parent of C and D becomes the parent of E. Both C and E change parents, but only C is listed. The parents of D, F and G remain B, E and F respectively.",
+    "solution": "With marking on discovery, BFS gives a vertex its distance when it first enters the queue. Children of an earlier parent enter before new children of a later parent. A shared neighbour is claimed by the first parent to reach it.\n\nBreadth-first search discovers C directly from A and E from C. Depth-first search follows A–B–D–E–C, so E becomes the parent of C and D becomes the parent of E. Both C and E change parents, but only C is listed. The parents of D, F and G remain B, E and F respectively.",
     "pitfall": "Assuming both search trees have the same parents",
     "figure": {
       "path": "illustrations/D15-10.svg",
@@ -192,7 +192,7 @@
     "prompt": "In this undirected graph, start a FIFO queue with A and leave all vertices unmarked. On each removal, skip the vertex if it was already marked. Otherwise mark it and enqueue all its unmarked neighbours alphabetically, even those already queued. How many removals occur in total, including skipped entries?",
     "options": [],
     "answer": "8",
-    "solution": "The removal sequence is A, B, C, E, E, F, G, G. Both B and C enqueue E, and F enqueues G again before G is marked. There are eight removals.",
+    "solution": "With marking on discovery, BFS gives a vertex its distance when it first enters the queue. Children of an earlier parent enter before new children of a later parent. A shared neighbour is claimed by the first parent to reach it.\n\nThe removal sequence is A, B, C, E, E, F, G, G. Both B and C enqueue E, and F enqueues G again before G is marked. There are eight removals.",
     "pitfall": "Skipping duplicate removals in the count",
     "figure": {
       "path": "illustrations/D15-11.svg",
@@ -212,7 +212,7 @@
       "$p(E) = C$ and $p(G) = D$"
     ],
     "answer": "BC",
-    "solution": "If B goes first, D and E enter before F, so either D or E can discover G. If C goes first, E and F enter before D, so either E or F can discover G.",
+    "solution": "With marking on discovery, BFS gives a vertex its distance when it first enters the queue. Children of an earlier parent enter before new children of a later parent. A shared neighbour is claimed by the first parent to reach it.\n\nIf B goes first, D and E enter before F, so either D or E can discover G. If C goes first, E and F enter before D, so either E or F can discover G.",
     "pitfall": "Choosing parents independently across layers",
     "figure": {
       "path": "illustrations/D15-12.svg",
@@ -232,7 +232,7 @@
       "$12$"
     ],
     "answer": "A",
-    "solution": "Choose B or C first. That vertex has two unmarked neighbours that can be ordered in two ways. The other vertex at its level adds just one new neighbour. G is last in all cases, giving $2 \\times 2 = 4$.",
+    "solution": "With marking on discovery, BFS gives a vertex its distance when it first enters the queue. Children of an earlier parent enter before new children of a later parent. A shared neighbour is claimed by the first parent to reach it.\n\nChoose B or C first. That vertex has two unmarked neighbours that can be ordered in two ways. The other vertex at its level adds just one new neighbour. G is last in all cases, giving $2 \\times 2 = 4$.",
     "pitfall": "Permuting all vertices in a layer freely",
     "figure": {
       "path": "illustrations/D15-13.svg",
@@ -247,7 +247,7 @@
     "prompt": "Consider the unweighted, undirected graph shown. In a recursive DFS from A, how many non-tree edges have endpoints separated by at least three tree edges? Count each undirected edge once. Scan neighbours in alphabetical order.",
     "options": [],
     "answer": "1",
-    "solution": "The tree edges are AB, BD, DE, EC, EF and FG. The remaining edges are AC, BE and EG. Their tree distances are $4$, $2$ and $2$ respectively. Only AC qualifies.",
+    "solution": "Both searches follow reachable edges, but DFS finishes a vertex only after exhausting its unexplored descendants. This distinguishes the set reached from the order of discovery and the order of return.\n\nThe tree edges are AB, BD, DE, EC, EF and FG. The remaining edges are AC, BE and EG. Their tree distances are $4$, $2$ and $2$ respectively. Only AC qualifies.",
     "pitfall": "Measuring distance in the original graph instead of the tree",
     "figure": {
       "path": "illustrations/D15-14.svg",
@@ -267,7 +267,7 @@
       "CE"
     ],
     "answer": "ABC",
-    "solution": "The unique three-edge route is A–B–D–G. Deleting any one of its edges eliminates all paths of length three. The route A–C–E–F–G survives each deletion and D can still be reached through E. Deleting CE preserves the original shortest route.",
+    "solution": "Both searches follow reachable edges, but DFS finishes a vertex only after exhausting its unexplored descendants. This distinguishes the set reached from the order of discovery and the order of return.\n\nThe unique three-edge route is A–B–D–G. Deleting any one of its edges eliminates all paths of length three. The route A–C–E–F–G survives each deletion and D can still be reached through E. Deleting CE preserves the original shortest route.",
     "pitfall": "Checking distance without checking connectivity",
     "figure": {
       "path": "illustrations/D15-15.svg",

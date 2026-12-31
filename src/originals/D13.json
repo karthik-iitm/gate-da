@@ -12,7 +12,7 @@
       "$5$"
     ],
     "answer": "A",
-    "solution": "Only $2$ and $1$ are smaller than $4$. They occupy indices $0$ and $1$, so the pivot occupies index $2$.",
+    "solution": "Partitioning establishes inequalities relative to the pivot. Order within either side can still change. With distinct keys and a pivot in its final position, rank $r$ leaves $r-1$ smaller and $n-r$ larger keys.\n\nOnly $2$ and $1$ are smaller than $4$. They occupy indices $0$ and $1$, so the pivot occupies index $2$.",
     "pitfall": "Returning a one-based rank",
     "figure": {
       "path": "illustrations/D13-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "A quicksort partition step uses the last of $19$ entries as pivot and compares each other entry to the pivot once. How many key comparisons occur in this step alone?",
     "options": [],
     "answer": "18",
-    "solution": "The pivot is already selected. The remaining $19-1=18$ entries each contribute one comparison.",
+    "solution": "Partitioning establishes inequalities relative to the pivot. Order within either side can still change. With distinct keys and a pivot in its final position, rank $r$ leaves $r-1$ smaller and $n-r$ larger keys.\n\nThe pivot is already selected. The remaining $19-1=18$ entries each contribute one comparison.",
     "pitfall": "Including the pivot itself"
   },
   {
@@ -43,7 +43,7 @@
       "The pivot need not participate in either recursive subproblem."
     ],
     "answer": "AD",
-    "solution": "The pivot separates the value ranges and is already in place. The keys on either side may be in arbitrary order. A minimum pivot leaves the left side empty.",
+    "solution": "Partitioning establishes inequalities relative to the pivot. Order within either side can still change. With distinct keys and a pivot in its final position, rank $r$ leaves $r-1$ smaller and $n-r$ larger keys.\n\nThe pivot separates the value ranges and is already in place. The keys on either side may be in arbitrary order. A minimum pivot leaves the left side empty.",
     "pitfall": "Assuming a partition sorts each side"
   },
   {
@@ -59,7 +59,7 @@
       "$2,1,9,7,5$"
     ],
     "answer": "B",
-    "solution": "The first exchange moves $2$ to the front. Moving $1$ next gives $(2,1,9,7,5)$. The final exchange puts $5$ in position $2$ and moves $9$ to the end.",
+    "solution": "Partitioning establishes inequalities relative to the pivot. Order within either side can still change. With distinct keys and a pivot in its final position, rank $r$ leaves $r-1$ smaller and $n-r$ larger keys.\n\nThe first exchange moves $2$ to the front. Moving $1$ next gives $(2,1,9,7,5)$. The final exchange puts $5$ in position $2$ and moves $9$ to the end.",
     "pitfall": "Sorting the two partitions by hand",
     "figure": {
       "path": "illustrations/D13-04.svg",
@@ -74,7 +74,7 @@
     "prompt": "Quicksort always chooses the largest key of the current subarray. A partition of size $m$ costs $m-1$ key comparisons and excludes the pivot from recursion. How many comparisons are made on $10$ distinct keys?",
     "options": [],
     "answer": "45",
-    "solution": "Each step removes exactly one key, so the costs are $9$ down to $1$. Their sum is $9\\cdot10/2=45$.",
+    "solution": "Partitioning establishes inequalities relative to the pivot. Order within either side can still change. With distinct keys and a pivot in its final position, rank $r$ leaves $r-1$ smaller and $n-r$ larger keys.\n\nEach step removes exactly one key, so the costs are $9$ down to $1$. Their sum is $9\\cdot10/2=45$.",
     "pitfall": "Applying a balanced recurrence to extreme pivots"
   },
   {
@@ -90,7 +90,7 @@
       "The expected left size is $5$."
     ],
     "answer": "BC",
-    "solution": "Rank $r$ gives sizes $r-1$ and $9-r$. Rank $5$ balances them, while ranks $1$ and $9$ give an empty side. The mean left size is $4$ and the combined size is $8$.",
+    "solution": "Condition on the pivot rank. For distinct keys and one comparison per other element, the cost at rank $r$ is $n-1+C(r-1)+C(n-r)$. Uniform pivot selection weights all ranks equally, while a sampled median changes these weights.\n\nRank $r$ gives sizes $r-1$ and $9-r$. Rank $5$ balances them, while ranks $1$ and $9$ give an empty side. The mean left size is $4$ and the combined size is $8$.",
     "pitfall": "Counting the pivot in one of the recursive calls"
   },
   {
@@ -106,7 +106,7 @@
       "$(2,4)$"
     ],
     "answer": "D",
-    "solution": "Only $1$ and $2$ are strictly smaller. The other three copies of $4$ and the $6$ go right. The chosen copy of $4$ is excluded.",
+    "solution": "Partitioning establishes inequalities relative to the pivot. Order within either side can still change. With distinct keys and a pivot in its final position, rank $r$ leaves $r-1$ smaller and $n-r$ larger keys.\n\nOnly $1$ and $2$ are strictly smaller. The other three copies of $4$ and the $6$ go right. The chosen copy of $4$ is excluded.",
     "pitfall": "Treating this as a three-way partition",
     "figure": {
       "path": "illustrations/D13-07.svg",
@@ -121,7 +121,7 @@
     "prompt": "On $31$ distinct keys, quicksort always chooses the exact median, at no selection cost. A partition of size $m$ compares the pivot with the other $m-1$ entries. Singletons require no comparisons. What is the total?",
     "options": [],
     "answer": "98",
-    "solution": "The nontrivial sizes are $31$, $15$, $7$ and $3$, occurring $1$, $2$, $4$ and $8$ times. Their costs sum to $30+28+24+16=98$.",
+    "solution": "Condition on the pivot rank. For distinct keys and one comparison per other element, the cost at rank $r$ is $n-1+C(r-1)+C(n-r)$. Uniform pivot selection weights all ranks equally, while a sampled median changes these weights.\n\nThe nontrivial sizes are $31$, $15$, $7$ and $3$, occurring $1$, $2$, $4$ and $8$ times. Their costs sum to $30+28+24+16=98$.",
     "pitfall": "Charging each level the original array length"
   },
   {
@@ -137,7 +137,7 @@
       "Distinct keys always yield balanced regions."
     ],
     "answer": "ABC",
-    "solution": "The pivot itself belongs to the middle, along with all equal keys. On all-equal input neither outer region needs sorting. A smallest pivot on distinct keys still leaves one side empty and the other nearly full.",
+    "solution": "Partitioning establishes inequalities relative to the pivot. Order within either side can still change. With distinct keys and a pivot in its final position, rank $r$ leaves $r-1$ smaller and $n-r$ larger keys.\n\nThe pivot itself belongs to the middle, along with all equal keys. On all-equal input neither outer region needs sorting. A smallest pivot on distinct keys still leaves one side empty and the other nearly full.",
     "pitfall": "Assuming grouping duplicates guarantees balance"
   },
   {
@@ -153,7 +153,7 @@
       "$[l,j-1]$ and $[j+2,r]$"
     ],
     "answer": "C",
-    "solution": "The returned index marks a boundary. Both promised ranges must be sorted in full. They are disjoint, cover the input and shrink. Including $j$ on the right can repeat the original interval when $j=l$.",
+    "solution": "Partitioning establishes inequalities relative to the pivot. Order within either side can still change. With distinct keys and a pivot in its final position, rank $r$ leaves $r-1$ smaller and $n-r$ larger keys.\n\nThe returned index marks a boundary. Both promised ranges must be sorted in full. They are disjoint, cover the input and shrink. Including $j$ on the right can repeat the original interval when $j=l$.",
     "pitfall": "Treating a split index as a finalized pivot"
   },
   {
@@ -164,7 +164,7 @@
     "prompt": "A uniform random pivot is chosen from $20$ distinct keys. What is the probability that neither recursive side has more than $14$ keys? Give the exact decimal.",
     "options": [],
     "answer": "0.5",
-    "solution": "The conditions $r-1\\le14$ and $20-r\\le14$ require $6\\le r\\le15$. There are $10$ acceptable ranks out of $20$.",
+    "solution": "Condition on the pivot rank. For distinct keys and one comparison per other element, the cost at rank $r$ is $n-1+C(r-1)+C(n-r)$. Uniform pivot selection weights all ranks equally, while a sampled median changes these weights.\n\nThe conditions $r-1\\le14$ and $20-r\\le14$ require $6\\le r\\le15$. There are $10$ acceptable ranks out of $20$.",
     "pitfall": "Dropping an endpoint of the permitted rank range"
   },
   {
@@ -180,7 +180,7 @@
       "Worst-case running time is always $O(n\\log n)$."
     ],
     "answer": "ABC",
-    "solution": "The smaller side contains at most $\\lfloor(m-1)/2\\rfloor$ keys, bounding nested depth logarithmically. Repeated one-sided splits can still leave a sequence of large loop iterations with quadratic total work.",
+    "solution": "Condition on the pivot rank. For distinct keys and one comparison per other element, the cost at rank $r$ is $n-1+C(r-1)+C(n-r)$. Uniform pivot selection weights all ranks equally, while a sampled median changes these weights.\n\nThe smaller side contains at most $\\lfloor(m-1)/2\\rfloor$ keys, bounding nested depth logarithmically. Repeated one-sided splits can still leave a sequence of large loop iterations with quadratic total work.",
     "pitfall": "Inferring a time bound from the stack bound"
   },
   {
@@ -196,7 +196,7 @@
       "$1/2$"
     ],
     "answer": "B",
-    "solution": "Pivots outside ranks $3$ through $8$ keep both keys together. The first pivot within those six ranks is uniform. Either endpoint compares the pair, while an interior pivot separates them. The probability is $2/6=1/3$.",
+    "solution": "Imagine assigning the keys a uniformly random priority order and choosing the earliest remaining key in each subarray. This implements uniform pivots. It also makes clear why an irrelevant split cannot favour one of the six ranks over another.\n\nPivots outside ranks $3$ through $8$ keep both keys together. The first pivot within those six ranks is uniform. Either endpoint compares the pair, while an interior pivot separates them. The probability is $2/6=1/3$.",
     "pitfall": "Counting only the interior ranks"
   },
   {
@@ -207,7 +207,7 @@
     "prompt": "Select a uniformly random three-element subset of nine distinct keys and take its median as the pivot. Number the original keys from $1$ (smallest) to $9$ (largest). What is the probability that the pivot has rank $5$? Round to three decimal places.",
     "options": [],
     "answer": "0.190",
-    "solution": "Choose one key from the four below rank $5$ and one from the four above. There are $4\\cdot4=16$ favourable triples out of $\\binom93=84$. The probability $4/21$ rounds to $0.190$.",
+    "solution": "Condition on the pivot rank. For distinct keys and one comparison per other element, the cost at rank $r$ is $n-1+C(r-1)+C(n-r)$. Uniform pivot selection weights all ranks equally, while a sampled median changes these weights.\n\nChoose one key from the four below rank $5$ and one from the four above. There are $4\\cdot4=16$ favourable triples out of $\\binom93=84$. The probability $4/21$ rounds to $0.190$.",
     "pitfall": "Treating the sample median as a uniformly selected key"
   },
   {
@@ -223,7 +223,7 @@
       "$20$"
     ],
     "answer": "BCD",
-    "solution": "The root costs $6$. Up to symmetry, the four possible split sizes are $(0,6),(1,5),(2,4),(3,3)$. Their minimum combined child costs are $8,6,5,4$, so $9$ is impossible. A balanced split gives $6+2+2=10$ or $6+2+3=11$. For $20$, use extreme pivots until size $3$, then its median. This saves one comparison from the maximum $21$.",
+    "solution": "Condition on the pivot rank. For distinct keys and one comparison per other element, the cost at rank $r$ is $n-1+C(r-1)+C(n-r)$. Uniform pivot selection weights all ranks equally, while a sampled median changes these weights.\n\nThe root costs $6$. Up to symmetry, the four possible split sizes are $(0,6),(1,5),(2,4),(3,3)$. Their minimum combined child costs are $8,6,5,4$, so $9$ is impossible. A balanced split gives $6+2+2=10$ or $6+2+3=11$. For $20$, use extreme pivots until size $3$, then its median. This saves one comparison from the maximum $21$.",
     "pitfall": "Assuming only perfectly balanced or completely one-sided histories occur"
   }
 ]

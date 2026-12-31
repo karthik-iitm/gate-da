@@ -12,7 +12,7 @@
       "$2$"
     ],
     "answer": "B",
-    "solution": "The square measures squared distance from $5$. The closest feasible point is the right endpoint, $3$.",
+    "solution": "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nThe square measures squared distance from $5$. The closest feasible point is the right endpoint, $3$.",
     "pitfall": "Ignoring the interval"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "What is the maximum value of $7-2x$ on $[-1,4]$?",
     "options": [],
     "answer": "9",
-    "solution": "The slope is negative, so the maximum occurs at the left endpoint. Substitution gives $7+2=9$.",
+    "solution": "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nThe slope is negative, so the maximum occurs at the left endpoint. Substitution gives $7+2=9$.",
     "pitfall": "Reporting the maximizing input"
   },
   {
@@ -39,7 +39,7 @@
       "$4$"
     ],
     "answer": "BD",
-    "solution": "The square vanishes at the midpoint and the constant attains its minimum everywhere. The other two approach their lower bounds only at excluded endpoints.",
+    "solution": "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nThe square vanishes at the midpoint and the constant attains its minimum everywhere. The other two approach their lower bounds only at excluded endpoints.",
     "pitfall": "Assuming every lower bound is attained"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "A rectangle has a perimeter of $28$ units. What is its largest possible area, in square units?",
     "options": [],
     "answer": "49",
-    "solution": "With sides $x$ and $14-x$, the area is $49-(x-7)^2$. Equality occurs for a square of side $7$.",
+    "solution": "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nWith sides $x$ and $14-x$, the area is $49-(x-7)^2$. Equality occurs for a square of side $7$.",
     "pitfall": "Using the perimeter as the sum of two sides"
   },
   {
@@ -66,7 +66,7 @@
       "$10$"
     ],
     "answer": "C",
-    "solution": "By AM–GM the sum is at least $2\\sqrt{16}=8$. The terms coincide at $x=2$, so the bound is attained.",
+    "solution": "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nBy AM–GM the sum is at least $2\\sqrt{16}=8$. The terms coincide at $x=2$, so the bound is attained.",
     "pitfall": "Confusing the optimizer with the cost"
   },
   {
@@ -82,7 +82,7 @@
       "$3$"
     ],
     "answer": "AD",
-    "solution": "The quantity $x^2-4$ ranges from $-4$ to $5$. Its largest magnitude is $5$, attained at both endpoints.",
+    "solution": "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nThe quantity $x^2-4$ ranges from $-4$ to $5$. Its largest magnitude is $5$, attained at both endpoints.",
     "pitfall": "Checking only stationary points"
   },
   {
@@ -98,7 +98,7 @@
       "$3$"
     ],
     "answer": "C",
-    "solution": "The derivative $3/x-2$ changes from positive to negative at $3/2$ and has no other zero. Hence the function increases then decreases on its domain.",
+    "solution": "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nThe derivative $3/x-2$ changes from positive to negative at $3/2$ and has no other zero. Hence the function increases then decreases on its domain.",
     "pitfall": "Reversing the ratio"
   },
   {
@@ -114,7 +114,7 @@
       "There is no maximizer."
     ],
     "answer": "ACD",
-    "solution": "Writing $f=(x-2)^2-4$ gives the minimum at $2$. All values are negative but approach zero as $x$ approaches zero from above. Thus the least upper bound is approached without attainment.",
+    "solution": "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nWriting $f=(x-2)^2-4$ gives the minimum at $2$. All values are negative but approach zero as $x$ approaches zero from above. Thus the least upper bound is approached without attainment.",
     "pitfall": "Checking only the included endpoint"
   },
   {
@@ -125,7 +125,7 @@
     "prompt": "Find the minimum squared distance from $(0,5)$ to a point $(x,x^2)$ with real $x$.",
     "options": [],
     "answer": "4.75",
-    "solution": "Put $u=x^2\\ge0$. The squared distance is $u+(u-5)^2=(u-4.5)^2+4.75$. Both signs of $\\sqrt{4.5}$ are feasible.",
+    "solution": "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nPut $u=x^2\\ge0$. The squared distance is $u+(u-5)^2=(u-4.5)^2+4.75$. Both signs of $\\sqrt{4.5}$ are feasible.",
     "pitfall": "Taking a square root at the end"
   },
   {
@@ -136,7 +136,7 @@
     "prompt": "Choose a real number $x$ to minimize the larger of two costs, $(x-1)^2$ and $4(x-7)^2$. What is the minimum possible value of this larger cost?",
     "options": [],
     "answer": "16",
-    "solution": "Moving into $[1,7]$ improves both costs from outside. Inside, the first rises and the second falls, so balance their square roots: $x-1=2(7-x)$. At $x=5$ both costs are $16$.",
+    "solution": "The active expression can change where two costs tie or an absolute value changes sign. Splitting there gives ordinary smooth pieces. A corner between pieces can minimize the objective even when neither piece has zero slope.\n\nMoving into $[1,7]$ improves both costs from outside. Inside, the first rises and the second falls, so balance their square roots: $x-1=2(7-x)$. At $x=5$ both costs are $16$.",
     "pitfall": "Equating distances without the weight"
   },
   {
@@ -152,7 +152,7 @@
       "$a\\le2$"
     ],
     "answer": "B",
-    "solution": "Completing the square gives $(x-a)^2-a^2$. The projection of $a$ onto the interval is its right endpoint exactly when $a\\ge2$.",
+    "solution": "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nCompleting the square gives $(x-a)^2-a^2$. The projection of $a$ onto the interval is its right endpoint exactly when $a\\ge2$.",
     "pitfall": "Excluding the boundary case"
   },
   {
@@ -168,7 +168,7 @@
       "Every $x\\in[3,5]$ minimizes $L$."
     ],
     "answer": "BCD",
-    "solution": "The successive slopes across the knots $0$, $3$ and $5$ are $-6,-4,0,6$. Thus the entire flat interval minimizes the loss, with $L(3)=3+6=9$.",
+    "solution": "The active expression can change where two costs tie or an absolute value changes sign. Splitting there gives ordinary smooth pieces. A corner between pieces can minimize the objective even when neither piece has zero slope.\n\nThe successive slopes across the knots $0$, $3$ and $5$ are $-6,-4,0,6$. Thus the entire flat interval minimizes the loss, with $L(3)=3+6=9$.",
     "pitfall": "Assuming convexity implies uniqueness"
   },
   {
@@ -179,7 +179,7 @@
     "prompt": "For $a>0$, the function $x^3-3ax$ on $[-2,2]$ has two distinct global minimizers. Find $a$.",
     "options": [],
     "answer": "1",
-    "solution": "For $a\\ge4$ the function decreases throughout. Otherwise put $t=\\sqrt a$. Only $-2$ and $t$ can minimize. Equating values gives $-8+6t^2=-2t^3$, or $(t-1)(t+2)^2=0$. The positive solution gives $a=1$.",
+    "solution": "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nFor $a\\ge4$ the function decreases throughout. Otherwise put $t=\\sqrt a$. Only $-2$ and $t$ can minimize. Equating values gives $-8+6t^2=-2t^3$, or $(t-1)(t+2)^2=0$. The positive solution gives $a=1$.",
     "pitfall": "Overlooking a tie with the left endpoint"
   },
   {
@@ -195,7 +195,7 @@
       "$1$"
     ],
     "answer": "C",
-    "solution": "Values below $0$ or above $1$ cannot improve on clipping $a$ to $[0,1]$, since $x^2-ax=x(x-a)$. On this interval the largest positive error is $1-a$ and the deepest negative error has magnitude $a^2/4$ at $x=a/2$. Balance these decreasing and increasing quantities to obtain $a=2(\\sqrt2-1)$.",
+    "solution": "The active expression can change where two costs tie or an absolute value changes sign. Splitting there gives ordinary smooth pieces. A corner between pieces can minimize the objective even when neither piece has zero slope.\n\nValues below $0$ or above $1$ cannot improve on clipping $a$ to $[0,1]$, since $x^2-ax=x(x-a)$. On this interval the largest positive error is $1-a$ and the deepest negative error has magnitude $a^2/4$ at $x=a/2$. Balance these decreasing and increasing quantities to obtain $a=2(\\sqrt2-1)$.",
     "pitfall": "Balancing only the endpoint errors"
   },
   {
@@ -211,7 +211,7 @@
       "$V$ is strictly decreasing on $(0,\\infty)$."
     ],
     "answer": "ABD",
-    "solution": "The minimizer is $a$ clipped to $[0,1]$. For $a\\le0$, $0<a<1$ and $a\\ge1$, the respective values are $0,-a^2,1-2a$. Slopes match at both joins, are nonincreasing and are negative for positive inputs. At $1$ the second derivative changes from $-2$ to $0$.",
+    "solution": "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nThe minimizer is $a$ clipped to $[0,1]$. For $a\\le0$, $0<a<1$ and $a\\ge1$, the respective values are $0,-a^2,1-2a$. Slopes match at both joins, are nonincreasing and are negative for positive inputs. At $1$ the second derivative changes from $-2$ to $0$.",
     "pitfall": "Assuming a change in optimizer formula forces a kink in the value"
   }
 ]

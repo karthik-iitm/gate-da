@@ -7,7 +7,7 @@
     "prompt": "The observations are $12,4,9,2,7,20$. Find the median.",
     "options": [],
     "answer": "8",
-    "solution": "Sorting gives $2,4,7,9,12,20$. With six observations the median is the average of positions three and four, $(7+9)/2=8$.",
+    "solution": "Separate order, frequency and total. The median depends on ranks, modes on frequencies and the mean on the sum divided by the number of observations. A repeated entry occupies a separate rank for every copy.\n\nSorting gives $2,4,7,9,12,20$. With six observations the median is the average of positions three and four, $(7+9)/2=8$.",
     "pitfall": "Taking the middle positions before sorting"
   },
   {
@@ -23,7 +23,7 @@
       "$4$"
     ],
     "answer": "BD",
-    "solution": "Both $2$ and $4$ occur twice. Every other value occurs once. Each value tied for highest frequency is a mode.",
+    "solution": "Separate order, frequency and total. The median depends on ranks, modes on frequencies and the mean on the sum divided by the number of observations. A repeated entry occupies a separate rank for every copy.\n\nBoth $2$ and $4$ occur twice. Every other value occurs once. Each value tied for highest frequency is a mode.",
     "pitfall": "Assuming that every dataset has a unique mode"
   },
   {
@@ -39,7 +39,7 @@
       "$6$"
     ],
     "answer": "A",
-    "solution": "The sum is $3(2)+4+2(8)=26$ over six scores. Dividing gives $\\frac{26}6=\\frac{13}3$.",
+    "solution": "Separate order, frequency and total. The median depends on ranks, modes on frequencies and the mean on the sum divided by the number of observations. A repeated entry occupies a separate rank for every copy.\n\nThe sum is $3(2)+4+2(8)=26$ over six scores. Dividing gives $\\frac{26}6=\\frac{13}3$.",
     "pitfall": "Giving equal weight to distinct scores"
   },
   {
@@ -55,7 +55,7 @@
       "Range"
     ],
     "answer": "CD",
-    "solution": "Both mean and median increase by $7$. Each deviation from the mean stays the same, and the same shift cancels in the maximum minus minimum. Thus spread is preserved.",
+    "solution": "Separate order, frequency and total. The median depends on ranks, modes on frequencies and the mean on the sum divided by the number of observations. A repeated entry occupies a separate rank for every copy.\n\nBoth mean and median increase by $7$. Each deviation from the mean stays the same, and the same shift cancels in the maximum minus minimum. Thus spread is preserved.",
     "pitfall": "Adding the offset to a measure of spread"
   },
   {
@@ -71,7 +71,7 @@
       "$\\dfrac4{\\sqrt3}$"
     ],
     "answer": "B",
-    "solution": "The mean is $3$ and every squared deviation is $4$. Dividing their sum by four gives variance $4$, whose square root is $2$.",
+    "solution": "Keep the count $n$, sum $S$ and, for spread, square sum $Q$. The mean is $S/n$. Expanding the squared deviations gives $Q-2(S/n)S+n(S/n)^2=Q-S^2/n$ before division by the variance denominator.\n\nThe mean is $3$ and every squared deviation is $4$. Dividing their sum by four gives variance $4$, whose square root is $2$.",
     "pitfall": "Dividing by three as for a sample variance estimate"
   },
   {
@@ -82,7 +82,7 @@
     "prompt": "The mean of $20$ recorded measurements is $31$. One entry recorded as $86$ should be $26$. Find the corrected mean.",
     "options": [],
     "answer": "28",
-    "solution": "The original total is $20(31)=620$. Correcting the entry reduces it by $60$, giving $560/20=28$.",
+    "solution": "Keep the count $n$, sum $S$ and, for spread, square sum $Q$. The mean is $S/n$. Expanding the squared deviations gives $Q-2(S/n)S+n(S/n)^2=Q-S^2/n$ before division by the variance denominator.\n\nThe original total is $20(31)=620$. Correcting the entry reduces it by $60$, giving $560/20=28$.",
     "pitfall": "Reducing the mean by the entire change in one entry"
   },
   {
@@ -98,7 +98,7 @@
       "The standard deviation is $6$."
     ],
     "answer": "ABD",
-    "solution": "The mean transforms to $10-12=-2$. Reversing order preserves the central position or pair, giving median $10-10=0$. Frequencies are unchanged, so the mode becomes $10-8=2$. The standard deviation is $2(3)=6$.",
+    "solution": "Separate order, frequency and total. The median depends on ranks, modes on frequencies and the mean on the sum divided by the number of observations. A repeated entry occupies a separate rank for every copy.\n\nThe mean transforms to $10-12=-2$. Reversing order preserves the central position or pair, giving median $10-10=0$. Frequencies are unchanged, so the mode becomes $10-8=2$. The standard deviation is $2(3)=6$.",
     "pitfall": "Using a signed scale factor for standard deviation"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "Two groups of sizes $2$ and $6$ have means $4$ and $8$ and population variances $1$ and $5$, respectively. Find the population variance of the combined data.",
     "options": [],
     "answer": "7",
-    "solution": "The combined mean is $(2\\cdot4+6\\cdot8)/8=7$. The within-group sum of squares is $2(1)+6(5)=32$. The group means contribute $2(4-7)^2+6(8-7)^2=24$ more. Thus the variance is $56/8=7$.",
+    "solution": "Keep the count $n$, sum $S$ and, for spread, square sum $Q$. The mean is $S/n$. Expanding the squared deviations gives $Q-2(S/n)S+n(S/n)^2=Q-S^2/n$ before division by the variance denominator.\n\nThe combined mean is $(2\\cdot4+6\\cdot8)/8=7$. The within-group sum of squares is $2(1)+6(5)=32$. The group means contribute $2(4-7)^2+6(8-7)^2=24$ more. Thus the variance is $56/8=7$.",
     "pitfall": "Averaging group variances without the variation between means"
   },
   {
@@ -125,7 +125,7 @@
       "$x\\ge7$"
     ],
     "answer": "C",
-    "solution": "If $x\\le5$ the central pair is $5$ and $7$. For $5<x<7$ the central pair becomes $x,7$, whose average exceeds $6$. At $x\\ge7$ the lower middle value is $7$, so the median is at least $7$.",
+    "solution": "Keep the count $n$, sum $S$ and, for spread, square sum $Q$. The mean is $S/n$. Expanding the squared deviations gives $Q-2(S/n)S+n(S/n)^2=Q-S^2/n$ before division by the variance denominator.\n\nIf $x\\le5$ the central pair is $5$ and $7$. For $5<x<7$ the central pair becomes $x,7$, whose average exceeds $6$. At $x\\ge7$ the lower middle value is $7$, so the median is at least $7$.",
     "pitfall": "Assuming the inserted observation must be one of the central values"
   },
   {
@@ -141,7 +141,7 @@
       "$0$"
     ],
     "answer": "D",
-    "solution": "The original squared deviations sum to $90$. Removing $14$ leaves $90-81=9$ around the old mean. The new mean is $(50-14)/9=4$. Recentring subtracts $9(5-4)^2=9$, leaving zero. All nine remaining values must equal $4$.",
+    "solution": "Keep the count $n$, sum $S$ and, for spread, square sum $Q$. The mean is $S/n$. Expanding the squared deviations gives $Q-2(S/n)S+n(S/n)^2=Q-S^2/n$ before division by the variance denominator.\n\nThe original squared deviations sum to $90$. Removing $14$ leaves $90-81=9$ around the old mean. The new mean is $(50-14)/9=4$. Recentring subtracts $9(5-4)^2=9$, leaving zero. All nine remaining values must equal $4$.",
     "pitfall": "Keeping the old centre when calculating the new spread"
   },
   {
@@ -157,7 +157,7 @@
       "The sum of squared deviations about the mean doubles."
     ],
     "answer": "ACD",
-    "solution": "The mean stays fixed and every squared deviation occurs twice. The new sum is $8s^2$, with sample divisor $9$. The population divisor doubles along with the sum, leaving population variance unchanged. Both middle positions now contain the old middle observation.",
+    "solution": "Keep the count $n$, sum $S$ and, for spread, square sum $Q$. The mean is $S/n$. Expanding the squared deviations gives $Q-2(S/n)S+n(S/n)^2=Q-S^2/n$ before division by the variance denominator.\n\nThe mean stays fixed and every squared deviation occurs twice. The new sum is $8s^2$, with sample divisor $9$. The population divisor doubles along with the sum, leaving population variance unchanged. Both middle positions now contain the old middle observation.",
     "pitfall": "Assuming sample variance is invariant under replication"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "Eight observations have mean $6$ and population variance $5$. Six known observations are $3,4,5,7,8,9$. Find the product of the two missing observations.",
     "options": [],
     "answer": "30",
-    "solution": "The missing pair sums to $48-36=12$. Around $6$ the known squared deviations total $2(9+4+1)=28$. The pair contributes $8(5)-28=12$. Its deviations are opposites, so each has square $6$. The product is $(6-\\sqrt6)(6+\\sqrt6)=30$.",
+    "solution": "Keep the count $n$, sum $S$ and, for spread, square sum $Q$. The mean is $S/n$. Expanding the squared deviations gives $Q-2(S/n)S+n(S/n)^2=Q-S^2/n$ before division by the variance denominator.\n\nThe missing pair sums to $48-36=12$. Around $6$ the known squared deviations total $2(9+4+1)=28$. The pair contributes $8(5)-28=12$. Its deviations are opposites, so each has square $6$. The product is $(6-\\sqrt6)(6+\\sqrt6)=30$.",
     "pitfall": "Assuming missing observations have to be integers"
   },
   {
@@ -184,7 +184,7 @@
       "$10$"
     ],
     "answer": "B",
-    "solution": "The lowest three have mean $a\\le2$. The upper two then have mean $b=(20-3a)/2$. Within-group variation is nonnegative, so the variance is at least$$\\frac{3(a-4)^2+2(b-4)^2}{5}=\\frac32(4-a)^2.$$This is minimized at $a=2$. The data $2,2,2,7,7$ attain $6$.",
+    "solution": "Keep the count $n$, sum $S$ and, for spread, square sum $Q$. The mean is $S/n$. Expanding the squared deviations gives $Q-2(S/n)S+n(S/n)^2=Q-S^2/n$ before division by the variance denominator.\n\nThe lowest three have mean $a\\le2$. The upper two then have mean $b=(20-3a)/2$. Within-group variation is nonnegative, so the variance is at least$$\\frac{3(a-4)^2+2(b-4)^2}{5}=\\frac32(4-a)^2.$$This is minimized at $a=2$. The data $2,2,2,7,7$ attain $6$.",
     "pitfall": "Giving a bound without a dataset that meets the median constraint"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "Five positive integers have mean $6$, median $5$ and unique mode $4$. How many distinct sorted datasets are possible?",
     "options": [],
     "answer": "3",
-    "solution": "The two values below the median must both be $4$, since a unique mode in five observations must repeat. Write the data as $4,4,5,a,b$. To avoid tying the mode we need $5<a<b$, and the total requires $a+b=17$. Thus $a$ can be $6$, $7$ or $8$, giving three datasets.",
+    "solution": "Separate order, frequency and total. The median depends on ranks, modes on frequencies and the mean on the sum divided by the number of observations. A repeated entry occupies a separate rank for every copy.\n\nThe two values below the median must both be $4$, since a unique mode in five observations must repeat. Write the data as $4,4,5,a,b$. To avoid tying the mode we need $5<a<b$, and the total requires $a+b=17$. Thus $a$ can be $6$, $7$ or $8$, giving three datasets.",
     "pitfall": "Allowing another value to tie the required unique mode"
   },
   {
@@ -211,7 +211,7 @@
       "If one observation equals $\\sqrt3$, the other three are equal."
     ],
     "answer": "ABD",
-    "solution": "The squares sum to $4$, so some square is at least one. For any value $x$, the other three sum to $-x$. By Cauchy–Schwarz their squared sum is at least $x^2/3$. Hence $4\\ge4x^2/3$, with equality only if those three are equal. The data $\\sqrt3,-1/\\sqrt3,-1/\\sqrt3,-1/\\sqrt3$ have only one positive value.",
+    "solution": "Keep the count $n$, sum $S$ and, for spread, square sum $Q$. The mean is $S/n$. Expanding the squared deviations gives $Q-2(S/n)S+n(S/n)^2=Q-S^2/n$ before division by the variance denominator.\n\nThe squares sum to $4$, so some square is at least one. For any value $x$, the other three sum to $-x$. By Cauchy–Schwarz their squared sum is at least $x^2/3$. Hence $4\\ge4x^2/3$, with equality only if those three are equal. The data $\\sqrt3,-1/\\sqrt3,-1/\\sqrt3,-1/\\sqrt3$ have only one positive value.",
     "pitfall": "Using the sum of squares without enforcing the zero sum"
   }
 ]

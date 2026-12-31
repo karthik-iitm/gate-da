@@ -8,12 +8,13 @@ const target='review/GATE-DA-Complete-Question-Bank-Gemini-Review.json'
 function generate(){
   const [subjects,topics,rows]=read('src/catalog.json')
   const pyq=read('src/pyq.json'), descriptions=read('scripts/figures.json')
+  const furtherHints=read("src/furtherHints.json")
   const hints=read("src/hints.json")
   const questions=[], ids=new Set()
   function add(q,code){
     if(ids.has(q.id)||!q.prompt||!q.solution||!q.answer) throw Error(q.id)
     ids.add(q.id)
-    questions.push({...q,hint:hints[q.id]??null,subject:subjects[code[0]],topicCode:code,topic:topics[code][0],
+    questions.push({...q,hint:hints[q.id]??null,furtherHints:furtherHints[q.id]??[],subject:subjects[code[0]],topicCode:code,topic:topics[code][0],
       difficulty:q.source==='Mixed Practice' && q.level===3 ? 'Medium' : ['Unscored','Foundational','Easy','Moderate','Hard','Challenge'][q.level]})
   }
   for(const file of readdirSync('src/originals').filter(f=>f.endsWith('.json')).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))){

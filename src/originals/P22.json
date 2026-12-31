@@ -7,7 +7,7 @@
     "prompt": "A symmetric confidence interval for a mean is $[12,20]$. Find its margin of error.",
     "options": [],
     "answer": "4",
-    "solution": "The centre is $16$. Either endpoint is four units away, equivalently half the width $8/2=4$.",
+    "solution": "Interval width is twice the margin of error. For a normal mean with known scale this is $2z\\sigma/\\sqrt n$. Holding the multiplier and scale fixed, multiplying the sample size by $k$ divides the width by $\\sqrt k$.\n\nThe centre is $16$. Either endpoint is four units away, equivalently half the width $8/2=4$.",
     "pitfall": "Reporting the full width"
   },
   {
@@ -23,7 +23,7 @@
       "The sample mean equals the true mean with probability $0.95$."
     ],
     "answer": "B",
-    "solution": "Before sampling, the endpoints vary and the parameter is fixed. The probability that those endpoints bracket the parameter is $0.95$. Coverage concerns that event across samples.",
+    "solution": "Interval width is twice the margin of error. For a normal mean with known scale this is $2z\\sigma/\\sqrt n$. Holding the multiplier and scale fixed, multiplying the sample size by $k$ divides the width by $\\sqrt k$.\n\nBefore sampling, the endpoints vary and the parameter is fixed. The probability that those endpoints bracket the parameter is $0.95$. Coverage concerns that event across samples.",
     "pitfall": "Interpreting coverage as the proportion of data inside the interval"
   },
   {
@@ -39,7 +39,7 @@
       "Changing only the observed mean"
     ],
     "answer": "AC",
-    "solution": "The width is $2z_{1-\\alpha/2}\\sigma/\\sqrt n$. Increasing $n$ or reducing $\\sigma$ shrinks it. Greater confidence raises the quantile, while the estimate shifts only the centre.",
+    "solution": "Interval width is twice the margin of error. For a normal mean with known scale this is $2z\\sigma/\\sqrt n$. Holding the multiplier and scale fixed, multiplying the sample size by $k$ divides the width by $\\sqrt k$.\n\nThe width is $2z_{1-\\alpha/2}\\sigma/\\sqrt n$. Increasing $n$ or reducing $\\sigma$ shrinks it. Greater confidence raises the quantile, while the estimate shifts only the centre.",
     "pitfall": "Confusing interval location with width"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "A random sample of $100$ independent observations from a normal population has sample mean $32$. The population standard deviation is known to be $10$. Use the critical value $1.96$ to find the upper endpoint of the two-sided $95\\%$ confidence interval for the population mean.",
     "options": [],
     "answer": "33.96",
-    "solution": "The interval is centered at the sample mean. Its half-width is the critical value times the standard error, $1.96(10/\\sqrt{100})=1.96$. Add the half-width to $32$ to obtain the upper endpoint $33.96$.",
+    "solution": "Interval width is twice the margin of error. For a normal mean with known scale this is $2z\\sigma/\\sqrt n$. Holding the multiplier and scale fixed, multiplying the sample size by $k$ divides the width by $\\sqrt k$.\n\nThe interval is centered at the sample mean. Its half-width is the critical value times the standard error, $1.96(10/\\sqrt{100})=1.96$. Add the half-width to $32$ to obtain the upper endpoint $33.96$.",
     "pitfall": "Multiplying the critical value by the raw standard deviation"
   },
   {
@@ -66,7 +66,7 @@
       "$z_{0.99}$"
     ],
     "answer": "D",
-    "solution": "The excluded $2\\%$ leaves $1\\%$ in each tail. The positive endpoint therefore has cumulative probability $0.99$.",
+    "solution": "Interval width is twice the margin of error. For a normal mean with known scale this is $2z\\sigma/\\sqrt n$. Holding the multiplier and scale fixed, multiplying the sample size by $k$ divides the width by $\\sqrt k$.\n\nThe excluded $2\\%$ leaves $1\\%$ in each tail. The positive endpoint therefore has cumulative probability $0.99$.",
     "pitfall": "Placing the whole error probability in one tail"
   },
   {
@@ -82,7 +82,7 @@
       "It contains $22$."
     ],
     "answer": "ABD",
-    "solution": "The estimated standard error is $4/\\sqrt{16}=1$. Estimating one mean leaves $15$ degrees of freedom. The interval $20\\pm2.131$ includes $22$ and has width $4.262$.",
+    "solution": "Interval width is twice the margin of error. For a normal mean with known scale this is $2z\\sigma/\\sqrt n$. Holding the multiplier and scale fixed, multiplying the sample size by $k$ divides the width by $\\sqrt k$.\n\nThe estimated standard error is $4/\\sqrt{16}=1$. Estimating one mean leaves $15$ degrees of freedom. The interval $20\\pm2.131$ includes $22$ and has width $4.262$.",
     "pitfall": "Using the margin as the width"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "Measurements are independent draws from a normal population with known standard deviation $9$. Using a critical value of $1.96$, find the minimum sample size for a two-sided mean interval with margin of error at most $2$.",
     "options": [],
     "answer": "78",
-    "solution": "Solve $1.96(9)/\\sqrt n\\le2$. This gives $n\\ge8.82^2=77.7924$, requiring $78$ observations.",
+    "solution": "Interval width is twice the margin of error. For a normal mean with known scale this is $2z\\sigma/\\sqrt n$. Holding the multiplier and scale fixed, multiplying the sample size by $k$ divides the width by $\\sqrt k$.\n\nSolve $1.96(9)/\\sqrt n\\le2$. This gives $n\\ge8.82^2=77.7924$, requiring $78$ observations.",
     "pitfall": "Rounding a minimum requirement down"
   },
   {
@@ -109,7 +109,7 @@
       "$800$"
     ],
     "answer": "C",
-    "solution": "The maximum of $\\hat p(1-\\hat p)$ is $1/4$. The worst margin is $1/\\sqrt n$. Requiring this to be at most $0.05$ gives $n\\ge400$. This controls the formula’s width, without promising exact coverage. A sample of $800$ would also meet the bound, but it is larger than necessary.",
+    "solution": "Interval width is twice the margin of error. For a normal mean with known scale this is $2z\\sigma/\\sqrt n$. Holding the multiplier and scale fixed, multiplying the sample size by $k$ divides the width by $\\sqrt k$.\n\nThe maximum of $\\hat p(1-\\hat p)$ is $1/4$. The worst margin is $1/\\sqrt n$. Requiring this to be at most $0.05$ gives $n\\ge400$. This controls the formula’s width, without promising exact coverage. A sample of $800$ would also meet the bound, but it is larger than necessary.",
     "pitfall": "Assuming a convenient small proportion at the planning stage"
   },
   {
@@ -125,7 +125,7 @@
       "The $99\\%$ interval has the larger margin for positive variance."
     ],
     "answer": "ACD",
-    "solution": "The common centre is the sample mean. The $99\\%$ multiplier is larger, so its interval contains the narrower one. A point outside the wider interval cannot belong to the narrower one.",
+    "solution": "Interval width is twice the margin of error. For a normal mean with known scale this is $2z\\sigma/\\sqrt n$. Holding the multiplier and scale fixed, multiplying the sample size by $k$ divides the width by $\\sqrt k$.\n\nThe common centre is the sample mean. The $99\\%$ multiplier is larger, so its interval contains the narrower one. A point outside the wider interval cannot belong to the narrower one.",
     "pitfall": "Reversing the direction of containment"
   },
   {
@@ -141,7 +141,7 @@
       "$4\\pm\\sqrt2$"
     ],
     "answer": "A",
-    "solution": "Each sample mean has variance one. Their independent difference has variance two and centre $15-11=4$. Multiplying the standard error by two gives margin $2\\sqrt2$.",
+    "solution": "Interval width is twice the margin of error. For a normal mean with known scale this is $2z\\sigma/\\sqrt n$. Holding the multiplier and scale fixed, multiplying the sample size by $k$ divides the width by $\\sqrt k$.\n\nEach sample mean has variance one. Their independent difference has variance two and centre $15-11=4$. Multiplying the standard error by two gives margin $2\\sqrt2$.",
     "pitfall": "Adding the two standard errors directly"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "Two intervals for fixed parameters have independent coverage events and each has exact $90\\%$ coverage. Find the probability that exactly one covers its parameter.",
     "options": [],
     "answer": "0.18",
-    "solution": "Either the first covers and the second misses or the reverse. These disjoint events give $2(0.9)(0.1)=0.18$.",
+    "solution": "Coverage is the probability, over repeated samples, that the random endpoints enclose the fixed target. Expressing that event in terms of the underlying random quantity keeps track of which tail each endpoint excludes.\n\nEither the first covers and the second misses or the reverse. These disjoint events give $2(0.9)(0.1)=0.18$.",
     "pitfall": "Calculating the probability of at least one miss"
   },
   {
@@ -168,7 +168,7 @@
       "$[2,5]$ for $1/\\theta$ in every such model"
     ],
     "answer": "ABC",
-    "solution": "Increasing transformations preserve endpoint order. The reciprocal reverses it. In each of the first three cases membership is equivalent to the original coverage event. Keeping endpoints unchanged for the reciprocal has no such guarantee.",
+    "solution": "Coverage is the probability, over repeated samples, that the random endpoints enclose the fixed target. Expressing that event in terms of the underlying random quantity keeps track of which tail each endpoint excludes.\n\nIncreasing transformations preserve endpoint order. The reciprocal reverses it. In each of the first three cases membership is equivalent to the original coverage event. Keeping endpoints unchanged for the reciprocal has no such guarantee.",
     "pitfall": "Forgetting to reverse bounds for a decreasing transformation"
   },
   {
@@ -184,7 +184,7 @@
       "$[3.25/60,20.48/60]$"
     ],
     "answer": "B",
-    "solution": "The pivot is $10S^2/\\sigma^2$. Invert $3.25\\le60/\\sigma^2\\le20.48$ for the positive variance. The larger cutoff becomes the lower endpoint’s denominator.",
+    "solution": "Coverage is the probability, over repeated samples, that the random endpoints enclose the fixed target. Expressing that event in terms of the underlying random quantity keeps track of which tail each endpoint excludes.\n\nThe pivot is $10S^2/\\sigma^2$. Invert $3.25\\le60/\\sigma^2\\le20.48$ for the positive variance. The larger cutoff becomes the lower endpoint’s denominator.",
     "pitfall": "Using the precision interval instead of the variance interval"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "Suppose $(\\bar X-\\mu)/s$ is standard normal for known standard error $s>0$. An interval is $[\\bar X-s,\\bar X+2s]$. Use $\\Phi(1)=0.8413$ and $\\Phi(2)=0.9772$ to estimate its coverage. Give your estimate to four decimal places.",
     "options": [],
     "answer": "0.8185",
-    "solution": "Membership is equivalent to $-2\\le(\\bar X-\\mu)/s\\le1$. Subtract the lower CDF value $1-0.9772$ from $0.8413$ to obtain $0.8185$.",
+    "solution": "Coverage is the probability, over repeated samples, that the random endpoints enclose the fixed target. Expressing that event in terms of the underlying random quantity keeps track of which tail each endpoint excludes.\n\nMembership is equivalent to $-2\\le(\\bar X-\\mu)/s\\le1$. Subtract the lower CDF value $1-0.9772$ from $0.8413$ to obtain $0.8185$.",
     "pitfall": "Using a symmetric interval with the same length"
   },
   {
@@ -211,7 +211,7 @@
       "$0.95$"
     ],
     "answer": "BCD",
-    "solution": "The two miss events each have mass $0.05$. Their union ranges from $0.05$ for identical misses to $0.10$ for disjoint misses. Joint coverage is therefore between $0.90$ and $0.95$. Independent misses give $0.95^2=0.9025$.",
+    "solution": "Coverage is the probability, over repeated samples, that the random endpoints enclose the fixed target. Expressing that event in terms of the underlying random quantity keeps track of which tail each endpoint excludes.\n\nThe two miss events each have mass $0.05$. Their union ranges from $0.05$ for identical misses to $0.10$ for disjoint misses. Joint coverage is therefore between $0.90$ and $0.95$. Independent misses give $0.95^2=0.9025$.",
     "pitfall": "Assuming the two coverage events are necessarily independent"
   }
 ]

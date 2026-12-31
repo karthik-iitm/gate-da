@@ -12,7 +12,7 @@
       "Winding"
     ],
     "answer": "C",
-    "solution": "Frequent rests even for experienced hikers indicate a demanding journey. The passage gives no evidence about width or scenery.",
+    "solution": "Separate the observable clue from the description inferred from it. A suitable word accounts for the clue without adding a judgement about motives or circumstances the sentence never mentions.\n\nFrequent rests even for experienced hikers indicate a demanding journey. The passage gives no evidence about width or scenery.",
     "pitfall": "Choosing a plausible feature of a trail"
   },
   {
@@ -28,7 +28,7 @@
       "The chair had expected a divided vote."
     ],
     "answer": "B",
-    "solution": "Unanimity concerns the final decision. A vote against the final motion contradicts unanimity. Earlier disagreement, proposed amendments and expectations about the outcome are all compatible with a unanimous final vote.",
+    "solution": "One dissenting vote at the decision stage is enough to break agreement. An argument followed by agreement is a counterexample to the idea that everyone had to agree throughout.\n\nUnanimity concerns the final decision. A vote against the final motion contradicts unanimity. Earlier disagreement, proposed amendments and expectations about the outcome are all compatible with a unanimous final vote.",
     "pitfall": "Confusing agreement with popularity"
   },
   {
@@ -44,7 +44,7 @@
       "The smell put me off my lunch."
     ],
     "answer": "AC",
-    "solution": "The inspection and meeting move to a later time. In the other contexts the phrase describes an aversion or loss of interest.",
+    "solution": "Keep the object attached to the verb when paraphrasing it. A change of object can change the meaning of an entire phrasal verb even when the verb and particle stay the same.\n\nThe inspection and meeting move to a later time. In the other contexts the phrase describes an aversion or loss of interest.",
     "pitfall": "Applying one meaning to every context"
   },
   {
@@ -60,7 +60,7 @@
       "The project spent exactly its June budget."
     ],
     "answer": "A",
-    "solution": "Breaking even means that revenue covers all costs, leaving zero profit. A project can meet its budget or match last month’s revenue and still make a loss.",
+    "solution": "A project earning ₹$100$ and spending ₹$100$ illustrates the threshold. Raising either side alone would move it into profit or loss.\n\nBreaking even means that revenue covers all costs, leaving zero profit. A project can meet its budget or match last month’s revenue and still make a loss.",
     "pitfall": "Interpreting the words literally"
   },
   {
@@ -76,7 +76,7 @@
       "shed"
     ],
     "answer": "D",
-    "solution": "“Shed light on” means to make something easier to understand. The other choices refer to physical actions or form a different phrase.",
+    "solution": "Keep the object attached to the verb when paraphrasing it. A change of object can change the meaning of an entire phrasal verb even when the verb and particle stay the same.\n\n“Shed light on” means to make something easier to understand. The other choices refer to physical actions or form a different phrase.",
     "pitfall": "Translating each word separately"
   },
   {
@@ -92,7 +92,7 @@
       "The thread was unusually fine."
     ],
     "answer": "AC",
-    "solution": "A court order and an overdue return can generate a financial charge. In the other uses “fine” describes precision or thinness.",
+    "solution": "Substitute “a monetary penalty” in each sentence. The substitution must preserve both the grammar and the situation being described.\n\nA court order and an overdue return can generate a financial charge. In the other uses “fine” describes precision or thinness.",
     "pitfall": "Relying on position alone"
   },
   {
@@ -108,7 +108,7 @@
       "substitute"
     ],
     "answer": "A",
-    "solution": "To complement something is to supply what it lacks. The second sentence describes the two methods filling gaps in each other’s coverage. To compliment means to praise.",
+    "solution": "A helpful distinction is that two things can complete each other without either being praised. The spelling with “e” goes with completing a set.\n\nTo complement something is to supply what it lacks. The second sentence describes the two methods filling gaps in each other’s coverage. To compliment means to praise.",
     "pitfall": "Confusing similar spellings"
   },
   {
@@ -124,7 +124,7 @@
       "Stopwatch and speed"
     ],
     "answer": "C",
-    "solution": "A thermometer measures temperature. A barometer measures pressure. A needle is a component of a compass, and distance and odometer reverse the order. A stopwatch alone measures elapsed time. Speed also requires a distance.",
+    "solution": "Turn the first pair into a sentence expressing the relationship. Substitute the second pair in the same order. A related word can still fail if it changes the direction or strength of that relationship.\n\nA thermometer measures temperature. A barometer measures pressure. A needle is a component of a compass, and distance and odometer reverse the order. A stopwatch alone measures elapsed time. Speed also requires a distance.",
     "pitfall": "Choosing an associated object"
   },
   {
@@ -140,7 +140,7 @@
       "The finding remains open to revision."
     ],
     "answer": "AD",
-    "solution": "Tentative findings may change when more evidence arrives. The writer neither confirms the finding beyond doubt nor rejects it.",
+    "solution": "Separate the observable clue from the description inferred from it. A suitable word accounts for the clue without adding a judgement about motives or circumstances the sentence never mentions.\n\nTentative findings may change when more evidence arrives. The writer neither confirms the finding beyond doubt nor rejects it.",
     "pitfall": "Treating caution as denial"
   },
   {
@@ -156,7 +156,7 @@
       "Each side explains its original demand more clearly."
     ],
     "answer": "C",
-    "solution": "An impasse is a deadlock. A compromise that enables further progress breaks it. Administrative changes alone need not resolve a disagreement.",
+    "solution": "The key change is from being unable to proceed to being able to proceed. An action qualifies only if it removes the obstacle to agreement.\n\nAn impasse is a deadlock. A compromise that enables further progress breaks it. Administrative changes alone need not resolve a disagreement.",
     "pitfall": "Equating activity with progress"
   },
   {
@@ -172,7 +172,7 @@
       "Unwilling to say much"
     ],
     "answer": "D",
-    "solution": "Reticence is a reluctance to speak freely. Brief replies support that meaning without establishing hostility or poor memory.",
+    "solution": "Separate the observable clue from the description inferred from it. A suitable word accounts for the clue without adding a judgement about motives or circumstances the sentence never mentions.\n\nReticence is a reluctance to speak freely. Brief replies support that meaning without establishing hostility or poor memory.",
     "pitfall": "Inventing a motive"
   },
   {
@@ -188,7 +188,7 @@
       "The manager proved it false."
     ],
     "answer": "BC",
-    "solution": "The idiom signals caution about reliability. It implies neither complete trust nor proof of error.",
+    "solution": "Separate the literal information from the speaker’s attitude. Caution, qualified approval and disapproval differ in strength. A stronger paraphrase needs additional evidence.\n\nThe idiom signals caution about reliability. It implies neither complete trust nor proof of error.",
     "pitfall": "Turning doubt into certainty"
   },
   {
@@ -204,7 +204,7 @@
       "The report lacked necessary details while the reply was complete."
     ],
     "answer": "C",
-    "solution": "“Concise” suggests economical expression. “Curt” adds an impression of abruptness or discourtesy. Neither word specifies a relative word count.",
+    "solution": "Separate the literal information from the speaker’s attitude. Caution, qualified approval and disapproval differ in strength. A stronger paraphrase needs additional evidence.\n\n“Concise” suggests economical expression. “Curt” adds an impression of abruptness or discourtesy. Neither word specifies a relative word count.",
     "pitfall": "Ignoring evaluative tone"
   },
   {
@@ -220,7 +220,7 @@
       "An inexpensive alternative to the existing filter"
     ],
     "answer": "A",
-    "solution": "The filter solves only part of the problem. “Far from” rejects the description of the filter as a remedy for everything.",
+    "solution": "Separate the observable clue from the description inferred from it. A suitable word accounts for the clue without adding a judgement about motives or circumstances the sentence never mentions.\n\nThe filter solves only part of the problem. “Far from” rejects the description of the filter as a remedy for everything.",
     "pitfall": "Assigning the filter’s actual limitation to the rejected word"
   },
   {
@@ -236,7 +236,7 @@
       "The reviewer has formally approved the proposal."
     ],
     "answer": "AB",
-    "solution": "“Viable” means workable and “albeit” means although. The reviewer concedes the cost while retaining the judgement of feasibility. Approval and comparisons with alternatives go further.",
+    "solution": "Separate the literal information from the speaker’s attitude. Caution, qualified approval and disapproval differ in strength. A stronger paraphrase needs additional evidence.\n\n“Viable” means workable and “albeit” means although. The reviewer concedes the cost while retaining the judgement of feasibility. Approval and comparisons with alternatives go further.",
     "pitfall": "Treating feasibility as endorsement"
   }
 ]

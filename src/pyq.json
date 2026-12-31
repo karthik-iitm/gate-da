@@ -8,7 +8,7 @@
    "vain"
   ],
   "D",
-  "The intended progression moves towards foolishness. Of the four choices only “vain” is a plausible adjective for a person’s character. The comparison is loose, since vanity ordinarily means conceit.",
+  "Turn the first pair into a sentence expressing the relationship. Substitute the second pair in the same order. A related word can still fail if it changes the direction or strength of that relationship.\n\nThe intended progression moves towards foolishness. Of the four choices only “vain” is a plausible adjective for a person’s character. The comparison is loose, since vanity ordinarily means conceit.",
   false,
   "Choosing a similar sound instead of a description of character"
  ],
@@ -21,7 +21,7 @@
    "$6$"
   ],
   "A",
-  "Colour the central left, right and lower sectors red, blue and green. With only three colours, the region immediately above must be green. The regions to the left and right are then forced to be blue and red. The region immediately below touches all three colours. Thus at least four are needed, and the planar four-colour bound guarantees sufficiency.",
+  "Neighbouring regions must receive different colours. A region touching two different colours is forced to take the third if only three are available. The names of those first colours can be chosen freely.\n\nColour the central left, right and lower sectors red, blue and green. With only three colours, the region immediately above must be green. The regions to the left and right are then forced to be blue and red. The region immediately below touches all three colours. Thus at least four are needed, and the planar four-colour bound guarantees sufficiency.",
   true,
   "Treating corner contacts as shared edges"
  ],
@@ -34,7 +34,7 @@
    "$12$"
   ],
   "B",
-  "The five digits sum to $21$. Removing one digit keeps the sum divisible by $3$ only when it is $3$ or $6$. Either choice leaves $4!$ arrangements, giving $48$.",
+  "Distinguish outcomes by their final arrangement. Choices for separate stages multiply, disjoint cases add and exchanging indistinguishable copies creates no new arrangement. Restrictions on a particular slot are easiest to impose before filling the rest.\n\nThe five digits sum to $21$. Removing one digit keeps the sum divisible by $3$ only when it is $3$ or $6$. Either choice leaves $4!$ arrangements, giving $48$.",
   false,
   "Counting selections without permuting their digits"
  ],
@@ -47,7 +47,7 @@
    "$\\dfrac{9}{2}$"
   ],
   "B",
-  "The initial $2$ supplies one constant term for each of two geometric series. Group the remaining terms by the prime in their denominator.\n$$\\begin{aligned}S&=\\sum_{k=0}^{\\infty}\\left(\\frac12\\right)^k+\\sum_{k=0}^{\\infty}\\left(\\frac13\\right)^k\\\\[4pt]&=\\frac{1}{1-\\frac12}+\\frac{1}{1-\\frac13}\\\\[4pt]&=2+\\frac32=\\boxed{\\frac72}.\\end{aligned}$$",
+  "Regrouping is safe because every term is positive. For a geometric series $S=1+r+r^2+\\cdots$ with $0<r<1$, subtracting $rS$ cancels every term except the first, giving $S=1/(1-r)$.\n\nThe initial $2$ supplies one constant term for each of two geometric series. Group the remaining terms by the prime in their denominator.\n$$\\begin{aligned}S&=\\sum_{k=0}^{\\infty}\\left(\\frac12\\right)^k+\\sum_{k=0}^{\\infty}\\left(\\frac13\\right)^k\\\\[4pt]&=\\frac{1}{1-\\frac12}+\\frac{1}{1-\\frac13}\\\\[4pt]&=2+\\frac32=\\boxed{\\frac72}.\\end{aligned}$$",
   false,
   "Treating the interleaved terms as one geometric progression"
  ],
@@ -60,7 +60,7 @@
    "$54{,}000$"
   ],
   "B",
-  "There are $115000-5000=110000$ valid votes. B and C together get $25\\%+20\\%=45\\%$, so their combined count is $0.45\\times110000=49500$.",
+  "Reconstruct the relevant totals before taking a ratio. A rate $r$ applied to a base $b$ contributes $br$ units. When bases differ, adding these contributions and dividing by the combined base weights each group correctly.\n\nThere are $115000-5000=110000$ valid votes. B and C together get $25\\%+20\\%=45\\%$, so their combined count is $0.45\\times110000=49500$.",
   true,
   "Applying percentages before excluding invalid votes"
  ],
@@ -73,7 +73,7 @@
    "In human beings, digestion of dairy milk resulted from a mutated gene."
   ],
   "D",
-  "The passage links acquired milk digestion to gene mutations in the population described. It makes no universal claim and gives no evidence that milk is essential.",
+  "Distinguish the author’s claim from examples used to support it. A conclusion that extends the claim to other groups, other times or every possible case needs evidence of that wider scope.\n\nThe passage links acquired milk digestion to gene mutations in the population described. It makes no universal claim and gives no evidence that milk is essential.",
   false,
   "Generalizing from the group described to everyone"
  ],
@@ -86,7 +86,7 @@
    "$\\dfrac{1}{2}$"
   ],
   "A",
-  "The boy may be first, second or third. Each of these three orders has probability $(1/2)^3$, giving $3(1/2)^3=3/8$.",
+  "A probability from counts requires equally likely elementary outcomes. With multiple stages, multiply along each path using the probabilities at that stage and add the disjoint paths that satisfy the event.\n\nThe boy may be first, second or third. Each of these three orders has probability $(1/2)^3$, giving $3(1/2)^3=3/8$.",
   false,
   "Counting just one birth order"
  ],
@@ -99,7 +99,7 @@
    "$20\\%$"
   ],
   "B",
-  "Both people invest the same total amount. Person $1$ puts ₹$10000$ less into A and the same amount more into B and C together. If the return rate of A is $r$, the extra earnings satisfy $10000(0.15-r)=500$, so $r=0.10=10\\%$.",
+  "Reconstruct the relevant totals before taking a ratio. A rate $r$ applied to a base $b$ contributes $br$ units. When bases differ, adding these contributions and dividing by the combined base weights each group correctly.\n\nBoth people invest the same total amount. Person $1$ puts ₹$10000$ less into A and the same amount more into B and C together. If the return rate of A is $r$, the extra earnings satisfy $10000(0.15-r)=500$, so $r=0.10=10\\%$.",
   false,
   "Comparing gross returns without accounting for the investment shift"
  ],
@@ -112,7 +112,7 @@
    "Net D"
   ],
   "A",
-  "The first two views show that $4$ touches $1$, $3$, $5$ and $6$, so $2$ is opposite $4$. The first and third show that $5$ touches $1$, $2$, $4$ and $6$, so $3$ is opposite $5$. The remaining opposite pair is $1$ and $6$. Only A folds with these pairings and the indicated orientation.",
+  "At a cube corner all three visible faces are adjacent in pairs. A face has exactly four neighbours, so once those are identified the one remaining face must be opposite.\n\nThe first two views show that $4$ touches $1$, $3$, $5$ and $6$, so $2$ is opposite $4$. The first and third show that $5$ touches $1$, $2$, $4$ and $6$, so $3$ is opposite $5$. The remaining opposite pair is $1$ and $6$. Only A folds with these pairings and the indicated orientation.",
   true,
   "Checking adjacency without checking orientation"
  ],
@@ -125,7 +125,7 @@
    "A hexagon"
   ],
   "A",
-  "The plane contains the common axis. Each half cuts an isosceles triangle with the common diameter as base. Their four equal sloping sides form a rhombus.",
+  "Equal radii or equal lengths create isosceles triangles, so their base angles agree. Angles along a straight line sum to $180^\\circ$, and angles around a point sum to $360^\\circ$.\n\nThe plane contains the common axis. Each half cuts an isosceles triangle with the common diameter as base. Their four equal sloping sides form a rhombus.",
   false,
   "Using a section that misses one vertex"
  ],
@@ -138,7 +138,7 @@
    "Both (i) and (ii) are false."
   ],
   "A",
-  "A Poisson variable with rate $\\lambda$ has both mean and variance $\\lambda$. A standard normal variable has mean zero and variance one by definition. Both statements are true.",
+  "For expected count $\\lambda$ the mass at $k$ is $e^{-\\lambda}\\lambda^k/k!$. In the ratio of adjacent masses the exponential cancels, leaving $\\lambda/(k+1)$ for the step from $k$ to $k+1$.\n\nA Poisson variable with rate $\\lambda$ has both mean and variance $\\lambda$. A standard normal variable has mean zero and variance one by definition. Both statements are true.",
   false,
   "Confusing a standard deviation with its square"
  ],
@@ -151,7 +151,7 @@
    "$1$"
   ],
   "A",
-  "Two heads and two tails would require at least four tosses. With three tosses the intersection is empty.",
+  "Divide the space into both events, either event alone and neither. Their masses are nonnegative and sum to one. In particular, disjoint events contribute no shared mass.\n\nTwo heads and two tails would require at least four tosses. With three tosses the intersection is empty.",
   false,
   "Treating incompatible events as independent"
  ],
@@ -164,7 +164,7 @@
    "One eigenvalue of $M$ is non-negative and real, and another eigenvalue of $M$ is negative and real."
   ],
   "B",
-  "The trace is $3$ and the determinant is $5$. The characteristic polynomial is $t^2-3t+5$. Its discriminant $9-20=-11$ is negative, so the roots form a nonreal complex conjugate pair.",
+  "For a two-by-two matrix, expanding $\\det(tI-A)$ gives $t^2-(a_{11}+a_{22})t+a_{11}a_{22}-a_{12}a_{21}$. The discriminant determines whether its two roots are real without having to compute either root.\n\nThe trace is $3$ and the determinant is $5$. The characteristic polynomial is $t^2-3t+5$. Its discriminant $9-20=-11$ is negative, so the roots form a nonreal complex conjugate pair.",
   false,
   "Losing the sign on the off-diagonal product"
  ],
@@ -177,7 +177,7 @@
    "gray"
   ],
   "A",
-  "The official key assumes that DFS discovers $v$ when traversing $(u,v)$, making it a tree edge. The original wording leaves room for another interpretation. Shortest-path distances alone do not determine discovery order. For example, consider the path $s-a-v-w-u$ with extra edges $(s,u)$ and $(u,v)$. If DFS follows that path first, the edge from $u$ to $v$ is a back edge even though $d[u]<d[v]$.",
+  "With marking on discovery, BFS gives a vertex its distance when it first enters the queue. Children of an earlier parent enter before new children of a later parent. A shared neighbour is claimed by the first parent to reach it.\n\nThe official key assumes that DFS discovers $v$ when traversing $(u,v)$, making it a tree edge. The original wording leaves room for another interpretation. Shortest-path distances alone do not determine discovery order. For example, consider the path $s-a-v-w-u$ with extra edges $(s,u)$ and $(u,v)$. If DFS follows that path first, the edge from $u$ to $v$ is a back edge even though $d[u]<d[v]$.",
   false,
   "Confusing shortest-path distances with DFS discovery times"
  ],
@@ -190,7 +190,7 @@
    "global maximum"
   ],
   "A",
-  "The linear term vanishes because $f'(x^\\ast)=0$. For small $h$,$$f(x^\\ast+h)-f(x^\\ast)=\\tfrac12 f''(x^\\ast)h^2+o(h^2).$$The positive quadratic term dominates for sufficiently small nonzero $h$. This proves a strict local minimum. Values farther away can still be smaller.",
+  "A simple example shows why a local conclusion is the most we can guarantee. The function $g(x)=x^2-x^4$ satisfies $g'(0)=0$ and $g''(0)=2$, yet $g(2)=-12<g(0)$. To establish what always holds, examine changes close to the given point.\n\nThe linear term vanishes because $f'(x^\\ast)=0$. For small $h$,$$f(x^\\ast+h)-f(x^\\ast)=\\tfrac12 f''(x^\\ast)h^2+o(h^2).$$The positive quadratic term dominates for sufficiently small nonzero $h$. This proves a strict local minimum. Values farther away can still be smaller.",
   false,
   "Concluding global optimality from a local test"
  ],
@@ -203,7 +203,7 @@
    "(p) – (i), (q) – (iii), (r) – (ii)"
   ],
   "A",
-  "A queue removes the oldest item, a stack removes the newest and a hash table supports lookup by key. Match FIFO, lookup and LIFO in that order.",
+  "Record the contents from bottom to top. Each push increases the height by one and each pop decreases it by one. Even with enough space, a requested item cannot leave while a later unremoved item covers it.\n\nA queue removes the oldest item, a stack removes the newest and a hash table supports lookup by key. Match FIFO, lookup and LIFO in that order.",
   false,
   "Reversing queue and stack removal orders"
  ],
@@ -216,7 +216,7 @@
    "$\\{x_1,x_2,x_3,x_4\\}$"
   ],
   "D",
-  "The separating line is $x_1+x_2=0$. The four points on the axes have signed distances $\\pm1/\\sqrt2$ from this line. The remaining two points lie farther away, so only the first four support the margin.",
+  "For labels $\\pm1$, multiplying the score by $y$ makes a correct strict prediction positive. The signed geometric margin divides that product by $\\|w\\|$. Under canonical scaling the two margin planes have scores $-1$ and $1$.\n\nThe separating line is $x_1+x_2=0$. The four points on the axes have signed distances $\\pm1/\\sqrt2$ from this line. The remaining two points lie farther away, so only the first four support the margin.",
   false,
   "Counting every correctly classified point as a support vector"
  ],
@@ -229,7 +229,7 @@
    "(p) – (iii), (q) – (ii), (r) – (i)"
   ],
   "C",
-  "PCA projects onto lower-dimensional directions. Naive Bayes models class-conditional data and is generative. Logistic regression models the conditional class probability and is discriminative.",
+  "Classify a method by what it learns. A target supplied for each example supports supervised prediction. A model of how inputs arise within classes can also generate data, while a conditional model directly estimates labels given inputs.\n\nPCA projects onto lower-dimensional directions. Naive Bayes models class-conditional data and is generative. Logistic regression models the conditional class probability and is discriminative.",
   false,
   "Confusing classification with generative modelling"
  ],
@@ -242,7 +242,7 @@
    "$[0,1]$"
   ],
   "D",
-  "With fixed Euclidean centroids each Voronoi cell is an intersection of half-spaces. The segment between the two assigned points lies in that cell, including its midpoint ($0$,$1$), subject to consistent tie handling.",
+  "Comparing squared distances to two centers cancels the common $\\|x\\|^2$ term. The tie boundary is the perpendicular bisector, with a half-space on each side. Moving the centers can therefore change assignments.\n\nWith fixed Euclidean centroids each Voronoi cell is an intersection of half-spaces. The segment between the two assigned points lies in that cell, including its midpoint ($0$,$1$), subject to consistent tie handling.",
   false,
   "Assuming a cluster contains arbitrary points outside the joining segment"
  ],
@@ -255,7 +255,7 @@
    "$K^{2} + 1$"
   ],
   "B",
-  "Each of the $K$ binary features requires one Bernoulli parameter per class. Adding one free parameter for the class prior gives $2K+1$.",
+  "Conditional independence factors the likelihood within each class. The unnormalized class weight is $P(c)\\prod_j P(x_j\\mid c)$ for discrete features. The same normalizing sum divides every weight, so it cancels in class odds.\n\nEach of the $K$ binary features requires one Bernoulli parameter per class. Adding one free parameter for the class prior gives $2K+1$.",
   false,
   "Counting both outcomes of a Bernoulli feature as free parameters"
  ],
@@ -268,7 +268,7 @@
    "$\\dfrac1{1+\\alpha}$"
   ],
   "B",
-  "Insertion searches for a free slot, just as an unsuccessful search does. Thus the same upper bound $1/(1-\\alpha)$ applies.",
+  "Start probing at offset zero and wrap indices modulo the capacity. A never-used cell ends an unsuccessful search. A deletion marker cannot end it because an earlier insertion may have passed that cell.\n\nInsertion searches for a free slot, just as an unsuccessful search does. Thus the same upper bound $1/(1-\\alpha)$ applies.",
   false,
   "Using the successful-search bound for an insertion"
  ],
@@ -281,7 +281,7 @@
    "$(u^\\ast)^\\top u^\\ast=\\lambda^2$"
   ],
   "A",
-  "Normalize $u$ so that $u^\\top S_Wu=1$. Setting the gradient of the constrained objective to zero gives$$S_Bu^\\ast=\\lambda S_Wu^\\ast.$$Multiplying by $S_W^{-1}$ gives option A.",
+  "Fisher’s ratio compares separation of projected class means with spread inside classes. Scaling a nonzero direction multiplies numerator and denominator by the same square. One can fix a positive denominator and maximize the numerator instead.\n\nNormalize $u$ so that $u^\\top S_Wu=1$. Setting the gradient of the constrained objective to zero gives$$S_Bu^\\ast=\\lambda S_Wu^\\ast.$$Multiplying by $S_W^{-1}$ gives option A.",
   false,
   "Reversing the two scatter matrices"
  ],
@@ -294,7 +294,7 @@
    "$|h_1-h_2|$"
   ],
   "D",
-  "Since both heuristics are nonnegative, $\\lvert h_1-h_2\\rvert\\le\\max(h_1,h_2)$. Neither heuristic overestimates the true remaining cost, so their maximum is also a valid upper bound on the absolute difference. Addition, multiplication and division need not preserve admissibility.",
+  "At a state with true remaining cost $d$, admissibility and nonnegativity put both estimates in $[0,d]$. The distance between two numbers in this interval cannot exceed its length. Thus $|h_1-h_2|\\le d$.\n\nFor a counterexample to addition and multiplication take $d=3$ and both estimates equal to $3$. The sum is $6$ and the product is $9$. For division use $h_1=3$ and $h_2=1/2$, giving a quotient of $6$.",
   false,
   "Assuming two lower bounds can always be added"
  ],
@@ -307,7 +307,7 @@
    "$Y$ and $X$ are conditionally independent given $W$."
   ],
   "C",
-  "U and V are parents of a common child W. Conditioning on this collider can introduce dependence. Given W, the factorization separates X and Y from each other and from their ancestors.",
+  "A path is blocked by an observed noncollider or a collider with neither itself nor any descendant observed. Independence by d-separation requires every path to be blocked. An open path permits dependence but particular probability choices can still cancel it.\n\nU and V are parents of a common child W. Conditioning on this collider can introduce dependence. Given W, the factorization separates X and Y from each other and from their ancestors.",
   false,
   "Assuming independence survives conditioning on a common effect"
  ],
@@ -320,7 +320,7 @@
    "(m) lowest, (n) lowest"
   ],
   "C",
-  "MAX keeps the highest guaranteed value so far as $\\alpha$. MIN keeps the lowest upper bound as $\\beta$. Once $\\alpha\\ge\\beta$, further exploration of that branch cannot improve the decision.",
+  "An explored child gives MAX a lower bound and MIN an upper bound. Once a MIN branch is already no better than an alternative secured by MAX, exploring more children can only keep or lower its value. The symmetric argument applies at MAX.\n\nMAX keeps the highest guaranteed value so far as $\\alpha$. MIN keeps the lowest upper bound as $\\beta$. Once $\\alpha\\ge\\beta$, further exploration of that branch cannot improve the decision.",
   false,
   "Swapping the roles of MAX and MIN"
  ],
@@ -333,7 +333,7 @@
    "$(D\\cup F)\\setminus T=\\varnothing$"
   ],
   "C",
-  "Project each relation onto name. Subtract the union of Defender and Forward names from Team names. The inclusion holds exactly when this difference is empty.",
+  "Selection tests a condition on whole rows. Projection keeps specified columns and merges identical results under set semantics. Distinct input rows can therefore become indistinguishable after projection, changing later set comparisons.\n\nProject each relation onto name. Subtract the union of Defender and Forward names from Team names. The inclusion holds exactly when this difference is empty.",
   false,
   "Taking an intersection where either role suffices"
  ],
@@ -346,7 +346,7 @@
    "$2.304$"
   ],
   "B",
-  "The income is $106000-96000=10000$ rupees above the mean. Its standard score is $z=10000/21000\\approx0.476$. The minimum and maximum do not enter this calculation.",
+  "An affine rescaling $y=ax+b$ changes the mean to $a\\bar x+b$ and the standard deviation to $|a|s$. Offsets cancel in differences. Grouping values into bins can instead lose the differences within each bin.\n\nThe income is $106000-96000=10000$ rupees above the mean. Its standard score is $z=10000/21000\\approx0.476$. The minimum and maximum do not enter this calculation.",
   false,
   "Using the range for $z$-score normalization"
  ],
@@ -359,7 +359,7 @@
    "(ii) only"
   ],
   "ABC",
-  "Inorder splits at the root found from preorder or postorder. In a full tree, preorder and postorder also suffice because the next preorder root ends the left subtree in postorder. Inorder alone lacks the root.",
+  "Preorder visits a root before its two subtrees, inorder places it between them and postorder visits it last. In a search tree with distinct keys, inorder also places the keys in increasing order.\n\nInorder splits at the root found from preorder or postorder. In a full tree, preorder and postorder also suffice because the next preorder root ends the left subtree in postorder. Inorder alone lacks the root.",
   false,
   "Ignoring the full-tree assumption"
  ],
@@ -372,7 +372,7 @@
    "$(x\\land \\neg y ) \\implies (y\\implies x)$"
   ],
   "BCD",
-  "An implication can fail only for true antecedent and false consequent. With $x$ false and $y$ true, A fails. For B and D the inner antecedent is false whenever the outer premise holds. For C the premise guarantees y.",
+  "The only way $P\\to Q$ fails is $P$ true with $Q$ false. Thus the rule is equivalent to $\\neg P\\lor Q$. To disprove an entailment, find one assignment satisfying all premises while falsifying the conclusion.\n\nAn implication can fail only for true antecedent and false consequent. With $x$ false and $y$ true, A fails. For B and D the inner antecedent is false whenever the outer premise holds. For C the premise guarantees y.",
   false,
   "Treating an implication with a false premise as false"
  ],
@@ -380,7 +380,7 @@
   "An in-place quicksort sorts $[60,70,80,90,100]$ in ascending order using the last element of each subarray as its pivot. What is the minimum number of swaps of distinct positions required?",
   [],
   "0",
-  "The last element is already the largest in each sorted subarray. It can stay in place, and avoiding self-swaps gives zero actual exchanges.",
+  "Partitioning establishes inequalities relative to the pivot. Order within either side can still change. With distinct keys and a pivot in its final position, rank $r$ leaves $r-1$ smaller and $n-r$ larger keys.\n\nThe last element is already the largest in each sorted subarray. It can stay in place, and avoiding self-swaps gives zero actual exchanges.",
   false,
   "Counting a self-assignment as a necessary swap"
  ],
@@ -388,7 +388,7 @@
   "Raider(ID, name, Raids, RaidPoints) contains the following rows, shown in ID, name, Raids, RaidPoints order.\n`1  Arjun    200  250\n2  Ankush   190  219\n3  Sunil    150  200\n4  Reza     150  190\n5  Pratham  175  220\n6  Gopal    193  215`\nTeam(City, ID, BidPoints) references Raider.ID.\n`Jaipur     2  200\nPatna      3  195\nHyderabad  5  175\nJaipur     1  250\nPatna      4  200\nJaipur     6  200`\nHow many rows does this query return?\n`SELECT * FROM Raider, Team\nWHERE Raider.ID = Team.ID\n  AND City = 'Jaipur'\n  AND RaidPoints > 200;`",
   [],
   "3",
-  "The Jaipur rows have IDs $2$, $1$ and $6$. Their raid points are $219$, $250$ and $215$, all strictly above $200$. The join returns three rows.",
+  "SQL retains repeated rows unless an operation removes them. Determine the rows entering each group after joins and filtering. COUNT(*) counts rows, COUNT of a column ignores nulls, and DISTINCT inside an aggregate removes repeated values.\n\nThe Jaipur rows have IDs $2$, $1$ and $6$. Their raid points are $219$, $250$ and $215$, all strictly above $200$. The join returns three rows.",
   false,
   "Ignoring the city filter after joining"
  ],
@@ -396,7 +396,7 @@
   "A double-ended queue starts empty. The operations insertFirst and insertLast add an element at the front and back, respectively. The operations removeFirst and removeLast remove and return the corresponding element. What is the final value of $a$ after these operations?\n`insertFirst(10)\ninsertLast(32)\na ← removeFirst()\ninsertLast(28)\ninsertLast(17)\na ← removeFirst()\na ← removeLast()`",
   [],
   "17",
-  "After removing $10$, the deque grows to [$32$,$28$,$17$]. Removing the front leaves [$28$,$17$]. Removing the back returns $17$ and overwrites a.",
+  "Write the queue from front to rear. Moving a served item to the rear places it behind every item still waiting. Removing it altogether shortens the next round, so the original positions no longer describe that round.\n\nAfter removing $10$, the deque grows to [$32$,$28$,$17$]. Removing the front leaves [$28$,$17$]. Removing the back returns $17$ and overwrites a.",
   false,
   "Keeping the result of an earlier removal"
  ],
@@ -404,7 +404,7 @@
   "Let $f(x)=1/(1+e^{-x})$. Find $f'(x)$ at the point where $f(x)=0.4$. Round to two decimal places.",
   [],
   "0.24",
-  "Differentiating the sigmoid gives$$f^\\prime(x)=\\frac{e^{-x}}{(1+e^{-x})^2}=f(x)(1-f(x)).$$Substituting $f(x)=0.4$ gives $0.4\\cdot0.6=0.24$.",
+  "The denominator appears twice when the reciprocal is differentiated. Factor one copy as $f(x)$ and recognize the remaining fraction as $e^{-x}/(1+e^{-x})=1-f(x)$. This avoids solving for $x$.\n\nDifferentiating the sigmoid gives$$f^\\prime(x)=\\frac{e^{-x}}{(1+e^{-x})^2}=f(x)(1-f(x)).$$Substituting $f(x)=0.4$ gives $0.4\\cdot0.6=0.24$.",
   false,
   "Using the sigmoid value as its slope"
  ],
@@ -412,7 +412,7 @@
   "A sample of $50$ data points has mean $40$. What is the new mean after adding one observation equal to $142$?",
   [],
   "42",
-  "The original sum is $50\\times40=2000$. The new sample has $51$ values, so its mean is $(2000+142)/51=42$.",
+  "Keep the count $n$, sum $S$ and, for spread, square sum $Q$. The mean is $S/n$. Expanding the squared deviations gives $Q-2(S/n)S+n(S/n)^2=Q-S^2/n$ before division by the variance denominator.\n\nThe original sum is $50\\times40=2000$. The new sample has $51$ values, so its mean is $(2000+142)/51=42$.",
   false,
   "Dividing the updated total by $50$"
  ],
@@ -420,7 +420,7 @@
   "Consider $M=\\begin{bmatrix}1&2&3\\\\3&1&3\\\\4&3&6\\end{bmatrix}$. Find $\\det(M^2+12M)$.",
   [],
   "0",
-  "Row three is the sum of rows one and two. Hence $\\det M=0$. Factoring $M^2+12M=M(M+12I)$ shows that the determinant contains a factor of $\\det M$, so it is zero.",
+  "A row relation produces a zero row after determinant-preserving row additions. Once that happens, any product containing this square matrix is singular because its rank cannot exceed the rank of the singular factor.\n\nRow three is the sum of rows one and two. Hence $\\det M=0$. Factoring $M^2+12M=M(M+12I)$ shows that the determinant contains a factor of $\\det M$, so it is zero.",
   false,
   "Expanding the matrix polynomial before checking singularity"
  ],
@@ -433,7 +433,7 @@
    "$8$"
   ],
   "C",
-  "Let $E$ be the expected waiting time with no run and $F$ the time after one even throw. Each throw costs one step. An odd outcome resets the run.$$\\begin{aligned}E&=1+\\tfrac12(E+F),\\\\F&=1+\\tfrac12 E.\\end{aligned}$$The first equation gives $E=2+F$. Substitution yields $E=3+E/2$, hence $E=6$.",
+  "The only useful memory is whether the last throw was even. From that state another even finishes the process, while an odd returns to the starting state. The three even and three odd faces make these transitions equally likely.\n\nLet $E$ be the expected waiting time with no run and $F$ the time after one even throw. Each throw costs one step. An odd outcome resets the run.$$\\begin{aligned}E&=1+\\tfrac12(E+F),\\\\F&=1+\\tfrac12 E.\\end{aligned}$$The first equation gives $E=2+F$. Substitution yields $E=3+E/2$, hence $E=6$.",
   false,
   "Restarting after the first even throw"
  ],
@@ -446,7 +446,7 @@
    "$a = 1, b = 1, c = - 4$"
   ],
   "A",
-  "Matching the derivatives at $2$ and $-2$ gives $4a+b=1$ and $-4a+b=-1$. Solving gives $a=1/4$ and $b=0$. Matching the function value $2$ at either endpoint gives $c=1$.",
+  "The middle polynomial is smooth away from the joins. Its slope $2ax+b$ must meet the outer slopes $-1$ on the left and $1$ on the right. The vertical shift $c$ does not affect slopes, so it is determined by matching heights.\n\nMatching the derivatives at $2$ and $-2$ gives $4a+b=1$ and $-4a+b=-1$. Solving gives $a=1/4$ and $b=0$. Matching the function value $2$ at either endpoint gives $c=1$.",
   false,
   "Matching function values without matching slopes"
  ],
@@ -459,7 +459,7 @@
    "$9$"
   ],
   "D",
-  "Count the current call and the calls in its two subtrees. Each subtree contains four calls. Including the root gives $1+4+4=9$.",
+  "Each call has its own parameters. Operations before the recursive call happen on descent, and any pending operation waits for the returned value. Mutations of a shared list remain visible to suspended calls.\n\nCount the current call and the calls in its two subtrees. Each subtree contains four calls. Including the root gives $1+4+4=9$.",
   false,
   "Counting only leaves"
  ],
@@ -472,7 +472,7 @@
    "$[1, 1, 2, 1, 5]$"
   ],
   "C",
-  "Each decrease resets the run length to one. The increases $3$ to $5$ and $4$ to $10$ extend their runs to two. The result is [$1$,$1$,$2$,$1$,$2$].",
+  "At the start of a step the running state describes only the processed prefix. Use the current value and that old state to compute the next state. In a simultaneous assignment every right-hand expression uses the old bindings.\n\nEach decrease resets the run length to one. The increases $3$ to $5$ and $4$ to $10$ extend their runs to two. The result is [$1$,$1$,$2$,$1$,$2$].",
   false,
   "Extending the previous run across a decrease"
  ],
@@ -485,7 +485,7 @@
    "$F(n)=F(n-1)+1$"
   ],
   "A",
-  "Comparing with the middle element leaves at most $\\lfloor n/2\\rfloor$ candidates. Only one side is searched. The worst-case count therefore satisfies $F(n)=1+F(\\lfloor n/2\\rfloor)$.",
+  "A midpoint comparison can finish one key and send smaller and larger keys to separate subtrees. Thus at most $1,2,4,\\ldots$ keys can finish at successive depths, for total capacity $2^h-1$ in $h$ comparisons.\n\nComparing with the middle element leaves at most $\\lfloor n/2\\rfloor$ candidates. Only one side is searched. The worst-case count therefore satisfies $F(n)=1+F(\\lfloor n/2\\rfloor)$.",
   false,
   "Adding the costs of both search branches"
  ],
@@ -498,7 +498,7 @@
    "The function swaps only the elements of $D$ at indices $s_1$ and $s_2$."
   ],
   "C",
-  "Each recursive step exchanges the two endpoints and moves both inward by one position. Once they meet or cross, every symmetric pair has been exchanged, reversing the inclusive slice.",
+  "Each call has its own parameters. Operations before the recursive call happen on descent, and any pending operation waits for the returned value. Mutations of a shared list remain visible to suspended calls.\n\nEach recursive step exchanges the two endpoints and moves both inward by one position. Once they meet or cross, every symmetric pair has been exchanged, reversing the inclusive slice.",
   false,
   "Stopping after the first exchange"
  ],
@@ -511,7 +511,7 @@
    "Diagram D"
   ],
   "A",
-  "Merge {$1$,$2$} and {$4$,$5$} at height $1$. Point $3$ joins {$4$,$5$} through edge $3$–$4$ at height $2$. The minimum distance joining the two remaining groups is $3$.",
+  "Form the list of distances with one endpoint in each cluster. Single linkage uses its minimum, complete linkage its maximum and average linkage its mean. Merging clusters concatenates lists, so their sizes matter for an average.\n\nMerge {$1$,$2$} and {$4$,$5$} at height $1$. Point $3$ joins {$4$,$5$} through edge $3$–$4$ at height $2$. The minimum distance joining the two remaining groups is $3$.",
   true,
   "Taking the largest distance for single linkage"
  ],
@@ -524,7 +524,7 @@
    "$p=36,\\ q=36,\\ r=36$"
   ],
   "A",
-  "All inputs and weights are positive, so ReLU acts as the identity. Each first-layer unit contributes through two paths of weight $2\\times3$ each. The three inputs feed $3$, $2$ and $2$ such units, respectively, giving $(p,q,r)=(36,24,24)$.",
+  "An affine layer computes a weighted sum plus bias. A ReLU passes a positive sum unchanged and replaces a negative sum by zero. On an interval with fixed active units the whole ReLU network therefore reduces to an affine map.\n\nAll inputs and weights are positive, so ReLU acts as the identity. Each first-layer unit contributes through two paths of weight $2\\times3$ each. The three inputs feed $3$, $2$ and $2$ such units, respectively, giving $(p,q,r)=(36,24,24)$.",
   true,
   "Counting only one path through the second hidden layer"
  ],
@@ -537,7 +537,7 @@
    "Neither BFS nor DFS reaches the goal."
   ],
   "C",
-  "With smaller successors considered first, DFS follows $1,2,3,4,5,6$. BFS reaches the same goal after visiting the same smaller states. Ignoring repeated states gives equal counts.",
+  "After expanding a node, the frontier contains unfinished alternatives. A queue favours the oldest, a stack the newest and uniform-cost search the least accumulated cost. The time at which a goal is accepted matters when later routes can be cheaper.\n\nWith smaller successors considered first, DFS follows $1,2,3,4,5,6$. BFS reaches the same goal after visiting the same smaller states. Ignoring repeated states gives equal counts.",
   false,
   "Ignoring the specified successor order"
  ],
@@ -550,7 +550,7 @@
    "(ii) and (iii) only"
   ],
   "B",
-  "Selection sort swaps $4$ with $1$ and then $3$ with $2$, finishing in two passes. After two bubble passes the first pair is reversed. Two insertion passes sort only the first three positions.",
+  "Track the part guaranteed sorted after one pass. Selection places an extreme directly, a forward ascending bubble pass carries a maximum to the right, and insertion expands a sorted prefix. Equal-key order must be tracked by identity.\n\nSelection sort swaps $4$ with $1$ and then $3$ with $2$, finishing in two passes. After two bubble passes the first pair is reversed. Two insertion passes sort only the first three positions.",
   false,
   "Confusing one comparison with one sorting pass"
  ],
@@ -563,7 +563,7 @@
    "$VW\\to Y$"
   ],
   "ABD",
-  "From VW obtain X via V. Now WX determines both Y and Z, so VW determines YZ and Y separately. No dependency produces U from VW.",
+  "Starting with $X$, add the right side of a dependency whenever its entire left side is already known. Repeat until nothing changes. The resulting closure contains exactly what is forced by agreement on $X$.\n\nFrom VW obtain X via V. Now WX determines both Y and Z, so VW determines YZ and Y separately. No dependency produces U from VW.",
   false,
   "Reversing the dependency from U to V"
  ],
@@ -576,7 +576,7 @@
    "All $x$ satisfying $5x_1+2x_3+4=0$"
   ],
   "AC",
-  "A is a span and C is the kernel of homogeneous linear equations. Both are closed under all linear combinations. Squared coefficients in B restrict signs, and D fails the subspace conditions.",
+  "A allows all real coefficients of two fixed vectors, so it is a span. C imposes two homogeneous linear equations. Adding solutions or multiplying them by a scalar preserves both equations. Hence A and C are subspaces.\n\nIn B, choosing $\\alpha=1,\\beta=0$ gives $(1,2,0)$, but its negative cannot occur since the first coordinate is $\\alpha^2+\\beta^2\\ge0$. In D the zero vector gives $4$ on the left instead of zero. These failures exclude B and D.",
   false,
   "Treating nonnegative combinations as a span"
  ],
@@ -589,7 +589,7 @@
    "$M\\in\\mathbb R^{3\\times2}$, $Mx=p$ has a unique solution and $Mx=q$ has no solution."
   ],
   "BD",
-  "A fixed matrix has the same nullity for every right-hand side. A singular square matrix can yield no solution or infinitely many. A tall full-column-rank matrix gives a unique solution in its image and none outside it. A wide matrix cannot have a unique solution.",
+  "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nA fixed matrix has the same nullity for every right-hand side. A singular square matrix can yield no solution or infinitely many. A tall full-column-rank matrix gives a unique solution in its image and none outside it. A wide matrix cannot have a unique solution.",
   false,
   "Changing nullity when the right-hand side changes"
  ],
@@ -602,7 +602,7 @@
    "$M^3=M$"
   ],
   "BCD",
-  "A projection onto a $k$-dimensional subspace has rank $k$, so its nullity here is $3-k$. It fixes its image, so $M^2=M$ and consequently $M^3=M$.",
+  "Write a projected vector as $y=Mx$. Projecting again leaves it where it is, giving $My=y$ and hence $M^2x=Mx$ for every input. The number of independent outputs is the dimension of the target space.\n\nA projection onto a $k$-dimensional subspace has rank $k$, so its nullity here is $3-k$. It fixes its image, so $M^2=M$ and consequently $M^3=M$.",
   false,
   "Equating rank with nullity"
  ],
@@ -615,7 +615,7 @@
    "$x=0$ is a local minimum point of $f$."
   ],
   "AB",
-  "The derivative is $x(x-3)(x+1)$. Its sign changes from positive to negative at zero and from negative to positive at both $-1$ and $3$. Thus zero is a local maximum point and the other two are local minimum points.",
+  "For an interior turning point compare the slope on either side. A change from negative to positive gives a minimum and the reverse gives a maximum. A zero slope alone is inconclusive, as $x^3$ at the origin shows.\n\nThe derivative is $x(x-3)(x+1)$. Its sign changes from positive to negative at zero and from negative to positive at both $-1$ and $3$. Thus zero is a local maximum point and the other two are local minimum points.",
   false,
   "Testing only where the derivative vanishes"
  ],
@@ -628,7 +628,7 @@
    "$P,R,Q,S,V,T,U$"
   ],
   "BD",
-  "P and R must both precede Q. Next S must precede U and V must precede T. Only the second and fourth orders respect all these constraints.",
+  "A directed edge permits travel only from its tail to its head. For a topological ordering it also imposes precedence. Removing a vertex with no remaining predecessors releases its outgoing constraints.\n\nP and R must both precede Q. Next S must precede U and V must precede T. Only the second and fourth orders respect all these constraints.",
   true,
   "Forgetting that Q has two predecessors"
  ],
@@ -641,7 +641,7 @@
    "$H\\le L\\le 2^{H- 1}$"
   ],
   "ABC",
-  "Counting edges gives $I+L-1\\le 2I$. A longest root-to-leaf path contains $H$ internal vertices and $H+1$ vertices in total. Summing the maximum number of vertices on each level gives the upper bounds in B and C. A chain can have just one leaf even when its height exceeds one.",
+  "Every nonroot node has exactly one parent. Thus a tree on $n$ nodes has $n-1$ parent-child edges, and counting child links over all nodes must give the same total. Grouping nodes by depth gives a second way to count them.\n\nCounting edges gives $I+L-1\\le 2I$. A longest root-to-leaf path contains $H$ internal vertices and $H+1$ vertices in total. Summing the maximum number of vertices on each level gives the upper bounds in B and C. A chain can have just one leaf even when its height exceeds one.",
   false,
   "Assuming every internal node has two children"
  ],
@@ -654,7 +654,7 @@
    "(iv) is linearly separable."
   ],
   "AD",
-  "A strict separating line exists precisely when the convex hulls of the classes are disjoint. In the first and fourth plots a line can pass between the hulls. In the other two the hulls overlap.",
+  "An affine score $w^Tx+b$ interpolates linearly between two points. If both endpoints have strictly positive scores then every point between them does too. A score increase matters for classification only if it reaches the required side of the boundary.\n\nA strict separating line exists precisely when the convex hulls of the classes are disjoint. In the first and fourth plots a line can pass between the hulls. In the other two the hulls overlap.",
   true,
   "Checking a single axis instead of all possible separating lines"
  ],
@@ -667,7 +667,7 @@
    "$s_3\\land s_4$"
   ],
   "AC",
-  "The assertion requires both “non-rugby implies round” and “rugby implies non-round.” These are $s_1$ and $s_3$. The contrapositive of $s_1$ is $s_2$ and that of $s_3$ is $s_4$. We need one sentence from each equivalent pair.",
+  "A universal statement has to survive every assignment to its bound variable. One counterexample refutes it. An existential statement needs one witness, which may depend on variables bound by surrounding universal quantifiers.\n\nThe assertion requires both “non-rugby implies round” and “rugby implies non-round.” These are $s_1$ and $s_3$. The contrapositive of $s_1$ is $s_2$ and that of $s_3$ is $s_4$. We need one sentence from each equivalent pair.",
   false,
   "Taking two equivalent implications as a biconditional"
  ],
@@ -680,7 +680,7 @@
    "Hash index on all attributes"
   ],
   "AB",
-  "The key treats each listed index as a separate single-column index and asks for support for all the relevant comparisons. The rating condition is a range, so it calls for an ordered index such as a B+ tree. The name test and joins use equality and can use hashing or trees. A hash index on rating cannot directly locate the range. An optimizer may still benefit from other indexes in such a configuration, so actual execution time alone would not distinguish the choices.",
+  "Hashing uses a key to choose a bucket. It need not place nearby keys together. Ordered indexes preserve key order, so after finding a lower bound a scan can continue through adjacent keys until the upper bound.\n\nThe key treats each listed index as a separate single-column index and asks for support for all the relevant comparisons. The rating condition is a range, so it calls for an ordered index such as a B+ tree. The name test and joins use equality and can use hashing or trees. A hash index on rating cannot directly locate the range. An optimizer may still benefit from other indexes in such a configuration, so actual execution time alone would not distinguish the choices.",
   false,
   "Using a hash index to support a range predicate"
  ],
@@ -688,7 +688,7 @@
   "Let $X$ and $Y$ be independent continuous random variables uniformly distributed on $[1,3]$ and $[2,4]$, respectively. Find $P(X\\ge Y)$, rounded to three decimal places.",
   [],
   "0.125",
-  "The joint rectangle has area $4$. Within the overlap $[2,3]$, the region $x\\ge y$ is a right triangle of area $1/2$. Its probability is $(1/2)/4=1/8=0.125$.",
+  "For uniform points in a region, the constant density cancels in a probability ratio. The numerator is the area satisfying the event and the denominator is the area of the entire sampling region.\n\nThe joint rectangle has area $4$. Within the overlap $[2,3]$, the region $x\\ge y$ is a right triangle of area $1/2$. Its probability is $(1/2)/4=1/8=0.125$.",
   false,
   "Counting the entire overlap square"
  ],
@@ -696,7 +696,7 @@
   "An exponential random variable $X$ has density $f_X(x)=\\lambda e^{-\\lambda x}$ for $x\\ge0$ and zero otherwise, with $\\lambda>0$. If $5\\mathbb E[X]=\\operatorname{Var}(X)$, find $\\lambda$ to one decimal place.",
   [],
   "0.2",
-  "The exponential mean and variance are $1/\\lambda$ and $1/\\lambda^2$, respectively. Setting the variance equal to five times the mean gives $5\\lambda=1$, so $\\lambda=0.2$.",
+  "With rate $\\lambda$, survival for time $t$ has probability $e^{-\\lambda t}$. The ratio of survival to $s+t$ and survival to $s$ equals $e^{-\\lambda t}$, so a single exponential clock forgets elapsed time.\n\nThe exponential mean and variance are $1/\\lambda$ and $1/\\lambda^2$, respectively. Setting the variance equal to five times the mean gives $5\\lambda=1$, so $\\lambda=0.2$.",
   false,
   "Using the scale in place of the rate"
  ],
@@ -704,7 +704,7 @@
   "For two events $T$ and $S$, suppose $P(T^c)=0.6$, $P(S\\mid T)=0.3$ and $P(S\\mid T^c)=0.6$. Find $P(T\\mid S)$ to two decimal places.",
   [],
   "0.25",
-  "The joint probability is $0.4\\times0.3=0.12$. Total probability gives $P(S)=0.12+0.6\\times0.6=0.48$. The required conditional probability is $0.12/0.48=0.25$.",
+  "For each possible source $H_i$, the mass reaching the observation $E$ is $w_i=P(H_i)P(E\\mid H_i)$. Among all observations like this one, source $i$ accounts for $w_i/\\sum_j w_j$. This division converts joint masses to posterior probabilities.\n\nThe joint probability is $0.4\\times0.3=0.12$. Total probability gives $P(S)=0.12+0.6\\times0.6=0.48$. The required conditional probability is $0.12/0.48=0.25$.",
   false,
   "Omitting the complementary branch in total probability"
  ],
@@ -712,7 +712,7 @@
   "Consider the stated joint probability density$$f_{X,Y}(x,y)=\\begin{cases}2xy&0<x<2,\\ 0<y<x,\\\\0&\\text{otherwise}.\\end{cases}$$Find $\\mathbb E[Y\\mid X=1.5]$.",
   [],
   "MTA",
-  "The stated joint density has total mass $\\int_0^2\\int_0^x 2xy\\,dy\\,dx=\\int_0^2 x^3\\,dx=4$. A probability density must integrate to $1$. If normalized, its conditional density would be $2y/x^2$ on $(0,x)$, giving conditional mean $2x/3=1$ at $x=1.5$. GATE awarded marks to everyone. This item is unscored.",
+  "The first check is normalization because the stated density determines whether the question defines a probability model. A common positive scaling error would cancel in the ratio for a conditional density, but the stated joint law itself would still be invalid.\n\nThe stated joint density has total mass $\\int_0^2\\int_0^x 2xy\\,dy\\,dx=\\int_0^2 x^3\\,dx=4$. A probability density must integrate to $1$. If normalized, its conditional density would be $2y/x^2$ on $(0,x)$, giving conditional mean $2x/3=1$ at $x=1.5$. GATE awarded marks to everyone. This item is unscored.",
   false,
   "Accepting a joint density without checking its integral"
  ],
@@ -720,7 +720,7 @@
   "Evaluate $\\displaystyle\\lim_{x\\to0}\\frac{\\ln((x^2+1)\\cos x)}{x^2}$.",
   [],
   "0.5",
-  "Near zero, split the logarithm into a sum. The expansions are $\\ln(1+x^2)=x^2+O(x^4)$ and $\\ln(\\cos x)=-x^2/2+O(x^4)$. Their sum is $x^2/2+O(x^4)$. Dividing by $x^2$ leaves $1/2+O(x^2)$, whose limit is $1/2$.",
+  "Near zero the expansions $\\ln(1+u)=u-u^2/2+O(u^3)$ and $e^u=1+u+u^2/2+O(u^3)$ keep track of cancellation. For positive bases a variable exponent can be brought down by taking a logarithm.\n\nNear zero, split the logarithm into a sum. The expansions are $\\ln(1+x^2)=x^2+O(x^4)$ and $\\ln(\\cos x)=-x^2/2+O(x^4)$. Their sum is $x^2/2+O(x^4)$. Dividing by $x^2$ leaves $1/2+O(x^2)$, whose limit is $1/2$.",
   false,
   "Omitting the cosine contribution"
  ],
@@ -728,7 +728,7 @@
   "Let $u=(1,2,3,4,5)^\\top$. If $\\sigma_1,\\ldots,\\sigma_5$ are the singular values of $M=uu^\\top$, find $\\sum_{i=1}^5\\sigma_i$.",
   [],
   "55",
-  "The outer product is positive semidefinite and has rank one. Its only nonzero singular value is the squared vector length, $1+4+9+16+25=55$.",
+  "For any input $v$, the output $Mv=u(u^Tv)$ is a multiple of $u$. Perpendicular inputs map to zero, while $Mu=(u^Tu)u$. Thus there is just one direction in which the matrix stretches vectors.\n\nThe outer product is positive semidefinite and has rank one. Its only nonzero singular value is the squared vector length, $1+4+9+16+25=55$.",
   false,
   "Adding the vector entries instead of their squares"
  ],
@@ -736,7 +736,7 @@
   "A decision tree predicts the winner of ten matches. Pitch is spin-friendly (S) or pace-friendly (F), and format is test (T) or one-day (O). Find InformationGain(C, Pitch) for the target winner, rounded to two decimals.\n`Pitch Format Winner\nS     T      Green\nS     T      Blue\nF     O      Blue\nS     O      Blue\nF     T      Green\nF     O      Blue\nS     O      Green\nF     T      Blue\nF     O      Blue\nS     O      Green`",
   [],
   "0.12 to 0.13",
-  "Green wins four matches overall, three on spin-friendly pitches and one on pace-friendly pitches. Each pitch type occurs five times. With $H$ denoting binary entropy in bits, the gain is $H(0.4)-[H(0.6)+H(0.2)]/2\\approx0.1245$ bits. To two decimal places this is $0.12$ bits.",
+  "A split sends a random training example to each child with probability equal to that child’s sample fraction. This is why post-split impurity is a weighted average. A pure child contributes zero Gini impurity and zero entropy.\n\nGreen wins four matches overall, three on spin-friendly pitches and one on pace-friendly pitches. Each pitch type occurs five times. With $H$ denoting binary entropy in bits, the gain is $H(0.4)-[H(0.6)+H(0.2)]/2\\approx0.1245$ bits. To two decimal places this is $0.12$ bits.",
   false,
   "Using the Format column instead of Pitch"
  ],
@@ -744,7 +744,7 @@
   "The five training points in the figure belong to two classes, circles and squares. Using Euclidean distance and uniform voting, what is the smallest odd value of $k$ for which the $k$-nearest-neighbour classifier assigns the diamond to the square class?",
   [],
   "5",
-  "The nearest point to $(2,1)$ is a circle. The next two are a circle and a square at distance $\\sqrt2$. Both $k=1$ and $k=3$ therefore predict a circle. All five neighbours include three squares, so $k=5$ gives the first square majority.",
+  "A neighbour rule first ranks points by distance and then combines the selected targets. Squaring nonnegative distances preserves their ranking, but actual distances are needed if they determine voting weights.\n\nThe nearest point to $(2,1)$ is a circle. The next two are a circle and a square at distance $\\sqrt2$. Both $k=1$ and $k=3$ therefore predict a circle. All five neighbours include three squares, so $k=5$ gives the first square majority.",
   true,
   "Counting the query point as a neighbour"
  ],
@@ -752,7 +752,7 @@
   "For the Bayesian network and conditional probabilities shown, find $P(U=1,V=1,W=1,Z=1)$, rounded to three decimal places.",
   [],
   "0.125",
-  "The network factors the joint probability as $P(U)P(V\\mid U)P(W\\mid U)P(Z\\mid V,W)$. Read the entries with all variables set to $1$. Their product is $0.5\\times0.5\\times1\\times0.5=0.125$.",
+  "The joint mass of an assignment is the product of its local conditional probabilities. Fix observed values, add over alternatives for hidden variables and divide by the total mass of the evidence to obtain a conditional probability.\n\nThe network factors the joint probability as $P(U)P(V\\mid U)P(W\\mid U)P(Z\\mid V,W)$. Read the entries with all variables set to $1$. Their product is $0.5\\times0.5\\times1\\times0.5=0.125$.",
   true,
   "Multiplying marginal probabilities in place of conditional factors"
  ],
@@ -760,7 +760,7 @@
   "Two fair coins are tossed independently. Let $X$ be $1$ if both show heads and $0$ otherwise. Let $Y$ be $1$ if at least one shows heads and $0$ otherwise. Find $\\operatorname{Cov}(X,Y)$, rounded to three decimal places.",
   [],
   "0.062 to 0.063",
-  "Whenever $X=1$, $Y=1$ as well. Thus $XY=X$ and $E[XY]=1/4$. Subtracting $E[X]E[Y]$ gives $\\operatorname{Cov}(X,Y)=1/4-(1/4)(3/4)=1/16$. The exact value is $0.0625$. The official range accepts both $0.062$ and $0.063$ at this rounding boundary.",
+  "Expand the centered product $(X-E[X])(Y-E[Y])$ and average. This gives $E[XY]-E[X]E[Y]$. Dividing by both standard deviations removes units and gives correlation when both spreads are positive.\n\nWhenever $X=1$, $Y=1$ as well. Thus $XY=X$ and $E[XY]=1/4$. Subtracting $E[X]E[Y]$ gives $\\operatorname{Cov}(X,Y)=1/4-(1/4)(3/4)=1/16$. The exact value is $0.0625$. The official range accepts both $0.062$ and $0.063$ at this rounding boundary.",
   false,
   "Assuming the two indicators are independent"
  ],
@@ -773,7 +773,7 @@
    "Glaring"
   ],
   "A",
-  "Courage and bravery are synonyms. Yearning is a strong desire, so the corresponding synonym is longing.",
+  "Turn the first pair into a sentence expressing the relationship. Substitute the second pair in the same order. A related word can still fail if it changes the direction or strength of that relationship.\n\nCourage and bravery are synonyms. Yearning is a strong desire, so the corresponding synonym is longing.",
   false,
   "Choosing a rhyme instead of a synonym"
  ],
@@ -786,7 +786,7 @@
    "could be playing"
   ],
   "B",
-  "The playing began before a second past event and continued up to it. The past perfect continuous “had been playing” expresses that sequence.",
+  "Place the reference time on a timeline first. A perfect construction looks back from that reference time. A continuous form emphasizes the duration of an activity leading up to it.\n\nThe playing began before a second past event and continued up to it. The past perfect continuous “had been playing” expresses that sequence.",
   false,
   "Using the present tense for an earlier past activity"
  ],
@@ -799,7 +799,7 @@
    "$9$"
   ],
   "C",
-  "Count entries at most $4$ in each row, including equality. The four counts are $4$, $3$, $2$ and $2$, totalling $11$.",
+  "Identify what one plotted value or table entry counts. Restrict to the requested labels before comparing or adding entries. A cumulative entry already includes the preceding categories.\n\nCount entries at most $4$ in each row, including equality. The four counts are $4$, $3$, $2$ and $2$, totalling $11$.",
   false,
   "Excluding pixels equal to the threshold"
  ],
@@ -812,7 +812,7 @@
    "$P=5,\\ Q=3,\\ R=6$"
   ],
   "A",
-  "Add the values of the shapes covering each point. P belongs to all three, Q to the triangle and ellipse, and R to the rectangle and triangle. Their sums are $6$, $5$ and $3$.",
+  "Treat membership in each shape as a separate yes or no test. A point in an overlap earns the contributions of every containing shape exactly once.\n\nAdd the values of the shapes covering each point. P belongs to all three, Q to the triangle and ellipse, and R to the rectangle and triangle. Their sums are $6$, $5$ and $3$.",
   true,
   "Ignoring the ellipse contribution at the center"
  ],
@@ -825,7 +825,7 @@
    "The rectangle becomes a square."
   ],
   "C",
-  "The new area is $L(1.1W)=1.1LW$. The perimeter and diagonal depend on both dimensions, so changing only $W$ does not scale either by $1.1$. A square would require $L=1.1W$.",
+  "A fraction needs a reference quantity. An increase by proportion $p$ multiplies the current value by $1+p$ and a decrease multiplies by $1-p$. Recovering the earlier amount requires dividing by the multiplier.\n\nThe new area is $L(1.1W)=1.1LW$. The perimeter and diagonal depend on both dimensions, so changing only $W$ does not scale either by $1.1$. A square would require $L=1.1W$.",
   false,
   "Scaling both dimensions"
  ],
@@ -838,7 +838,7 @@
    "P – $1$; Q – $2$; R – $4$; S – $3$"
   ],
   "B",
-  "Match the phrasal verbs to their objects. Clear up a mess, take up marks with the teacher, avoid bringing up politics and look up a word. This gives $3$,$4$,$1$,$2$.",
+  "Keep the object attached to the verb when paraphrasing it. A change of object can change the meaning of an entire phrasal verb even when the verb and particle stay the same.\n\nMatch the phrasal verbs to their objects. Clear up a mess, take up marks with the teacher, avoid bringing up politics and look up a word. This gives $3$,$4$,$1$,$2$.",
   false,
   "Matching phrasal verbs without checking their objects"
  ],
@@ -851,7 +851,7 @@
    "Either $a_1=50$ or $a_2=50$."
   ],
   "B",
-  "On either strictly monotone branch two different ages cannot have equal weights. Neither can be the unique peak at $50$. The younger is below $50$ and the older above it.",
+  "Check the units on both axes or scales. A level is read at a point, a change compares two levels, and a quantity expressed per unit must be multiplied by the covered length or duration.\n\nOn either strictly monotone branch two different ages cannot have equal weights. Neither can be the unique peak at $50$. The younger is below $50$ and the older above it.",
   false,
   "Putting both ages on the same monotone branch"
  ],
@@ -864,7 +864,7 @@
    "$(3,2)$"
   ],
   "A",
-  "Twelve equal central sectors, each a triangle with area $r^2\\sin(30^\\circ)/2$, give total area $3r^2$. The numbered pieces are unequal. To see how they fit, place equilateral triangle $1$ on the bottom edge of a square of side $r$. Join its apex to the top corners. The left and right gaps are triangles with sides $r,r,d$ (pieces $2$ and $3$), and the top gap has sides $d,d,r$ (piece $10$). Repeat with groups $4$, $5$, $6$, $11$ and $7$, $8$, $9$, $12$. This gives three squares with four pieces each.",
+  "Split the figure into triangles with a known base and perpendicular height. Their areas add without overlap. When two sides enclose a known angle, the perpendicular height is one side times the sine of that angle.\n\nTwelve equal central sectors, each a triangle with area $r^2\\sin(30^\\circ)/2$, give total area $3r^2$. The numbered pieces are unequal. To see how they fit, place equilateral triangle $1$ on the bottom edge of a square of side $r$. Join its apex to the top corners. The left and right gaps are triangles with sides $r,r,d$ (pieces $2$ and $3$), and the top gap has sides $d,d,r$ (piece $10$). Repeat with groups $4$, $5$, $6$, $11$ and $7$, $8$, $9$, $12$. This gives three squares with four pieces each.",
   true,
   "Reporting the triangles per square first"
  ],
@@ -877,7 +877,7 @@
    "$2^{15}$"
   ],
   "C",
-  "Equating powers of $3$ gives $x^2=3+2x$. Thus$$\\frac{2^{x^2}}{(2^x)^2}=2^{x^2-2x}=2^3.$$",
+  "For positive bases, taking logarithms converts products into sums and powers into multipliers. With a fixed valid logarithm base, equal logs imply equal positive arguments. Check positivity again after solving.\n\nEquating powers of $3$ gives $x^2=3+2x$. Thus$$\\frac{2^{x^2}}{(2^x)^2}=2^{x^2-2x}=2^3.$$",
   false,
   "Forgetting that the denominator contributes twice the exponent"
  ],
@@ -890,7 +890,7 @@
    "$6{,}500$"
   ],
   "A",
-  "The bar heights are frequencies. The weighted mean number of patients is$$\\bar X=\\frac{5(20)+6(40)+7(30)+8(10)}{100}=6.3.$$Since earnings are affine in $X$, the average is ₹$1000(6.3-0.2)=$ ₹$6{,}100$.",
+  "Reconstruct the relevant totals before taking a ratio. A rate $r$ applied to a base $b$ contributes $br$ units. When bases differ, adding these contributions and dividing by the combined base weights each group correctly.\n\nThe bar heights are frequencies. The weighted mean number of patients is$$\\bar X=\\frac{5(20)+6(40)+7(30)+8(10)}{100}=6.3.$$Since earnings are affine in $X$, the average is ₹$1000(6.3-0.2)=$ ₹$6{,}100$.",
   true,
   "Giving each patient count equal weight"
  ],
@@ -903,7 +903,7 @@
    "$\\mathbb E[Y]$"
   ],
   "C",
-  "Averaging the conditional means over the distribution of $Y$ recovers the overall mean. The law of iterated expectation gives $\\mathbb E[\\mathbb E[X\\mid Y]]=\\mathbb E[X]$.",
+  "Conditioning splits the population into groups. Within a group the conditioning value is a constant. To remove the conditioning, weight each group result by the probability of entering that group.\n\nAveraging the conditional means over the distribution of $Y$ recovers the overall mean. The law of iterated expectation gives $\\mathbb E[\\mathbb E[X\\mid Y]]=\\mathbb E[X]$.",
   false,
   "Leaving the conditional mean unaveraged"
  ],
@@ -916,7 +916,7 @@
    "$O(n^{4})$"
   ],
   "B",
-  "The official answer assumes that solving the triangular system includes back substitution. Row lengths sum to $1+2+\\cdots+n=n(n+1)/2$, so the work is quadratic. Strictly, if only forward elimination is meant, the matrix is already triangular.",
+  "Count the scalar work for one output entry first. A dot product of length $k$ uses $k$ multiplications and $k-1$ additions because the first product initializes the sum.\n\nThe official answer assumes that solving the triangular system includes back substitution. Row lengths sum to $1+2+\\cdots+n=n(n+1)/2$, so the work is quadratic. Strictly, if only forward elimination is meant, the matrix is already triangular.",
   false,
   "Charging for dense elimination on an already triangular matrix"
  ],
@@ -929,7 +929,7 @@
    "The equation $Bx=0$ has a unique solution."
   ],
   "C",
-  "Let $e$ be the all-ones vector. The row sums give $Ae=e$. Therefore $Be=(1-2+1)e=0$. Every scalar multiple of the nonzero vector $e$ is a solution, so there are infinitely many solutions.",
+  "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nLet $e$ be the all-ones vector. The row sums give $Ae=e$. Therefore $Be=(1-2+1)e=0$. Every scalar multiple of the nonzero vector $e$ is a solution, so there are infinitely many solutions.",
   false,
   "Forgetting the nonzero vector of ones"
  ],
@@ -942,7 +942,7 @@
    "$\\dfrac{2}{10!}$"
   ],
   "A",
-  "The function is $\\sinh x$. Its Maclaurin series contains only odd powers. The coefficient of $x^{10}$ is therefore zero, and multiplying this coefficient by $10!$ gives a tenth derivative of zero at the origin.",
+  "Replacing $x$ with $-x$ exchanges the two exponentials and reverses the sign of their difference. Equivalently, the terms $x^k/k!$ and $(-x)^k/k!$ cancel on subtraction whenever $k$ is even.\n\nThe function is $\\sinh x$. Its Maclaurin series contains only odd powers. The coefficient of $x^{10}$ is therefore zero, and multiplying this coefficient by $10!$ gives a tenth derivative of zero at the origin.",
   false,
   "Reading the Taylor coefficient as the derivative"
  ],
@@ -955,7 +955,7 @@
    "$S_{1} \\equiv S_{4}$"
   ],
   "A",
-  "The implication $p\\to q$ is false only when $p$ is true and $q$ is false. The disjunction $\\neg p\\lor q$ has the same truth table, so $S_1\\equiv S_3$.",
+  "The only way $P\\to Q$ fails is $P$ true with $Q$ false. Thus the rule is equivalent to $\\neg P\\lor Q$. To disprove an entailment, find one assignment satisfying all premises while falsifying the conclusion.\n\nThe implication $p\\to q$ is false only when $p$ is true and $q$ is false. The disjunction $\\neg p\\lor q$ has the same truth table, so $S_1\\equiv S_3$.",
   false,
   "Negating both sides of the implication"
  ],
@@ -968,7 +968,7 @@
    "Set union"
   ],
   "C",
-  "A lost dependency cannot be checked on each projection separately. Reconstruct the relevant tuples by joining the decomposed relations before checking it.",
+  "Local checks can compare only attributes available together in one component. For example, projections on $AB$ and $BC$ may each look valid even when two rows agree on $A$ and disagree on $C$ in their join.\n\nA lost dependency cannot be checked on each projection separately. Reconstruct the relevant tuples by joining the decomposed relations before checking it.",
   false,
   "Assuming all dependencies can be checked locally"
  ],
@@ -981,7 +981,7 @@
    "All red cars made by ABC"
   ],
   "C",
-  "Select maker ABC, join with Car on model, filter red and join Own on serial. Projecting owner returns the owners of red cars made by ABC.",
+  "Group rows by all shared attributes. Within one group every matching left row pairs with every matching right row. Groups with different shared values never pair, so multiply sizes inside groups and sum across groups.\n\nSelect maker ABC, join with Car on model, filter red and join Own on serial. Projecting owner returns the owners of red cars made by ABC.",
   false,
   "Projecting cars instead of owners"
  ],
@@ -994,7 +994,7 @@
    "$4$ and $6$"
   ],
   "D",
-  "The first four keys occupy indices $3$, $2$, $5$ and $8$. Key $14$ hashes to $2$ and probes through $3$ to $4$. Key $15$ hashes to $5$ and moves to $6$.",
+  "Start probing at offset zero and wrap indices modulo the capacity. A never-used cell ends an unsuccessful search. A deletion marker cannot end it because an earlier insertion may have passed that cell.\n\nThe first four keys occupy indices $3$, $2$, $5$ and $8$. Key $14$ hashes to $2$ and probes through $3$ to $4$. Key $15$ hashes to $5$ and moves to $6$.",
   false,
   "Forgetting earlier collisions"
  ],
@@ -1007,7 +1007,7 @@
    "$0$"
   ],
   "A",
-  "For this continuous uniform distribution, $F(3)=1/2$. Substituting gives $2(3-t)=4-t$, hence $t=2$.",
+  "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nFor this continuous uniform distribution, $F(3)=1/2$. Substituting gives $2(3-t)=4-t$, hence $t=2$.",
   false,
   "Setting the density instead of the CDF to one half"
  ],
@@ -1020,7 +1020,7 @@
    "$a = 1, b = 1$"
   ],
   "A",
-  "Since $Z$ is centered, $b=E[X]=1$. The cross moment $E[(X-b)Z]=aE[Z^2]=a$ gives $a=-2$. Its square agrees with the stated variance.",
+  "Subtracting the mean measures displacement and dividing by standard deviation expresses that displacement in standard units. For a normal variable the result has CDF $\\Phi$, with $\\Phi(-z)=1-\\Phi(z)$ by symmetry.\n\nSince $Z$ is centered, $b=E[X]=1$. The cross moment $E[(X-b)Z]=aE[Z^2]=a$ gives $a=-2$. Its square agrees with the stated variance.",
   false,
   "Inferring the sign of the scale from variance alone"
  ],
@@ -1033,7 +1033,7 @@
    "$\\ln 0.25$"
   ],
   "A",
-  "The survival probability gives $e^{-2\\lambda}=1/4$. Taking logarithms yields $\\lambda=(\\ln4)/2=\\ln2$.",
+  "With rate $\\lambda$, survival for time $t$ has probability $e^{-\\lambda t}$. The ratio of survival to $s+t$ and survival to $s$ equals $e^{-\\lambda t}$, so a single exponential clock forgets elapsed time.\n\nThe survival probability gives $e^{-2\\lambda}=1/4$. Taking logarithms yields $\\lambda=(\\ln4)/2=\\ln2$.",
   false,
   "Using the CDF for a tail probability"
  ],
@@ -1046,7 +1046,7 @@
    "$y_ns_{\\rm old}>1$"
   ],
   "A",
-  "For a positive label the increments in $w$ and $b$ are $x_n$ and $1$, respectively. The resulting score change at $x_n$ is $x_n^\\top x_n+1>0$.",
+  "An affine score $w^Tx+b$ interpolates linearly between two points. If both endpoints have strictly positive scores then every point between them does too. A score increase matters for classification only if it reaches the required side of the boundary.\n\nFor a positive label the increments in $w$ and $b$ are $x_n$ and $1$, respectively. The resulting score change at $x_n$ is $x_n^\\top x_n+1>0$.",
   false,
   "Omitting the bias update"
  ],
@@ -1059,7 +1059,7 @@
    "`A.insert(B)`"
   ],
   "A",
-  "extend iterates through B and adds each element to A. append would put the entire list B in a single new slot.",
+  "Picture each list as a box and each variable as an arrow. Assignment can redirect one arrow, whereas mutation changes the box seen through every arrow pointing there. A shallow copy creates a new outer box but retains references to its elements.\n\nextend iterates through B and adds each element to A. append would put the entire list B in a single new slot.",
   false,
   "Appending the whole list as one element"
  ],
@@ -1072,7 +1072,7 @@
    "$f\\circ g+g\\circ f$"
   ],
   "ABC",
-  "The sum, product and quotient rules apply at $c$ since $g(c)>1$. For the compositions we would also need information about differentiability at $g(c)$ and $f(c)$, which is missing.",
+  "Each occurrence of the input contributes to the rate of change. In a product these contributions add, while in a composition the rates multiply and the outer derivative is evaluated at the inner output.\n\nThe sum, product and quotient rules apply at $c$ since $g(c)>1$. For the compositions we would also need information about differentiability at $g(c)$ and $f(c)$, which is missing.",
   false,
   "Assuming differentiability at the inner function value"
  ],
@@ -1085,7 +1085,7 @@
    "Orthonormal vectors in $\\mathbb R^n$ are linearly independent."
   ],
   "BD",
-  "Changing the sign of a basis vector gives another orthonormal basis. For an orthonormal set, taking inner products of a zero linear combination with each member forces every coefficient to zero. Independence alone does not imply normalization.",
+  "Negate the first vector of any orthonormal basis. Its length stays one and all its inner products with other basis vectors stay zero. This gives a different orthonormal basis even when $n=1$.\n\nFor orthonormal vectors, take the inner product of $\\sum_i c_i v_i=0$ with $v_j$. Only $c_j$ survives, so every coefficient is zero. The converse fails because the single vector $2e_1$ is independent but has length two.",
   false,
   "Confusing independence with orthonormality"
  ],
@@ -1098,7 +1098,7 @@
    "Rejection sampling is an approximate inference algorithm."
   ],
   "CD",
-  "Variable elimination sums factors exactly to answer conditional queries. Gibbs and rejection sampling estimate probabilities from samples. Thus only C and D hold.",
+  "With finite discrete tables, summing over every hidden assignment leaves no sampling error. Replacing those sums by frequencies from a random sample produces a result that can vary between runs.\n\nVariable elimination sums factors exactly to answer conditional queries. Gibbs and rejection sampling estimate probabilities from samples. Thus only C and D hold.",
   false,
   "Classifying sampling as exact inference"
  ],
@@ -1111,7 +1111,7 @@
    "A linked list of $n$ integers in increasing order"
   ],
   "C",
-  "Halving the candidate interval requires sorted keys and constant-time access to its midpoint. A sorted array has both. Linked-list traversal destroys the logarithmic time bound.",
+  "With candidate interval $[l,r)$, the midpoint $m$ splits the candidates. When $m$ is too small, discard it with $l=m+1$. If it might be the desired boundary, keep it as a possible answer by setting $r=m$ in a lower-bound search.\n\nHalving the candidate interval requires sorted keys and constant-time access to its midpoint. A sorted array has both. Linked-list traversal destroys the logarithmic time bound.",
   false,
   "Assuming constant-time access in a linked list"
  ],
@@ -1124,7 +1124,7 @@
    "$A^{-1}$ has a negative eigenvalue."
   ],
   "AB",
-  "The update adds one eigenvalue along $x$ to the identity, giving eigenvalue $2$ there and $1$ on its orthogonal complement. All are positive, so rank is $n$ and the inverse is positive definite.",
+  "Apply the matrix directly to $x$. The extra term is $x(x^Tx)=x$. For any perpendicular vector $v$ it is $x(x^Tv)=0$. Together these cases cover a basis, so no other eigenvalues are possible.\n\nThe update adds one eigenvalue along $x$ to the identity, giving eigenvalue $2$ there and $1$ on its orthogonal complement. All are positive, so rank is $n$ and the inverse is positive definite.",
   false,
   "Forgetting that the identity shifts every eigenvalue"
  ],
@@ -1137,7 +1137,7 @@
    "$16$"
   ],
   "AC",
-  "Insertion swaps count inversions. The pair ($15$,$13$) supplies one. The value $10$ creates only ($11$,$10$), and $14$ creates only ($14$,$13$). Values $12$ and $16$ add zero and two respectively.",
+  "An inversion is a larger key before a smaller one. Swapping an inverted adjacent pair changes no other pair’s order, removing exactly one inversion. A comparison that finds an ordered pair still costs time even though no exchange occurs.\n\nInsertion swaps count inversions. The pair ($15$,$13$) supplies one. The value $10$ creates only ($11$,$10$), and $14$ creates only ($14$,$13$). Values $12$ and $16$ add zero and two respectively.",
   false,
   "Missing the inversion already present at the end"
  ],
@@ -1150,7 +1150,7 @@
    "Complete Linkage Clustering uses DIS-$1$."
   ],
   "BD",
-  "Single linkage uses the closest cross-cluster pair, the minimum DIS-$2$. Complete linkage uses the farthest pair, the maximum DIS-$1$.",
+  "Form the list of distances with one endpoint in each cluster. Single linkage uses its minimum, complete linkage its maximum and average linkage its mean. Merging clusters concatenates lists, so their sizes matter for an average.\n\nSingle linkage uses the closest cross-cluster pair, the minimum DIS-$2$. Complete linkage uses the farthest pair, the maximum DIS-$1$.",
   false,
   "Interchanging minimum and maximum linkage"
  ],
@@ -1158,7 +1158,7 @@
   "Boxes $1$, $2$ and $3$ respectively contain ($2$ black, $1$ white), ($1$ black, $2$ white) and ($3$ black, $3$ white) balls. Select one box with probabilities $1/2$, $1/6$ and $1/3$ respectively, then draw a random ball. Given it is white, find the probability of box $2$. Round to two decimals.",
   [],
   "0.25",
-  "The three joint probabilities of choosing the box and drawing white are $1/6$, $1/9$ and $1/6$. Normalize the second by their sum $4/9$ to get $1/4$.",
+  "For each possible source $H_i$, the mass reaching the observation $E$ is $w_i=P(H_i)P(E\\mid H_i)$. Among all observations like this one, source $i$ accounts for $w_i/\\sum_j w_j$. This division converts joint masses to posterior probabilities.\n\nThe three joint probabilities of choosing the box and drawing white are $1/6$, $1/9$ and $1/6$. Normalize the second by their sum $4/9$ to get $1/4$.",
   false,
   "Ignoring unequal box probabilities"
  ],
@@ -1166,7 +1166,7 @@
   "Evaluate $\\displaystyle\\lim_{t\\to+\\infty}(\\sqrt{t^2+t}-t)$ to one decimal place.",
   [],
   "0.5",
-  "Multiply by the conjugate and divide by $t>0$.$$\\begin{aligned}\\sqrt{t^2+t}-t&=\\frac{t}{\\sqrt{t^2+t}+t}\\\\&=\\frac1{\\sqrt{1+1/t}+1}\\longrightarrow\\frac12.\\end{aligned}$$",
+  "Multiplying a difference of roots by the matching sum uses $(\\sqrt a-\\sqrt b)(\\sqrt a+\\sqrt b)=a-b$. This exposes the smaller difference hidden by the two nearly equal roots.\n\nMultiply by the conjugate and divide by $t>0$.$$\\begin{aligned}\\sqrt{t^2+t}-t&=\\frac{t}{\\sqrt{t^2+t}+t}\\\\&=\\frac1{\\sqrt{1+1/t}+1}\\longrightarrow\\frac12.\\end{aligned}$$",
   false,
   "Subtracting the two divergent terms separately"
  ],
@@ -1174,7 +1174,7 @@
   "The Loan table contains the following rows, in the order loan_number, branch_name and amount.\n`L11  Banjara Hills  90000\nL14  Kondapur       50000\nL15  SR Nagar       40000\nL22  SR Nagar       25000\nL23  Balanagar      80000\nL25  Kondapur       70000\nL19  SR Nagar       65000`\nHow many rows does this SQL query return?\n`SELECT L1.loan_number\nFROM Loan L1\nWHERE L1.amount > (\n  SELECT MAX(L2.amount)\n  FROM Loan L2\n  WHERE L2.branch_name\n        = 'SR Nagar'\n);`",
   [],
   "3",
-  "The largest SR Nagar amount is $65000$. Only $90000$, $80000$ and $70000$ are strictly larger, so three loans qualify.",
+  "Compare each candidate against the rows selected by its subquery. A strict inequality excludes ties from the count of larger values, even though tied rows can each appear in the final output.\n\nThe largest SR Nagar amount is $65000$. Only $90000$, $80000$ and $70000$ are strictly larger, so three loans qualify.",
   false,
   "Including loans equal to the maximum"
  ],
@@ -1182,7 +1182,7 @@
   "A linear regression through the origin fits $y=wx$ by least squares to the points $(-1,1)$, $(2,-5)$ and $(3,5)$. Find the optimal $w$, rounded to three decimal places.",
   [],
   "0.285 to 0.287",
-  "For a line through the origin, the normal equation gives $w=\\sum x_i y_i/\\sum x_i^2$. The numerator is $-1-10+15=4$ and the denominator is $1+4+9=14$. Thus $w=4/14\\approx0.286$.",
+  "Differentiating the squared residual sum with respect to the slope gives $\\sum_i x_i(y_i-\\hat y_i)=0$. With a fitted intercept the residuals also sum to zero, allowing the inputs to be centered. An origin constraint removes that freedom.\n\nFor a line through the origin, the normal equation gives $w=\\sum x_i y_i/\\sum x_i^2$. The numerator is $-1-10+15=4$ and the denominator is $1+4+9=14$. Thus $w=4/14\\approx0.286$.",
   false,
   "Fitting an intercept when none is specified"
  ],
@@ -1190,7 +1190,7 @@
   "A Naive Bayes classifier has two classes with prior probabilities $1/3$ and $2/3$. For an observed discrete feature vector $x$, the corresponding likelihoods are $3/4$ and $1/4$. If the classifier chooses the more probable class given $x$, what is the conditional probability of error? Round to two decimal places.",
   [],
   "0.39 to 0.41",
-  "The prior times likelihood gives $1/4$ for the first class and $1/6$ for the second. The classifier chooses the first class, so the probability of error is the posterior probability of the second class, $\\frac{1/6}{1/4+1/6}=0.40$.",
+  "Conditional independence factors the likelihood within each class. The unnormalized class weight is $P(c)\\prod_j P(x_j\\mid c)$ for discrete features. The same normalizing sum divides every weight, so it cancels in class odds.\n\nThe prior times likelihood gives $1/4$ for the first class and $1/6$ for the second. The classifier chooses the first class, so the probability of error is the posterior probability of the second class, $\\frac{1/6}{1/4+1/6}=0.40$.",
   false,
   "Reporting the unnormalized likelihood of the losing class"
  ],
@@ -1203,7 +1203,7 @@
    "$4$"
   ],
   "B",
-  "The standardized variable $Z$ is standard normal. Its square has a chi-squared distribution with one degree of freedom. Equivalently, $\\operatorname{Var}(Z^2)=E[Z^4]-(E[Z^2])^2=3-1=2$.",
+  "Each independent standard normal square contributes one degree of freedom, mean one and variance two. An orthogonal change of coordinates preserves the standard normal law, so counting independent retained directions gives the degrees of freedom.\n\nThe standardized variable $Z$ is standard normal. Its square has a chi-squared distribution with one degree of freedom. Equivalently, $\\operatorname{Var}(Z^2)=E[Z^4]-(E[Z^2])^2=3-1=2$.",
   false,
   "Confusing the second and fourth moments"
  ],
@@ -1216,7 +1216,7 @@
    "$A$ and $A^2$ have the same rank."
   ],
   "D",
-  "Multiplication by $A$ cannot increase rank. Since $A^3=A$, we have $\\operatorname{rank}A\\ge\\operatorname{rank}A^2\\ge\\operatorname{rank}A^3=\\operatorname{rank}A$. All inequalities must therefore be equalities.",
+  "A repeated root counts occurrences in the characteristic polynomial. The number of independent eigenvectors for that root is instead $\\dim\\ker(A-\\lambda I)$. Diagonalization requires the two counts to agree for every root.\n\nMultiplication by $A$ cannot increase rank. Since $A^3=A$, we have $\\operatorname{rank}A\\ge\\operatorname{rank}A^2\\ge\\operatorname{rank}A^3=\\operatorname{rank}A$. All inequalities must therefore be equalities.",
   false,
   "Assuming the cubic identity forces invertibility"
  ],
@@ -1229,7 +1229,7 @@
    "$z^\\top Az=0$ for some nonzero $z\\in\\mathbb R^n$."
   ],
   "A",
-  "Let $X$ have columns $x_1,\\ldots,x_n$. Then $A=X^\\top X$. Since $X$ is invertible, $z^\\top Az=\\lVert Xz\\rVert^2>0$ for every nonzero $z$. Thus $A$ is positive definite and invertible.",
+  "Put the vectors in the columns of $V$. For any coefficients $c$, the Gram matrix satisfies $c^TV^TVc=\\|Vc\\|^2$. Its kernel therefore records exactly the linear relations among the columns.\n\nLet $X$ have columns $x_1,\\ldots,x_n$. Then $A=X^\\top X$. Since $X$ is invertible, $z^\\top Az=\\lVert Xz\\rVert^2>0$ for every nonzero $z$. Thus $A$ is positive definite and invertible.",
   false,
   "Treating the Gram matrix as singular despite independence"
  ],
@@ -1242,7 +1242,7 @@
    "$0.5625$"
   ],
   "C",
-  "The event is $-0.5\\le X\\le0.5$. The CDF is continuous at both endpoints, so the probability is $(1.5)^2/4-(0.5)^2/4=0.5$.",
+  "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nThe event is $-0.5\\le X\\le0.5$. The CDF is continuous at both endpoints, so the probability is $(1.5)^2/4-(0.5)^2/4=0.5$.",
   false,
   "Dropping the negative half of the interval"
  ],
@@ -1255,7 +1255,7 @@
    "$\\phi(90)-\\phi(60)$"
   ],
   "A",
-  "The sum has mean $300\\times0.25=75$ and standard deviation $\\sqrt{300\\times0.25\\times0.75}=7.5$. The endpoints are two standard deviations on either side of the mean. The normal approximation gives $\\Phi(2)-\\Phi(-2)$.",
+  "For independent identically distributed observations of variance $\\sigma^2$, the sum has variance $n\\sigma^2$. Dividing the sum by $n$ divides its variance by $n^2$, so the mean has standard error $\\sigma/\\sqrt n$. A normal approximation needs a suitable limiting regime.\n\nThe sum has mean $300\\times0.25=75$ and standard deviation $\\sqrt{300\\times0.25\\times0.75}=7.5$. The endpoints are two standard deviations on either side of the mean. The normal approximation gives $\\Phi(2)-\\Phi(-2)$.",
   false,
   "Dividing by the variance instead of the standard deviation"
  ],
@@ -1268,7 +1268,7 @@
    "$0.434$"
   ],
   "A",
-  "The exponential rate is $\\ln 10$. The event $Y=\\ell$ means $\\ell\\le X<\\ell+1$. Subtracting survival probabilities gives $10^{-\\ell}(1-1/10)$, so $q=0.1$.",
+  "With rate $\\lambda$, survival for time $t$ has probability $e^{-\\lambda t}$. The ratio of survival to $s+t$ and survival to $s$ equals $e^{-\\lambda t}$, so a single exponential clock forgets elapsed time.\n\nThe exponential rate is $\\ln 10$. The event $Y=\\ell$ means $\\ell\\le X<\\ell+1$. Subtracting survival probabilities gives $10^{-\\ell}(1-1/10)$, so $q=0.1$.",
   false,
   "Using the density at an integer as a point probability"
  ],
@@ -1281,7 +1281,7 @@
    "$\\dfrac{\\partial y}{\\partial a}=2,\\qquad \\dfrac{\\partial y}{\\partial f}=-1$"
   ],
   "A",
-  "The hidden preactivations are $2+3=5$ and $2-3=-1$. Only the first path is active. The derivative of the output with respect to $a$ is $4\\times2=8$. The inactive unit contributes zero derivative with respect to $f$.",
+  "An affine layer computes a weighted sum plus bias. A ReLU passes a positive sum unchanged and replaces a negative sum by zero. On an interval with fixed active units the whole ReLU network therefore reduces to an affine map.\n\nThe hidden preactivations are $2+3=5$ and $2-3=-1$. Only the first path is active. The derivative of the output with respect to $a$ is $4\\times2=8$. The inactive unit contributes zero derivative with respect to $f$.",
   true,
   "Differentiating through an inactive ReLU"
  ],
@@ -1294,7 +1294,7 @@
    "$x\\in[1,\\infty)$ and $y\\in(-\\infty,5]$"
   ],
   "C",
-  "Tree $1$ establishes $\\alpha=2$, so the right child of B is pruned if $x\\le2$. Tree $2$ establishes $\\alpha=\\min(5,y)$. Pruning at E after observing $2$ requires $2\\le\\min(5,y)$, or $y\\ge2$.",
+  "An explored child gives MAX a lower bound and MIN an upper bound. Once a MIN branch is already no better than an alternative secured by MAX, exploring more children can only keep or lower its value. The symmetric argument applies at MAX.\n\nTree $1$ establishes $\\alpha=2$, so the right child of B is pruned if $x\\le2$. Tree $2$ establishes $\\alpha=\\min(5,y)$. Pruning at E after observing $2$ requires $2\\le\\min(5,y)$, or $y\\ge2$.",
   true,
   "Pruning before evaluating the left child"
  ],
@@ -1307,7 +1307,7 @@
    "$S,A,B,E,C,D,G$"
   ],
   "C",
-  "Order the frontier by $f=g+h$. From $S$, the scores are $4+2=6$ for $A$ and $1+6=7$ for $E$. Expanding $A$ adds $B$ at $8$. Expanding $E$ adds $C$ at $9$. Expand $B$ next. Its route to $C$ costs $8$, so keep the cheaper route through $E$ with cost $3$. The remaining expansions are $C,D,G$, giving $S,A,E,B,C,D,G$.",
+  "A* compares the cost already incurred $g$ plus estimated cost remaining $h$. Greedy search compares $h$ alone. When a second path reaches a stored state, its remaining estimate stays the same but its path cost can improve.\n\nOrder the frontier by $f=g+h$. From $S$, the scores are $4+2=6$ for $A$ and $1+6=7$ for $E$. Expanding $A$ adds $B$ at $8$. Expanding $E$ adds $C$ at $9$. Expand $B$ next. Its route to $C$ costs $8$, so keep the cheaper route through $E$ with cost $3$. The remaining expansions are $C,D,G$, giving $S,A,E,B,C,D,G$.",
   true,
   "Prioritizing the heuristic alone"
  ],
@@ -1320,7 +1320,7 @@
    "$(5/6)^{100}$"
   ],
   "C",
-  "A single die avoids $1$ with probability $5/6$. Independence gives $(5/6)^{100}$ for avoiding $1$ on every die. Taking the complement gives $P(A)=1-(5/6)^{100}$.",
+  "Independence lets us multiply probabilities of specified outcomes, including failures. For example, $P(A\\cap B^c)=P(A)-P(A)P(B)=P(A)(1-P(B))$. This explains why complementary events work too.\n\nA single die avoids $1$ with probability $5/6$. Independence gives $(5/6)^{100}$ for avoiding $1$ on every die. Taking the complement gives $P(A)=1-(5/6)^{100}$.",
   false,
   "Computing the probability of exactly one success"
  ],
@@ -1333,7 +1333,7 @@
    "$12$"
   ],
   "D",
-  "CUBE includes both dimensions together, each single dimension and the empty grouping. The four groups contribute $6+3+2+1=12$ rows.",
+  "Each dimension offers a choice of detail level or aggregation. Choices across dimensions multiply. Counting possible grouping structures differs from counting the cells populated by actual facts within those structures.\n\nCUBE includes both dimensions together, each single dimension and the empty grouping. The four groups contribute $6+3+2+1=12$ rows.",
   false,
   "Forgetting subtotals or the grand total"
  ],
@@ -1346,7 +1346,7 @@
    "A, C"
   ],
   "B",
-  "The simultaneous differences produce {this}, {that}, {other}. The unions then give {other,this}, {this,that}, {that,other}. A second pass through the differences leaves {other}, {this}, {that}. The loop exits with “this” only in B.",
+  "Picture each list as a box and each variable as an arrow. Assignment can redirect one arrow, whereas mutation changes the box seen through every arrow pointing there. A shallow copy creates a new outer box but retains references to its elements.\n\nThe simultaneous differences produce {this}, {that}, {other}. The unions then give {other,this}, {this,that}, {that,other}. A second pass through the differences leaves {other}, {this}, {that}. The loop exits with “this” only in B.",
   false,
   "Updating tuple assignments sequentially"
  ],
@@ -1359,7 +1359,7 @@
    "$\\operatorname{ReLU}(x)=\\operatorname{ReLU}(ax)$ for every $a\\in\\mathbb R$."
   ],
   "AC",
-  "The two branches meet at zero, but the left slope is $0$ and the right slope is $1$. Hence ReLU is continuous everywhere and fails differentiability at zero. Negative scaling can switch the active branch.",
+  "An affine layer computes a weighted sum plus bias. A ReLU passes a positive sum unchanged and replaces a negative sum by zero. On an interval with fixed active units the whole ReLU network therefore reduces to an affine map.\n\nThe two branches meet at zero, but the left slope is $0$ and the right slope is $1$. Hence ReLU is continuous everywhere and fails differentiability at zero. Negative scaling can switch the active branch.",
   false,
   "Assuming continuity guarantees differentiability"
  ],
@@ -1372,7 +1372,7 @@
    "The derivative of $f$ attains its minimum at $x=-7/2$."
   ],
   "CD",
-  "The derivative $f'(x)=(x+5)(x+2)$ is minimized at $x=-7/2$. Check the endpoints and both stationary points. The values of $f$ at $-8,-5,-2,0$ are $239/6,187/3,347/6,133/2$, respectively. The maximum occurs at zero and the minimum at $-8$.",
+  "A global optimum must beat every feasible competitor. List interior stationary points, corners and included endpoints. At an excluded boundary a limiting value may be better than every attained value, in which case the optimal bound is never reached.\n\nThe derivative $f'(x)=(x+5)(x+2)$ is minimized at $x=-7/2$. Check the endpoints and both stationary points. The values of $f$ at $-8,-5,-2,0$ are $239/6,187/3,347/6,133/2$, respectively. The maximum occurs at zero and the minimum at $-8$.",
   false,
   "Ignoring the endpoints of the closed interval"
  ],
@@ -1385,7 +1385,7 @@
    "$A$ is invertible."
   ],
   "AB",
-  "The sum of outer products projects onto a five-dimensional subspace of ten-dimensional space. Its spectrum is five ones and five zeros, also its singular values. It is singular.",
+  "On a basis vector $u_j$ from the given orthonormal set, $\\sum_i u_i u_i^Tu_j=u_j$. A vector perpendicular to all five gives zero in every term. This identifies both the retained and the lost directions.\n\nThe sum of outer products projects onto a five-dimensional subspace of ten-dimensional space. Its spectrum is five ones and five zeros, also its singular values. It is singular.",
   false,
   "Treating five vectors as a basis of ten-dimensional space"
  ],
@@ -1398,7 +1398,7 @@
    "$f$ has at most one local minimum."
   ],
   "BCD",
-  "The derivative is strictly increasing, so it has at most one zero. Any minimum is unique, but existence is not guaranteed, as $e^x$ illustrates.",
+  "Apply the mean value theorem to $f'$ between any $a<b$. The difference $f'(b)-f'(a)=f''(c)(b-a)$ is positive. A zero of the slope therefore separates negative slopes on the left from positive slopes on the right.\n\nThe derivative is strictly increasing, so it has at most one zero. Any minimum is unique, but existence is not guaranteed, as $e^x$ illustrates.",
   false,
   "Assuming a strictly convex function must attain a minimum"
  ],
@@ -1411,7 +1411,7 @@
    "$A$ has full rank."
   ],
   "AD",
-  "Equality of squared norms gives $x^\\top(A^\\top A-I)x=0$ for every $x$. Since $A^\\top A-I$ is symmetric, it must vanish. Thus $A$ is orthogonal and has full rank. A planar rotation through a right angle shows that the eigenvalues need not be real.",
+  "From $Q^TQ=I$, $(Qx)^T(Qy)=x^Ty$. This preserves all lengths and angles, and applying it to coordinate vectors shows why the columns must be orthonormal.\n\nEquality of squared norms gives $x^\\top(A^\\top A-I)x=0$ for every $x$. Since $A^\\top A-I$ is symmetric, it must vanish. Thus $A$ is orthogonal and has full rank. A planar rotation through a right angle shows that the eigenvalues need not be real.",
   false,
   "Restricting orthogonal matrices to reflections"
  ],
@@ -1424,7 +1424,7 @@
    "Training accuracy is $98\\%$."
   ],
   "BC",
-  "The closest point of the positive convex hull to the origin is $(1,1)$. The supporting lines $x_1+x_2=0$ and $x_1+x_2=2$ touch the origin and two positive points. Their separation is $2/\\sqrt2=\\sqrt2$. The separating boundary passes through $(1,1)$ and classifies all four points correctly.",
+  "For labels $\\pm1$, multiplying the score by $y$ makes a correct strict prediction positive. The signed geometric margin divides that product by $\\|w\\|$. Under canonical scaling the two margin planes have scores $-1$ and $1$.\n\nThe closest point of the positive convex hull to the origin is $(1,1)$. The supporting lines $x_1+x_2=0$ and $x_1+x_2=2$ touch the origin and two positive points. Their separation is $2/\\sqrt2=\\sqrt2$. The separating boundary passes through $(1,1)$ and classifies all four points correctly.",
   false,
   "Using half the distance between the supporting lines"
  ],
@@ -1437,7 +1437,7 @@
    "The variance of $\\hat p$ does not depend on $n$."
   ],
   "AC",
-  "Each indicator has mean $p$ and variance $p(1-p)$. Averaging $n$ independent copies preserves the mean and gives variance $p(1-p)/n$, which decreases strictly for $0<p<1$.",
+  "Writing $\\hat p=(X_1+\\cdots+X_n)/n$ puts a factor $1/n$ on each observation. Variance squares this factor. Independence makes the $n$ individual variances add without any cross terms, leaving a net factor $1/n$.\n\nEach indicator has mean $p$ and variance $p(1-p)$. Averaging $n$ independent copies preserves the mean and gives variance $p(1-p)/n$, which decreases strictly for $0<p<1$.",
   false,
   "Forgetting the squared divisor in the variance"
  ],
@@ -1450,7 +1450,7 @@
    "$f$ is a quadratic polynomial in $\\mathbf x$."
   ],
   "BC",
-  "Write $\\mathbf r=\\boldsymbol\\mu_{\\mathrm{red}}$ and $\\mathbf g=\\boldsymbol\\mu_{\\mathrm{green}}$. Expand both squared distances. The two $\\mathbf x^\\top\\mathbf x$ terms cancel.\n$$\\begin{aligned}f(\\mathbf x)&=2(\\mathbf g-\\mathbf r)^\\top\\mathbf x+\\|\\mathbf r\\|^2-\\|\\mathbf g\\|^2\\\\&=\\mathbf w^\\top\\mathbf x+b.\\end{aligned}$$This gives C and rules out D. The official key also accepts B in the machine-learning sense of a linear decision function. Strictly, the score is affine when $b\\ne0$.\n\nAt the origin, $\\|\\mathbf r\\|<\\|\\mathbf g\\|$ gives $f(\\mathbf 0)<0$, so the predicted label is red. A is false.",
+  "An affine score $w^Tx+b$ interpolates linearly between two points. If both endpoints have strictly positive scores then every point between them does too. A score increase matters for classification only if it reaches the required side of the boundary.\n\nWrite $\\mathbf r=\\boldsymbol\\mu_{\\mathrm{red}}$ and $\\mathbf g=\\boldsymbol\\mu_{\\mathrm{green}}$. Expand both squared distances. The two $\\mathbf x^\\top\\mathbf x$ terms cancel.\n$$\\begin{aligned}f(\\mathbf x)&=2(\\mathbf g-\\mathbf r)^\\top\\mathbf x+\\|\\mathbf r\\|^2-\\|\\mathbf g\\|^2\\\\&=\\mathbf w^\\top\\mathbf x+b.\\end{aligned}$$This gives C and rules out D. The official key also accepts B in the machine-learning sense of a linear decision function. Strictly, the score is affine when $b\\ne0$.\n\nAt the origin, $\\|\\mathbf r\\|<\\|\\mathbf g\\|$ gives $f(\\mathbf 0)<0$, so the predicted label is red. A is false.",
   false,
   "Keeping the common quadratic term after subtraction"
  ],
@@ -1463,7 +1463,7 @@
    "aadhaar can be NULL in the Person relation."
   ],
   "BC",
-  "Person.aadhaar is a primary key and cannot be null. The Customer foreign key need not be unique. Customer.phone has no NOT NULL constraint.",
+  "A primary key identifies a single row and cannot be null. A foreign key checks a reference to an eligible parent key. Many children may reference the same parent, and a composite reference must match one parent row as a whole when all components are present.\n\nPerson.aadhaar is a primary key and cannot be null. The Customer foreign key need not be unique. Customer.phone has no NOT NULL constraint.",
   false,
   "Assuming every foreign key is unique"
  ],
@@ -1476,7 +1476,7 @@
    "The relation $R$ is not in Boyce–Codd normal form."
   ],
   "BD",
-  "The dependency $A\\to BCEF$ followed by $E\\to DG$ makes $A$ a key. Also $BC\\to A$, and neither attribute alone suffices. Every key must contain $A$ or both $B$ and $C$. Since $E$ determines only $D,G$ beyond itself, $E\\to DG$ violates BCNF.",
+  "An attribute absent from every dependency’s right side cannot be acquired later. Include such attributes first, then complete the closure. A candidate key must lose full coverage whenever any one of its attributes is removed.\n\nThe dependency $A\\to BCEF$ followed by $E\\to DG$ makes $A$ a key. Also $BC\\to A$, and neither attribute alone suffices. Every key must contain $A$ or both $B$ and $C$. Since $E$ determines only $D,G$ beyond itself, $E\\to DG$ violates BCNF.",
   false,
   "Checking only the dependencies with key determinants"
  ],
@@ -1489,7 +1489,7 @@
    "$(e,g)$"
   ],
   "ACD",
-  "Adding $b$–$d$ would shorten $a$–$d$ to two edges. Adding $b$–$h$ would shorten $a$–$h$ and adding $e$–$g$ would shorten $e$–$h$. The edge $b$–$g$ introduces no such shortcut.",
+  "A path ending with edge $(u,v)$ costs its prefix plus $w(u,v)$. Thus $d(u)+w(u,v)$ is a candidate for $d(v)$. A smaller candidate improves the distance and an equal candidate can supply another shortest route.\n\nAdding $b$–$d$ would shorten $a$–$d$ to two edges. Adding $b$–$h$ would shorten $a$–$h$ and adding $e$–$g$ would shorten $e$–$h$. The edge $b$–$g$ introduces no such shortcut.",
   true,
   "Testing connectivity instead of shortest distances"
  ],
@@ -1497,7 +1497,7 @@
   "Let $f\\colon\\mathbb R\\to\\mathbb R$ satisfy$$|f(x)-f(y)|\\le(x-y)^2\\qquad(x,y\\in\\mathbb R).$$Find $f(1)-f(0)$. Enter an integer.",
   [],
   "0",
-  "For distinct $x,y$, divide by $\\lvert x-y\\rvert$. As $y$ approaches $x$, the absolute difference quotient is bounded by $\\lvert x-y\\rvert$, so the derivative vanishes everywhere. The function is constant.",
+  "Put $y=x+h$ with $h\\ne0$. Dividing the given bound by $|h|$ gives $$0\\le\\left|\\frac{f(x+h)-f(x)}h\\right|\\le |h|.$$As $h\\to0$ the squeeze theorem gives $f'(x)=0$ for every $x$. Applying the mean value theorem on $[0,1]$ now gives $f(1)-f(0)=f'(c)(1-0)=0$ for some $c$ in that interval.",
   false,
   "Ignoring how quickly the bound shrinks"
  ],
@@ -1505,7 +1505,7 @@
   "A centered sample of $n$ vectors in $\\mathbb R^{100}$ has covariance eigenvalues $\\lambda_i=100^{2-i}$ for $1\\le i\\le100$. Let $u$ be a unit direction of maximum variance. Find$$\\frac1n\\sum_{i=1}^n\\left(u^\\top x^{(i)}\\right)^2.$$",
   [],
   "100",
-  "The key uses the empirical covariance with divisor $n$. The average is the quadratic form of the covariance matrix $\\Sigma$ in a principal direction. Since $\\|u\\|=1$,$$u^\\top\\Sigma u=\\lambda_1=100^{2-1}=100.$$",
+  "Projecting centered observations onto $u$ gives variance $u^T\\Sigma u$. In an orthonormal eigenbasis this is a weighted sum of eigenvalues with weights equal to squared coordinates of $u$. For a unit vector these weights sum to one.\n\nThe key uses the empirical covariance with divisor $n$. The average is the quadratic form of the covariance matrix $\\Sigma$ in a principal direction. Since $\\|u\\|=1$,$$u^\\top\\Sigma u=\\lambda_1=100^{2-1}=100.$$",
   false,
   "Adding all eigenvalues instead of selecting the largest"
  ],
@@ -1513,7 +1513,7 @@
   "A bag contains five white and ten black balls. Draw $n$ balls independently with replacement and let $S_n$ count the black balls drawn. Find $\\mathbb E[S_{100}]$ to one decimal place.",
   [],
   "66.6 to 66.7",
-  "Each draw is black with probability $10/15$. By linearity of expectation, $E[S_{100}]=100(10/15)=200/3$. Rounded to one decimal place, the answer is $66.7$.",
+  "A binary indicator $I$ satisfies $I^2=I$. Hence its mean and second moment both equal its success probability $p$, giving variance $p-p^2$. When combining indicators, shared random inputs can introduce covariance.\n\nEach draw is black with probability $10/15$. By linearity of expectation, $E[S_{100}]=100(10/15)=200/3$. Rounded to one decimal place, the answer is $66.7$.",
   false,
   "Treating the draws as sampling without replacement"
  ],
@@ -1521,7 +1521,7 @@
   "Using the Loan and Borrower tables shown, how many tuples does this expression return? Here $\\bowtie$ denotes natural join.$$\\begin{aligned}&\\pi_{\\mathrm{branch\\_name},\\,\\mathrm{customer\\_name}}(\\mathrm{Loan}\\bowtie\\mathrm{Borrower})\\\\&\\qquad\\div\\pi_{\\mathrm{branch\\_name}}(\\mathrm{Loan})\\end{aligned}$$",
   [],
   "1",
-  "Division retains customers with loans in every branch. Karteek covers Banjara Hills, Kondapur, SR Nagar and Balanagar. Every other customer misses at least one branch.",
+  "Translate “every required value” into “no required value is missing”. For a candidate $x$, subtract its covered values from the required set. An empty difference passes the test, including when the requirement itself is empty.\n\nDivision retains customers with loans in every branch. Karteek covers Banjara Hills, Kondapur, SR Nagar and Balanagar. Every other customer misses at least one branch.",
   true,
   "Checking any branch instead of every branch"
  ],
@@ -1529,7 +1529,7 @@
   "What does this Python $3$ program print?\n`def f(a,b):\n    if a==0:\n        return b\n    if a%2==1:\n        return 2*f((a-1)/2,b)\n    return b+f(a-1,b)\nprint(f(15,10))`",
   [],
   "160",
-  "The first argument follows $15\\to7\\to3\\to1\\to0$. Each odd call doubles the return value, giving $2^4\\times10=160$.",
+  "Each call has its own parameters. Operations before the recursive call happen on descent, and any pending operation waits for the returned value. Mutations of a shared list remain visible to suspended calls.\n\nThe first argument follows $15\\to7\\to3\\to1\\to0$. Each odd call doubles the return value, giving $2^4\\times10=160$.",
   false,
   "Adding b in the odd branch"
  ],
@@ -1537,7 +1537,7 @@
   "What is the output of this pseudocode?\n`Create empty stack S\nx=0, flag=0, sum=0\nPush x onto S\nwhile S is not empty:\n    if flag equals 0:\n        x = x+1\n        Push x onto S\n    if x equals 8:\n        flag = 1\n    if flag equals 1:\n        x = Pop(S)\n        if x is odd:\n            Pop(S)\n        sum = sum + x\nOutput sum`",
   [],
   "24",
-  "Push $0$ through $8$. Pop $8$, then each odd value discards the next even value. The sum is $8+7+5+3+1=24$.",
+  "Record the contents from bottom to top. Each push increases the height by one and each pop decreases it by one. Even with enough space, a requested item cannot leave while a later unremoved item covers it.\n\nPush $0$ through $8$. Pop $8$, then each odd value discards the next even value. The sum is $8+7+5+3+1=24$.",
   false,
   "Adding the extra discarded stack element"
  ],
@@ -1545,7 +1545,7 @@
   "Let $G=(V,E)$ be a directed graph with vertices $V=\\{0,1,\\ldots,100\\}$ and edges $(i,j)$ whenever $0<j-i\\le2$. Each adjacency list is in decreasing order of vertex number. Depth-first search starts at vertex $0$. How many vertices are discovered after vertex $50$?",
   [],
   "75",
-  "Descending adjacency sends DFS through $0$,$2$,…,$50$ first. These are $26$ vertices including $50$. Of $101$ total reachable vertices, $75$ remain to be discovered.",
+  "Both searches follow reachable edges, but DFS finishes a vertex only after exhausting its unexplored descendants. This distinguishes the set reached from the order of discovery and the order of return.\n\nDescending adjacency sends DFS through $0$,$2$,…,$50$ first. These are $26$ vertices including $50$. Of $101$ total reachable vertices, $75$ remain to be discovered.",
   false,
   "Counting only the larger-numbered vertices"
  ],
@@ -1558,7 +1558,7 @@
    "Wealth"
   ],
   "B",
-  "Verbosity and brevity are opposites. Insolence means disrespect, so its opposite is respect.",
+  "Turn the first pair into a sentence expressing the relationship. Substitute the second pair in the same order. A related word can still fail if it changes the direction or strength of that relationship.\n\nVerbosity and brevity are opposites. Insolence means disrespect, so its opposite is respect.",
   false,
   "Missing that the analogy pairs opposites"
  ],
@@ -1571,7 +1571,7 @@
    "$18$"
   ],
   "B",
-  "Factor $70=2\\times5\\times7$. Combining any two primes gives at least $10$, which cannot be a digit. Thus the three digits are $2$, $5$ and $7$, with sum $14$.",
+  "Use the stated numerical restrictions to narrow the possibilities. A rule that fits an isolated pair still has to reproduce every other given value and respect any digit bounds.\n\nFactor $70=2\\times5\\times7$. Combining any two primes gives at least $10$, which cannot be a digit. Thus the three digits are $2$, $5$ and $7$, with sum $14$.",
   false,
   "Allowing a factor greater than nine as a digit"
  ],
@@ -1584,7 +1584,7 @@
    "S"
   ],
   "A",
-  "Align the four long straight edges with the outer square. The curved cutouts form the round head, the triangular recess forms the pointed beak and the lower zigzag leaves a tilted rectangle. Only P has all three features.",
+  "In a completed square each boundary segment must be straight. Assigning those segments first fixes the orientation of the pieces, leaving their inward-facing edges to determine the missing silhouette.\n\nAlign the four long straight edges with the outer square. The curved cutouts form the round head, the triangular recess forms the pointed beak and the lower zigzag leaves a tilted rectangle. Only P has all three features.",
   true,
   "Checking the head outline alone"
  ],
@@ -1597,7 +1597,7 @@
    "$x= \\log_{10} (y)$"
   ],
   "C",
-  "Taking base-ten logarithms gives $\\log_{10}x=(\\log_{10}m)(\\log_{10}n)=\\log_{10}y$. Both numbers are positive, so $x=y$.",
+  "For positive bases, taking logarithms converts products into sums and powers into multipliers. With a fixed valid logarithm base, equal logs imply equal positive arguments. Check positivity again after solving.\n\nTaking base-ten logarithms gives $\\log_{10}x=(\\log_{10}m)(\\log_{10}n)=\\log_{10}y$. Both numbers are positive, so $x=y$.",
   false,
   "Comparing the bases without accounting for the exponents"
  ],
@@ -1610,7 +1610,7 @@
    "His latest movie was not commercially successful."
   ],
   "D",
-  "The past counterfactual “had been … would have made” presents the commercial success as unrealized. It gives no guarantee about future sponsorship.",
+  "Distinguish the author’s claim from examples used to support it. A conclusion that extends the claim to other groups, other times or every possible case needs evidence of that wider scope.\n\nThe past counterfactual “had been … would have made” presents the commercial success as unrealized. It gives no guarantee about future sponsorship.",
   false,
   "Reading a counterfactual as a prediction"
  ],
@@ -1623,7 +1623,7 @@
    "in; of; for"
   ],
   "A",
-  "The meeting point is “at” the door. The door belongs to the cabin, giving “of”. The rental duration is “for” the night.",
+  "Substitute a full phrase for each blank. The relation being expressed, such as a comparison, a location or a duration, determines which preposition belongs there.\n\nThe meeting point is “at” the door. The door belongs to the cabin, giving “of”. The rental duration is “for” the night.",
   false,
   "Using a duration preposition for a location"
  ],
@@ -1636,7 +1636,7 @@
    "$3$"
   ],
   "B",
-  "In ascending order the numbers must be $a,b,18,20,20$. Three copies of $20$ would change the median. The total is $60$, so $a+b=2$. The pair $(1,1)$ would tie the mode, leaving only $(0,2)$.",
+  "Order the observations while retaining every copy. The middle ranks determine the median and constrain values on either side. Their total is a separate condition fixed by the mean.\n\nIn ascending order the numbers must be $a,b,18,20,20$. Three copies of $20$ would change the median. The total is $60$, so $a+b=2$. The pair $(1,1)$ would tie the mode, leaving only $(0,2)$.",
   false,
   "Allowing a second mode"
  ],
@@ -1649,7 +1649,7 @@
    "Tanvi"
   ],
   "D",
-  "The opening game must be between the Class $5$ students. Otherwise the Class $4$ winner would need a second win to prevent a later same-class game. The Class $5$ winner also wins game two, so the two male wins belong to Rishi. The last winner is the Class $4$ girl Tanvi.",
+  "Fix one candidate outcome and evaluate every statement under that same assumption. A single conflict with the required number of truths or with an assigned role eliminates the whole case.\n\nThe opening game must be between the Class $5$ students. Otherwise the Class $4$ winner would need a second win to prevent a later same-class game. The Class $5$ winner also wins game two, so the two male wins belong to Rishi. The last winner is the Class $4$ girl Tanvi.",
   false,
   "Letting two students from the same class compete again"
  ],
@@ -1662,7 +1662,7 @@
    "$7$"
   ],
   "C",
-  "The tens digits differ, so the numbers straddle a multiple of ten. Both must have two digits and the sum of squares must have three. Only $19$ and $20$ work, since $29^2+30^2>999$. Now $19^2+20^2=761$, so $P=1$ and $Y=6$.",
+  "Use the stated numerical restrictions to narrow the possibilities. A rule that fits an isolated pair still has to reproduce every other given value and respect any digit bounds.\n\nThe tens digits differ, so the numbers straddle a multiple of ten. Both must have two digits and the sum of squares must have three. Only $19$ and $20$ work, since $29^2+30^2>999$. Now $19^2+20^2=761$, so $P=1$ and $Y=6$.",
   false,
   "Giving consecutive numbers the same tens digit"
  ],
@@ -1675,7 +1675,7 @@
    "$100$"
   ],
   "C",
-  "The central angle $\\angle POR$ is twice the inscribed angle, or $90^\\circ$. By symmetry, the remaining $270^\\circ$ splits into two angles of $135^\\circ$. Adding the areas of the two triangles gives $2\\cdot\\frac12\\cdot10^2\\sin135^\\circ=50\\sqrt2$ square centimetres.",
+  "Split the figure into triangles with a known base and perpendicular height. Their areas add without overlap. When two sides enclose a known angle, the perpendicular height is one side times the sine of that angle.\n\nThe central angle $\\angle POR$ is twice the inscribed angle, or $90^\\circ$. By symmetry, the remaining $270^\\circ$ splits into two angles of $135^\\circ$. Adding the areas of the two triangles gives $2\\cdot\\frac12\\cdot10^2\\sin135^\\circ=50\\sqrt2$ square centimetres.",
   true,
   "Using an inscribed angle as the central angle"
  ],
@@ -1688,7 +1688,7 @@
    "$0^\\circ<\\theta<90^\\circ$"
   ],
   "B",
-  "PCA chooses mutually orthogonal principal directions. The first and tenth therefore have zero inner product, corresponding to $90$°.",
+  "Centering subtracts the feature means, making the centered rows sum to zero. Their covariance is symmetric, so it admits perpendicular unit eigenvectors. Each eigenvalue measures the spread along its corresponding principal axis.\n\nPCA chooses mutually orthogonal principal directions. The first and tenth therefore have zero inner product, corresponding to $90$°.",
   false,
   "Confusing perpendicular directions with identical directions"
  ],
@@ -1701,7 +1701,7 @@
    "$1000$"
   ],
   "C",
-  "Reserve $100$ of $1000$ samples for testing. Leave-one-out validation holds out each of the remaining $900$ once, giving $900$ splits.",
+  "A validation prediction must simulate a genuinely unseen example. Every learned transformation and model selection step belongs inside the training data for that prediction. Count a separate fit whenever the training subset or candidate changes.\n\nReserve $100$ of $1000$ samples for testing. Leave-one-out validation holds out each of the remaining $900$ once, giving $900$ splits.",
   false,
   "Including the held-out test set in validation"
  ],
@@ -1714,7 +1714,7 @@
    "Depth-limited Search"
   ],
   "C",
-  "A* ranks frontier states using an estimate of the remaining cost. This heuristic makes it informed. Breadth-first, depth-first and depth-limited search need no heuristic.",
+  "After expanding a node, the frontier contains unfinished alternatives. A queue favours the oldest, a stack the newest and uniform-cost search the least accumulated cost. The time at which a goal is accepted matters when later routes can be cheaper.\n\nA* ranks frontier states using an estimate of the remaining cost. This heuristic makes it informed. Breadth-first, depth-first and depth-limited search need no heuristic.",
   false,
   "Ignoring the heuristic used by A*"
  ],
@@ -1727,7 +1727,7 @@
    "“All humans are mortal” is equivalent to $\\forall x\\,(H(x)\\Rightarrow M(x))$."
   ],
   "C",
-  "“Each king is a person” requires $\\forall x\\,(K(x)\\Rightarrow P(x))$. A conjunction would assert that every object is both a king and a person, so C is false.",
+  "A universal statement has to survive every assignment to its bound variable. One counterexample refutes it. An existential statement needs one witness, which may depend on variables bound by surrounding universal quantifiers.\n\n“Each king is a person” requires $\\forall x\\,(K(x)\\Rightarrow P(x))$. A conjunction would assert that every object is both a king and a person, so C is false.",
   false,
   "Replacing a conditional statement by a conjunction"
  ],
@@ -1740,7 +1740,7 @@
    "$\\frac{1}{n}\\sum_{k=0}^{n-1}\\!\\big[T(k)+T(n-k-1)\\big]$"
   ],
   "D",
-  "The first pivot is equally likely to have any rank. For rank $k+1$, the subproblems have sizes $k$ and $n-1-k$. Average their costs over the $n$ choices of rank and add the linear partition cost.",
+  "Condition on the pivot rank. For distinct keys and one comparison per other element, the cost at rank $r$ is $n-1+C(r-1)+C(n-r)$. Uniform pivot selection weights all ranks equally, while a sampled median changes these weights.\n\nThe first pivot is equally likely to have any rank. For rank $k+1$, the subproblems have sizes $k$ and $n-1-k$. Average their costs over the $n$ choices of rank and add the linear partition cost.",
   false,
   "Assuming a fixed split for a random pivot"
  ],
@@ -1753,7 +1753,7 @@
    "$[1]\\quad[1, 2]\\quad[1, 3]$"
   ],
   "B",
-  "The default list is created once. The first two calls append to the same object, producing [$1$] and [$1$,$2$]. The explicit empty list in the third call gives [$3$].",
+  "Picture each list as a box and each variable as an arrow. Assignment can redirect one arrow, whereas mutation changes the box seen through every arrow pointing there. A shallow copy creates a new outer box but retains references to its elements.\n\nThe default list is created once. The first two calls append to the same object, producing [$1$] and [$1$,$2$]. The explicit empty list in the third call gives [$3$].",
   false,
   "Recreating the default list on every call"
  ],
@@ -1766,7 +1766,7 @@
    "A and CD are the only candidate keys of R."
   ],
   "A",
-  "No right side contains D, so every key needs D. With A obtain BC and then E. With C obtain E and then A. With E obtain A and then BC. D with B alone fails. The minimal keys are AD, CD and ED.",
+  "An attribute absent from every dependency’s right side cannot be acquired later. Include such attributes first, then complete the closure. A candidate key must lose full coverage whenever any one of its attributes is removed.\n\nNo right side contains D, so every key needs D. With A obtain BC and then E. With C obtain E and then A. With E obtain A and then BC. D with B alone fails. The minimal keys are AD, CD and ED.",
   false,
   "Omitting D from a candidate key"
  ],
@@ -1779,7 +1779,7 @@
    "Drill-down"
   ],
   "D",
-  "State is a finer geographic level than Country. Moving down the same hierarchy to reveal detail is drill-down.",
+  "A detailed grouping keeps more coordinates of the original fact. Rolling up replaces some coordinates by coarser levels or ALL. Once two facts merge into a subtotal, their individual contributions cannot generally be recovered from that subtotal.\n\nState is a finer geographic level than Country. Moving down the same hierarchy to reveal detail is drill-down.",
   false,
   "Rolling up to a coarser region"
  ],
@@ -1792,7 +1792,7 @@
    "$\\dfrac{1}{2^{2026}-1}$"
   ],
   "C",
-  "There are $2^{2026}-1$ nonempty subsets, of which $2^{1013}-1$ contain only odd numbers. The probability of an even product is therefore $1-(2^{1013}-1)/(2^{2026}-1)$.",
+  "Counting configurations with a marked violation can count one configuration several times. The complement counts each valid outcome once, provided overlapping violations are accounted for.\n\nThere are $2^{2026}-1$ nonempty subsets, of which $2^{1013}-1$ contain only odd numbers. The probability of an even product is therefore $1-(2^{1013}-1)/(2^{2026}-1)$.",
   false,
   "Including the empty subset"
  ],
@@ -1805,7 +1805,7 @@
    "$\\dfrac{\\binom{19}{4}}{\\binom{23}{4}}$"
   ],
   "A",
-  "By stars and bars there are $\\binom{23}{3}$ nonnegative solutions. Reserve one unit for each variable to make it positive. Distributing the remaining $16$ units gives $\\binom{19}{3}$ possibilities. The required probability is $\\binom{19}{3}/\\binom{23}{3}$.",
+  "Handle restrictions before multiplying counts. Once a constrained choice is fixed, the remaining positions or units have fewer restrictions. Counts multiply within a case and add across disjoint cases.\n\nBy stars and bars there are $\\binom{23}{3}$ nonnegative solutions. Reserve one unit for each variable to make it positive. Distributing the remaining $16$ units gives $\\binom{19}{3}$ possibilities. The required probability is $\\binom{19}{3}/\\binom{23}{3}$.",
   false,
   "Forgetting to reserve one unit per variable"
  ],
@@ -1818,7 +1818,7 @@
    "$I_{2}$"
   ],
   "B",
-  "The matrix rotates through one fifth of a turn, so $M^5=I$. Since $2026=5\\times405+1$, we obtain $M^{2026}=M$.",
+  "Multiplying rotation matrices adds their angles by the sine and cosine addition formulas. After $k$ applications the net angle is $2\\pi k/5$. Every complete turn leaves the vector unchanged.\n\nThe matrix rotates through one fifth of a turn, so $M^5=I$. Since $2026=5\\times405+1$, we obtain $M^{2026}=M$.",
   false,
   "Multiplying rotation matrix entries individually"
  ],
@@ -1831,7 +1831,7 @@
    "$16\\pi ^{2}$"
   ],
   "A",
-  "A two-dimensional subspace is a plane through the center of the ball. Its cross-section is a disk of radius $4$, with area $\\pi\\cdot4^2=16\\pi$.",
+  "Choose perpendicular unit vectors $u,v$ spanning the plane. Every point in it has form $au+bv$ and squared length $a^2+b^2$. The ball condition in those coordinates becomes $a^2+b^2\\le16$ regardless of the plane’s orientation.\n\nA two-dimensional subspace is a plane through the center of the ball. Its cross-section is a disk of radius $4$, with area $\\pi\\cdot4^2=16\\pi$.",
   false,
   "Using the area of the sphere"
  ],
@@ -1844,7 +1844,7 @@
    "T1:A4, T2:A2, T3:A1, T4:A3"
   ],
   "B",
-  "K-medoid partitions data, Naive Bayes classifies, Markov chain Monte Carlo samples and linear discriminant analysis extracts discriminating directions. The matches are $2$,$4$,$1$,$3$.",
+  "Classify a method by what it learns. A target supplied for each example supports supervised prediction. A model of how inputs arise within classes can also generate data, while a conditional model directly estimates labels given inputs.\n\nK-medoid partitions data, Naive Bayes classifies, Markov chain Monte Carlo samples and linear discriminant analysis extracts discriminating directions. The matches are $2$,$4$,$1$,$3$.",
   false,
   "Ignoring the feature extraction role of discriminant analysis"
  ],
@@ -1857,7 +1857,7 @@
    "If $Y$ is true, then $X$ is true."
   ],
   "ABC",
-  "Entailment rules out exactly the case in which $X$ is true and $Y$ is false. Thus $X\\Rightarrow Y$ is valid and $X\\land\\neg Y$ is unsatisfiable. The converse need not hold.",
+  "With $n$ independent Boolean inputs there are $2^n$ rows in a complete truth table. A formula selects the rows on which it is true. Two formulas are equivalent precisely when they select the same rows.\n\nEntailment rules out exactly the case in which $X$ is true and $Y$ is false. Thus $X\\Rightarrow Y$ is valid and $X\\land\\neg Y$ is unsatisfiable. The converse need not hold.",
   false,
   "Reversing entailment"
  ],
@@ -1870,7 +1870,7 @@
    "The left subtree of node $R$ contains node $G$."
   ],
   "AB",
-  "Preorder places P at the root. Inorder splits the tree into S,Q,E and F,R,G. Their roots are Q and R respectively, each with two children. Reading left, right, root gives S E Q F G R P.",
+  "Preorder visits a root before its two subtrees, inorder places it between them and postorder visits it last. In a search tree with distinct keys, inorder also places the keys in increasing order.\n\nPreorder places P at the root. Inorder splits the tree into S,Q,E and F,R,G. Their roots are Q and R respectively, each with two children. Reading left, right, root gives S E Q F G R P.",
   false,
   "Reading preorder as postorder"
  ],
@@ -1883,7 +1883,7 @@
    "Inserting records into relation $s$"
   ],
   "AB",
-  "Adding a parent tuple cannot orphan an existing child. Deleting a child cannot create an unmatched reference either. Deleting a parent or inserting a child can do so.",
+  "A primary key identifies a single row and cannot be null. A foreign key checks a reference to an eligible parent key. Many children may reference the same parent, and a composite reference must match one parent row as a whole when all components are present.\n\nAdding a parent tuple cannot orphan an existing child. Deleting a child cannot create an unmatched reference either. Deleting a parent or inserting a child can do so.",
   false,
   "Confusing the referencing and referenced tables"
  ],
@@ -1896,7 +1896,7 @@
    "The function $f$ has a root at $x=1$."
   ],
   "BD",
-  "The derivative $3x(x-2)$ vanishes at $0$ and $2$. Comparing the values there and at the included endpoint $3$ gives a minimum of $-2$ at $2$ and a maximum of $2$ at both $0$ and $3$. The roots are $1$ and $1\\pm\\sqrt3$. Only $1-\\sqrt3$ lies in $[-0.9,0]$.",
+  "At the excluded left boundary the limiting value is $-1-3+2=-2$. This still needs comparison with attained values. To locate zeros separately, use $f(1)=0$ and factor $f(x)=(x-1)(x^2-2x-2)$.\n\nThe derivative $3x(x-2)$ vanishes at $0$ and $2$. Comparing the values there and at the included endpoint $3$ gives a minimum of $-2$ at $2$ and a maximum of $2$ at both $0$ and $3$. The roots are $1$ and $1\\pm\\sqrt3$. Only $1-\\sqrt3$ lies in $[-0.9,0]$.",
   false,
   "Ignoring the included right endpoint"
  ],
@@ -1909,7 +1909,7 @@
    "$g(0) = h(0)$"
   ],
   "AC",
-  "Both distributions are symmetric about zero and have CDF $1/2$ there. The $t$ distribution with one degree of freedom has a lower peak and heavier tails. At the negative density crossing its accumulated left tail is larger, so $G(-c)<H(-c)$.",
+  "Both densities are symmetric, so $G(0)=H(0)=1/2$. To compare the tails, consider $r(x)=g(x)/h(x)=\\sqrt{\\pi/2}(1+x^2)e^{-x^2/2}$. Its log derivative is $$\\frac{d}{dx}\\ln r(x)=\\frac{x(1-x^2)}{1+x^2}.$$Starting from $r(0)>1$, the ratio rises until $x=1$, then falls toward zero. Thus it crosses one exactly once on the positive side, at $c$.\n\nBy symmetry $g(x)<h(x)$ for every $x<-c$. Integrating up to $-c$ gives $G(-c)<H(-c)$ even though the densities agree at the endpoint.",
   false,
   "Assuming equal densities imply equal accumulated probabilities"
  ],
@@ -1917,7 +1917,7 @@
   "A supervised learning objective is $f_w(x)=wx$. Stochastic gradient descent uses learning rate $0.10$. If $w_i=10.00$ and the next input is $x=10.00$, find $w_{i+1}$ to two decimal places.",
   [],
   "8.90 to 9.10",
-  "The objective $wx$ has derivative $x$ with respect to $w$. Subtract the learning rate times the gradient to get $10-0.1\\times10=9.00$.",
+  "At the current data point, treat the input as fixed. The local change in objective is approximately its slope times the weight change. Choosing the opposite sign to the slope gives the descent update.\n\nThe objective $wx$ has derivative $x$ with respect to $w$. Subtract the learning rate times the gradient to get $10-0.1\\times10=9.00$.",
   false,
   "Subtracting the loss instead of its gradient"
  ],
@@ -1925,7 +1925,7 @@
   "In the game tree shown, MAX chooses one of three strategies at the root. MIN then chooses one of three strategies and the game ends. Edge labels are strategy numbers and terminal values are payoffs to MAX. If both players play optimally, what strategy number should MAX choose at the root?",
   [],
   "2",
-  "MIN returns the smallest payoff in each branch. These are $-1$, $1$ and $-12$. MAX selects the largest of these guarantees, reached by strategy $2$.",
+  "Back up a game value from the leaves toward the root. At each level use the player about to move there. MAX can secure its largest child value, while MIN can force the smallest. A random opponent would require a weighted average instead.\n\nMIN returns the smallest payoff in each branch. These are $-1$, $1$ and $-12$. MAX selects the largest of these guarantees, reached by strategy $2$.",
   true,
   "Maximizing before evaluating the MIN nodes"
  ],
@@ -1933,7 +1933,7 @@
   "A recursive binary search looks for an absent key $y$ in a sorted array of $1000$ distinct integers. Each comparison determines whether the middle element is less than, equal to or greater than $y$. What is the maximum number of comparisons?",
   [],
   "10",
-  "A search tree with $h$ comparisons can accommodate up to $2^h-1$ keys. Nine levels hold $511$ and ten hold $1023$. Since binary search halves the remaining range, the worst case for $1000$ keys is ten comparisons.",
+  "A midpoint comparison can finish one key and send smaller and larger keys to separate subtrees. Thus at most $1,2,4,\\ldots$ keys can finish at successive depths, for total capacity $2^h-1$ in $h$ comparisons.\n\nA search tree with $h$ comparisons can accommodate up to $2^h-1$ keys. Nine levels hold $511$ and ten hold $1023$. Since binary search halves the remaining range, the worst case for $1000$ keys is ten comparisons.",
   false,
   "Counting the empty search interval as a comparison"
  ],
@@ -1941,7 +1941,7 @@
   "A B+ tree uses nodes of $4096$ bytes. Each child pointer occupies $10$ bytes, each search key $11$ bytes and each data record pointer $12$ bytes. Ignoring other overhead, what is the maximum number of child pointers in a non-leaf node?",
   [],
   "195",
-  "An internal node with $p$ pointers holds $p-1$ separator keys. Thus $10p+11(p-1)\\le4096$, or $p\\le4107/21$. The largest possible integer is $195$.",
+  "An internal node with $f$ child pointers needs $f-1$ separating keys. A leaf holds data entries instead. Count capacity at each level separately, rounding the number of required parent nodes upward when children do not divide evenly.\n\nAn internal node with $p$ pointers holds $p-1$ separator keys. Thus $10p+11(p-1)\\le4096$, or $p\\le4107/21$. The largest possible integer is $195$.",
   false,
   "Allocating a record pointer in an internal node"
  ],
@@ -1949,7 +1949,7 @@
   "How many bijections $f:S\\to S$ on $S=\\{1,2,3,4\\}$ satisfy $f(f(n))=n$ for every $n\\in S$?",
   [],
   "10",
-  "Applying the permutation twice gives the identity, so cycles have length one or two. Count the identity, six single swaps and three disjoint pairs of swaps. Total $10$.",
+  "Starting at any element, a cycle of length $k$ returns to that element after two steps exactly when $k$ divides $2$. A transposition uses an unordered pair of elements.\n\nApplying the permutation twice gives the identity, so cycles have length one or two. Count the identity, six single swaps and three disjoint pairs of swaps. Total $10$.",
   false,
   "Omitting the identity permutation"
  ],
@@ -1957,7 +1957,7 @@
   "An exponential random variable $X$ has mean $\\lambda>0$. Given $P(X>5)=0.35$, find $P(X>10\\mid X>5)$ to two decimal places.",
   [],
   "0.34 to 0.36",
-  "By the memoryless property of the exponential distribution, $P(X>10\\mid X>5)=P(X>5)=0.35$.",
+  "With rate $\\lambda$, survival for time $t$ has probability $e^{-\\lambda t}$. The ratio of survival to $s+t$ and survival to $s$ equals $e^{-\\lambda t}$, so a single exponential clock forgets elapsed time.\n\nBy the memoryless property of the exponential distribution, $P(X>10\\mid X>5)=P(X>5)=0.35$.",
   false,
   "Multiplying two survival probabilities after conditioning"
  ],
@@ -1965,7 +1965,7 @@
   "Evaluate the double series. Enter an integer.$$\\sum_{i=0}^\\infty\\sum_{j=1}^\\infty 2^{-i}3^{-j}$$",
   [],
   "1",
-  "All terms are nonnegative, so we can separate the two sums. The first series starts at $i=0$, while the second starts at $j=1$.$$\\begin{aligned}\\sum_{i=0}^\\infty 2^{-i}&=\\frac{1}{1-1/2}=2,\\\\\\sum_{j=1}^\\infty 3^{-j}&=\\frac{1/3}{1-1/3}=\\frac12.\\end{aligned}$$Their product is $2\\cdot\\frac12=1$.",
+  "In a finite rectangular partial sum, a summand of the form $a_i b_j$ gives $(\\sum_i a_i)(\\sum_j b_j)$ by distributivity. Each geometric factor has sum equal to its first included term divided by one minus its ratio.\n\nAll terms are nonnegative, so we can separate the two sums. The first series starts at $i=0$, while the second starts at $j=1$.$$\\begin{aligned}\\sum_{i=0}^\\infty 2^{-i}&=\\frac{1}{1-1/2}=2,\\\\\\sum_{j=1}^\\infty 3^{-j}&=\\frac{1/3}{1-1/3}=\\frac12.\\end{aligned}$$Their product is $2\\cdot\\frac12=1$.",
   false,
   "Starting both series at zero"
  ],
@@ -1978,7 +1978,7 @@
    "$P_2,P_4$"
   ],
   "D",
-  "For each pair, sum the absolute coordinate differences. The distances for pairs $(1,2),(1,3),(1,4),(2,3),(2,4),(3,4)$ are $5,11,5,7,4,7$, respectively. The minimum is $|3-3|+|1-3|+|1-3|=4$ for $P_2$ and $P_4$.",
+  "Form the list of distances with one endpoint in each cluster. Single linkage uses its minimum, complete linkage its maximum and average linkage its mean. Merging clusters concatenates lists, so their sizes matter for an average.\n\nFor each pair, sum the absolute coordinate differences. The distances for pairs $(1,2),(1,3),(1,4),(2,3),(2,4),(3,4)$ are $5,11,5,7,4,7$, respectively. The minimum is $|3-3|+|1-3|+|1-3|=4$ for $P_2$ and $P_4$.",
   false,
   "Using Euclidean distance"
  ],
@@ -1991,7 +1991,7 @@
    "The regularizer of Ridge Regression may increase the bias of the model, but it helps in reducing the variance in predictions."
   ],
   "D",
-  "Ridge penalizes squared Euclidean coefficient length. Shrinking coefficients reduces sensitivity to sample fluctuations, lowering variance at the cost of possible bias.",
+  "Ridge adds $\\lambda\\sum_j w_j^2$ over penalized coefficients to the data loss. The penalty depends on coefficient size, so the units of a feature and the choice of summed or averaged loss affect the balance.\n\nRidge penalizes squared Euclidean coefficient length. Shrinking coefficients reduces sensitivity to sample fluctuations, lowering variance at the cost of possible bias.",
   false,
   "Assuming ridge eliminates coefficients exactly"
  ],
@@ -2004,7 +2004,7 @@
    "Only (iii) is TRUE."
   ],
   "B",
-  "For a creative person, success is equivalent to discipline. This is $C\\Rightarrow(S\\Leftrightarrow D)$. To test (i) and (iii), take a noncreative disciplined person who succeeds. The original rule permits this case, but (i) and (iii) both fail. Only (ii) captures the rule.",
+  "With $n$ independent Boolean inputs there are $2^n$ rows in a complete truth table. A formula selects the rows on which it is true. Two formulas are equivalent precisely when they select the same rows.\n\nFor a creative person, success is equivalent to discipline. This is $C\\Rightarrow(S\\Leftrightarrow D)$. To test (i) and (iii), take a noncreative disciplined person who succeeds. The original rule permits this case, but (i) and (iii) both fail. Only (ii) captures the rule.",
   false,
   "Extending the condition to noncreative people"
  ],
@@ -2017,7 +2017,7 @@
    "$17$"
   ],
   "C",
-  "Let $T(n)$ count calls including the current one. Then $T(n)=1$ for $n\\le0$ and $T(n)=1+T(n-1)+T(n-2)$ otherwise. The counts for inputs $1$ through $4$ are $3$, $5$, $9$ and $15$, respectively.",
+  "A call tree has one node per invocation, including leaves that immediately return. Count the current node once and then add its child counts. Repeated arguments still create separate nodes unless a cached result prevents expansion.\n\nLet $T(n)$ count calls including the current one. Then $T(n)=1$ for $n\\le0$ and $T(n)=1+T(n-1)+T(n-2)$ otherwise. The counts for inputs $1$ through $4$ are $3$, $5$, $9$ and $15$, respectively.",
   false,
   "Counting maximum stack depth instead of total calls"
  ],
@@ -2030,7 +2030,7 @@
    "If DFS from $v$ in $G$ reaches $u$, then BFS from $u$ in $G^R$ reaches $v$."
   ],
   "D",
-  "If DFS from $v$ reaches $u$, a directed path $v$ to $u$ exists. Reversing every edge gives a path from $u$ to $v$, so BFS in the reversed graph reaches $v$ from $u$.",
+  "Both searches follow reachable edges, but DFS finishes a vertex only after exhausting its unexplored descendants. This distinguishes the set reached from the order of discovery and the order of return.\n\nIf DFS from $v$ reaches $u$, a directed path $v$ to $u$ exists. Reversing every edge gives a path from $u$ to $v$, so BFS in the reversed graph reaches $v$ from $u$.",
   false,
   "Reversing edges without exchanging source and destination"
  ],
@@ -2043,7 +2043,7 @@
    "$3$, $5$ and $8$"
   ],
   "A",
-  "The diagram uses the largest key of the left child as a separator. Inserting $3$ gives the overflowing leaf $[1,3,5]$. Split it into $[1,3]$ and $[5]$. The parent now holds $[3,5,8]$, requiring four child pointers where only three are allowed. Promote the middle separator, $5$, to a new root.",
+  "An internal node with $f$ child pointers needs $f-1$ separating keys. A leaf holds data entries instead. Count capacity at each level separately, rounding the number of required parent nodes upward when children do not divide evenly.\n\nThe diagram uses the largest key of the left child as a separator. Inserting $3$ gives the overflowing leaf $[1,3,5]$. Split it into $[1,3]$ and $[5]$. The parent now holds $[3,5,8]$, requiring four child pointers where only three are allowed. Promote the middle separator, $5$, to a new root.",
   true,
   "Leaving an overflowing root unsplit"
  ],
@@ -2056,7 +2056,7 @@
    "Zero rows"
   ],
   "D",
-  "The natural join of X and Y matches on both P and Q. Its rows for P1 and P3 have S values $2$ and $1$ respectively. Only P3 passes the first selection. The other selection requires S greater than $1$. The final natural join must match S as well, so it returns no rows.",
+  "Group rows by all shared attributes. Within one group every matching left row pairs with every matching right row. Groups with different shared values never pair, so multiply sizes inside groups and sum across groups.\n\nThe natural join of X and Y matches on both P and Q. Its rows for P1 and P3 have S values $2$ and $1$ respectively. Only P3 passes the first selection. The other selection requires S greater than $1$. The final natural join must match S as well, so it returns no rows.",
   false,
   "Joining only on P when additional columns match"
  ],
@@ -2069,7 +2069,7 @@
    "$4!$"
   ],
   "A",
-  "Each dimension offers three named levels plus the aggregate ALL. Choosing independently for three dimensions gives $4\\times4\\times4=64$ cuboids.",
+  "A detailed grouping keeps more coordinates of the original fact. Rolling up replaces some coordinates by coarser levels or ALL. Once two facts merge into a subtotal, their individual contributions cannot generally be recovered from that subtotal.\n\nEach dimension offers three named levels plus the aggregate ALL. Choosing independently for three dimensions gives $4\\times4\\times4=64$ cuboids.",
   true,
   "Missing the aggregate level"
  ],
@@ -2082,7 +2082,7 @@
    "$21$"
   ],
   "A",
-  "The random sign $2X-1$ is independent of $Y$ and squares to one. The product has mean zero since $Y$ is centered. Its second moment is $E[Y^2]=100$, which is therefore also its variance.",
+  "A binary indicator $I$ satisfies $I^2=I$. Hence its mean and second moment both equal its success probability $p$, giving variance $p-p^2$. When combining indicators, shared random inputs can introduce covariance.\n\nThe random sign $2X-1$ is independent of $Y$ and squares to one. The product has mean zero since $Y$ is centered. Its second moment is $E[Y^2]=100$, which is therefore also its variance.",
   false,
   "Adding variances instead of evaluating the product"
  ],
@@ -2095,7 +2095,7 @@
    "$e^{- 1}$"
   ],
   "A",
-  "For $X_n\\sim\\operatorname{Poisson}(n)$ the sum is $\\Pr(X_n\\le n)$. Write $X_n$ as the sum of $n$ independent Poisson variables of mean one. The central limit theorem gives$$\\lim_{n\\to\\infty}\\Pr\\left(\\frac{X_n-n}{\\sqrt n}\\le0\\right)=\\Phi(0)=\\frac12.$$",
+  "The summand is the mass of a Poisson variable at $k$. Here the upper limit is exactly the mean of that variable, so the standardized upper limit stays at zero as $n$ grows. The limiting normal CDF is continuous there.\n\nFor $X_n\\sim\\operatorname{Poisson}(n)$ the sum is $\\Pr(X_n\\le n)$. Write $X_n$ as the sum of $n$ independent Poisson variables of mean one. The central limit theorem gives$$\\lim_{n\\to\\infty}\\Pr\\left(\\frac{X_n-n}{\\sqrt n}\\le0\\right)=\\Phi(0)=\\frac12.$$",
   false,
   "Taking the limit of individual summands"
  ],
@@ -2108,7 +2108,7 @@
    "$\\left\\{\\dfrac{\\pi}{3},-\\dfrac{\\pi}{3}\\right\\}$"
   ],
   "C",
-  "The sum of the eigenvalues equals the trace $1+2\\cos t$. Equating this with $1+\\sqrt2$ gives $\\cos t=\\sqrt2/2$, hence $t=\\pm\\pi/4$ in the given interval.",
+  "If $Av=\\lambda v$ for $v\\ne0$, repeated application gives $A^kv=\\lambda^kv$. Thus any polynomial identity for $A$ constrains $\\lambda$. Counting multiplicity, the eigenvalues sum to the trace and multiply to the determinant.\n\nThe sum of the eigenvalues equals the trace $1+2\\cos t$. Equating this with $1+\\sqrt2$ gives $\\cos t=\\sqrt2/2$, hence $t=\\pm\\pi/4$ in the given interval.",
   false,
   "Keeping only the positive angle"
  ],
@@ -2121,7 +2121,7 @@
    "Accuracy of the classifier is $14/15$."
   ],
   "AB",
-  "The classifier gets $14$ stories by X and $8$ by Y correct, giving accuracy $22/30=11/15$. Precision is $14/16$ for X and $8/14$ for Y. Recall is $14/20$ for X and $8/10$ for Y, so X has lower recall.",
+  "Use actual labels as rows and predictions as columns. Accuracy divides diagonal hits by all cases. Recall divides true positives by the positive row total, whereas precision divides by the predicted-positive column total.\n\nThe classifier gets $14$ stories by X and $8$ by Y correct, giving accuracy $22/30=11/15$. Precision is $14/16$ for X and $8/14$ for Y. Recall is $14/20$ for X and $8/10$ for Y, so X has lower recall.",
   false,
   "Confusing recall and precision denominators"
  ],
@@ -2134,7 +2134,7 @@
    "$(\\forall x\\,P(x))\\Rightarrow(\\exists x\\,\\neg P(x))$"
   ],
   "BCD",
-  "On a nonempty domain a universal claim implies existence. A predicate true on only one of two elements disproves B and C. A predicate true everywhere disproves D.",
+  "A universal statement has to survive every assignment to its bound variable. One counterexample refutes it. An existential statement needs one witness, which may depend on variables bound by surrounding universal quantifiers.\n\nOn a nonempty domain a universal claim implies existence. A predicate true on only one of two elements disproves B and C. A predicate true everywhere disproves D.",
   false,
   "Selecting valid statements when invalid ones are requested"
  ],
@@ -2147,7 +2147,7 @@
    "Both algorithms compare at least one pair of elements already in the correct order."
   ],
   "BCD",
-  "Insertion sort makes three comparisons before reaching the last key, then compares $4$ with $5$ and $3$. Only $5$ and $4$ swap. Standard bubble sort without early stopping uses $4+3+2+1=10$ comparisons. Even if it stops after the second pass, it uses $7$. Both algorithms compare some already ordered pairs.",
+  "An inversion is a larger key before a smaller one. Swapping an inverted adjacent pair changes no other pair’s order, removing exactly one inversion. A comparison that finds an ordered pair still costs time even though no exchange occurs.\n\nInsertion sort makes three comparisons before reaching the last key, then compares $4$ with $5$ and $3$. Only $5$ and $4$ swap. Standard bubble sort without early stopping uses $4+3+2+1=10$ comparisons. Even if it stops after the second pass, it uses $7$. Both algorithms compare some already ordered pairs.",
   false,
   "Ignoring the last failed comparison in insertion sort"
  ],
@@ -2160,7 +2160,7 @@
    "The output of line S is $[10, 20, 40]$."
   ],
   "BD",
-  "Each outer call creates a distinct captured list. Calls to f1 accumulate $10$, $20$ and $40$. The call to f2 adds $30$ only to its own list.",
+  "Picture each list as a box and each variable as an arrow. Assignment can redirect one arrow, whereas mutation changes the box seen through every arrow pointing there. A shallow copy creates a new outer box but retains references to its elements.\n\nEach outer call creates a distinct captured list. Calls to f1 accumulate $10$, $20$ and $40$. The call to f2 adds $30$ only to its own list.",
   false,
   "Sharing a closure between separate outer calls"
  ],
@@ -2173,7 +2173,7 @@
    "`SELECT A.EmpID,\n       B.TeamSize\nFROM Employee AS A,\n  (SELECT COUNT(TeamID)\n       AS TeamSize\n   FROM Employee\n   GROUP BY TeamID) AS B\nWHERE A.TeamID = B.TeamID`"
   ],
   "A",
-  "A computes one count per team and joins it to each employee on TeamID. B also matches the unique employee ID, so it counts only the employee. C groups by that same unique ID and likewise returns one per employee. D references B.TeamID even though the subquery omits it.",
+  "SQL retains repeated rows unless an operation removes them. Determine the rows entering each group after joins and filtering. COUNT(*) counts rows, COUNT of a column ignores nulls, and DISTINCT inside an aggregate removes repeated values.\n\nA computes one count per team and joins it to each employee on TeamID. B also matches the unique employee ID, so it counts only the employee. C groups by that same unique ID and likewise returns one per employee. D references B.TeamID even though the subquery omits it.",
   false,
   "Grouping by employee instead of team"
  ],
@@ -2186,7 +2186,7 @@
    "$M\\text{ is a projection matrix.}$"
   ],
   "AD",
-  "Write $J=\\mathbf1\\mathbf1^\\top/n$. Then $J^\\top=J$ and $J^2=J$, so $I-J$ is symmetric and idempotent. It projects away the constant vector, has trace $n-1$ and does not square to the identity.",
+  "A projection fixes its image and kills its kernel. An orthogonal projection has perpendicular image and kernel, so in an adapted orthonormal basis it has a one for each retained direction and zeros elsewhere. Its trace counts the retained directions.\n\nWrite $J=\\mathbf1\\mathbf1^\\top/n$. Then $J^\\top=J$ and $J^2=J$, so $I-J$ is symmetric and idempotent. It projects away the constant vector, has trace $n-1$ and does not square to the identity.",
   false,
   "Treating an idempotent projection as its own inverse"
  ],
@@ -2199,7 +2199,7 @@
    "$(\\sqrt n\\,\\bar X)^2$ has a chi-squared distribution with two degrees of freedom."
   ],
   "ABC",
-  "The squared standard normals sum to chi-squared with $n$ degrees of freedom. Centering removes one degree. Two independent squares give chi-squared with two degrees, an exponential with mean $2$. The squared standardized mean has only one degree.",
+  "An orthogonal change of coordinates can place the normalized sample sum along the first axis. The centered residual vector then lives entirely in the remaining $n-1$ coordinates, which explains the loss of one degree of freedom.\n\nThe squared standard normals sum to chi-squared with $n$ degrees of freedom. Centering removes one degree. Two independent squares give chi-squared with two degrees, an exponential with mean $2$. The squared standardized mean has only one degree.",
   false,
   "Forgetting the degree of freedom lost to centering"
  ],
@@ -2212,7 +2212,7 @@
    "$F$ is left-continuous everywhere."
   ],
   "BC",
-  "Every CDF is nondecreasing and right-continuous. Each atom creates an upward jump of its probability mass, so a discrete CDF has jumps and cannot be left-continuous everywhere.",
+  "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nEvery CDF is nondecreasing and right-continuous. Each atom creates an upward jump of its probability mass, so a discrete CDF has jumps and cannot be left-continuous everywhere.",
   false,
   "Using left continuity at an atom"
  ],
@@ -2220,7 +2220,7 @@
   "Linear ridge regression uses the prediction $y_{\\rm pred}=w^\\top x$, mean absolute error and a ridge penalty $0.20\\lVert w\\rVert_2^2$. For one instance,$$w=\\begin{bmatrix}-3\\\\4\\end{bmatrix},\\quad x=\\begin{bmatrix}1\\\\2\\end{bmatrix},\\quad y_{\\rm true}=x_1+x_2.$$Find the regularized loss to two decimal places.",
   [],
   "6.90 to 7.10",
-  "The prediction is $-3+4\\times2=5$ and the target is $1+2=3$. The absolute error is $2$. The penalty contributes $0.2(9+16)=5$, giving a regularized loss of $7.00$.",
+  "Ridge adds $\\lambda\\sum_j w_j^2$ over penalized coefficients to the data loss. The penalty depends on coefficient size, so the units of a feature and the choice of summed or averaged loss affect the balance.\n\nThe prediction is $-3+4\\times2=5$ and the target is $1+2=3$. The absolute error is $2$. The penalty contributes $0.2(9+16)=5$, giving a regularized loss of $7.00$.",
   false,
   "Using squared error instead of absolute error"
  ],
@@ -2228,7 +2228,7 @@
   "A fully connected feed-forward neural network has $30$ input units, two hidden layers with $4$ and $3$ neurons respectively, and one output neuron. There are no biases. How many trainable parameters does it have?",
   [],
   "135",
-  "With no biases, each connection contributes one weight. The total is $30\\times4+4\\times3+3\\times1=135$.",
+  "Each connection uses a weight and each biased output unit adds one intercept. When several connections share a parameter it is counted once, but a change affects every use, so the derivative sums contributions from all those paths.\n\nWith no biases, each connection contributes one weight. The total is $30\\times4+4\\times3+3\\times1=135$.",
   false,
   "Including biases despite the stated assumption"
  ],
@@ -2236,7 +2236,7 @@
   "A disease affects $30\\%$ of the population. A clinic’s test is positive for $80\\%$ of people with the disease and $10\\%$ of people without it. A person selected at random from this population tests positive. What is the probability that they have the disease? Round to two decimal places.",
   [],
   "0.76 to 0.78",
-  "A true positive has probability $0.30\\times0.80=0.24$ and a false positive has probability $0.70\\times0.10=0.07$. Conditioning on a positive result gives $\\frac{0.24}{0.24+0.07}\\approx0.7742$, or $0.77$ to two decimal places.",
+  "For each possible source $H_i$, the mass reaching the observation $E$ is $w_i=P(H_i)P(E\\mid H_i)$. Among all observations like this one, source $i$ accounts for $w_i/\\sum_j w_j$. This division converts joint masses to posterior probabilities.\n\nA true positive has probability $0.30\\times0.80=0.24$ and a false positive has probability $0.70\\times0.10=0.07$. Conditioning on a positive result gives $\\frac{0.24}{0.24+0.07}\\approx0.7742$, or $0.77$ to two decimal places.",
   false,
   "Forgetting the false positives"
  ],
@@ -2244,7 +2244,7 @@
   "What is the output of this Python program?\n`def fun(L, i=0):\n    if i >= len(L)-1:\n        return 0\n    if L[i] > L[i+1]:\n        L[i+1], L[i] = (\n            L[i], L[i+1]\n        )\n        return 1 + fun(L, i+1)\n    else:\n        return fun(L, i+1)\ndata = [5,3,4,1,2]\ncount = 0\nfor _ in range(len(data)):\n    count += fun(data)\nprint(count)`",
   [],
   "8",
-  "Each adjacent out-of-order swap removes one inversion. The entries $5$, $3$, $4$, $1$ and $2$ have $4$, $2$, $2$, $0$ and $0$ smaller successors. The repeated passes remove all eight.",
+  "The first pass changes the list to $[3,4,1,2,5]$, placing the largest value at the end using four swaps. Subsequent passes settle the next largest values. Counting all initially inverted pairs gives the total without tracing every pass.\n\nEach adjacent out-of-order swap removes one inversion. The entries $5$, $3$, $4$, $1$ and $2$ have $4$, $2$, $2$, $0$ and $0$ smaller successors. The repeated passes remove all eight.",
   false,
   "Resetting the input list on each pass"
  ],
@@ -2252,7 +2252,7 @@
   "The tuples in $X(P,Q,R)$ are $(P1,Q1,R1),(P2,Q2,R2),(P3,Q3,R2)$. The tuples in $Y(P,S)$ are $(P1,10),(P1,15),(P2,20),(P3,1)$. How many tuples does the following tuple relational calculus expression return?$$\\begin{aligned}\\{t\\mid{}&t\\in X\\land\\exists z\\in X\\,(t[P]=z[P])\\\\&\\land\\exists m\\in Y\\,(m[P]=t[P]\\land m[S]>1)\\}\\end{aligned}$$",
   [],
   "2 to 3",
-  "Choose $z=t$ to satisfy the first existential condition. The second requires a matching row in $Y$ with $S>1$. Both P1 and P2 qualify, but P3 does not. Set semantics give two tuples. The official accepted range also includes $3$.",
+  "Fix a proposed output tuple first. Free variables supply that tuple, while quantified variables are used only to test its membership. Several different witnesses for the same output still contribute just one result under set semantics.\n\nChoose $z=t$ to satisfy the first existential condition. The second requires a matching row in $Y$ with $S>1$. Both P1 and P2 qualify, but P3 does not. Set semantics give two tuples. The official accepted range also includes $3$.",
   false,
   "Counting multiple witnesses as separate output tuples"
  ],
@@ -2260,7 +2260,7 @@
   "Account(AccNo, Balance) contains (A1,$5000$), (A2,$5000$), (A3,$10000$), (A4,$15000$) and (A5,$18000$). How many rows are returned?\n`SELECT AccNo\nFROM Account AS A\nWHERE (\n  SELECT COUNT(*)\n  FROM Account AS B\n  WHERE A.Balance < B.Balance\n) >= (\n  SELECT COUNT(*)\n  FROM Account AS C\n  WHERE A.Balance > C.Balance\n)`",
   [],
   "3",
-  "The counts of larger and smaller balances are ($3$,$0$) for each $5000$, ($2$,$2$) for $10000$, ($1$,$3$) for $15000$ and ($0$,$4$) for $18000$. Only the first three accounts qualify.",
+  "Compare each candidate against the rows selected by its subquery. A strict inequality excludes ties from the count of larger values, even though tied rows can each appear in the final output.\n\nThe counts of larger and smaller balances are ($3$,$0$) for each $5000$, ($2$,$2$) for $10000$, ($1$,$3$) for $15000$ and ($0$,$4$) for $18000$. Only the first three accounts qualify.",
   false,
   "Counting ties as strictly greater balances"
  ],
@@ -2268,7 +2268,7 @@
   "An ER model has entities $E_1(A_{11},A_{12},A_{13})$ and $E_2(A_{21},A_{22},A_{23})$ with primary keys $A_{11}$ and $A_{21}$, respectively. Attribute $A_{22}$ is multivalued. Both entities participate totally in a many-to-many relationship $R_{12}$. Assuming no other functional dependencies, what is the minimum number of relations needed for a third normal form (3NF) representation?",
   [],
   "4",
-  "Create one relation per entity, a linking relation for the many-to-many association and a separate relation for the multivalued attribute paired with its owner key. This requires four relations.",
+  "The rows of a mapping must preserve which entities participated together. A single-valued reference fits in one row. Multiple values for one owner require repeated owner identifiers, and separate pairwise links can lose information about triples.\n\nCreate one relation per entity, a linking relation for the many-to-many association and a separate relation for the multivalued attribute paired with its owner key. This requires four relations.",
   false,
   "Leaving a multivalued attribute in the entity row"
  ],
@@ -2276,7 +2276,7 @@
   "For $n=100$ observations with mean $\\bar x$, it is known that$$\\frac{1}{2000}\\sum_{i=1}^n\\sum_{j=1}^n(x_i-x_j)^2=99.$$Find $\\frac1{99}\\sum_{i=1}^n(x_i-\\bar x)^2$. Enter an integer.",
   [],
   "10",
-  "The double sum equals $2n$ times the centered sum of squares. Thus the centered sum is $99\\times2000/200=990$. Divide by $99$ to obtain $10$.",
+  "In $\\sum_{i,j}(x_i-x_j)^2$, both square terms occur $n$ times for each observation. The cross terms sum to $-2(\\sum_i x_i)^2$, giving $2n\\sum_i x_i^2-2n^2\\bar x^2$.\n\nThe double sum equals $2n$ times the centered sum of squares. Thus the centered sum is $99\\times2000/200=990$. Divide by $99$ to obtain $10$.",
   false,
   "Using unordered pairs in a double sum"
  ],
@@ -2284,7 +2284,7 @@
   "Let $X\\sim\\operatorname{Uniform}(-1,1)$ with conditional law$$Y\\mid X=x\\sim\\operatorname{Uniform}(x^2-0.1,x^2+0.1).$$Find $\\operatorname{corr}(X,Y)$. Enter an integer.",
   [],
   "0",
-  "The conditional mean of $Y$ is $X^2$. Hence $E[XY]=E[X^3]=0$ by symmetry. Since $X$ also has mean zero and both variances are positive, the correlation is zero.",
+  "Expand the centered product $(X-E[X])(Y-E[Y])$ and average. This gives $E[XY]-E[X]E[Y]$. Dividing by both standard deviations removes units and gives correlation when both spreads are positive.\n\nThe conditional mean of $Y$ is $X^2$. Hence $E[XY]=E[X^3]=0$ by symmetry. Since $X$ also has mean zero and both variances are positive, the correlation is zero.",
   false,
   "Confusing nonlinear dependence with nonzero correlation"
  ],
@@ -2292,7 +2292,7 @@
   "All entries of a $5\\times5$ matrix $A$ are independent $\\operatorname{Bernoulli}(0.5)$ variables. What is the probability that both the sum of row $2$ and the sum of column $3$ equal $3$? Round to two decimals.",
   [],
   "0.08 to 0.12",
-  "Condition on the common entry $A_{23}$. If it is one, each group of four remaining entries must contain two ones. Otherwise each needs three. The groups are conditionally independent.$$\\frac12\\left(\\frac{6}{16}\\right)^2+\\frac12\\left(\\frac4{16}\\right)^2=\\frac{13}{128}\\approx0.10.$$",
+  "A binary indicator $I$ satisfies $I^2=I$. Hence its mean and second moment both equal its success probability $p$, giving variance $p-p^2$. When combining indicators, shared random inputs can introduce covariance.\n\nCondition on the common entry $A_{23}$. If it is one, each group of four remaining entries must contain two ones. Otherwise each needs three. The groups are conditionally independent.$$\\frac12\\left(\\frac{6}{16}\\right)^2+\\frac12\\left(\\frac4{16}\\right)^2=\\frac{13}{128}\\approx0.10.$$",
   false,
   "Treating overlapping row and column sums as independent"
  ],
@@ -2300,7 +2300,7 @@
   "For $n\\ge2$, let $\\mathbf1=(1,\\ldots,1)^\\top\\in\\mathbb R^n$ and define$$A=I_n-\\frac1n\\mathbf1\\mathbf1^\\top.$$For $S=\\{x\\in\\mathbb R^n:x^\\top x=1\\}$, find $\\max_{x\\in S}x^\\top Ax$. Enter an integer.",
   [],
   "1",
-  "The matrix projects away the constant component. For a unit vector $x$, the quadratic form is $1-(\\sum_i x_i)^2/n$, which is at most $1$. Any unit vector whose entries sum to zero attains this bound for $n\\ge2$.",
+  "Subtracting the mean of the entries removes the component along the all-ones vector. On a unit input the squared length lost is the squared projection onto $\\mathbf1/\\sqrt n$, which is $(\\sum_i x_i)^2/n$.\n\nThe matrix projects away the constant component. For a unit vector $x$, the quadratic form is $1-(\\sum_i x_i)^2/n$, which is at most $1$. Any unit vector whose entries sum to zero attains this bound for $n\\ge2$.",
   false,
   "Choosing a constant vector instead of a zero-sum direction"
  ]

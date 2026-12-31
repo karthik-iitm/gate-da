@@ -12,7 +12,7 @@
       "$0.5$"
     ],
     "answer": "C",
-    "solution": "The only class present has proportion $1$ and all other classes have proportion zero. The Gini impurity is $1-\\sum_i p_i^2=1-1^2=0$.",
+    "solution": "A split sends a random training example to each child with probability equal to that child’s sample fraction. This is why post-split impurity is a weighted average. A pure child contributes zero Gini impurity and zero entropy.\n\nThe only class present has proportion $1$ and all other classes have proportion zero. The Gini impurity is $1-\\sum_i p_i^2=1-1^2=0$.",
     "pitfall": "Confusing purity and impurity"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A leaf contains $9$ positives and $3$ negatives. Find its unsmoothed positive probability.",
     "options": [],
     "answer": "0.75",
-    "solution": "Without smoothing, use the observed fraction of positives in the leaf. There are $9+3=12$ observations, so the estimate is $9/12=0.75$.",
+    "solution": "A split sends a random training example to each child with probability equal to that child’s sample fraction. This is why post-split impurity is a weighted average. A pure child contributes zero Gini impurity and zero entropy.\n\nWithout smoothing, use the observed fraction of positives in the leaf. There are $9+3=12$ observations, so the estimate is $9/12=0.75$.",
     "pitfall": "Using the root count"
   },
   {
@@ -39,7 +39,7 @@
       "A numeric feature cannot be reused."
     ],
     "answer": "AB",
-    "solution": "Each test routes an observation to a child. A leaf ends the path. Two thresholds on the same variable can isolate an interval without using other features.",
+    "solution": "A split sends a random training example to each child with probability equal to that child’s sample fraction. This is why post-split impurity is a weighted average. A pure child contributes zero Gini impurity and zero entropy.\n\nEach test routes an observation to a child. A leaf ends the path. Two thresholds on the same variable can isolate an interval without using other features.",
     "pitfall": "Assuming each feature is available once"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "A decision tree node contains two examples of one class and eight of the other. All examples have equal weight. What is the Gini impurity of this node?",
     "options": [],
     "answer": "0.32",
-    "solution": "The two observed class proportions are $2/10$ and $8/10$. Gini impurity is the probability that two independent draws from these proportions have different labels. Subtract the matching probability to get $1-0.2^2-0.8^2=0.32$.",
+    "solution": "A split sends a random training example to each child with probability equal to that child’s sample fraction. This is why post-split impurity is a weighted average. A pure child contributes zero Gini impurity and zero entropy.\n\nThe two observed class proportions are $2/10$ and $8/10$. Gini impurity is the probability that two independent draws from these proportions have different labels. Subtract the matching probability to get $1-0.2^2-0.8^2=0.32$.",
     "pitfall": "Using the misclassification rate"
   },
   {
@@ -66,7 +66,7 @@
       "$2$"
     ],
     "answer": "D",
-    "solution": "All four classes have probability $1/4$. Each contributes $-(1/4)\\log_2(1/4)=1/2$ bit, so the total entropy is $4(1/2)=2$ bits.",
+    "solution": "A split sends a random training example to each child with probability equal to that child’s sample fraction. This is why post-split impurity is a weighted average. A pure child contributes zero Gini impurity and zero entropy.\n\nAll four classes have probability $1/4$. Each contributes $-(1/4)\\log_2(1/4)=1/2$ bit, so the total entropy is $4(1/2)=2$ bits.",
     "pitfall": "Using natural logs"
   },
   {
@@ -82,7 +82,7 @@
       "Each root-to-leaf path involves at most $3$ tests."
     ],
     "answer": "ACD",
-    "solution": "Internal levels hold at most $1+2+4$ nodes. Depth three permits eight terminal positions. Earlier termination reduces leaf count.",
+    "solution": "A leaf makes one prediction for all examples reaching it. For squared error their mean minimizes the leaf cost. A split can improve training fit by permitting different predictions, at the expense of a larger tree.\n\nInternal levels hold at most $1+2+4$ nodes. Depth three permits eight terminal positions. Earlier termination reduces leaf count.",
     "pitfall": "Counting the root as depth one"
   },
   {
@@ -98,7 +98,7 @@
       "Leaf medians always minimize RSS."
     ],
     "answer": "BC",
-    "solution": "Each leaf solves a constant squared-loss problem. Two children may reuse the parent prediction, so their optimum cannot be worse on training data. Generalization is separate.",
+    "solution": "A leaf makes one prediction for all examples reaching it. For squared error their mean minimizes the leaf cost. A split can improve training fit by permitting different predictions, at the expense of a larger tree.\n\nEach leaf solves a constant squared-loss problem. Two children may reuse the parent prediction, so their optimum cannot be worse on training data. Generalization is separate.",
     "pitfall": "Confusing absolute and squared loss"
   },
   {
@@ -114,7 +114,7 @@
       "$1.5$"
     ],
     "answer": "A",
-    "solution": "Separating the last A from the first B requires $2\\le t<4$. Their midpoint is $3$.",
+    "solution": "A split sends a random training example to each child with probability equal to that child’s sample fraction. This is why post-split impurity is a weighted average. A pure child contributes zero Gini impurity and zero entropy.\n\nSeparating the last A from the first B requires $2\\le t<4$. Their midpoint is $3$.",
     "pitfall": "Splitting within a class"
   },
   {
@@ -125,7 +125,7 @@
     "prompt": "A binary classification node has $10$ positive and $10$ negative examples. A split produces two children of equal size containing $8$ and $2$ positive examples, respectively. What is the decrease in Gini impurity when the child impurities are weighted by their sample proportions?",
     "options": [],
     "answer": "0.18",
-    "solution": "Parent impurity is $0.5$. Each child has impurity $0.32$. Their weighted average is $0.32$, so gain is $0.18$.",
+    "solution": "A split sends a random training example to each child with probability equal to that child’s sample fraction. This is why post-split impurity is a weighted average. A pure child contributes zero Gini impurity and zero entropy.\n\nParent impurity is $0.5$. Each child has impurity $0.32$. Their weighted average is $0.32$, so gain is $0.18$.",
     "pitfall": "Summing unweighted impurities"
   },
   {
@@ -141,7 +141,7 @@
       "A stump can achieve zero training error."
     ],
     "answer": "ABC",
-    "solution": "Either initial split leaves both children balanced. Conditioning on one bit makes the other perfectly informative, but a strictly positive root requirement blocks that move.",
+    "solution": "A split sends a random training example to each child with probability equal to that child’s sample fraction. This is why post-split impurity is a weighted average. A pure child contributes zero Gini impurity and zero entropy.\n\nEither initial split leaves both children balanced. Conditioning on one bit makes the other perfectly informative, but a strictly positive root requirement blocks that move.",
     "pitfall": "Equating immediate gain with eventual usefulness"
   },
   {
@@ -157,7 +157,7 @@
       "$6$"
     ],
     "answer": "C",
-    "solution": "Left sizes range from $3$ through $9$ inclusive. That gives $9-3+1=7$ splits.",
+    "solution": "A cut after sorted position $k$ leaves $k$ samples on the left and $12-k$ on the right. Because the values are distinct every gap is usable precisely when both counts meet the minimum.\n\nLeft sizes range from $3$ through $9$ inclusive. That gives $9-3+1=7$ splits.",
     "pitfall": "Dropping an endpoint"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "A node with $16$ samples has four equally represented classes. A split gives one pure child of size $4$ and a second child with the other three classes equally represented. Find the information gain in bits, rounded to two decimal places.",
     "options": [],
     "answer": "0.81",
-    "solution": "Parent entropy is $2$. Child entropy is weighted as $0.75\\log_2 3$. The difference is approximately $0.8113$ bits. The requested rounded gain is $0.81$ bits.",
+    "solution": "A split sends a random training example to each child with probability equal to that child’s sample fraction. This is why post-split impurity is a weighted average. A pure child contributes zero Gini impurity and zero entropy.\n\nParent entropy is $2$. Child entropy is weighted as $0.75\\log_2 3$. The difference is approximately $0.8113$ bits. The requested rounded gain is $0.81$ bits.",
     "pitfall": "Subtracting the unweighted child entropy"
   },
   {
@@ -179,7 +179,7 @@
     "prompt": "A leaf splits into children with $3$ and $5$ observations and respective response means $2$ and $10$. Find the decrease in total RSS after fitting both means.",
     "options": [],
     "answer": "120",
-    "solution": "The parent mean is $7$. The between-group sum is $3(2-7)^2+5(10-7)^2=120$. Within-child errors cancel.",
+    "solution": "A leaf makes one prediction for all examples reaching it. For squared error their mean minimizes the leaf cost. A split can improve training fit by permitting different predictions, at the expense of a larger tree.\n\nThe parent mean is $7$. The between-group sum is $3(2-7)^2+5(10-7)^2=120$. Within-child errors cancel.",
     "pitfall": "Using an unweighted parent mean"
   },
   {
@@ -195,7 +195,7 @@
       "Gain can be negative."
     ],
     "answer": "ABC",
-    "solution": "Insert $wp+(1-w)q$ into $2r(1-r)$ and subtract the two weighted child impurities. Expansion yields the square. The factor $w(1-w)$ peaks at one half.",
+    "solution": "A split sends a random training example to each child with probability equal to that child’s sample fraction. This is why post-split impurity is a weighted average. A pure child contributes zero Gini impurity and zero entropy.\n\nInsert $wp+(1-w)q$ into $2r(1-r)$ and subtract the two weighted child impurities. Expansion yields the square. The factor $w(1-w)$ peaks at one half.",
     "pitfall": "Forgetting the child-size factor"
   },
   {
@@ -211,7 +211,7 @@
       "$6$"
     ],
     "answer": "A",
-    "solution": "Compare $12+4\\alpha$ with $24+\\alpha$. The saved three penalties balance $12$ loss units at $4$.",
+    "solution": "Collapsing the subtree increases the loss by $24-12$ but removes $4-1$ leaf charges. The two choices tie when the saving in charges equals that increase.\n\nCompare $12+4\\alpha$ with $24+\\alpha$. The saved three penalties balance $12$ loss units at $4$.",
     "pitfall": "Dividing by four leaves"
   }
 ]

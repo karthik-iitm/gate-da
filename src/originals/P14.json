@@ -7,7 +7,7 @@
     "prompt": "The cumulative distribution function of $X$ satisfies $F(3)=0.72$. Find $P(X>3)$.",
     "options": [],
     "answer": "0.28",
-    "solution": "By definition $F(3)=P(X\\le3)$. The complementary event is $X>3$, with probability $1-0.72=0.28$.",
+    "solution": "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nBy definition $F(3)=P(X\\le3)$. The complementary event is $X>3$, with probability $1-0.72=0.28$.",
     "pitfall": "Including a possible point mass at $3$ in the upper tail"
   },
   {
@@ -23,7 +23,7 @@
       "$\\lim_{x\\to\\infty}F(x)=1$"
     ],
     "answer": "ABD",
-    "solution": "The events $\\{X\\le x\\}$ grow with $x$ and eventually exhaust the sample space in the limit. For $x_n\\downarrow x$ these events decrease to $\\{X\\le x\\}$, giving right continuity. A constant random variable produces a jump, so differentiability can fail.",
+    "solution": "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nThe events $\\{X\\le x\\}$ grow with $x$ and eventually exhaust the sample space in the limit. For $x_n\\downarrow x$ these events decrease to $\\{X\\le x\\}$, giving right continuity. A constant random variable produces a jump, so differentiability can fail.",
     "pitfall": "Assuming every CDF comes from a continuous density"
   },
   {
@@ -39,7 +39,7 @@
       "$0.85$"
     ],
     "answer": "C",
-    "solution": "Start with all mass up to and including $4$. Remove all mass up to and including $1$. The result is $F(4)-F(1)=0.65$.",
+    "solution": "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nStart with all mass up to and including $4$. Remove all mass up to and including $1$. The result is $F(4)-F(1)=0.65$.",
     "pitfall": "Subtracting the upper tail instead of the lower cumulative mass"
   },
   {
@@ -55,7 +55,7 @@
       "$P(X>2)=0.2$"
     ],
     "answer": "ACD",
-    "solution": "The left limit is $P(X<2)=0.35$. Subtracting it from $0.8$ gives the atom $0.45$. Complementing the strict and inclusive lower tails gives $0.65$ and $0.2$ respectively.",
+    "solution": "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nThe left limit is $P(X<2)=0.35$. Subtracting it from $0.8$ gives the atom $0.45$. Complementing the strict and inclusive lower tails gives $0.65$ and $0.2$ respectively.",
     "pitfall": "Using the same CDF value for strict and inclusive inequalities"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "For $0\\le x\\le1$, the CDF is $F(x)=x^2$. Find the $81$st percentile.",
     "options": [],
     "answer": "0.9",
-    "solution": "The CDF increases strictly across the unit interval. Solve $x^2=0.81$ on this support to get $x=0.9$.",
+    "solution": "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nThe CDF increases strictly across the unit interval. Solve $x^2=0.81$ on this support to get $x=0.9$.",
     "pitfall": "Using the probability as the quantile itself"
   },
   {
@@ -82,7 +82,7 @@
       "$P(X>5)=0.6$"
     ],
     "answer": "B",
-    "solution": "The difference $F(5)-F(2)$ is zero. An atom at $2$ remains possible because the left limit there is unspecified. The upper tail above $5$ is $1-0.6=0.4$.",
+    "solution": "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nThe difference $F(5)-F(2)$ is zero. An atom at $2$ remains possible because the left limit there is unspecified. The upper tail above $5$ is $1-0.6=0.4$.",
     "pitfall": "Extending a flat segment past its left endpoint"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "A variable equals zero with probability $0.3$. Otherwise it is drawn uniformly from $(0,2)$. Find seven times the median.",
     "options": [],
     "answer": "4",
-    "solution": "For $0<x<2$ the CDF is $0.3+0.35x$. Equating it to $0.5$ gives $x=4/7$. Thus seven times the median is $4$.",
+    "solution": "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nFor $0<x<2$ the CDF is $0.3+0.35x$. Equating it to $0.5$ gives $x=4/7$. Thus seven times the median is $4$.",
     "pitfall": "Ignoring the atom when locating the median"
   },
   {
@@ -109,7 +109,7 @@
       "$0.51$"
     ],
     "answer": "D",
-    "solution": "The maximum is at most $2$ exactly when both variables are at most $2$. By independence this has probability $0.7^2=0.49$. Its complement is $0.51$.",
+    "solution": "A maximum exceeding a threshold is a union of two possibly overlapping events. Taking the complement gives an intersection that can be evaluated directly using the two CDF values.\n\nThe maximum is at most $2$ exactly when both variables are at most $2$. By independence this has probability $0.7^2=0.49$. Its complement is $0.51$.",
     "pitfall": "Requiring both observations to exceed the threshold"
   },
   {
@@ -125,7 +125,7 @@
       "$Q(0.99)=8$"
     ],
     "answer": "ABD",
-    "solution": "The cumulative levels reached at $1$, $3$ and $8$ are $0.2,0.7,1$. The first point reaching a level qualifies even at equality. Hence $Q(0.7)=3$ and the other three stated values follow directly.",
+    "solution": "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nThe cumulative levels reached at $1$, $3$ and $8$ are $0.2,0.7,1$. The first point reaching a level qualifies even at equality. Hence $Q(0.7)=3$ and the other three stated values follow directly.",
     "pitfall": "Moving to the next jump when the cumulative level equals the target"
   },
   {
@@ -141,7 +141,7 @@
       "$\\dfrac9{13}$"
     ],
     "answer": "A",
-    "solution": "The inclusive interval has mass $F(3)-F(1^-)=0.8$. Removing both endpoints leaves $F(3^-)-F(1)=0.45$. Divide to obtain $0.45/0.8=9/16$.",
+    "solution": "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nThe inclusive interval has mass $F(3)-F(1^-)=0.8$. Removing both endpoints leaves $F(3^-)-F(1)=0.45$. Divide to obtain $0.45/0.8=9/16$.",
     "pitfall": "Dropping the endpoint atoms from the conditioning event"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "A nonnegative random variable has survival function $P(X>x)=(1-x/3)^2$ for $0\\le x\\le3$, and zero above $3$. Find $E[X]$.",
     "options": [],
     "answer": "1",
-    "solution": "For nonnegative $X$, integrate its tail probability. With $u=1-x/3$ this gives$$\\begin{aligned}E[X]&=\\int_0^3(1-x/3)^2\\,dx\\\\&=3\\int_0^1u^2\\,du=1.\\end{aligned}$$",
+    "solution": "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nFor nonnegative $X$, integrate its tail probability. With $u=1-x/3$ this gives$$\\begin{aligned}E[X]&=\\int_0^3(1-x/3)^2\\,dx\\\\&=3\\int_0^1u^2\\,du=1.\\end{aligned}$$",
     "pitfall": "Treating the survival function as a density"
   },
   {
@@ -168,7 +168,7 @@
       "$G(0)-G(0^-)=P(X=0)$"
     ],
     "answer": "BCD",
-    "solution": "The event $-X\\le t$ means $X\\ge-t$, so its complement uses the strict lower tail. For $-X<t$, the complement instead includes equality. Their difference at zero is the atom at zero. Taking $X=0$ surely and $t=0$ disproves the first identity.",
+    "solution": "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nThe event $-X\\le t$ means $X\\ge-t$, so its complement uses the strict lower tail. For $-X<t$, the complement instead includes equality. Their difference at zero is the atom at zero. Taking $X=0$ surely and $t=0$ disproves the first identity.",
     "pitfall": "Reversing the inequality without tracking equality"
   },
   {
@@ -179,7 +179,7 @@
     "prompt": "Three independent observations share a CDF with $F(0^-)=0.2$ and $F(0)=0.6$. Find the probability that their median equals zero.",
     "options": [],
     "answer": "0.544",
-    "solution": "The median is at most zero when at least two observations are at most zero. For individual probability $p$ this gives $h(p)=3p^2-2p^3$. Similarly the strict event uses the left limit. Subtract to get $h(0.6)-h(0.2)=0.648-0.104=0.544$.",
+    "solution": "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nThe median is at most zero when at least two observations are at most zero. For individual probability $p$ this gives $h(p)=3p^2-2p^3$. Similarly the strict event uses the left limit. Subtract to get $h(0.6)-h(0.2)=0.648-0.104=0.544$.",
     "pitfall": "Counting only samples with at least two zeros"
   },
   {
@@ -195,7 +195,7 @@
       "$P(U\\le3/4)=3/4$"
     ],
     "answer": "ACD",
-    "solution": "The zero atom maps to $1/2$. On the continuous component, $F(x)=(1+x)/2$, so the transformed component is uniform on $(1/2,1)$ with mean $3/4$. The overall mean is $(1/2+3/4)/2=5/8$. At $3/4$ the cumulative mass is $1/2+(1/2)(1/2)=3/4$.",
+    "solution": "The usual uniform law for $F(X)$ assumes a continuous CDF. Here the atom at zero keeps its full probability at one transformed value. For a positive $x<1$ the cumulative mass combines that atom and half the uniform interval length.\n\nThe zero atom maps to $1/2$. On the continuous component, $F(x)=(1+x)/2$, so the transformed component is uniform on $(1/2,1)$ with mean $3/4$. The overall mean is $(1/2+3/4)/2=5/8$. At $3/4$ the cumulative mass is $1/2+(1/2)(1/2)=3/4$.",
     "pitfall": "Applying the continuous probability integral transform across a jump"
   },
   {
@@ -211,7 +211,7 @@
       "$\\dfrac{13}{16}$"
     ],
     "answer": "B",
-    "solution": "For $1/4<p\\le1/2$ invert the first rising segment to get $Q(p)=4p-1$. For $1/2<p\\le3/4$, the gap pushes the inverse to $Q(p)=2+2(p-1/2)$. Each interval has width $1/4$. Their average heights are $1/2$ and $9/4$, so the integral is $1/8+9/16=11/16$.",
+    "solution": "The CDF includes mass at its argument. Thus $F(a^-)=P(X<a)$ and $F(a)-F(a^-)=P(X=a)$. For a closed interval subtract $F(a^-)$ from $F(b)$ so that the lower endpoint stays in the count.\n\nFor $1/4<p\\le1/2$ invert the first rising segment to get $Q(p)=4p-1$. For $1/2<p\\le3/4$, the gap pushes the inverse to $Q(p)=2+2(p-1/2)$. Each interval has width $1/4$. Their average heights are $1/2$ and $9/4$, so the integral is $1/8+9/16=11/16$.",
     "pitfall": "Interpolating across a gap in the support"
   }
 ]

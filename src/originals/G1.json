@@ -12,7 +12,7 @@
       "a"
     ],
     "answer": "A",
-    "solution": "The initial h in “hour” is silent. The first sound is a vowel, so the indefinite article is “an”.",
+    "solution": "Compare “an hour” with “a house”. The spelling starts the same way, but only the second word begins with a pronounced consonant.\n\nThe initial h in “hour” is silent. The first sound is a vowel, so the indefinite article is “an”.",
     "pitfall": "Choosing by spelling alone"
   },
   {
@@ -28,7 +28,7 @@
       "are sitting"
     ],
     "answer": "A",
-    "solution": "The head is the singular noun “box”. The plural “keys” belongs to the modifying phrase, so the habitual present form is “sits”.",
+    "solution": "Identify the word or phrase that controls agreement. Temporarily removing descriptions between the subject and verb makes the number of the subject easier to hear.\n\nThe head is the singular noun “box”. The plural “keys” belongs to the modifying phrase, so the habitual present form is “sits”.",
     "pitfall": "Matching the nearest noun"
   },
   {
@@ -44,7 +44,7 @@
       "The bag is light."
     ],
     "answer": "AD",
-    "solution": "The word describes the bag and the breeze. It names an action in the request and a thing that faded in the other sentence.",
+    "solution": "A word’s role depends on its position. Compare “a light coat”, “light the lamp” and “the light faded”. Only the first use describes a noun.\n\nThe word describes the bag and the breeze. It names an action in the request and a thing that faded in the other sentence.",
     "pitfall": "Assuming the same word always has the same function"
   },
   {
@@ -60,7 +60,7 @@
       "by, with"
     ],
     "answer": "A",
-    "solution": "A design differs from another design and conforms to a standard. “By” could introduce a measured difference, which the draft is not.",
+    "solution": "Substitute a full phrase for each blank. The relation being expressed, such as a comparison, a location or a duration, determines which preposition belongs there.\n\nA design differs from another design and conforms to a standard. “By” could introduce a measured difference, which the draft is not.",
     "pitfall": "Choosing one preposition for both verbs"
   },
   {
@@ -76,7 +76,7 @@
       "have been working"
     ],
     "answer": "D",
-    "solution": "The present perfect continuous links Monday to the ongoing activity. The past perfect would require a past reference point.",
+    "solution": "Place the reference time on a timeline first. A perfect construction looks back from that reference time. A continuous form emphasizes the duration of an activity leading up to it.\n\nThe present perfect continuous links Monday to the ongoing activity. The past perfect would require a past reference point.",
     "pitfall": "Using the simple present for duration"
   },
   {
@@ -92,7 +92,7 @@
       "Because it rained, play continued."
     ],
     "answer": "AC",
-    "solution": "“Although” introduces a clause and “despite” takes a noun phrase. “Because” supplies a cause. “In spite of” cannot directly introduce the finite clause shown.",
+    "solution": "The contrast survives in both “although it rained” and “despite the rain”. Changing the connector also changes the grammatical form that follows it.\n\n“Although” introduces a clause and “despite” takes a noun phrase. “Because” supplies a cause. “In spite of” cannot directly introduce the finite clause shown.",
     "pitfall": "Checking grammar without checking meaning"
   },
   {
@@ -108,7 +108,7 @@
       "has left"
     ],
     "answer": "B",
-    "solution": "The past perfect marks a completed departure before another past event. Present and future forms change the time frame.",
+    "solution": "Place the reference time on a timeline first. A perfect construction looks back from that reference time. A continuous form emphasizes the duration of an activity leading up to it.\n\nThe past perfect marks a completed departure before another past event. Present and future forms change the time frame.",
     "pitfall": "Anchoring the departure to the present"
   },
   {
@@ -124,7 +124,7 @@
       "how results are interpreted"
     ],
     "answer": "A",
-    "solution": "The shared infinitive marker governs frame, collect and interpret. The other choices switch to a participle, noun phrase or clause.",
+    "solution": "Read each item separately after the common opening. If one item needs a different opening to form a sentence, the list has lost parallel structure.\n\nThe shared infinitive marker governs frame, collect and interpret. The other choices switch to a participle, noun phrase or clause.",
     "pitfall": "Matching meaning alone"
   },
   {
@@ -140,7 +140,7 @@
       "The researcher whom replied sent a chart."
     ],
     "answer": "ABC",
-    "solution": "“Whom” is the object of “to”, “who” is the subject of “replied”, and “whose” marks possession. An object form cannot serve as the subject of “replied”.",
+    "solution": "Replace the relative pronoun temporarily with “she”, “her” or “her own”. The resulting subject, object or possessive role decides the form even when the pronoun precedes the verb.\n\n“Whom” is the object of “to”, “who” is the subject of “replied”, and “whose” marks possession. An object form cannot serve as the subject of “replied”.",
     "pitfall": "Using whom whenever the antecedent is a person"
   },
   {
@@ -156,7 +156,7 @@
       "Having checked the wiring, the pin seemed loose."
     ],
     "answer": "B",
-    "solution": "The opening phrase describes the person doing the checking. That person should be the grammatical subject of the main clause. Only the version with the technician as subject does this.",
+    "solution": "Expand the opening phrase into “while someone was checking”. The reader expects that someone to be named immediately after the opening phrase.\n\nThe opening phrase describes the person doing the checking. That person should be the grammatical subject of the main clause. Only the version with the technician as subject does this.",
     "pitfall": "Letting a nearby object stand in for the subject"
   },
   {
@@ -172,7 +172,7 @@
       "had caught, will be"
     ],
     "answer": "A",
-    "solution": "An unreal past condition takes “had caught”. Its imagined present result takes “would be”. A result completed in the past would require a different form.",
+    "solution": "Place the reference time on a timeline first. A perfect construction looks back from that reference time. A continuous form emphasizes the duration of an activity leading up to it.\n\nAn unreal past condition takes “had caught”. Its imagined present result takes “would be”. A result completed in the past would require a different form.",
     "pitfall": "Putting both clauses in the same time frame"
   },
   {
@@ -188,7 +188,7 @@
       "A number of seats are vacant."
     ],
     "answer": "ABD",
-    "solution": "“A number of” means several, while “the number” refers to one total. “Each” and “more than one” take singular verbs in these constructions.",
+    "solution": "Identify the word or phrase that controls agreement. Temporarily removing descriptions between the subject and verb makes the number of the subject easier to hear.\n\n“A number of” means several, while “the number” refers to one total. “Each” and “more than one” take singular verbs in these constructions.",
     "pitfall": "Matching every verb to seats"
   },
   {
@@ -204,7 +204,7 @@
       "Repair the maps, which are damaged."
     ],
     "answer": "C",
-    "solution": "The integrated clause “that are damaged” identifies which maps to repair. The comma versions present damage as additional information about the whole referenced set.",
+    "solution": "Compare “the files that are open” with “the files, which are open”. The first picks out a subset. The second adds a comment about files already identified.\n\nThe integrated clause “that are damaged” identifies which maps to repair. The comma versions present damage as additional information about the whole referenced set.",
     "pitfall": "Treating commas as optional pauses"
   },
   {
@@ -220,7 +220,7 @@
       "Rarely did the panel faced such a choice."
     ],
     "answer": "B",
-    "solution": "Fronted “rarely” triggers subject–auxiliary inversion. “Has” precedes “the panel”, while the participle “faced” remains after the subject.",
+    "solution": "Start with ordinary word order and move the negative-frequency expression to the front. English then uses the auxiliary placement heard in the corresponding question.\n\nFronted “rarely” triggers subject–auxiliary inversion. “Has” precedes “the panel”, while the participle “faced” remains after the subject.",
     "pitfall": "Moving the entire verb phrase"
   },
   {
@@ -236,7 +236,7 @@
       "Ravi was the only person to whom Mira sent the draft."
     ],
     "answer": "CD",
-    "solution": "Placing “only” before the recipient phrase or describing Ravi as the sole recipient excludes other recipients. Restricting the sender or the item leaves other recipients possible.",
+    "solution": "Ask what alternative is being ruled out. “Only Ravi sent it” excludes other senders but allows Ravi to send it to several people.\n\nPlacing “only” before the recipient phrase or describing Ravi as the sole recipient excludes other recipients. Restricting the sender or the item leaves other recipients possible.",
     "pitfall": "Moving a focus word without tracking its scope"
   }
 ]

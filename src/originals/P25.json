@@ -7,7 +7,7 @@
     "prompt": "In $200$ independent categorical observations, a null model assigns probability $0.15$ to category A. Find its expected count.",
     "options": [],
     "answer": "30",
-    "solution": "Let $I_i$ indicate that observation $i$ falls in category A. The count is $\\sum_i I_i$. Each indicator has expectation $0.15$, so linearity gives $200(0.15)=30$.",
+    "solution": "Pearson’s statistic adds $(O-E)^2/E$ across cells. The expected counts come from the fitted null model. Each independent constraint, such as a fixed total, removes one freely varying count from the reference degrees of freedom.\n\nLet $I_i$ indicate that observation $i$ falls in category A. The count is $\\sum_i I_i$. Each indicator has expectation $0.15$, so linearity gives $200(0.15)=30$.",
     "pitfall": "Using the observed proportion instead of the null probability"
   },
   {
@@ -23,7 +23,7 @@
       "$36$"
     ],
     "answer": "B",
-    "solution": "Square the difference and divide by the expectation. The contribution is $(18-12)^2/12=36/12=3$.",
+    "solution": "Pearson’s statistic adds $(O-E)^2/E$ across cells. The expected counts come from the fitted null model. Each independent constraint, such as a fixed total, removes one freely varying count from the reference degrees of freedom.\n\nSquare the difference and divide by the expectation. The contribution is $(18-12)^2/12=36/12=3$.",
     "pitfall": "Dividing by the observed count"
   },
   {
@@ -39,7 +39,7 @@
       "Zero observed counts contribute their expected counts."
     ],
     "answer": "ACD",
-    "solution": "The fixed total leaves four free count deviations. Expected counts sum to the total. Squared standardized departures accumulate in the upper tail. With $O=0$, the contribution is $E^2/E=E$.",
+    "solution": "Pearson’s statistic adds $(O-E)^2/E$ across cells. The expected counts come from the fitted null model. Each independent constraint, such as a fixed total, removes one freely varying count from the reference degrees of freedom.\n\nThe fixed total leaves four free count deviations. Expected counts sum to the total. Squared standardized departures accumulate in the upper tail. With $O=0$, the contribution is $E^2/E=E$.",
     "pitfall": "Dropping a category simply because its observed count is zero"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "A contingency table has grand total $120$. For a cell with row total $30$ and column total $48$, find the fitted count under independence.",
     "options": [],
     "answer": "12",
-    "solution": "The estimated column proportion is $48/120$. Applying it to the row gives $30(48/120)=12$.",
+    "solution": "Pearson’s statistic adds $(O-E)^2/E$ across cells. The expected counts come from the fitted null model. Each independent constraint, such as a fixed total, removes one freely varying count from the reference degrees of freedom.\n\nThe estimated column proportion is $48/120$. Applying it to the row gives $30(48/120)=12$.",
     "pitfall": "Using the product of margins without dividing by the total"
   },
   {
@@ -66,7 +66,7 @@
       "$9$"
     ],
     "answer": "C",
-    "solution": "With margins fixed, the first three rows and four columns determine the remaining entries. Thus $(4-1)(5-1)=12$ deviations are free.",
+    "solution": "Pearson’s statistic adds $(O-E)^2/E$ across cells. The expected counts come from the fitted null model. Each independent constraint, such as a fixed total, removes one freely varying count from the reference degrees of freedom.\n\nWith margins fixed, the first three rows and four columns determine the remaining entries. Thus $(4-1)(5-1)=12$ deviations are free.",
     "pitfall": "Subtracting only the grand-total constraint"
   },
   {
@@ -82,7 +82,7 @@
       "The usual $p$-value uses the upper tail."
     ],
     "answer": "ABD",
-    "solution": "Every term is a squared deviation divided by a positive number. Only perfect agreement makes all terms vanish. Larger discrepancies correspond to larger statistics and smaller upper-tail probabilities.",
+    "solution": "Pearson’s statistic adds $(O-E)^2/E$ across cells. The expected counts come from the fitted null model. Each independent constraint, such as a fixed total, removes one freely varying count from the reference degrees of freedom.\n\nEvery term is a squared deviation divided by a positive number. Only perfect agreement makes all terms vanish. Larger discrepancies correspond to larger statistics and smaller upper-tail probabilities.",
     "pitfall": "Applying a two-tailed rule to an already squared discrepancy"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "A fully specified model predicts probabilities $0.2,0.3,0.5$. The observed counts are $25,30,45$. Find the Pearson goodness-of-fit statistic.",
     "options": [],
     "answer": "1.75",
-    "solution": "The expected counts are $20,30,50$. The middle contribution is zero. The remaining terms sum to $25/20+25/50=1.75$.",
+    "solution": "Pearson’s statistic adds $(O-E)^2/E$ across cells. The expected counts come from the fitted null model. Each independent constraint, such as a fixed total, removes one freely varying count from the reference degrees of freedom.\n\nThe expected counts are $20,30,50$. The middle contribution is zero. The remaining terms sum to $25/20+25/50=1.75$.",
     "pitfall": "Squaring the sum of signed discrepancies"
   },
   {
@@ -109,7 +109,7 @@
       "$7$"
     ],
     "answer": "A",
-    "solution": "The total removes one dimension and fitting two independent parameters removes two more. The reference degrees of freedom are $7-1-2=4$.",
+    "solution": "Pearson’s statistic adds $(O-E)^2/E$ across cells. The expected counts come from the fitted null model. Each independent constraint, such as a fixed total, removes one freely varying count from the reference degrees of freedom.\n\nThe total removes one dimension and fitting two independent parameters removes two more. The reference degrees of freedom are $7-1-2=4$.",
     "pitfall": "Treating fitted parameters as fixed in advance"
   },
   {
@@ -125,7 +125,7 @@
       "A zero observed cell necessarily makes Pearson’s statistic undefined."
     ],
     "answer": "BC",
-    "solution": "The large-sample approximation can be poor in sparse cells even with a large total. Conditioning on both margins gives Fisher’s hypergeometric calculation. A zero observation is permitted when its expected count is positive.",
+    "solution": "Pearson’s statistic adds $(O-E)^2/E$ across cells. The expected counts come from the fitted null model. Each independent constraint, such as a fixed total, removes one freely varying count from the reference degrees of freedom.\n\nThe large-sample approximation can be poor in sparse cells even with a large total. Conditioning on both margins gives Fisher’s hypergeometric calculation. A zero observation is permitted when its expected count is positive.",
     "pitfall": "Checking only the grand total"
   },
   {
@@ -136,7 +136,7 @@
     "prompt": "Two rows of a table are $(30,10)$ and $(10,30)$. Find Pearson’s statistic for independence without continuity correction.",
     "options": [],
     "answer": "20",
-    "solution": "All four margins are $40$ and the total is $80$, giving expected count $20$ throughout. Each contribution is $10^2/20=5$. Summing four gives $20$.",
+    "solution": "Pearson’s statistic adds $(O-E)^2/E$ across cells. The expected counts come from the fitted null model. Each independent constraint, such as a fixed total, removes one freely varying count from the reference degrees of freedom.\n\nAll four margins are $40$ and the total is $80$, giving expected count $20$ throughout. Each contribution is $10^2/20=5$. Summing four gives $20$.",
     "pitfall": "Adding only one row of contributions"
   },
   {
@@ -152,7 +152,7 @@
       "$5$"
     ],
     "answer": "B",
-    "solution": "Combining two categories leaves five cells. Subtract one for the total and one for fitting the parameter from the pooled data, leaving three.",
+    "solution": "Pearson’s statistic adds $(O-E)^2/E$ across cells. The expected counts come from the fitted null model. Each independent constraint, such as a fixed total, removes one freely varying count from the reference degrees of freedom.\n\nCombining two categories leaves five cells. Subtract one for the total and one for fitting the parameter from the pooled data, leaving three.",
     "pitfall": "Subtracting two categories when merging a pair"
   },
   {
@@ -168,7 +168,7 @@
       "The Pearson statistic scales by $k$."
     ],
     "answer": "ACD",
-    "solution": "The two margins scale by $k$ and the total also scales by $k$, so the fitted counts scale by $k$. Each numerator scales by $k^2$ and its denominator by $k$. The table dimensions stay fixed. Duplicated records would still require caution about independence.",
+    "solution": "Pearson’s statistic adds $(O-E)^2/E$ across cells. The expected counts come from the fitted null model. Each independent constraint, such as a fixed total, removes one freely varying count from the reference degrees of freedom.\n\nThe two margins scale by $k$ and the total also scales by $k$, so the fitted counts scale by $k$. Each numerator scales by $k^2$ and its denominator by $k$. The table dimensions stay fixed. Duplicated records would still require caution about independence.",
     "pitfall": "Scaling the numerator but leaving the denominator unchanged"
   },
   {
@@ -179,7 +179,7 @@
     "prompt": "Two independent groups of $60$ each have $75$ successes in total. The observed odds of success in the first group are three times the observed odds in the second. Find Pearson’s uncorrected chi-squared statistic for independence.",
     "options": [],
     "answer": "8",
-    "solution": "Let $x$ be the first success count. The second is $75-x$. Equating the observed odds gives$$x(x-15)=3(60-x)(75-x).$$The roots are $45$ and $150$, of which only $45$ is feasible. Thus the success counts are $45$ and $30$. Each row has expected counts $37.5$ and $22.5$, with absolute deviations $7.5$. Hence$$2(7.5)^2\\left(\\frac1{37.5}+\\frac1{22.5}\\right)=8.$$",
+    "solution": "Pearson’s statistic adds $(O-E)^2/E$ across cells. The expected counts come from the fitted null model. Each independent constraint, such as a fixed total, removes one freely varying count from the reference degrees of freedom.\n\nLet $x$ be the first success count. The second is $75-x$. Equating the observed odds gives$$x(x-15)=3(60-x)(75-x).$$The roots are $45$ and $150$, of which only $45$ is feasible. Thus the success counts are $45$ and $30$. Each row has expected counts $37.5$ and $22.5$, with absolute deviations $7.5$. Hence$$2(7.5)^2\\left(\\frac1{37.5}+\\frac1{22.5}\\right)=8.$$",
     "pitfall": "Treating an odds ratio as a ratio of success probabilities"
   },
   {
@@ -195,7 +195,7 @@
       "The reference law has one degree of freedom."
     ],
     "answer": "ACD",
-    "solution": "The $200$ trials contain $40+2(30)=100$ successes. At $\\hat p=1/2$ the fitted counts are $25,50,25$. The statistic is $25/25+100/50+25/25=4$. Three cells minus the total and one fitted parameter leave one degree of freedom.",
+    "solution": "Pearson’s statistic adds $(O-E)^2/E$ across cells. The expected counts come from the fitted null model. Each independent constraint, such as a fixed total, removes one freely varying count from the reference degrees of freedom.\n\nThe $200$ trials contain $40+2(30)=100$ successes. At $\\hat p=1/2$ the fitted counts are $25,50,25$. The statistic is $25/25+100/50+25/25=4$. Three cells minus the total and one fitted parameter leave one degree of freedom.",
     "pitfall": "Treating the fitted binomial probabilities as a fully specified null"
   },
   {
@@ -211,7 +211,7 @@
       "Always"
     ],
     "answer": "C",
-    "solution": "Write $r_i=O_i/E_i$. Expanding the old sum minus the merged contribution yields$$\\frac{E_1E_2}{E_1+E_2}(r_1-r_2)^2.$$The coefficient is positive, so equality requires identical ratios. Equal nonunit ratios also work even if the observations differ.",
+    "solution": "Expanding $(O-E)^2/E$ gives $O^2/E-2O+E$. The last two terms are additive, so they cancel when comparing before and after merging. The only difference is $\\sum_i O_i^2/E_i-(O_1+O_2)^2/(E_1+E_2)$.\n\nWrite $r_i=O_i/E_i$. Expanding the old sum minus the merged contribution yields$$\\frac{E_1E_2}{E_1+E_2}(r_1-r_2)^2.$$The coefficient is positive, so equality requires identical ratios. Equal nonunit ratios also work even if the observations differ.",
     "pitfall": "Comparing absolute residuals instead of relative residuals"
   }
 ]

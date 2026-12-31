@@ -12,7 +12,7 @@
       "$0.25$"
     ],
     "answer": "D",
-    "solution": "The value lies $10$ units into a range of $40$. The scaled value is $10/40=0.25$.",
+    "solution": "An affine rescaling $y=ax+b$ changes the mean to $a\\bar x+b$ and the standard deviation to $|a|s$. Offsets cancel in differences. Grouping values into bins can instead lose the differences within each bin.\n\nThe value lies $10$ units into a range of $40$. The scaled value is $10/40=0.25$.",
     "pitfall": "Dividing by the maximum alone"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A feature has mean $40$ and standard deviation $6$. What is the z-score of $31$?",
     "options": [],
     "answer": "-1.5",
-    "solution": "The signed deviation is $31-40=-9$. Dividing by $6$ yields $-1.5$.",
+    "solution": "An affine rescaling $y=ax+b$ changes the mean to $a\\bar x+b$ and the standard deviation to $|a|s$. Offsets cancel in differences. Grouping values into bins can instead lose the differences within each bin.\n\nThe signed deviation is $31-40=-9$. Dividing by $6$ yields $-1.5$.",
     "pitfall": "Using absolute distance"
   },
   {
@@ -39,7 +39,7 @@
       "Equality of values"
     ],
     "answer": "ACD",
-    "solution": "Differences are multiplied by three, preserving order and ties. The map is injective, while variance is multiplied by nine.",
+    "solution": "An affine rescaling $y=ax+b$ changes the mean to $a\\bar x+b$ and the standard deviation to $|a|s$. Offsets cancel in differences. Grouping values into bins can instead lose the differences within each bin.\n\nDifferences are multiplied by three, preserving order and ties. The map is injective, while variance is multiplied by nine.",
     "pitfall": "Assuming a shift and a scale have identical effects"
   },
   {
@@ -55,7 +55,7 @@
       "$2$"
     ],
     "answer": "A",
-    "solution": "Width is $20$. The second bin excludes $40$ and the third begins there, so $40$ falls in bin $3$.",
+    "solution": "An affine rescaling $y=ax+b$ changes the mean to $a\\bar x+b$ and the standard deviation to $|a|s$. Offsets cancel in differences. Grouping values into bins can instead lose the differences within each bin.\n\nWidth is $20$. The second bin excludes $40$ and the third begins there, so $40$ falls in bin $3$.",
     "pitfall": "Assigning a boundary twice"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "The sorted data are $2,3,6,9,12,18,20,25,30$. Split them into three consecutive equal-frequency bins. What is the median of the second bin?",
     "options": [],
     "answer": "12",
-    "solution": "The middle bin contains $9,12,18$. Its central observation is $12$.",
+    "solution": "An affine rescaling $y=ax+b$ changes the mean to $a\\bar x+b$ and the standard deviation to $|a|s$. Offsets cancel in differences. Grouping values into bins can instead lose the differences within each bin.\n\nThe middle bin contains $9,12,18$. Its central observation is $12$.",
     "pitfall": "Using equal-width cut points"
   },
   {
@@ -82,7 +82,7 @@
       "Simple random sampling without replacement cannot select the same unit twice."
     ],
     "answer": "BCD",
-    "solution": "Removing units prevents repeat selection. Positive quotas can cover every stratum. Replacement permits recurrence, while convenience does not guarantee uniform inclusion.",
+    "solution": "Separate the chance of selecting an item from its share in the target population. A group oversampled relative to its population share would receive too much weight in a plain sample average.\n\nRemoving units prevents repeat selection. Positive quotas can cover every stratum. Replacement permits recurrence, while convenience does not guarantee uniform inclusion.",
     "pitfall": "Treating equal values as the same unit"
   },
   {
@@ -98,7 +98,7 @@
       "$1$"
     ],
     "answer": "C",
-    "solution": "The transform gives $(60-10)/(50-10)=1.25$. A new value beyond the training maximum can exceed one.",
+    "solution": "An affine rescaling $y=ax+b$ changes the mean to $a\\bar x+b$ and the standard deviation to $|a|s$. Offsets cancel in differences. Grouping values into bins can instead lose the differences within each bin.\n\nThe transform gives $(60-10)/(50-10)=1.25$. A new value beyond the training maximum can exceed one.",
     "pitfall": "Refitting on the test observation"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "A stream has runs shown in order. Each original symbol uses one byte and each encoded run stores one byte for the symbol and one for the count. How many bytes are saved?",
     "options": [],
     "answer": "13",
-    "solution": "The stream has $8+2+5+6=21$ symbols. Four pairs need eight bytes, saving $13$. The A runs are separated.",
+    "solution": "Count both the encoded data and what is required to decode it. Short repeated codes save space only when the savings exceed overhead such as run lengths or a dictionary.\n\nThe stream has $8+2+5+6=21$ symbols. Four pairs need eight bytes, saving $13$. The A runs are separated.",
     "pitfall": "Combining nonadjacent runs",
     "figure": {
       "path": "illustrations/B12-08.svg",
@@ -129,7 +129,7 @@
       "Within-bin distances can be lost."
     ],
     "answer": "ACD",
-    "solution": "Ordered bins define a nondecreasing map. They collapse within-bin differences and changing boundaries can move observations, but order cannot reverse.",
+    "solution": "An affine rescaling $y=ax+b$ changes the mean to $a\\bar x+b$ and the standard deviation to $|a|s$. Offsets cancel in differences. Grouping values into bins can instead lose the differences within each bin.\n\nOrdered bins define a nondecreasing map. They collapse within-bin differences and changing boundaries can move observations, but order cannot reverse.",
     "pitfall": "Mistaking monotonicity for invertibility"
   },
   {
@@ -145,7 +145,7 @@
       "$25$"
     ],
     "answer": "B",
-    "solution": "Weighting by population gives $0.8(10)+0.2(40)=16$. The unweighted mean of $25$ reflects the balanced sample instead.",
+    "solution": "Separate the chance of selecting an item from its share in the target population. A group oversampled relative to its population share would receive too much weight in a plain sample average.\n\nWeighting by population gives $0.8(10)+0.2(40)=16$. The unweighted mean of $25$ reflects the balanced sample instead.",
     "pitfall": "Weighting by sample size"
   },
   {
@@ -156,7 +156,7 @@
     "prompt": "A column has $1000$ entries drawn from $16$ distinct eight-byte strings. Store each string once and bit-pack fixed-length codes of minimum width. Ignore all other metadata. How many bytes are required?",
     "options": [],
     "answer": "628",
-    "solution": "The dictionary takes $16(8)=128$ bytes. Four bits per entry use $500$ bytes, giving $628$ in total.",
+    "solution": "Three bits distinguish only $2^3=8$ strings, while four distinguish all $16$. Packing two four-bit codes per byte avoids wasting a half-byte for every entry.\n\nThe dictionary takes $16(8)=128$ bytes. Four bits per entry use $500$ bytes, giving $628$ in total.",
     "pitfall": "Forgetting the dictionary itself"
   },
   {
@@ -172,7 +172,7 @@
       "The ordering of the original values reverses."
     ],
     "answer": "ABC",
-    "solution": "The minimum stays zero and the positive range increases. All old scaled values are multiplied by the same positive factor below one, preserving order and shrinking gaps.",
+    "solution": "An affine rescaling $y=ax+b$ changes the mean to $a\\bar x+b$ and the standard deviation to $|a|s$. Offsets cancel in differences. Grouping values into bins can instead lose the differences within each bin.\n\nThe minimum stays zero and the positive range increases. All old scaled values are multiplied by the same positive factor below one, preserving order and shrinking gaps.",
     "pitfall": "Assuming preprocessing is fixed after refitting"
   },
   {
@@ -188,7 +188,7 @@
       "$\\dfrac{1}{5}$"
     ],
     "answer": "A",
-    "solution": "There are $\\binom83=56$ anomaly-free triples out of $\\binom{10}3=120$. Their ratio is $7/15$. Independent draws would give a different result.",
+    "solution": "Separate the chance of selecting an item from its share in the target population. A group oversampled relative to its population share would receive too much weight in a plain sample average.\n\nThere are $\\binom83=56$ anomaly-free triples out of $\\binom{10}3=120$. Their ratio is $7/15$. Independent draws would give a different result.",
     "pitfall": "Using replacement probabilities"
   },
   {
@@ -199,7 +199,7 @@
     "prompt": "Replace every value by the mean of its indicated bin. What is the total squared reconstruction error over both bins?",
     "options": [],
     "answer": "16",
-    "solution": "The means are $4$ and $10$. The first contributes $4+0+4=8$ and the second $4+4=8$. Total error is $16$.",
+    "solution": "An affine rescaling $y=ax+b$ changes the mean to $a\\bar x+b$ and the standard deviation to $|a|s$. Offsets cancel in differences. Grouping values into bins can instead lose the differences within each bin.\n\nThe means are $4$ and $10$. The first contributes $4+0+4=8$ and the second $4+4=8$. Total error is $16$.",
     "pitfall": "Using a single global mean",
     "figure": {
       "path": "illustrations/B12-14.svg",
@@ -219,7 +219,7 @@
       "The original fixed-length strings themselves form a valid lossless code."
     ],
     "answer": "ACD",
-    "solution": "Only $2^n-1$ shorter strings exist for $2^n$ inputs. A one-to-one code can shorten selected inputs, but cannot shorten all. A shared codeword would make decoding ambiguous. Keeping the original strings is the identity code.",
+    "solution": "Count both the encoded data and what is required to decode it. Short repeated codes save space only when the savings exceed overhead such as run lengths or a dictionary.\n\nOnly $2^n-1$ shorter strings exist for $2^n$ inputs. A one-to-one code can shorten selected inputs, but cannot shorten all. A shared codeword would make decoding ambiguous. Keeping the original strings is the identity code.",
     "pitfall": "Assuming compressibility is universal"
   }
 ]

@@ -7,7 +7,7 @@
     "prompt": "Compute the Euclidean distance from $(2,3)$ to $(5,7)$.",
     "options": [],
     "answer": "5",
-    "solution": "The coordinate differences are $3$ and $4$. Their squared sum is $25$, so distance is $5$.",
+    "solution": "A neighbour rule first ranks points by distance and then combines the selected targets. Squaring nonnegative distances preserves their ranking, but actual distances are needed if they determine voting weights.\n\nThe coordinate differences are $3$ and $4$. Their squared sum is $25$, so distance is $5$.",
     "pitfall": "Reporting squared distance"
   },
   {
@@ -23,7 +23,7 @@
       "Majority vote for classification"
     ],
     "answer": "BCD",
-    "solution": "Votes aggregate categories and averages aggregate quantitative targets. Distance weights emphasize nearby points. Selecting a maximum does not implement either ordinary rule.",
+    "solution": "A neighbour rule first ranks points by distance and then combines the selected targets. Squaring nonnegative distances preserves their ranking, but actual distances are needed if they determine voting weights.\n\nVotes aggregate categories and averages aggregate quantitative targets. Distance weights emphasize nearby points. Selecting a maximum does not implement either ordinary rule.",
     "pitfall": "Averaging arbitrary class codes"
   },
   {
@@ -39,7 +39,7 @@
       "B"
     ],
     "answer": "D",
-    "solution": "The distances from $6$ to the three training inputs are $6$, $2$ and $4$, respectively. The nearest input is $4$, whose label is B.",
+    "solution": "A neighbour rule first ranks points by distance and then combines the selected targets. Squaring nonnegative distances preserves their ranking, but actual distances are needed if they determine voting weights.\n\nThe distances from $6$ to the three training inputs are $6$, $2$ and $4$, respectively. The nearest input is $4$, whose label is B.",
     "pitfall": "Choosing the largest coordinate"
   },
   {
@@ -55,7 +55,7 @@
       "Distinct training inputs rule out equal distances to the query."
     ],
     "answer": "AB",
-    "solution": "Two equal counts would sum to an even number. Three neighbours can vote once per class. Distances may coincide and a local majority can disagree with a training label.",
+    "solution": "A neighbour rule first ranks points by distance and then combines the selected targets. Squaring nonnegative distances preserves their ranking, but actual distances are needed if they determine voting weights.\n\nTwo equal counts would sum to an even number. Three neighbours can vote once per class. Distances may coincide and a local majority can disagree with a training label.",
     "pitfall": "Confusing vote ties and distance ties"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "The nearest three responses are $3$, $7$ and $14$ in increasing distance order. Find the uniform $3$-NN regression prediction.",
     "options": [],
     "answer": "8",
-    "solution": "Uniform weighting assigns each of the three neighbours weight $1/3$. The prediction is the arithmetic mean $(3+7+14)/3=8$.",
+    "solution": "A neighbour rule first ranks points by distance and then combines the selected targets. Squaring nonnegative distances preserves their ranking, but actual distances are needed if they determine voting weights.\n\nUniform weighting assigns each of the three neighbours weight $1/3$. The prediction is the arithmetic mean $(3+7+14)/3=8$.",
     "pitfall": "Weighting by rank"
   },
   {
@@ -82,7 +82,7 @@
       "Tie"
     ],
     "answer": "C",
-    "solution": "All $30$ samples vote regardless of query location. The majority is positive.",
+    "solution": "A neighbour rule first ranks points by distance and then combines the selected targets. Squaring nonnegative distances preserves their ranking, but actual distances are needed if they determine voting weights.\n\nAll $30$ samples vote regardless of query location. The majority is positive.",
     "pitfall": "Assuming locality at every $k$"
   },
   {
@@ -98,7 +98,7 @@
       "A then B"
     ],
     "answer": "D",
-    "solution": "Manhattan distances are $3$ and $4$. Squared Euclidean distances are $9$ and $8$. Hence the ordering reverses.",
+    "solution": "A neighbour rule first ranks points by distance and then combines the selected targets. Squaring nonnegative distances preserves their ranking, but actual distances are needed if they determine voting weights.\n\nManhattan distances are $3$ and $4$. Squared Euclidean distances are $9$ and $8$. Hence the ordering reverses.",
     "pitfall": "Comparing squared and unsquared distances"
   },
   {
@@ -114,7 +114,7 @@
       "Uniform positive scaling"
     ],
     "answer": "ACD",
-    "solution": "Translation cancels and rotation preserves distances. Uniform scaling multiplies all distances equally. Unequal coordinate scaling can reverse the ranking of points on different axes.",
+    "solution": "A neighbour rule first ranks points by distance and then combines the selected targets. Squaring nonnegative distances preserves their ranking, but actual distances are needed if they determine voting weights.\n\nTranslation cancels and rotation preserves distances. Uniform scaling multiplies all distances equally. Unequal coordinate scaling can reverse the ranking of points on different axes.",
     "pitfall": "Treating standardization as an isometry"
   },
   {
@@ -125,7 +125,7 @@
     "prompt": "Three neighbours have distances $1$, $2$ and $4$ and responses $2$, $6$ and $8$. Predict by normalized inverse-distance weighting.",
     "options": [],
     "answer": "4",
-    "solution": "Multiply weights by four to get $4,2,1$. The weighted mean is $(8+12+8)/7=4$.",
+    "solution": "A neighbour rule first ranks points by distance and then combines the selected targets. Squaring nonnegative distances preserves their ranking, but actual distances are needed if they determine voting weights.\n\nMultiply weights by four to get $4,2,1$. The weighted mean is $(8+12+8)/7=4$.",
     "pitfall": "Dividing by neighbour count"
   },
   {
@@ -141,7 +141,7 @@
       "Its absolute standard deviation decreases with dimension."
     ],
     "answer": "AB",
-    "solution": "The mismatch indicators are independent fair bits. Thus $D$ is binomial and the standard deviation is $\\sqrt d/2$, giving relative spread $1/\\sqrt d$.",
+    "solution": "For a single coordinate the two independent bits give four equally likely pairs. Only $01$ and $10$ disagree. Summing mismatch indicators over independent coordinates therefore gives mean $d/2$ and variance $d/4$.\n\nThe mismatch indicators are independent fair bits. Thus $D$ is binomial and the standard deviation is $\\sqrt d/2$, giving relative spread $1/\\sqrt d$.",
     "pitfall": "Confusing relative with absolute dispersion"
   },
   {
@@ -157,7 +157,7 @@
       "$0.96$"
     ],
     "answer": "A",
-    "solution": "Sum the probabilities of exactly two and three successes, $3(0.8)^2(0.2)+(0.8)^3=0.896$.",
+    "solution": "A majority of three needs at least two positive labels. With exactly two, there are three positions for the lone negative. With all three positive there is only one pattern.\n\nSum the probabilities of exactly two and three successes, $3(0.8)^2(0.2)+(0.8)^3=0.896$.",
     "pitfall": "Counting only unanimous votes"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "On the line, references at $0$, $4$, $5$ and $12$ carry labels A, B, B and A. Find the length of the region classified B by $1$-NN.",
     "options": [],
     "answer": "6.5",
-    "solution": "Class changes occur at the midpoints $2$ and $8.5$. The internal boundary at $4.5$ does not change label. Length is $8.5-2=6.5$.",
+    "solution": "A neighbour rule first ranks points by distance and then combines the selected targets. Squaring nonnegative distances preserves their ranking, but actual distances are needed if they determine voting weights.\n\nClass changes occur at the midpoints $2$ and $8.5$. The internal boundary at $4.5$ does not change label. Length is $8.5-2=6.5$.",
     "pitfall": "Counting a same-class boundary"
   },
   {
@@ -179,7 +179,7 @@
     "prompt": "At a fixed query the true positive probability is $0.75$. A $1$-NN reference label is an independent draw from that same distribution. Find the probability of misclassification.",
     "options": [],
     "answer": "0.375",
-    "solution": "A mismatch occurs in either order, so the risk is $2(0.75)(0.25)=0.375$.",
+    "solution": "A mistake means the query label and reference label differ. Positive query with negative reference has probability $0.75(0.25)$ by independence. Swapping their roles gives a separate event with the same probability.\n\nA mismatch occurs in either order, so the risk is $2(0.75)(0.25)=0.375$.",
     "pitfall": "Reporting the Bayes error"
   },
   {
@@ -195,7 +195,7 @@
       "$\\lceil\\sqrt n\\rceil$"
     ],
     "answer": "D",
-    "solution": "The square root diverges but its ratio to $n$ vanishes. Fixed choices fail growth and linear choices retain positive sample fractions.",
+    "solution": "The neighbourhood determines which label distribution is sampled. Increasing its size can reduce voting noise, but it may also bring in points with different class probabilities. Conditioning on the query separates these effects.\n\nThe square root diverges but its ratio to $n$ vanishes. Fixed choices fail growth and linear choices retain positive sample fractions.",
     "pitfall": "Increasing $k$ proportionally to $n$"
   },
   {
@@ -211,7 +211,7 @@
       "Prediction variance is $9/k$."
     ],
     "answer": "ACD",
-    "solution": "Condition on locations. Averaging independent responses preserves the mean and divides variance by $k$. Independent test noise adds $9$. Self-including $1$-NN has zero training loss despite test risk $18$.",
+    "solution": "The neighbour indices are chosen entirely from the locations. Since the responses are independent of these locations, selecting neighbours does not change their response distribution. A fresh test label is independent of that average, unlike a training label included in its own prediction.\n\nCondition on locations. Averaging independent responses preserves the mean and divides variance by $k$. Independent test noise adds $9$. Self-including $1$-NN has zero training loss despite test risk $18$.",
     "pitfall": "Omitting test noise"
   }
 ]

@@ -12,7 +12,7 @@
       "False, false"
     ],
     "answer": "B",
-    "solution": "An implication fails only when its premise holds but its conclusion does not. A false premise makes the implication true.",
+    "solution": "The only way $P\\to Q$ fails is $P$ true with $Q$ false. Thus the rule is equivalent to $\\neg P\\lor Q$. To disprove an entailment, find one assignment satisfying all premises while falsifying the conclusion.\n\nAn implication fails only when its premise holds but its conclusion does not. A false premise makes the implication true.",
     "pitfall": "Reading implication as equivalence"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A propositional formula contains four distinct Boolean variables. How many rows are needed for a truth table listing every assignment exactly once?",
     "options": [],
     "answer": "16",
-    "solution": "The independent assignments number $2^4=16$. Repeated occurrences of a variable use the same value.",
+    "solution": "With $n$ independent Boolean inputs there are $2^n$ rows in a complete truth table. A formula selects the rows on which it is true. Two formulas are equivalent precisely when they select the same rows.\n\nThe independent assignments number $2^4=16$. Repeated occurrences of a variable use the same value.",
     "pitfall": "Counting literal occurrences"
   },
   {
@@ -39,7 +39,7 @@
       "$P\\land\\neg P$"
     ],
     "answer": "AC",
-    "solution": "Excluded middle always holds and a conjunction implies its first component. A contradiction is always false. Taking P true and Q false defeats $P\\to(P\\land Q)$.",
+    "solution": "With $n$ independent Boolean inputs there are $2^n$ rows in a complete truth table. A formula selects the rows on which it is true. Two formulas are equivalent precisely when they select the same rows.\n\nExcluded middle always holds and a conjunction implies its first component. A contradiction is always false. Taking P true and Q false defeats $P\\to(P\\land Q)$.",
     "pitfall": "Confusing satisfiability with validity"
   },
   {
@@ -55,7 +55,7 @@
       "$Q\\to P$"
     ],
     "answer": "A",
-    "solution": "Negating $\\neg P\\lor Q$ gives $P\\land\\neg Q$ by De Morgan’s law.",
+    "solution": "The only way $P\\to Q$ fails is $P$ true with $Q$ false. Thus the rule is equivalent to $\\neg P\\lor Q$. To disprove an entailment, find one assignment satisfying all premises while falsifying the conclusion.\n\nNegating $\\neg P\\lor Q$ gives $P\\land\\neg Q$ by De Morgan’s law.",
     "pitfall": "Taking the converse"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "How many assignments to $P,Q,R$ satisfy $(P\\lor Q)\\land\\neg R$?",
     "options": [],
     "answer": "3",
-    "solution": "R must be false. Of four choices for P and Q, only the all-false pair fails. This leaves $3$ assignments.",
+    "solution": "With $n$ independent Boolean inputs there are $2^n$ rows in a complete truth table. A formula selects the rows on which it is true. Two formulas are equivalent precisely when they select the same rows.\n\nR must be false. Of four choices for P and Q, only the all-false pair fails. This leaves $3$ assignments.",
     "pitfall": "Treating inclusive OR as exclusive"
   },
   {
@@ -82,7 +82,7 @@
       "$P\\lor Q$"
     ],
     "answer": "BC",
-    "solution": "If Q held, R would hold. Thus Q is false. The first rule then forces P false as well. The all-false assignment satisfies the premises.",
+    "solution": "The only way $P\\to Q$ fails is $P$ true with $Q$ false. Thus the rule is equivalent to $\\neg P\\lor Q$. To disprove an entailment, find one assignment satisfying all premises while falsifying the conclusion.\n\nIf Q held, R would hold. Thus Q is false. The first rule then forces P false as well. The all-false assignment satisfies the premises.",
     "pitfall": "Inferring that a premise must hold because a rule exists"
   },
   {
@@ -98,7 +98,7 @@
       "$\\neg P\\lor Q\\lor R$"
     ],
     "answer": "C",
-    "solution": "First express the implication as $\\neg P\\lor(Q\\land R)$. Distribute the disjunction over the conjunction to obtain $$(\\neg P\\lor Q)\\land(\\neg P\\lor R).$$ When $P$ is true, both $Q$ and $R$ are required.",
+    "solution": "The only way $P\\to Q$ fails is $P$ true with $Q$ false. Thus the rule is equivalent to $\\neg P\\lor Q$. To disprove an entailment, find one assignment satisfying all premises while falsifying the conclusion.\n\nFirst express the implication as $\\neg P\\lor(Q\\land R)$. Distribute the disjunction over the conjunction to obtain $$(\\neg P\\lor Q)\\land(\\neg P\\lor R).$$ When $P$ is true, both $Q$ and $R$ are required.",
     "pitfall": "Dropping one required conclusion"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "How many assignments to $P,Q,R,S$ satisfy all three implications $P\\to Q$, $Q\\to R$ and $R\\to S$?",
     "options": [],
     "answer": "5",
-    "solution": "Every valid sequence consists of an initial block of false values followed by true values. The false block can have length $0$ through $4$, giving five choices.",
+    "solution": "The only way $P\\to Q$ fails is $P$ true with $Q$ false. Thus the rule is equivalent to $\\neg P\\lor Q$. To disprove an entailment, find one assignment satisfying all premises while falsifying the conclusion.\n\nEvery valid sequence consists of an initial block of false values followed by true values. The false block can have length $0$ through $4$, giving five choices.",
     "pitfall": "Forgetting constant assignments"
   },
   {
@@ -125,7 +125,7 @@
       "$Q\\lor R$"
     ],
     "answer": "CD",
-    "solution": "If $P$ is false, $Q$ must hold. If $P$ is true, $R$ must hold. Hence $Q\\lor R$. The second premise also gives $\\neg R\\to\\neg P$ by contraposition. Taking only $Q$ true refutes the other two claims.",
+    "solution": "The only way $P\\to Q$ fails is $P$ true with $Q$ false. Thus the rule is equivalent to $\\neg P\\lor Q$. To disprove an entailment, find one assignment satisfying all premises while falsifying the conclusion.\n\nIf $P$ is false, $Q$ must hold. If $P$ is true, $R$ must hold. Hence $Q\\lor R$. The second premise also gives $\\neg R\\to\\neg P$ by contraposition. Taking only $Q$ true refutes the other two claims.",
     "pitfall": "Requiring both alternatives"
   },
   {
@@ -141,7 +141,7 @@
       "$R\\lor \\neg Q$"
     ],
     "answer": "B",
-    "solution": "The possible triples $(P,Q,R)$ are $(1,0,1)$ and $(0,1,0)$, with $1$ denoting true. In both, $Q$ and $R$ are opposites. The first triple refutes $P\\to Q$ and the second refutes $R\\lor\\neg Q$.",
+    "solution": "With $n$ independent Boolean inputs there are $2^n$ rows in a complete truth table. A formula selects the rows on which it is true. Two formulas are equivalent precisely when they select the same rows.\n\nThe possible triples $(P,Q,R)$ are $(1,0,1)$ and $(0,1,0)$, with $1$ denoting true. In both, $Q$ and $R$ are opposites. The first triple refutes $P\\to Q$ and the second refutes $R\\lor\\neg Q$.",
     "pitfall": "Treating exactly one as at least one",
     "format": "MSQ"
   },
@@ -153,7 +153,7 @@
     "prompt": "Five propositions are arranged on a cycle. Adjacent propositions cannot both be true. How many assignments satisfy the restriction? Include the all-false assignment.",
     "options": [],
     "answer": "11",
-    "solution": "At most two vertices can be true. There is one empty choice and five singleton choices. Of $\\binom52=10$ pairs, five are adjacent. The total is $1+5+5=11$.",
+    "solution": "The only way $P\\to Q$ fails is $P$ true with $Q$ false. Thus the rule is equivalent to $\\neg P\\lor Q$. To disprove an entailment, find one assignment satisfying all premises while falsifying the conclusion.\n\nAt most two vertices can be true. There is one empty choice and five singleton choices. Of $\\binom52=10$ pairs, five are adjacent. The total is $1+5+5=11$.",
     "pitfall": "Ignoring the closing edge"
   },
   {
@@ -169,7 +169,7 @@
       "$K$ has a satisfying assignment."
     ],
     "answer": "ABC",
-    "solution": "P forces Q, contradicting its negation. There are no countermodels to either conclusion about R. Removing P allows both false, removing the rule allows only P true among P and Q, and removing the last premise allows both true.",
+    "solution": "The only way $P\\to Q$ fails is $P$ true with $Q$ false. Thus the rule is equivalent to $\\neg P\\lor Q$. To disprove an entailment, find one assignment satisfying all premises while falsifying the conclusion.\n\nP forces Q, contradicting its negation. There are no countermodels to either conclusion about R. Removing P allows both false, removing the rule allows only P true among P and Q, and removing the last premise allows both true.",
     "pitfall": "Assuming an inconsistent theory entails nothing"
   },
   {
@@ -185,7 +185,7 @@
       "XOR"
     ],
     "answer": "C",
-    "solution": "NAND applied to two copies of P gives its negation. Negating a NAND gives AND, from which OR follows by De Morgan’s law. AND and XOR preserve the all-zero input, while implication preserves the all-one input.",
+    "solution": "With $n$ independent Boolean inputs there are $2^n$ rows in a complete truth table. A formula selects the rows on which it is true. Two formulas are equivalent precisely when they select the same rows.\n\nNAND applied to two copies of P gives its negation. Negating a NAND gives AND, from which OR follows by De Morgan’s law. AND and XOR preserve the all-zero input, while implication preserves the all-one input.",
     "pitfall": "Assuming every noncommutative connective is complete"
   },
   {
@@ -196,7 +196,7 @@
     "prompt": "Over three Boolean variables, how many unordered pairs of distinct truth assignments agree on the truth value of $(P\\to Q)\\land(Q\\to R)$?",
     "options": [],
     "answer": "12",
-    "solution": "The satisfying rows are precisely the four nondecreasing Boolean triples. The other four falsify the formula. Choosing two rows from either group gives $2\\binom42=12$.",
+    "solution": "The only way $P\\to Q$ fails is $P$ true with $Q$ false. Thus the rule is equivalent to $\\neg P\\lor Q$. To disprove an entailment, find one assignment satisfying all premises while falsifying the conclusion.\n\nThe satisfying rows are precisely the four nondecreasing Boolean triples. The other four falsify the formula. Choosing two rows from either group gives $2\\binom42=12$.",
     "pitfall": "Counting ordered pairs"
   },
   {
@@ -212,7 +212,7 @@
       "$G$ entails $F$ for every value of $P$."
     ],
     "answer": "ABC",
-    "solution": "Setting P false leaves Q and setting P true leaves R. Their disjunction is G. Every model of F satisfies G. With only Q true among Q and R, choosing P true makes F false even though G holds.",
+    "solution": "With $n$ independent Boolean inputs there are $2^n$ rows in a complete truth table. A formula selects the rows on which it is true. Two formulas are equivalent precisely when they select the same rows.\n\nSetting P false leaves Q and setting P true leaves R. Their disjunction is G. Every model of F satisfies G. With only Q true among Q and R, choosing P true makes F false even though G holds.",
     "pitfall": "Replacing existence by a universal condition"
   }
 ]

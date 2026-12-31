@@ -12,7 +12,7 @@
       "The top-right block is $C^T$."
     ],
     "answer": "AD",
-    "solution": "Transposition exchanges the block positions and transposes each block, giving $\\begin{pmatrix}A^T&C^T\\\\ B^T&D^T\\end{pmatrix}$. Neither $B$ nor $D$ is assumed symmetric.",
+    "solution": "A block row acts on a partitioned vector by $[A\\ B](x,y)^T=Ax+By$, with $x$ and $y$ understood as column blocks. Matching the block dimensions tells us which pieces can interact.\n\nTransposition exchanges the block positions and transposes each block, giving $\\begin{pmatrix}A^T&C^T\\\\ B^T&D^T\\end{pmatrix}$. Neither $B$ nor $D$ is assumed symmetric.",
     "pitfall": "Only swapping positions"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A $9\\times8$ matrix is split after row $4$ and column $3$. How many entries are in the lower-right block?",
     "options": [],
     "answer": "25",
-    "solution": "Five rows and five columns remain, giving $5\\cdot5=25$.",
+    "solution": "The lower block begins at row $5$ and the right block begins at column $4$. Subtract the number already assigned to each preceding block from the corresponding full dimension.\n\nFive rows and five columns remain, giving $5\\cdot5=25$.",
     "pitfall": "Using the split indices"
   },
   {
@@ -39,7 +39,7 @@
       "The two matrices must have equal rank."
     ],
     "answer": "C",
-    "solution": "Horizontal concatenation places the rows side by side. Widths may differ.",
+    "solution": "A block row acts on a partitioned vector by $[A\\ B](x,y)^T=Ax+By$, with $x$ and $y$ understood as column blocks. Matching the block dimensions tells us which pieces can interact.\n\nHorizontal concatenation places the rows side by side. Widths may differ.",
     "pitfall": "Confusing horizontal and vertical stacking"
   },
   {
@@ -55,7 +55,7 @@
       "The nullity of $M$ equals the sum of the nullities of $A$ and $B$."
     ],
     "answer": "ACD",
-    "solution": "The two blocks act on separate coordinate groups. Their images and kernels therefore form direct sums, so ranks and nullities add. Expanding the determinant gives $\\det M=\\det A\\det B$. Taking both blocks to be identity matrices rules out addition of determinants.",
+    "solution": "A block row acts on a partitioned vector by $[A\\ B](x,y)^T=Ax+By$, with $x$ and $y$ understood as column blocks. Matching the block dimensions tells us which pieces can interact.\n\nThe two blocks act on separate coordinate groups. Their images and kernels therefore form direct sums, so ranks and nullities add. Expanding the determinant gives $\\det M=\\det A\\det B$. Taking both blocks to be identity matrices rules out addition of determinants.",
     "pitfall": "Adding determinants"
   },
   {
@@ -71,7 +71,7 @@
       "$AX+BY$"
     ],
     "answer": "D",
-    "solution": "Split the inner summation at the block boundary. Its two partial sums are $AX$ and $BY$.",
+    "solution": "A block row acts on a partitioned vector by $[A\\ B](x,y)^T=Ax+By$, with $x$ and $y$ understood as column blocks. Matching the block dimensions tells us which pieces can interact.\n\nSplit the inner summation at the block boundary. Its two partial sums are $AX$ and $BY$.",
     "pitfall": "Pairing crossed blocks"
   },
   {
@@ -82,7 +82,7 @@
     "prompt": "A square matrix is partitioned into four blocks. Its two square diagonal blocks have traces $7$ and $-3$. What is the trace of the full matrix?",
     "options": [],
     "answer": "4",
-    "solution": "Only entries on the two diagonal blocks contribute, giving $7-3=4$.",
+    "solution": "A block row acts on a partitioned vector by $[A\\ B](x,y)^T=Ax+By$, with $x$ and $y$ understood as column blocks. Matching the block dimensions tells us which pieces can interact.\n\nOnly entries on the two diagonal blocks contribute, giving $7-3=4$.",
     "pitfall": "Adding off-diagonal traces"
   },
   {
@@ -98,7 +98,7 @@
       "$M^TM$ is always positive definite."
     ],
     "answer": "BC",
-    "solution": "Block multiplication gives the stated sum and cross term. The latter need not vanish, as $A=B=I$ shows. The quadratic form is $\\Vert Mx\\Vert^2$. For $A=B=I$, the nonzero input $(x,-x)$ with $x\\ne0$ is killed, ruling out strict positivity.",
+    "solution": "A block row acts on a partitioned vector by $[A\\ B](x,y)^T=Ax+By$, with $x$ and $y$ understood as column blocks. Matching the block dimensions tells us which pieces can interact.\n\nBlock multiplication gives the stated sum and cross term. The latter need not vanish, as $A=B=I$ shows. The quadratic form is $\\Vert Mx\\Vert^2$. For $A=B=I$, the nonzero input $(x,-x)$ with $x\\ne0$ is killed, ruling out strict positivity.",
     "pitfall": "Suppressing cross terms"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "If $A$ has rank $4$, find the rank of $\\begin{pmatrix}A&A\\\\A&A\\end{pmatrix}$.",
     "options": [],
     "answer": "4",
-    "solution": "Subtract the first block row from the second and then the first block column from the second. Only one copy remains.",
+    "solution": "Block row subtraction preserves rank, as does block column subtraction. These operations expose the redundant copies.$$ \\begin{pmatrix}A&A\\\\A&A\\end{pmatrix}\\longrightarrow\\begin{pmatrix}A&A\\\\0&0\\end{pmatrix}\\longrightarrow\\begin{pmatrix}A&0\\\\0&0\\end{pmatrix}.$$Only the columns of the first copy contribute independent directions, so the rank is $4$.",
     "pitfall": "Doubling the rank"
   },
   {
@@ -125,7 +125,7 @@
       "$0$"
     ],
     "answer": "B",
-    "solution": "Write the inverse with identity blocks on the diagonal, zero below and $X$ above. Multiplying the two block matrices gives upper-right block $B+X$. The product must be the identity, so $X=-B$.",
+    "solution": "A block row acts on a partitioned vector by $[A\\ B](x,y)^T=Ax+By$, with $x$ and $y$ understood as column blocks. Matching the block dimensions tells us which pieces can interact.\n\nWrite the inverse with identity blocks on the diagonal, zero below and $X$ above. Multiplying the two block matrices gives upper-right block $B+X$. The product must be the identity, so $X=-B$.",
     "pitfall": "Inverting the off-diagonal block"
   },
   {
@@ -141,7 +141,7 @@
       "$M$ is always singular."
     ],
     "answer": "ABC",
-    "solution": "The map sends $(x,y)$ to $(Ay,Bx)$, so image dimensions add. Applying twice gives the products. Identity blocks give an invertible swap with zero trace. The zero diagonal makes the trace zero, regardless of the two off-diagonal blocks.",
+    "solution": "A block row acts on a partitioned vector by $[A\\ B](x,y)^T=Ax+By$, with $x$ and $y$ understood as column blocks. Matching the block dimensions tells us which pieces can interact.\n\nThe map sends $(x,y)$ to $(Ay,Bx)$, so image dimensions add. Applying twice gives the products. Identity blocks give an invertible swap with zero trace. The zero diagonal makes the trace zero, regardless of the two off-diagonal blocks.",
     "pitfall": "Inferring singularity from zeros on the diagonal"
   },
   {
@@ -157,7 +157,7 @@
       "$D-BA^{-1}C$"
     ],
     "answer": "C",
-    "solution": "Subtract $CA^{-1}$ times the top row. The left block vanishes and the right loses $CA^{-1}B$.",
+    "solution": "Let $K$ be the block multiplier. The updated bottom row is $[C-KA,\\ D-KB]$. Requiring $C-KA=0$ gives $K=CA^{-1}$ by multiplying on the right.\n\nSubtract $CA^{-1}$ times the top row. The left block vanishes and the right loses $CA^{-1}B$.",
     "pitfall": "Reordering factors"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "With $I=I_2$, compute $\\det\\begin{pmatrix}2I&I\\\\4I&5I\\end{pmatrix}$.",
     "options": [],
     "answer": "36",
-    "solution": "Subtract twice the upper block row from the lower. The diagonal blocks become $2I,3I$ with determinants $4$ and $9$. The block row addition preserves the determinant. Multiplying the two diagonal determinants gives $4(9)=36$.",
+    "solution": "For an invertible leading block $A$, subtract $CA^{-1}$ times the top block row from the bottom one. The first block becomes zero and the second becomes $D-CA^{-1}B$. This row operation preserves both rank and determinant.\n\nSubtract twice the upper block row from the lower. The diagonal blocks become $2I,3I$ with determinants $4$ and $9$. The block row addition preserves the determinant. Multiplying the two diagonal determinants gives $4(9)=36$.",
     "pitfall": "Using scalar block sizes"
   },
   {
@@ -184,7 +184,7 @@
       "$-2$"
     ],
     "answer": "B",
-    "solution": "Solve for the last inverse column $(x,t)$. The top gives $x=-ut$, so $(3-5)t=1$ and $t=-1/2$.",
+    "solution": "The last column of the inverse is the vector sent to the last coordinate vector. Its equations are $x+ut=0$ and $u^Tx+3t=1$. Only the scalar $t$ is requested.\n\nSolve for the last inverse column $(x,t)$. The top gives $x=-ut$, so $(3-5)t=1$ and $t=-1/2$.",
     "pitfall": "Reading the Schur complement without inversion"
   },
   {
@@ -200,7 +200,7 @@
       "$D$ must be singular."
     ],
     "answer": "BC",
-    "solution": "Elimination reduces the rank to $4+1$. For $Sy=0$ the first coordinates are $-A^{-1}By$. Taking $A=I$, $CB=I_3$ and $S=\\operatorname{diag}(1,0,0)$ makes $D=I+S$ invertible. The last three entries must lie in the two-dimensional kernel of $S$. For that example use $B$ equal to $I_3$ with a fourth zero row and $C=B^T$.",
+    "solution": "For an invertible leading block $A$, subtract $CA^{-1}$ times the top block row from the bottom one. The first block becomes zero and the second becomes $D-CA^{-1}B$. This row operation preserves both rank and determinant.\n\nElimination reduces the rank to $4+1$. For $Sy=0$ the first coordinates are $-A^{-1}By$. Taking $A=I$, $CB=I_3$ and $S=\\operatorname{diag}(1,0,0)$ makes $D=I+S$ invertible. The last three entries must lie in the two-dimensional kernel of $S$. For that example use $B$ equal to $I_3$ with a fourth zero row and $C=B^T$.",
     "pitfall": "Equating the ranks of $D$ and $S$"
   },
   {
@@ -211,7 +211,7 @@
     "prompt": "For $A=\\operatorname{diag}(2,1,4)$ and $B=\\operatorname{diag}(2,-1,0)$ find the nullity of $\\begin{pmatrix}A&B\\\\B&A\\end{pmatrix}$.",
     "options": [],
     "answer": "2",
-    "solution": "On $(x,x)$ and $(x,-x)$ the actions reduce to $A+B$ and $A-B$. Each has one zero entry on its diagonal. The two subspaces are complementary.",
+    "solution": "For an invertible leading block $A$, subtract $CA^{-1}$ times the top block row from the bottom one. The first block becomes zero and the second becomes $D-CA^{-1}B$. This row operation preserves both rank and determinant.\n\nOn $(x,x)$ and $(x,-x)$ the actions reduce to $A+B$ and $A-B$. Each has one zero entry on its diagonal. The two subspaces are complementary.",
     "pitfall": "Checking only equal block vectors"
   }
 ]

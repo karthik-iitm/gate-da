@@ -7,7 +7,7 @@
     "prompt": "For $f(x)=3x^2-2x+1$, find $f(-2)$.",
     "options": [],
     "answer": "17",
-    "solution": "Substitute $-2$ with parentheses. The three terms are $12,4,1$, giving $17$.",
+    "solution": "Squaring applies to the entire signed input, so $(-2)^2=4$. In the linear term the two minus signs cancel independently.\n\nSubstitute $-2$ with parentheses. The three terms are $12,4,1$, giving $17$.",
     "pitfall": "Losing the sign of the linear term"
   },
   {
@@ -23,7 +23,7 @@
       "All real numbers"
     ],
     "answer": "B",
-    "solution": "A real square root requires $5-2x\\ge0$. Dividing by $-2$ reverses the inequality, so $x\\le5/2$. The endpoint is included because the square root of zero exists.",
+    "solution": "Domain questions ask which inputs survive every operation. For a range question, fix a candidate output $y$ and ask whether the original equation has a permitted real input. Endpoints require separate checks.\n\nA real square root requires $5-2x\\ge0$. Dividing by $-2$ reverses the inequality, so $x\\le5/2$. The endpoint is included because the square root of zero exists.",
     "pitfall": "Excluding a zero radicand"
   },
   {
@@ -39,7 +39,7 @@
       "$\\lvert x\\rvert$"
     ],
     "answer": "ACD",
-    "solution": "Replacing $x$ by $-x$ preserves the fourth power, cosine and absolute value. The cubic plus linear term changes sign.",
+    "solution": "Evenness means $f(-x)=f(x)$ for every input. Check the sign change of each term separately. A sum of even terms stays even, whereas a nonzero odd function fails this test.\n\nReplacing $x$ by $-x$ preserves the fourth power, cosine and absolute value. The cubic plus linear term changes sign.",
     "pitfall": "Assuming a sum of odd powers is even"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "If $f(x)=2x+1$ and $g(x)=x^2$, find $g(f(3))-f(g(3))$.",
     "options": [],
     "answer": "30",
-    "solution": "The first composition gives $7^2=49$. The second gives $2(9)+1=19$. Subtract to get $30$.",
+    "solution": "In a composition, the output of the inner operation becomes the input of the next. Keeping each intermediate value in parentheses preserves signs and identifies which branch applies.\n\nThe first composition gives $7^2=49$. The second gives $2(9)+1=19$. Subtract to get $30$.",
     "pitfall": "Commuting function composition"
   },
   {
@@ -66,7 +66,7 @@
       "$[1,\\infty)$"
     ],
     "answer": "C",
-    "solution": "The denominator takes every value from $1$ upwards. Reciprocation includes $1$ at zero and approaches zero without attaining it.",
+    "solution": "Domain questions ask which inputs survive every operation. For a range question, fix a candidate output $y$ and ask whether the original equation has a permitted real input. Endpoints require separate checks.\n\nThe denominator takes every value from $1$ upwards. Reciprocation includes $1$ at zero and approaches zero without attaining it.",
     "pitfall": "Including the limiting value"
   },
   {
@@ -82,7 +82,7 @@
       "$f(f(-3))=1$"
     ],
     "answer": "BCD",
-    "solution": "The negative branch gives $0,1,-1$ at $-2,-1,-3$. At zero and one the square gives $0$ and $1$. Applying $f$ again to $-1$ gives $1$.",
+    "solution": "In a composition, the output of the inner operation becomes the input of the next. Keeping each intermediate value in parentheses preserves signs and identifies which branch applies.\n\nThe negative branch gives $0,1,-1$ at $-2,-1,-3$. At zero and one the square gives $0$ and $1$. Applying $f$ again to $-1$ gives $1$.",
     "pitfall": "Using the negative branch at zero"
   },
   {
@@ -98,7 +98,7 @@
       "$1-\\sqrt{y-2}$"
     ],
     "answer": "A",
-    "solution": "Solving gives $x-2=\\pm\\sqrt{y-1}$. The restriction makes the left side nonpositive, selecting the minus sign.",
+    "solution": "In a composition, the output of the inner operation becomes the input of the next. Keeping each intermediate value in parentheses preserves signs and identifies which branch applies.\n\nSolving gives $x-2=\\pm\\sqrt{y-1}$. The restriction makes the left side nonpositive, selecting the minus sign.",
     "pitfall": "Ignoring the restricted domain"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "How many integers belong to the domain of $\\ln(10-x^2)/\\sqrt{4-x}$?",
     "options": [],
     "answer": "7",
-    "solution": "The logarithm requires $x^2<10$ and the denominator requires $x<4$. The integers from $-3$ through $3$ meet both conditions.",
+    "solution": "Domain questions ask which inputs survive every operation. For a range question, fix a candidate output $y$ and ask whether the original equation has a permitted real input. Endpoints require separate checks.\n\nThe logarithm requires $x^2<10$ and the denominator requires $x<4$. The integers from $-3$ through $3$ meet both conditions.",
     "pitfall": "Counting only positive inputs"
   },
   {
@@ -125,7 +125,7 @@
       "$4$"
     ],
     "answer": "BC",
-    "solution": "Solve $x^2=4\\pm y$. Four roots require two distinct positive right sides, equivalent to $0<y<4$. At $4$ one pair collapses to zero.",
+    "solution": "Domain questions ask which inputs survive every operation. For a range question, fix a candidate output $y$ and ask whether the original equation has a permitted real input. Endpoints require separate checks.\n\nSolve $x^2=4\\pm y$. Four roots require two distinct positive right sides, equivalent to $0<y<4$. At $4$ one pair collapses to zero.",
     "pitfall": "Counting repeated roots twice"
   },
   {
@@ -136,7 +136,7 @@
     "prompt": "A real function satisfies $2f(x)+f(1-x)=3x$ for every real $x$. Find $f(5)$.",
     "options": [],
     "answer": "14",
-    "solution": "At $5$ and $-4$ the equations are $2a+b=15$ and $a+2b=-12$, with $a=f(5)$. Twice the first minus the second gives $3a=42$. Dividing by three yields $f(5)=14$.",
+    "solution": "Compare an input with its transformed value. A repeated transformation can return to the original input, in which case the resulting equations involve the same unknowns.\n\nAt $5$ and $-4$ the equations are $2a+b=15$ and $a+2b=-12$, with $a=f(5)$. Twice the first minus the second gives $3a=42$. Dividing by three yields $f(5)=14$.",
     "pitfall": "Assuming symmetry of the two function values"
   },
   {
@@ -152,7 +152,7 @@
       "$\\mathbb R\\setminus\\{0,1\\}$"
     ],
     "answer": "D",
-    "solution": "The first evaluation requires $x\\ne1$. The second requires $f(x)\\ne1$, excluding $x=0$. Although the composite simplifies to $-1/x$ where it is defined, that simplification cannot restore the input $1$.",
+    "solution": "Domain questions ask which inputs survive every operation. For a range question, fix a candidate output $y$ and ask whether the original equation has a permitted real input. Endpoints require separate checks.\n\nThe first evaluation requires $x\\ne1$. The second requires $f(x)\\ne1$, excluding $x=0$. Although the composite simplifies to $-1/x$ where it is defined, that simplification cannot restore the input $1$.",
     "pitfall": "Recovering the domain only after cancellation"
   },
   {
@@ -168,7 +168,7 @@
       "$x^3-x$"
     ],
     "answer": "CD",
-    "solution": "The cubic and the bounded perturbation of $x$ are continuous with opposite infinite limits at the two ends. Each takes every real value. The other two are bounded below.",
+    "solution": "A function is onto when each horizontal line at height $y$ meets its graph. For a continuous function it suffices to find inputs with values below and above that height. A finite lower bound immediately rules out all smaller targets.\n\nThe cubic and the bounded perturbation of $x$ are continuous with opposite infinite limits at the two ends. Each takes every real value. The other two are bounded below.",
     "pitfall": "Confusing surjectivity with strict monotonicity"
   },
   {
@@ -184,7 +184,7 @@
       "Undefined"
     ],
     "answer": "B",
-    "solution": "The orbit is $3,-1/2,2/3,3$. It repeats without hitting $1$. Since $100=3(33)+1$, the result is $-1/2$.",
+    "solution": "In a composition, the output of the inner operation becomes the input of the next. Keeping each intermediate value in parentheses preserves signs and identifies which branch applies.\n\nThe orbit is $3,-1/2,2/3,3$. It repeats without hitting $1$. Since $100=3(33)+1$, the result is $-1/2$.",
     "pitfall": "Counting the initial value as the first application"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "Find the sum of squares of all distinct real solutions of $\\lvert\\lvert x^2-5\\rvert-2\\rvert=1$.",
     "options": [],
     "answer": "40",
-    "solution": "The inner absolute value must be $1$ or $3$. Thus $x^2$ is $4$, $6$, $2$ or $8$. Each gives two roots, so the sum is $2(4+6+2+8)=40$.",
+    "solution": "Compare an input with its transformed value. A repeated transformation can return to the original input, in which case the resulting equations involve the same unknowns.\n\nThe inner absolute value must be $1$ or $3$. Thus $x^2$ is $4$, $6$, $2$ or $8$. Each gives two roots, so the sum is $2(4+6+2+8)=40$.",
     "pitfall": "Dropping one sign at either nesting level"
   },
   {
@@ -211,7 +211,7 @@
       "$2$"
     ],
     "answer": "BC",
-    "solution": "For $y\\ne0$, the equation $yx^2-2x+y-1=0$ needs discriminant $4(1+y-y^2)\\ge0$. The expression in parentheses equals $1/4$ at both middle choices and $-1$ at both extremes.",
+    "solution": "Domain questions ask which inputs survive every operation. For a range question, fix a candidate output $y$ and ask whether the original equation has a permitted real input. Endpoints require separate checks.\n\nFor $y\\ne0$, the equation $yx^2-2x+y-1=0$ needs discriminant $4(1+y-y^2)\\ge0$. The expression in parentheses equals $1/4$ at both middle choices and $-1$ at both extremes.",
     "pitfall": "Testing only integer inputs"
   }
 ]

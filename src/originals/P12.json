@@ -12,7 +12,7 @@
       "$\\dfrac32 e^{-3}$"
     ],
     "answer": "C",
-    "solution": "The probability of $k$ occurrences is $e^{-\\lambda}\\lambda^k/k!$. Substituting $\\lambda=3$ and $k=2$ gives $9e^{-3}/2$.",
+    "solution": "For expected count $\\lambda$ the mass at $k$ is $e^{-\\lambda}\\lambda^k/k!$. In the ratio of adjacent masses the exponential cancels, leaving $\\lambda/(k+1)$ for the step from $k$ to $k+1$.\n\nThe probability of $k$ occurrences is $e^{-\\lambda}\\lambda^k/k!$. Substituting $\\lambda=3$ and $k=2$ gives $9e^{-3}/2$.",
     "pitfall": "Omitting the factorial in the denominator"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "A Poisson count has standard deviation $3$. Find its mean.",
     "options": [],
     "answer": "9",
-    "solution": "For a Poisson variable the variance and mean both equal the parameter. Squaring the standard deviation gives variance $9$, hence mean $9$.",
+    "solution": "For expected count $\\lambda$ the mass at $k$ is $e^{-\\lambda}\\lambda^k/k!$. In the ratio of adjacent masses the exponential cancels, leaving $\\lambda/(k+1)$ for the step from $k$ to $k+1$.\n\nFor a Poisson variable the variance and mean both equal the parameter. Squaring the standard deviation gives variance $9$, hence mean $9$.",
     "pitfall": "Equating the standard deviation with the mean"
   },
   {
@@ -39,7 +39,7 @@
       "$E[X]=\\lambda$"
     ],
     "answer": "ACD",
-    "solution": "The support is all nonnegative integers, each with positive mass. The zero term is $e^{-\\lambda}$ and the mean is $\\lambda$. Integers larger than the mean still have positive probability.",
+    "solution": "For expected count $\\lambda$ the mass at $k$ is $e^{-\\lambda}\\lambda^k/k!$. In the ratio of adjacent masses the exponential cancels, leaving $\\lambda/(k+1)$ for the step from $k$ to $k+1$.\n\nThe support is all nonnegative integers, each with positive mass. The zero term is $e^{-\\lambda}$ and the mean is $\\lambda$. Integers larger than the mean still have positive probability.",
     "pitfall": "Treating the average count as an upper limit"
   },
   {
@@ -55,7 +55,7 @@
       "$e^{-12}$"
     ],
     "answer": "A",
-    "solution": "Fifteen minutes is one quarter of an hour. The count has mean $12/4=3$, so its zero probability is $e^{-3}$.",
+    "solution": "For expected count $\\lambda$ the mass at $k$ is $e^{-\\lambda}\\lambda^k/k!$. In the ratio of adjacent masses the exponential cancels, leaving $\\lambda/(k+1)$ for the step from $k$ to $k+1$.\n\nFifteen minutes is one quarter of an hour. The count has mean $12/4=3$, so its zero probability is $e^{-3}$.",
     "pitfall": "Using an hourly mean for a shorter interval"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A Poisson variable $X$ satisfies $P(X=4)=2P(X=3)>0$. Find its mean.",
     "options": [],
     "answer": "8",
-    "solution": "For mean $\\lambda$, dividing the mass at $4$ by that at $3$ gives $\\lambda/4$. The specified ratio is two, so $\\lambda=8$.",
+    "solution": "For expected count $\\lambda$ the mass at $k$ is $e^{-\\lambda}\\lambda^k/k!$. In the ratio of adjacent masses the exponential cancels, leaving $\\lambda/(k+1)$ for the step from $k$ to $k+1$.\n\nFor mean $\\lambda$, dividing the mass at $4$ by that at $3$ gives $\\lambda/4$. The specified ratio is two, so $\\lambda=8$.",
     "pitfall": "Using the smaller count in the denominator"
   },
   {
@@ -82,7 +82,7 @@
       "$P(X=0,Y=0)=e^{-7}$"
     ],
     "answer": "BCD",
-    "solution": "Independent Poisson sums add their means. The difference can be negative, so it cannot be Poisson. Variances add even for the difference because covariance is zero. The joint zero mass is $e^{-2}e^{-5}=e^{-7}$.",
+    "solution": "For expected count $\\lambda$ the mass at $k$ is $e^{-\\lambda}\\lambda^k/k!$. In the ratio of adjacent masses the exponential cancels, leaving $\\lambda/(k+1)$ for the step from $k$ to $k+1$.\n\nIndependent Poisson sums add their means. The difference can be negative, so it cannot be Poisson. Variances add even for the difference because covariance is zero. The joint zero mass is $e^{-2}e^{-5}=e^{-7}$.",
     "pitfall": "Applying the addition rule to subtraction"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "For a Poisson variable $X$ with positive mean, $P(X=1)=P(X=3)$. Find the square of its mean.",
     "options": [],
     "answer": "6",
-    "solution": "Equating the masses gives $\\lambda e^{-\\lambda}=\\lambda^3e^{-\\lambda}/6$. Divide by the positive factor $\\lambda e^{-\\lambda}$ to obtain $\\lambda^2=6$.",
+    "solution": "For expected count $\\lambda$ the mass at $k$ is $e^{-\\lambda}\\lambda^k/k!$. In the ratio of adjacent masses the exponential cancels, leaving $\\lambda/(k+1)$ for the step from $k$ to $k+1$.\n\nEquating the masses gives $\\lambda e^{-\\lambda}=\\lambda^3e^{-\\lambda}/6$. Divide by the positive factor $\\lambda e^{-\\lambda}$ to obtain $\\lambda^2=6$.",
     "pitfall": "Returning the mean instead of its square"
   },
   {
@@ -109,7 +109,7 @@
       "$\\dfrac{216}{625}$"
     ],
     "answer": "D",
-    "solution": "Divide the joint mass for $X=1,Y=3$ by the Poisson mass for the total of four. The common $e^{-5}$ cancels.$$ \\frac{2\\cdot3^3/3!}{5^4/4!}=4\\left(\\frac25\\right)\\left(\\frac35\\right)^3=\\frac{216}{625}. $$",
+    "solution": "For expected count $\\lambda$ the mass at $k$ is $e^{-\\lambda}\\lambda^k/k!$. In the ratio of adjacent masses the exponential cancels, leaving $\\lambda/(k+1)$ for the step from $k$ to $k+1$.\n\nDivide the joint mass for $X=1,Y=3$ by the Poisson mass for the total of four. The common $e^{-5}$ cancels.$$ \\frac{2\\cdot3^3/3!}{5^4/4!}=4\\left(\\frac25\\right)\\left(\\frac35\\right)^3=\\frac{216}{625}. $$",
     "pitfall": "Forgetting the four possible positions of the one event from the first source"
   },
   {
@@ -125,7 +125,7 @@
       "$P(X=5)>P(X=6)$"
     ],
     "answer": "ABD",
-    "solution": "The ratio of the mass at $k+1$ to that at $k$ is $4/(k+1)$. It equals one at $k=3$, giving modes $3$ and $4$, then drops below one. Also $P(X=5)/P(X=2)=64/60>1$.",
+    "solution": "For expected count $\\lambda$ the mass at $k$ is $e^{-\\lambda}\\lambda^k/k!$. In the ratio of adjacent masses the exponential cancels, leaving $\\lambda/(k+1)$ for the step from $k$ to $k+1$.\n\nThe ratio of the mass at $k+1$ to that at $k$ is $4/(k+1)$. It equals one at $k=3$, giving modes $3$ and $4$, then drops below one. Also $P(X=5)/P(X=2)=64/60>1$.",
     "pitfall": "Assuming a positive integer Poisson mean gives a unique mode"
   },
   {
@@ -136,7 +136,7 @@
     "prompt": "Let $A,B,C$ be independent Poisson counts with means $2$, $3$ and $5$. Set $X=A+C$ and $Y=B+C$. Find $\\operatorname{Var}(X+Y)$.",
     "options": [],
     "answer": "25",
-    "solution": "Write $X+Y=A+B+2C$. Independence of the underlying counts gives variance $2+3+2^2(5)=25$. Equivalently, $X,Y$ share covariance $5$, which contributes twice to the variance of their sum.",
+    "solution": "A Poisson component of mean $\\lambda$ also contributes variance $\\lambda$. Multiplying its contribution by $a$ scales that variance by $a^2$. Combine repeated appearances of the same component before adding independent variances.\n\nWrite $X+Y=A+B+2C$. Independence of the underlying counts gives variance $2+3+2^2(5)=25$. Equivalently, $X,Y$ share covariance $5$, which contributes twice to the variance of their sum.",
     "pitfall": "Treating the two observed counts as independent"
   },
   {
@@ -152,7 +152,7 @@
       "$2q$"
     ],
     "answer": "B",
-    "solution": "Before selection the mean is $2$ and the second moment is $2+2^2=6$. Zero contributes nothing to either moment. Conditioning divides both raw moments by $q$. Subtracting the square of the conditional mean gives $6/q-4/q^2$.",
+    "solution": "For expected count $\\lambda$ the mass at $k$ is $e^{-\\lambda}\\lambda^k/k!$. In the ratio of adjacent masses the exponential cancels, leaving $\\lambda/(k+1)$ for the step from $k$ to $k+1$.\n\nBefore selection the mean is $2$ and the second moment is $2+2^2=6$. Zero contributes nothing to either moment. Conditioning divides both raw moments by $q$. Subtracting the square of the conditional mean gives $6/q-4/q^2$.",
     "pitfall": "Dividing the original variance directly by the recording probability"
   },
   {
@@ -168,7 +168,7 @@
       "Given $N=6$, $R$ and $B$ are independent."
     ],
     "answer": "AC",
-    "solution": "For nonnegative $r,b$, multiply the mass of $N=r+b$ by the binomial marking probability. Simplification gives$$P(R=r,B=b)=\\frac{e^{-2}2^r}{r!}\\frac{e^{-4}4^b}{b!}.$$Thus the counts are independent Poisson with means $2$ and $4$. The red variance is $2$ and its zero probability stays $e^{-2}$ given $B=2$. Fixing the total instead forces $B=6-R$, so independence fails.",
+    "solution": "For expected count $\\lambda$ the mass at $k$ is $e^{-\\lambda}\\lambda^k/k!$. In the ratio of adjacent masses the exponential cancels, leaving $\\lambda/(k+1)$ for the step from $k$ to $k+1$.\n\nFor nonnegative $r,b$, multiply the mass of $N=r+b$ by the binomial marking probability. Simplification gives$$P(R=r,B=b)=\\frac{e^{-2}2^r}{r!}\\frac{e^{-4}4^b}{b!}.$$Thus the counts are independent Poisson with means $2$ and $4$. The red variance is $2$ and its zero probability stays $e^{-2}$ given $B=2$. Fixing the total instead forces $B=6-R$, so independence fails.",
     "pitfall": "Confusing conditional and unconditional independence"
   },
   {
@@ -184,7 +184,7 @@
       "$\\lambda\\dfrac{1-e^{-2\\lambda}}{1+e^{-2\\lambda}}$"
     ],
     "answer": "D",
-    "solution": "The exponential series gives $E[(-1)^X]=e^{-2\\lambda}$, the difference of even and odd probabilities. Since they sum to one, the two masses are $(1\\pm e^{-2\\lambda})/2$ respectively. Write $p_k=P(X=k)$. The identity $kp_k=\\lambda p_{k-1}$ gives$$\\sum_{k=2,4,\\ldots}kp_k=\\lambda P(X\\text{ odd}).$$Divide by the even probability to obtain the stated ratio.",
+    "solution": "For expected count $\\lambda$ the mass at $k$ is $e^{-\\lambda}\\lambda^k/k!$. In the ratio of adjacent masses the exponential cancels, leaving $\\lambda/(k+1)$ for the step from $k$ to $k+1$.\n\nThe exponential series gives $E[(-1)^X]=e^{-2\\lambda}$, the difference of even and odd probabilities. Since they sum to one, the two masses are $(1\\pm e^{-2\\lambda})/2$ respectively. Write $p_k=P(X=k)$. The identity $kp_k=\\lambda p_{k-1}$ gives$$\\sum_{k=2,4,\\ldots}kp_k=\\lambda P(X\\text{ odd}).$$Divide by the even probability to obtain the stated ratio.",
     "pitfall": "Forgetting that shifting the index changes even indices to odd ones"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "Let $X,Y$ be independent Poisson variables with means $2$ and $1$ respectively. Given $X+2Y=4$, find $19E[Y\\mid X+2Y=4]$.",
     "options": [],
     "answer": "18",
-    "solution": "The feasible pairs are $(4,0),(2,1),(0,2)$. Removing the common exponential factor leaves weights $2^4/4!=2/3$, $2^2/2!=2$ and $1/2$. Multiply by six to get $4,12,3$. The conditional mean is $(12+2\\cdot3)/19=18/19$, so the scaled result is $18$.",
+    "solution": "A Poisson component of mean $\\lambda$ also contributes variance $\\lambda$. Multiplying its contribution by $a$ scales that variance by $a^2$. Combine repeated appearances of the same component before adding independent variances.\n\nThe feasible pairs are $(4,0),(2,1),(0,2)$. Removing the common exponential factor leaves weights $2^4/4!=2/3$, $2^2/2!=2$ and $1/2$. Multiply by six to get $4,12,3$. The conditional mean is $(12+2\\cdot3)/19=18/19$, so the scaled result is $18$.",
     "pitfall": "Applying the binomial split for an unweighted total"
   },
   {
@@ -211,7 +211,7 @@
       "$P(T=1)=2e^{-4}$"
     ],
     "answer": "ABD",
-    "solution": "Given $N$, the total has mean $1.5N$ and variance $0.25N$. Thus $E[T]=6$ and total variance gives $0.25(4)+1.5^2(4)=10$. Unequal mean and variance rule out a Poisson law. Exactly one item requires one order of size one, with probability $4e^{-4}/2=2e^{-4}$.",
+    "solution": "Each order size is one plus a fair Bernoulli variable. Given $N=n$, there are $n$ guaranteed items and an independent extra item with probability one half for each order. The number of orders itself varies, adding another source of spread.\n\nGiven $N$, the total has mean $1.5N$ and variance $0.25N$. Thus $E[T]=6$ and total variance gives $0.25(4)+1.5^2(4)=10$. Unequal mean and variance rule out a Poisson law. Exactly one item requires one order of size one, with probability $4e^{-4}/2=2e^{-4}$.",
     "pitfall": "Assuming a Poisson number of orders implies a Poisson number of items"
   }
 ]

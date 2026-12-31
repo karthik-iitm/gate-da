@@ -69,3 +69,7 @@ Run `npm run review:json` followed by `node tests/bank.mjs` to validate the comb
 For the browser check, serve the built site at http://127.0.0.1:3000/ or set `SITE_URL` to your preview base URL. Run `python3 tests/browser/hints.py` with Python Playwright and Chromium installed. The test uses an isolated browser session.
 
 An original with exactly one correct option defaults to MCQ. Set `"format": "MSQ"` on an original when students should assess each option independently even though exactly one is true. Both the app and review export use `src/originalFormat.js`. Run `npm run review:json` before `node tests/originals.mjs` to check format agreement.
+
+## Progressive hints
+
+Keep the first clue in `src/hints.json`. Store any additional steps in `src/furtherHints.json` as an ordered array under the same question ID. Omit the entry when the first clue is enough. The review export keeps the original `hint` string and adds `furtherHints`. Check that each step gives a usable intermediate action without stating the final answer. Run `npm run review:json`, `node tests/bank.mjs` and the browser hint test after changes.

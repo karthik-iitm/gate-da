@@ -12,7 +12,7 @@
       "$4$"
     ],
     "answer": "B",
-    "solution": "The remaining values $1,3,5$ have equal conditional probabilities. Their mean is $(1+3+5)/3=3$.",
+    "solution": "Conditioning splits the population into groups. Within a group the conditioning value is a constant. To remove the conditioning, weight each group result by the probability of entering that group.\n\nThe remaining values $1,3,5$ have equal conditional probabilities. Their mean is $(1+3+5)/3=3$.",
     "pitfall": "Averaging over the original six faces"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "Given that a machine is idle, its reading $X$ equals $-2$ with probability $0.75$ and $4$ otherwise. Find $E[X^2\\mid\\text{idle}]$.",
     "options": [],
     "answer": "7",
-    "solution": "The squared readings are $4$ and $16$. Their weighted average is $0.75(4)+0.25(16)=7$.",
+    "solution": "Conditioning splits the population into groups. Within a group the conditioning value is a constant. To remove the conditioning, weight each group result by the probability of entering that group.\n\nThe squared readings are $4$ and $16$. Their weighted average is $0.75(4)+0.25(16)=7$.",
     "pitfall": "Squaring the conditional mean"
   },
   {
@@ -39,7 +39,7 @@
       "$E[Y\\mid X]=E[Y]$ for every distribution of $X$."
     ],
     "answer": "ABC",
-    "solution": "Knowing $X$ fixes both $Y$ and its square. Their conditional means equal the known values and there is no residual variation. If $X$ is a fair bit, $Y$ takes both $1$ and $3$, while its unconditional mean is always $2$.",
+    "solution": "Conditioning splits the population into groups. Within a group the conditioning value is a constant. To remove the conditioning, weight each group result by the probability of entering that group.\n\nKnowing $X$ fixes both $Y$ and its square. Their conditional means equal the known values and there is no residual variation. If $X$ is a fair bit, $Y$ takes both $1$ and $3$, while its unconditional mean is always $2$.",
     "pitfall": "Averaging away a value already determined by the observation"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "A customer chooses plan A with probability $0.3$ and plan B otherwise. Mean monthly usage is $12$ GB on A and $22$ GB on B. What is the overall mean in GB?",
     "options": [],
     "answer": "19",
-    "solution": "Weight each conditional mean by its plan probability. The result is $0.3(12)+0.7(22)=3.6+15.4=19$.",
+    "solution": "Conditioning splits the population into groups. Within a group the conditioning value is a constant. To remove the conditioning, weight each group result by the probability of entering that group.\n\nWeight each conditional mean by its plan probability. The result is $0.3(12)+0.7(22)=3.6+15.4=19$.",
     "pitfall": "Giving the two plans equal weight"
   },
   {
@@ -66,7 +66,7 @@
       "$20$"
     ],
     "answer": "D",
-    "solution": "Within $A$ the variance is $14-(-3)^2=5$. The shift has no effect and scaling by two multiplies variance by four, giving $20$.",
+    "solution": "Conditioning splits the population into groups. Within a group the conditioning value is a constant. To remove the conditioning, weight each group result by the probability of entering that group.\n\nWithin $A$ the variance is $14-(-3)^2=5$. The shift has no effect and scaling by two multiplies variance by four, giving $20$.",
     "pitfall": "Multiplying variance by the absolute scale factor"
   },
   {
@@ -82,7 +82,7 @@
       "$E[I^2\\mid S=s]=0.2$"
     ],
     "answer": "BCD",
-    "solution": "The conditional distribution assigns mass $0.2$ to one and $0.8$ to zero. Since $I^2=I$, both first and second moments are $0.2$. The conditional variance is $0.2-0.2^2=0.16$ and the complementary indicator has mean $0.8$.",
+    "solution": "Conditioning splits the population into groups. Within a group the conditioning value is a constant. To remove the conditioning, weight each group result by the probability of entering that group.\n\nThe conditional distribution assigns mass $0.2$ to one and $0.8$ to zero. Since $I^2=I$, both first and second moments are $0.2$. The conditional variance is $0.2-0.2^2=0.16$ and the complementary indicator has mean $0.8$.",
     "pitfall": "Interchanging the second moment and the square of the mean"
   },
   {
@@ -98,7 +98,7 @@
       "$21$"
     ],
     "answer": "C",
-    "solution": "The mean conditional variance is $(4+8)/2=6$. The two route means lie three minutes either side of $13$, giving variance $9$. Total variance adds the two contributions, $6+9=15$.",
+    "solution": "Write the variable as its group mean plus a deviation. The deviation averages to zero within every group, so the cross term vanishes. This separates variation inside groups from variation of group means.\n\nThe mean conditional variance is $(4+8)/2=6$. The two route means lie three minutes either side of $13$, giving variance $9$. Total variance adds the two contributions, $6+9=15$.",
     "pitfall": "Ignoring the difference between route means"
   },
   {
@@ -114,7 +114,7 @@
       "$E[X\\mid Y]\\ge1$ almost surely."
     ],
     "answer": "ACD",
-    "solution": "The second moment of $Y$ is $3+2^2=7$. Averaging the conditional mean gives $1+7=8$. Subtracting the mean of $Y^2$ gives one. The conditional mean is at least one since squares are nonnegative.",
+    "solution": "Conditioning splits the population into groups. Within a group the conditioning value is a constant. To remove the conditioning, weight each group result by the probability of entering that group.\n\nThe second moment of $Y$ is $3+2^2=7$. Averaging the conditional mean gives $1+7=8$. Subtracting the mean of $Y^2$ gives one. The conditional mean is at least one since squares are nonnegative.",
     "pitfall": "Substituting the mean of $Y$ into a nonlinear function"
   },
   {
@@ -125,7 +125,7 @@
     "prompt": "Two independent fair six-sided dice show $X$ and $Y$. Find $4\\operatorname{Var}(X\\mid X+Y=9)$.",
     "options": [],
     "answer": "5",
-    "solution": "The four possible values of $X$ are $3,4,5,6$, equally likely. Their mean is $4.5$. Multiplying the variance by four gives the sum of squared deviations, $2(1.5^2+0.5^2)=5$.",
+    "solution": "Conditioning splits the population into groups. Within a group the conditioning value is a constant. To remove the conditioning, weight each group result by the probability of entering that group.\n\nThe four possible values of $X$ are $3,4,5,6$, equally likely. Their mean is $4.5$. Multiplying the variance by four gives the sum of squared deviations, $2(1.5^2+0.5^2)=5$.",
     "pitfall": "Using a sample variance denominator for a known distribution"
   },
   {
@@ -136,7 +136,7 @@
     "prompt": "The number $N$ of requests in a batch has mean $4$ and variance $3$. Request sizes are independent and identically distributed with mean $2$ and variance $5$, independently of $N$. Find the variance of the total batch size.",
     "options": [],
     "answer": "32",
-    "solution": "For fixed $N=n$, the total has mean $2n$ and variance $5n$. Applying total variance gives$$5E[N]+4\\operatorname{Var}(N)=20+12=32.$$The second term accounts for variation in batch length.",
+    "solution": "Write the variable as its group mean plus a deviation. The deviation averages to zero within every group, so the cross term vanishes. This separates variation inside groups from variation of group means.\n\nFor fixed $N=n$, the total has mean $2n$ and variance $5n$. Applying total variance gives$$5E[N]+4\\operatorname{Var}(N)=20+12=32.$$The second term accounts for variation in batch length.",
     "pitfall": "Replacing the batch length by its mean before calculating variance"
   },
   {
@@ -152,7 +152,7 @@
       "$5$"
     ],
     "answer": "A",
-    "solution": "The even and odd means are $4$ and $3$. Under $Z=1$, the three equally likely outcomes $4,5,6$ therefore give inner predictions $4,3,4$. Their average is $\\frac{11}3$. Neither indicator determines the other, so nested conditioning cannot be collapsed here.",
+    "solution": "Conditioning splits the population into groups. Within a group the conditioning value is a constant. To remove the conditioning, weight each group result by the probability of entering that group.\n\nThe even and odd means are $4$ and $3$. Under $Z=1$, the three equally likely outcomes $4,5,6$ therefore give inner predictions $4,3,4$. Their average is $\\frac{11}3$. Neither indicator determines the other, so nested conditioning cannot be collapsed here.",
     "pitfall": "Applying the tower property to information sets that are not nested"
   },
   {
@@ -168,7 +168,7 @@
       "$E[R^2]=E[\\operatorname{Var}(X\\mid Y)]$"
     ],
     "answer": "ACD",
-    "solution": "Subtracting the known $M$ gives zero conditional mean. Multiplying by $M$ before averaging still gives zero. The conditional second moment of $R$ is the conditional variance of $X$. Independence can fail. Take a fair bit $Y$ and an independent fair sign $S$. For $X=YS$, $M=0$ but $\\lvert R\\rvert=Y$.",
+    "solution": "Let $m=E[Y\\mid X]$. For any predictor $g(X)$ the product $(Y-m)(m-g(X))$ averages to zero given $X$. Expanding the squared error therefore leaves the irreducible error plus $E[(m-g(X))^2]$.\n\nSubtracting the known $M$ gives zero conditional mean. Multiplying by $M$ before averaging still gives zero. The conditional second moment of $R$ is the conditional variance of $X$. Independence can fail. Take a fair bit $Y$ and an independent fair sign $S$. For $X=YS$, $M=0$ but $\\lvert R\\rvert=Y$.",
     "pitfall": "Concluding independence from zero conditional mean"
   },
   {
@@ -184,7 +184,7 @@
       "$3$"
     ],
     "answer": "C",
-    "solution": "Before conditioning, $E[X]=2$. Given $P$, the count is binomial, so $E[X^2\\mid P]=4P+12P^2$. Averaging gives $E[X^2]=2+12(5/12)=7$. The zero probability is $(1+1/16+0)/3=17/48$. Zero contributes to neither moment, so divide each by $31/48$.$$ \\operatorname{Var}(X\\mid X>0)=\\frac{336}{31}-\\left(\\frac{96}{31}\\right)^2=\\frac{1200}{961}. $$",
+    "solution": "Write the variable as its group mean plus a deviation. The deviation averages to zero within every group, so the cross term vanishes. This separates variation inside groups from variation of group means.\n\nBefore conditioning, $E[X]=2$. Given $P$, the count is binomial, so $E[X^2\\mid P]=4P+12P^2$. Averaging gives $E[X^2]=2+12(5/12)=7$. The zero probability is $(1+1/16+0)/3=17/48$. Zero contributes to neither moment, so divide each by $31/48$.$$ \\operatorname{Var}(X\\mid X>0)=\\frac{336}{31}-\\left(\\frac{96}{31}\\right)^2=\\frac{1200}{961}. $$",
     "pitfall": "Keeping the original mixing weights after discarding zero counts"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "A variable $X$ is uniform on $\\{1,2,3,4,5,6\\}$. A device reveals only whether $X$ exceeds an integer threshold $t\\in\\{1,2,3,4,5\\}$. You may predict a different real constant for each response. Let $L$ be the least possible mean squared error over thresholds and predictions. Find $6L$.",
     "options": [],
     "answer": "4",
-    "solution": "Within each group its mean minimizes squared error. A consecutive block of length $m$ contributes $m(m^2-1)/12$ to the sum of squared deviations, by summing squares around its midpoint. For group sizes $(1,5),(2,4),(3,3)$ the totals are $10,5.5,4$. Reversing sizes changes nothing. Thus the best threshold is $3$ and $6L=4$.",
+    "solution": "Let $m=E[Y\\mid X]$. For any predictor $g(X)$ the product $(Y-m)(m-g(X))$ averages to zero given $X$. Expanding the squared error therefore leaves the irreducible error plus $E[(m-g(X))^2]$.\n\nWithin each group its mean minimizes squared error. A consecutive block of length $m$ contributes $m(m^2-1)/12$ to the sum of squared deviations, by summing squares around its midpoint. For group sizes $(1,5),(2,4),(3,3)$ the totals are $10,5.5,4$. Reversing sizes changes nothing. Thus the best threshold is $3$ and $6L=4$.",
     "pitfall": "Averaging the two group losses without weighting by group size"
   },
   {
@@ -211,7 +211,7 @@
       "$\\operatorname{Var}(X\\mid Y,Z)\\le\\operatorname{Var}(X\\mid Y)$ almost surely."
     ],
     "answer": "AB",
-    "solution": "The tower property gives the first identity. Expand $X-U=(X-V)+(V-U)$. The cross term averages to zero because $V-U$ is known given $Y,Z$ and $X-V$ has conditional mean zero. Revealing $Z=X$ with constant $Y$ and nonconstant $X$ disproves the third claim. For the last, take constant $Y$, a fair bit $Z$ and $X=ZS$ with an independent fair sign $S$. At $Z=1$ the variance rises from $\\frac12$ to $1$.",
+    "solution": "Let $m=E[Y\\mid X]$. For any predictor $g(X)$ the product $(Y-m)(m-g(X))$ averages to zero given $X$. Expanding the squared error therefore leaves the irreducible error plus $E[(m-g(X))^2]$.\n\nThe tower property gives the first identity. Expand $X-U=(X-V)+(V-U)$. The cross term averages to zero because $V-U$ is known given $Y,Z$ and $X-V$ has conditional mean zero. Revealing $Z=X$ with constant $Y$ and nonconstant $X$ disproves the third claim. For the last, take constant $Y$, a fair bit $Z$ and $X=ZS$ with an independent fair sign $S$. At $Z=1$ the variance rises from $\\frac12$ to $1$.",
     "pitfall": "Assuming a reduction in average error guarantees a reduction for every observation"
   }
 ]

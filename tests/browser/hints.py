@@ -27,6 +27,19 @@ with sync_playwright() as p:
  def inputnum(s):
   t.locator('form input').fill(s)
   click('Check answer')
+ seed('P9-13',['P9-13','C1-01'])
+ assert not t.locator('.hintStep').count()
+ click('Show hint')
+ assert t.locator('.hintStep').count()==1
+ click('Show next hint')
+ assert t.locator('.hintStep').count()==2
+ click('Show next hint')
+ assert t.locator('.hintStep').count()==3
+ assert not t.get_by_text('Show next hint',exact=True).count()
+ assert t.evaluate('document.body.scrollWidth')==375
+ click('Hide hint')
+ assert not t.locator('.hintStep').count()
+ assert state()['P9-13']['hinted']
  seed('C1-01',['C1-01','C1-04','C1-08'])
  click('Show hint')
  assert t.locator('.hintText').inner_text()==hints['C1-01']
@@ -49,8 +62,20 @@ with sync_playwright() as p:
   assert '50%' in t.locator('.stats').inner_text(),t.locator('.stats').inner_text()
  assert '3/15 attempted' in t.locator('main').inner_text()
  print('assisted correct + unassisted wrong then hinted retry + correct: 50%')
+ seed('Mixed-033',['Mixed-033'])
+ click('Show hint')
+ click('Show next hint')
+ click('Show next hint')
+ assert t.locator('.hintStep').count()==3
+ inputnum('3.5')
+ assert t.locator('.solutionStep').count() >= 2
+ assert t.locator('.solutionStep .katex').count() > 0
+ assert t.evaluate('document.body.scrollWidth') == 375
+ assert state()['Mixed-033']['solved'] and state()['Mixed-033']['hinted']
  seed('2025-Q44',['2025-Q44','2024-Q59'])
  click('Show hint')
+ click('Show next hint')
+ assert t.locator('.hintStep').count()==2
  assert t.locator('.diagram').evaluate('e=>e.naturalWidth>0')
  assert t.evaluate('document.body.scrollWidth')==375
  click('Skip')
@@ -58,6 +83,8 @@ with sync_playwright() as p:
  go('Tests')
  click('Start practice')
  click('Show hint')
+ click('Show next hint')
+ assert t.locator('.hintStep').count()==2
  t.locator('.choice').first.click()
  click('Check answer')
  t.locator('.mockBar button').click()
@@ -66,6 +93,7 @@ with sync_playwright() as p:
  assert not t.locator('.hint').count()
  click('Submit exam')
  click('Review answers')
+ t.locator(".solutionStep").first.wait_for()
  t.wait_for_selector('article')
  assert not t.locator('.hint').count()
  print('PYQ, MTA, mock practice, exam and exam review pass')

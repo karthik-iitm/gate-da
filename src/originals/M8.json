@@ -7,7 +7,7 @@
     "prompt": "Among $80$ labelled examples, $28$ belong to class A. Give the unsmoothed empirical prior of A.",
     "options": [],
     "answer": "0.35",
-    "solution": "The empirical prior is the fraction of training examples in class A. Without smoothing, this is $28/80=0.35$.",
+    "solution": "Conditional independence factors the likelihood within each class. The unnormalized class weight is $P(c)\\prod_j P(x_j\\mid c)$ for discrete features. The same normalizing sum divides every weight, so it cancels in class odds.\n\nThe empirical prior is the fraction of training examples in class A. Without smoothing, this is $28/80=0.35$.",
     "pitfall": "Using odds"
   },
   {
@@ -23,7 +23,7 @@
       "Each feature has the same marginal distribution in every class."
     ],
     "answer": "A",
-    "solution": "The product is the definition of mutual conditional independence. Zero covariance alone does not imply independence. Independence before conditioning can disappear within a class, and equal marginals say nothing about how features vary together.",
+    "solution": "Conditional independence factors the likelihood within each class. The unnormalized class weight is $P(c)\\prod_j P(x_j\\mid c)$ for discrete features. The same normalizing sum divides every weight, so it cancels in class odds.\n\nThe product is the definition of mutual conditional independence. Zero covariance alone does not imply independence. Independence before conditioning can disappear within a class, and equal marginals say nothing about how features vary together.",
     "pitfall": "Dropping the conditioning variable"
   },
   {
@@ -39,7 +39,7 @@
       "Bernoulli for binary indicators"
     ],
     "answer": "ABD",
-    "solution": "A Bernoulli feature records presence or absence. It cannot represent counts above one without changing the data. A multinomial model represents token counts, while Gaussian densities can model continuous measurements.",
+    "solution": "Conditional independence factors the likelihood within each class. The unnormalized class weight is $P(c)\\prod_j P(x_j\\mid c)$ for discrete features. The same normalizing sum divides every weight, so it cancels in class odds.\n\nA Bernoulli feature records presence or absence. It cannot represent counts above one without changing the data. A multinomial model represents token counts, while Gaussian densities can model continuous measurements.",
     "pitfall": "Confusing feature distributions with priors"
   },
   {
@@ -55,7 +55,7 @@
       "Add a positive constant to just one class’s score."
     ],
     "answer": "BC",
-    "solution": "Log is increasing and evidence is positive and common. Unequal prior weights or a class-specific shift can change ordering.",
+    "solution": "Conditional independence factors the likelihood within each class. The unnormalized class weight is $P(c)\\prod_j P(x_j\\mid c)$ for discrete features. The same normalizing sum divides every weight, so it cancels in class odds.\n\nLog is increasing and evidence is positive and common. Unequal prior weights or a class-specific shift can change ordering.",
     "pitfall": "Removing class-dependent terms"
   },
   {
@@ -71,7 +71,7 @@
       "$1.5$"
     ],
     "answer": "C",
-    "solution": "The two scores are proportional to the two posterior probabilities. Their sum is $0.12+0.08=0.20$, so the posterior probability of A is $0.12/0.20=0.6$.",
+    "solution": "Conditional independence factors the likelihood within each class. The unnormalized class weight is $P(c)\\prod_j P(x_j\\mid c)$ for discrete features. The same normalizing sum divides every weight, so it cancels in class odds.\n\nThe two scores are proportional to the two posterior probabilities. Their sum is $0.12+0.08=0.20$, so the posterior probability of A is $0.12/0.20=0.6$.",
     "pitfall": "Reporting an unnormalized score"
   },
   {
@@ -82,7 +82,7 @@
     "prompt": "Given class A, two binary features are independent with success probabilities $0.6$ and $0.3$. Find $P(X_1=1,X_2=0\\mid A)$.",
     "options": [],
     "answer": "0.42",
-    "solution": "Use the complement for the second feature. Multiply $0.6(1-0.3)=0.42$.",
+    "solution": "Conditional independence factors the likelihood within each class. The unnormalized class weight is $P(c)\\prod_j P(x_j\\mid c)$ for discrete features. The same normalizing sum divides every weight, so it cancels in class odds.\n\nUse the complement for the second feature. Multiply $0.6(1-0.3)=0.42$.",
     "pitfall": "Using two successes"
   },
   {
@@ -98,7 +98,7 @@
       "An absent word contributes a complement probability."
     ],
     "answer": "BCD",
-    "solution": "Each coordinate contributes either $p$ or $1-p$ conditional on class. Counts beyond one are discarded. Class-specific absence probabilities and priors remain relevant.",
+    "solution": "Conditional independence factors the likelihood within each class. The unnormalized class weight is $P(c)\\prod_j P(x_j\\mid c)$ for discrete features. The same normalizing sum divides every weight, so it cancels in class odds.\n\nEach coordinate contributes either $p$ or $1-p$ conditional on class. Counts beyond one are discarded. Class-specific absence probabilities and priors remain relevant.",
     "pitfall": "Applying multinomial scoring"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "A multinomial Naive Bayes model uses a vocabulary of $10$ words. The training documents in class A contain $90$ tokens, including $4$ occurrences of the word $w$. Using add-one smoothing, estimate the probability of $w$ given class A.",
     "options": [],
     "answer": "0.05",
-    "solution": "Add-one smoothing increases the count of $w$ by $1$ and the total count by the vocabulary size. The estimate is $(4+1)/(90+10)=0.05$.",
+    "solution": "Adding a pseudocount $\\alpha$ to every possible category adds $K\\alpha$ to the denominator for $K$ categories. This keeps probabilities normalized while giving unseen values positive mass for $\\alpha>0$.\n\nAdd-one smoothing increases the count of $w$ by $1$ and the total count by the vocabulary size. The estimate is $(4+1)/(90+10)=0.05$.",
     "pitfall": "Using document counts"
   },
   {
@@ -125,7 +125,7 @@
       "$18$"
     ],
     "answer": "A",
-    "solution": "There are $15$ success probabilities and $3-1=2$ independent priors. Complements require no extra parameters.",
+    "solution": "Conditional independence factors the likelihood within each class. The unnormalized class weight is $P(c)\\prod_j P(x_j\\mid c)$ for discrete features. The same normalizing sum divides every weight, so it cancels in class odds.\n\nThere are $15$ success probabilities and $3-1=2$ independent priors. Complements require no extra parameters.",
     "pitfall": "Counting both outcomes separately"
   },
   {
@@ -141,7 +141,7 @@
       "No cross-products of different features appear."
     ],
     "answer": "CD",
-    "solution": "Expanding each class’s sum of squared standardized deviations gives only coordinate squares and linear terms. Equal variances cancel squares. The prior contributes a constant.",
+    "solution": "Conditional independence factors the likelihood within each class. The unnormalized class weight is $P(c)\\prod_j P(x_j\\mid c)$ for discrete features. The same normalizing sum divides every weight, so it cancels in class odds.\n\nExpanding each class’s sum of squared standardized deviations gives only coordinate squares and linear terms. Equal variances cancel squares. The prior contributes a constant.",
     "pitfall": "Attributing curvature to priors"
   },
   {
@@ -157,7 +157,7 @@
       "$1.8$"
     ],
     "answer": "D",
-    "solution": "The model counts the likelihood ratio twice and the prior once. Thus $0.2(3^2)=1.8$, although the copy adds no information.",
+    "solution": "With one observation the odds become $0.2\\times3=0.6$. In reality the copy is certain once the first value is known, so its conditional likelihood ratio would be $1/1$. The model instead multiplies the two marginal likelihoods within each class.\n\nThe model counts the likelihood ratio twice and the prior once. Thus $0.2(3^2)=1.8$, although the copy adds no information.",
     "pitfall": "Duplicating the prior too"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "Prior odds A to B are $1$ to $3$. Two conditionally independent observations have likelihood ratios A to B of $6$ and $2$. Find the posterior probability of A.",
     "options": [],
     "answer": "0.8",
-    "solution": "Posterior odds are $(1/3)(6)(2)=4$. Convert to probability $4/5$.",
+    "solution": "Each likelihood ratio multiplies the current odds because the observations are conditionally independent. Odds of $r$ to one correspond to $r$ parts for A and one for B, hence probability $r/(r+1)$.\n\nPosterior odds are $(1/3)(6)(2)=4$. Convert to probability $4/5$.",
     "pitfall": "Adding likelihood ratios"
   },
   {
@@ -179,7 +179,7 @@
     "prompt": "Two equally likely classes have conditionally independent binary inputs $X,Y$. Both success probabilities equal $0.9$ in class A and $0.1$ in B. Compute the marginal covariance of $X,Y$.",
     "options": [],
     "answer": "0.16",
-    "solution": "The joint success probability is $(0.81+0.01)/2=0.41$. Both marginal means are $0.5$. Subtract $0.25$ to obtain $0.16$.",
+    "solution": "Conditional independence factors the likelihood within each class. The unnormalized class weight is $P(c)\\prod_j P(x_j\\mid c)$ for discrete features. The same normalizing sum divides every weight, so it cancels in class odds.\n\nThe joint success probability is $(0.81+0.01)/2=0.41$. Both marginal means are $0.5$. Subtract $0.25$ to obtain $0.16$.",
     "pitfall": "Assuming conditional independence implies zero marginal covariance"
   },
   {
@@ -195,7 +195,7 @@
       "Both class priors are equal."
     ],
     "answer": "ACD",
-    "solution": "Each class contains two equiprobable patterns with each bit balanced. Each model score is $0.5^3$. A rule using the pair computes XOR exactly.",
+    "solution": "Conditional independence factors the likelihood within each class. The unnormalized class weight is $P(c)\\prod_j P(x_j\\mid c)$ for discrete features. The same normalizing sum divides every weight, so it cancels in class odds.\n\nEach class contains two equiprobable patterns with each bit balanced. Each model score is $0.5^3$. A rule using the pair computes XOR exactly.",
     "pitfall": "Assuming no marginal signal means no joint signal"
   },
   {
@@ -211,7 +211,7 @@
       "The class with the larger total training word count, regardless of prior"
     ],
     "answer": "C",
-    "solution": "Every token probability tends to the reciprocal vocabulary size. The document likelihood ratio tends to $1$, leaving the unequal prior odds to decide.",
+    "solution": "Adding a pseudocount $\\alpha$ to every possible category adds $K\\alpha$ to the denominator for $K$ categories. This keeps probabilities normalized while giving unseen values positive mass for $\\alpha>0$.\n\nEvery token probability tends to the reciprocal vocabulary size. The document likelihood ratio tends to $1$, leaving the unequal prior odds to decide.",
     "pitfall": "Smoothing the class priors as well"
   }
 ]

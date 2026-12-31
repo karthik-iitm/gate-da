@@ -12,7 +12,7 @@
       "$11$"
     ],
     "answer": "D",
-    "solution": "The return values for arguments $1$ through $4$ are $2$, $4$, $7$ and $11$. The base contributes $2$.",
+    "solution": "Each call has its own parameters. Operations before the recursive call happen on descent, and any pending operation waits for the returned value. Mutations of a shared list remain visible to suspended calls.\n\nThe return values for arguments $1$ through $4$ are $2$, $4$, $7$ and $11$. The base contributes $2$.",
     "pitfall": "Replacing the base return with its argument"
   },
   {
@@ -23,7 +23,7 @@
     "prompt": "How many calls to the function occur, including the initial call?\n`def walk(n):\n    if n > 0:\n        walk(n-2)\nwalk(7)`",
     "options": [],
     "answer": "5",
-    "solution": "The arguments are $7,5,3,1,-1$. The final invocation makes no further call but still counts.",
+    "solution": "A call tree has one node per invocation, including leaves that immediately return. Count the current node once and then add its child counts. Repeated arguments still create separate nodes unless a cached result prevents expansion.\n\nThe arguments are $7,5,3,1,-1$. The final invocation makes no further call but still counts.",
     "pitfall": "Excluding the stopping call"
   },
   {
@@ -39,7 +39,7 @@
       "$-2$"
     ],
     "answer": "AC",
-    "solution": "Subtracting $2$ reaches zero exactly for even nonnegative inputs. Starting below zero moves farther away, and odd inputs skip zero.",
+    "solution": "Each call has its own parameters. Operations before the recursive call happen on descent, and any pending operation waits for the returned value. Mutations of a shared list remain visible to suspended calls.\n\nSubtracting $2$ reaches zero exactly for even nonnegative inputs. Starting below zero moves farther away, and odd inputs skip zero.",
     "pitfall": "Checking parity alone"
   },
   {
@@ -55,7 +55,7 @@
       "$332211$"
     ],
     "answer": "C",
-    "solution": "Descent emits $321$. Each suspended frame then prints its own digit in reverse call order, giving $123$. Concatenation gives $321123$.",
+    "solution": "A call tree has one node per invocation, including leaves that immediately return. Count the current node once and then add its child counts. Repeated arguments still create separate nodes unless a cached result prevents expansion.\n\nDescent emits $321$. Each suspended frame then prints its own digit in reverse call order, giving $123$. Concatenation gives $321123$.",
     "pitfall": "Omitting the second print in the innermost positive call"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "What integer is printed by this call?\n`def f(n):\n    if n < 10:\n        return n\n    return n % 10 - f(n//10)\nprint(f(5824))`",
     "options": [],
     "answer": "5",
-    "solution": "From the shortest prefix onward, the values are $5$, $8-5=3$, $2-3=-1$ and $4-(-1)=5$.",
+    "solution": "Each call has its own parameters. Operations before the recursive call happen on descent, and any pending operation waits for the returned value. Mutations of a shared list remain visible to suspended calls.\n\nFrom the shortest prefix onward, the values are $5$, $8-5=3$, $2-3=-1$ and $4-(-1)=5$.",
     "pitfall": "Flattening nested subtraction"
   },
   {
@@ -82,7 +82,7 @@
       "The result is $8$."
     ],
     "answer": "ACD",
-    "solution": "The four levels contain $1$, $2$, $4$ and $8$ calls. Their sum is $15$, but one active path contains only $4$ frames. Each leaf contributes $1$.",
+    "solution": "A call tree has one node per invocation, including leaves that immediately return. Count the current node once and then add its child counts. Repeated arguments still create separate nodes unless a cached result prevents expansion.\n\nThe four levels contain $1$, $2$, $4$ and $8$ calls. Their sum is $15$, but one active path contains only $4$ frames. Each leaf contributes $1$.",
     "pitfall": "Confusing simultaneous and total calls"
   },
   {
@@ -98,7 +98,7 @@
       "$14$"
     ],
     "answer": "B",
-    "solution": "The visited indices are $0$, $2$, $3$ and $5$ before index $7$ ends the recursion. The contributions $2+1+2+2$ give $7$.",
+    "solution": "Each call has its own parameters. Operations before the recursive call happen on descent, and any pending operation waits for the returned value. Mutations of a shared list remain visible to suspended calls.\n\nThe visited indices are $0$, $2$, $3$ and $5$ before index $7$ ends the recursion. The contributions $2+1+2+2$ give $7$.",
     "pitfall": "Using the entry as an absolute destination"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "How many calls to this function receive argument $1$, counting repeated calls separately?\n`def f(n):\n    if n < 2:\n        return n\n    return f(n-1) + f(n-2)\nf(7)`",
     "options": [],
     "answer": "13",
-    "solution": "The visit counts start with $0$ and $1$. Each later count sums the previous two. For arguments $2$ to $7$ the counts are $1$, $2$, $3$, $5$, $8$ and $13$.",
+    "solution": "A call tree has one node per invocation, including leaves that immediately return. Count the current node once and then add its child counts. Repeated arguments still create separate nodes unless a cached result prevents expansion.\n\nThe visit counts start with $0$ and $1$. Each later count sums the previous two. For arguments $2$ to $7$ the counts are $1$, $2$, $3$, $5$, $8$ and $13$.",
     "pitfall": "Counting each distinct argument just once"
   },
   {
@@ -125,7 +125,7 @@
       "`return abs(f(n-1, a))`"
     ],
     "answer": "AC",
-    "solution": "Addition and doubling inside the argument list happen before recursion. Options B and D still need an addition or an absolute value after the call returns.",
+    "solution": "Each call has its own parameters. Operations before the recursive call happen on descent, and any pending operation waits for the returned value. Mutations of a shared list remain visible to suspended calls.\n\nAddition and doubling inside the argument list happen before recursion. Options B and D still need an addition or an absolute value after the call returns.",
     "pitfall": "Mistaking the final source line for a tail call"
   },
   {
@@ -141,7 +141,7 @@
       "$20$"
     ],
     "answer": "D",
-    "solution": "The root copies $7$ references. Its children of lengths $3$ and $4$ copy $7$ more. The next level has three length-two lists and one singleton, contributing $6$. Total cost is $20$.",
+    "solution": "A call tree has one node per invocation, including leaves that immediately return. Count the current node once and then add its child counts. Repeated arguments still create separate nodes unless a cached result prevents expansion.\n\nThe root copies $7$ references. Its children of lengths $3$ and $4$ copy $7$ more. The next level has three length-two lists and one singleton, contributing $6$. Total cost is $20$.",
     "pitfall": "Charging a singleton for another split"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "Starting with an empty cache, how many times is the body of this function entered, including cache hits?\n`memo = {}\ndef f(n):\n    if n in memo:\n        return memo[n]\n    if n < 2:\n        return n\n    memo[n] = f(n-1) + f(n-2)\n    return memo[n]\nf(10)`",
     "options": [],
     "answer": "19",
-    "solution": "Each argument from $2$ to $10$ expands once. Each expansion issues two calls, even when a child returns immediately. Adding the root gives $1+2\\cdot9=19$.",
+    "solution": "A call tree has one node per invocation, including leaves that immediately return. Count the current node once and then add its child counts. Repeated arguments still create separate nodes unless a cached result prevents expansion.\n\nEach argument from $2$ to $10$ expands once. Each expansion issues two calls, even when a child returns immediately. Adding the root gives $1+2\\cdot9=19$.",
     "pitfall": "Counting only cache misses"
   },
   {
@@ -168,7 +168,7 @@
       "At most $4$ entries are in the list at any time."
     ],
     "answer": "ACD",
-    "solution": "At the base the list has length $4$. Unwinding adds lengths $3$, $2$ and $1$, giving $10$. Every append is matched by a pop, restoring the original list.",
+    "solution": "Each call has its own parameters. Operations before the recursive call happen on descent, and any pending operation waits for the returned value. Mutations of a shared list remain visible to suspended calls.\n\nAt the base the list has length $4$. Unwinding adds lengths $3$, $2$ and $1$, giving $10$. Every append is matched by a pop, restoring the original list.",
     "pitfall": "Using the length before the pop"
   },
   {
@@ -184,7 +184,7 @@
       "$11$"
     ],
     "answer": "A",
-    "solution": "First, $f(1)=1$. If $f(n-1)=1$, then $f(f(n-1))=f(1)=1$. The longest descent is from $6$ through $1$, with six active calls. The outer call on $1$ begins only after the inner call returns, so it cannot increase the peak.",
+    "solution": "Each call has its own parameters. Operations before the recursive call happen on descent, and any pending operation waits for the returned value. Mutations of a shared list remain visible to suspended calls.\n\nFirst, $f(1)=1$. If $f(n-1)=1$, then $f(f(n-1))=f(1)=1$. The longest descent is from $6$ through $1$, with six active calls. The outer call on $1$ begins only after the inner call returns, so it cannot increase the peak.",
     "pitfall": "Treating pending calls as active frames"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "How many times is the base case reached during the given call? There is no memoization.\n`def split(n):\n    if n <= 1:\n        return\n    split(n//2)\n    split((n+2)//3)\nsplit(50)`",
     "options": [],
     "answer": "24",
-    "solution": "Let $L(n)$ count leaves. Then $L(0)=L(1)=1$ and for $n>1$, $$L(n)=L(\\lfloor n/2\\rfloor)+L(\\lceil n/3\\rceil).$$ Working upwards gives $L(6)=4$, $L(8)=L(9)=6$ and $L(12)=8$. Thus $L(25)=8+6=14$ and $L(17)=6+4=10$. The root has $14+10=24$ leaves.",
+    "solution": "A call tree has one node per invocation, including leaves that immediately return. Count the current node once and then add its child counts. Repeated arguments still create separate nodes unless a cached result prevents expansion.\n\nLet $L(n)$ count leaves. Then $L(0)=L(1)=1$ and for $n>1$, $$L(n)=L(\\lfloor n/2\\rfloor)+L(\\lceil n/3\\rceil).$$ Working upwards gives $L(6)=4$, $L(8)=L(9)=6$ and $L(12)=8$. Thus $L(25)=8+6=14$ and $L(17)=6+4=10$. The root has $14+10=24$ leaves.",
     "pitfall": "Discarding repeated subtrees"
   },
   {
@@ -211,7 +211,7 @@
       "Only one call reaches the base case."
     ],
     "answer": "ACD",
-    "solution": "Each frame evaluates one recursive call and doubles its result. Thus one chain reaches one leaf. Dividing the recurrence by $n$ gives a unit increment per halving, yielding $n\\log_2 n$. For $n=2$ there are two calls, disproving B.",
+    "solution": "A call tree has one node per invocation, including leaves that immediately return. Count the current node once and then add its child counts. Repeated arguments still create separate nodes unless a cached result prevents expansion.\n\nEach frame evaluates one recursive call and doubles its result. Thus one chain reaches one leaf. Dividing the recurrence by $n$ gives a unit increment per halving, yielding $n\\log_2 n$. For $n=2$ there are two calls, disproving B.",
     "pitfall": "Interpreting multiplication as repeated evaluation"
   }
 ]

@@ -7,7 +7,7 @@
     "prompt": "A normal sample has size $36$, known standard deviation $12$ and observed mean $54$. Find the signed $z$-statistic for $H_0:\\mu=50$.",
     "options": [],
     "answer": "2",
-    "solution": "Under the null the sample mean has standard deviation $12/\\sqrt{36}=2$. The observation is $4$ units above the null mean, giving a signed statistic $(54-50)/2=2$.",
+    "solution": "A test measures how far the observed statistic lies from its null value in standard errors. The alternative determines which outcomes are at least as extreme. Two symmetric tails count twice the area of one tail at the same absolute distance.\n\nUnder the null the sample mean has standard deviation $12/\\sqrt{36}=2$. The observation is $4$ units above the null mean, giving a signed statistic $(54-50)/2=2$.",
     "pitfall": "Dividing by the population variance"
   },
   {
@@ -23,7 +23,7 @@
       "$Z<1.645$"
     ],
     "answer": "C",
-    "solution": "The alternative is $\\mu<80$. Small sample means yield negative statistics, so the lowest $5\\%$ of the null distribution is the rejection region.",
+    "solution": "A test measures how far the observed statistic lies from its null value in standard errors. The alternative determines which outcomes are at least as extreme. Two symmetric tails count twice the area of one tail at the same absolute distance.\n\nThe alternative is $\\mu<80$. Small sample means yield negative statistics, so the lowest $5\\%$ of the null distribution is the rejection region.",
     "pitfall": "Choosing the direction after seeing the result"
   },
   {
@@ -39,7 +39,7 @@
       "The standard error is $\\sigma/\\sqrt n$."
     ],
     "answer": "ABD",
-    "solution": "The sample mean is normal with variance $\\sigma^2/n$ at every sample size. Subtracting its null mean and dividing by its standard error gives a standard normal variable.",
+    "solution": "A test measures how far the observed statistic lies from its null value in standard errors. The alternative determines which outcomes are at least as extreme. Two symmetric tails count twice the area of one tail at the same absolute distance.\n\nThe sample mean is normal with variance $\\sigma^2/n$ at every sample size. Subtracting its null mean and dividing by its standard error gives a standard normal variable.",
     "pitfall": "Invoking a large-sample threshold for an exact normal model"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "An observed $z$-statistic is $-1.8$. Using $\\Phi(1.8)=0.9641$, estimate the two-sided $p$-value. Give your estimate to four decimal places.",
     "options": [],
     "answer": "0.0718",
-    "solution": "Under the null, a two-sided test counts both $Z\\le-1.8$ and $Z\\ge1.8$. Each tail has probability $1-0.9641=0.0359$ by symmetry. The tails are disjoint, giving $p=0.0718$.",
+    "solution": "A test measures how far the observed statistic lies from its null value in standard errors. The alternative determines which outcomes are at least as extreme. Two symmetric tails count twice the area of one tail at the same absolute distance.\n\nUnder the null, a two-sided test counts both $Z\\le-1.8$ and $Z\\ge1.8$. Each tail has probability $1-0.9641=0.0359$ by symmetry. The tails are disjoint, giving $p=0.0718$.",
     "pitfall": "Reporting the lower tail alone"
   },
   {
@@ -66,7 +66,7 @@
       "The observed effect must be large enough to be practically important."
     ],
     "answer": "A",
-    "solution": "The $p$-value is below $0.05$ and above both $0.03$ and $0.01$. This justifies rejection only at the largest of these thresholds. The $p$-value is computed under the null. It gives neither a posterior probability for the null nor the size or practical importance of the effect.",
+    "solution": "A test measures how far the observed statistic lies from its null value in standard errors. The alternative determines which outcomes are at least as extreme. Two symmetric tails count twice the area of one tail at the same absolute distance.\n\nThe $p$-value is below $0.05$ and above both $0.03$ and $0.01$. This justifies rejection only at the largest of these thresholds. The $p$-value is computed under the null. It gives neither a posterior probability for the null nor the size or practical importance of the effect.",
     "pitfall": "Reversing the comparison between $p$-value and level",
     "format": "MSQ"
   },
@@ -83,7 +83,7 @@
       "A smaller significance level shrinks the usual rejection region for the same alternative."
     ],
     "answer": "BD",
-    "solution": "Calibration fixes the rejection probability under the null. Lowering the level moves critical values farther into the relevant tails. A $p$-value describes data under the null, and insufficient evidence cannot establish exact equality.",
+    "solution": "A test measures how far the observed statistic lies from its null value in standard errors. The alternative determines which outcomes are at least as extreme. Two symmetric tails count twice the area of one tail at the same absolute distance.\n\nCalibration fixes the rejection probability under the null. Lowering the level moves critical values farther into the relevant tails. A $p$-value describes data under the null, and insufficient evidence cannot establish exact equality.",
     "pitfall": "Assigning a posterior probability to a frequentist null"
   },
   {
@@ -99,7 +99,7 @@
       "$\\dfrac{8}{24}$"
     ],
     "answer": "A",
-    "solution": "Under the null the count has mean $40$ and variance $100(0.4)(0.6)=24$. Standardizing $48$ gives $8/\\sqrt{24}$.",
+    "solution": "A test measures how far the observed statistic lies from its null value in standard errors. The alternative determines which outcomes are at least as extreme. Two symmetric tails count twice the area of one tail at the same absolute distance.\n\nUnder the null the count has mean $40$ and variance $100(0.4)(0.6)=24$. Standardizing $48$ gives $8/\\sqrt{24}$.",
     "pitfall": "Using the observed proportion for the null standard error"
   },
   {
@@ -110,7 +110,7 @@
     "prompt": "Two independent normal samples have sizes $36$ and $16$, known standard deviations $6$ and $4$ and observed means $17$ and $12$. Test $\\mu_1-\\mu_2=2$. Find the square of the $z$-statistic.",
     "options": [],
     "answer": "4.5",
-    "solution": "The observed difference exceeds the null difference by $5-2=3$. The sampling variance is $36/36+16/16=2$, so $Z^2=9/2=4.5$.",
+    "solution": "A test measures how far the observed statistic lies from its null value in standard errors. The alternative determines which outcomes are at least as extreme. Two symmetric tails count twice the area of one tail at the same absolute distance.\n\nThe observed difference exceeds the null difference by $5-2=3$. The sampling variance is $36/36+16/16=2$, so $Z^2=9/2=4.5$.",
     "pitfall": "Testing a zero difference by default"
   },
   {
@@ -126,7 +126,7 @@
       "The upper-tail test rejects at $10\\%$."
     ],
     "answer": "ACD",
-    "solution": "The lower tail is $0.9332$. Complementing gives $0.0668$ for the upper tail, below $10\\%$. Doubling the smaller tail gives $0.1336$.",
+    "solution": "A test measures how far the observed statistic lies from its null value in standard errors. The alternative determines which outcomes are at least as extreme. Two symmetric tails count twice the area of one tail at the same absolute distance.\n\nThe lower tail is $0.9332$. Complementing gives $0.0668$ for the upper tail, below $10\\%$. Doubling the smaller tail gives $0.1336$.",
     "pitfall": "Using the smaller tail irrespective of the stated alternative"
   },
   {
@@ -137,7 +137,7 @@
     "prompt": "A one-sided $z$-test rejects when $Z>1.645$. Under the alternative, $Z$ is normal with mean $2.645$ and variance one. Given $\\Phi(1)=0.8413$, estimate the power. Give your estimate to four decimal places.",
     "options": [],
     "answer": "0.8413",
-    "solution": "Relative to the alternative mean, the threshold is $1.645-2.645=-1$. The probability above it is $\\Phi(1)=0.8413$.",
+    "solution": "First fix the rejection boundary under the null. Under an alternative that boundary stays put while the sampling distribution shifts. Its area inside the rejection region is power, and the remaining area is the type II error probability.\n\nRelative to the alternative mean, the threshold is $1.645-2.645=-1$. The probability above it is $\\Phi(1)=0.8413$.",
     "pitfall": "Evaluating the rejection probability under the null"
   },
   {
@@ -153,7 +153,7 @@
       "$16$"
     ],
     "answer": "B",
-    "solution": "The pooled estimate is $100/200=0.5$. The null variance of the difference is $0.25(1/100+1/100)=0.005$. Squaring the observed difference gives $0.04$, so the ratio is $8$.",
+    "solution": "A test measures how far the observed statistic lies from its null value in standard errors. The alternative determines which outcomes are at least as extreme. Two symmetric tails count twice the area of one tail at the same absolute distance.\n\nThe pooled estimate is $100/200=0.5$. The null variance of the difference is $0.25(1/100+1/100)=0.005$. Squaring the observed difference gives $0.04$, so the ratio is $8$.",
     "pitfall": "Using separate sample proportions in the pooled test"
   },
   {
@@ -169,7 +169,7 @@
       "Under the null $(A-B)/\\sqrt{13}$ is standard normal."
     ],
     "answer": "ABD",
-    "solution": "The covariance is $0.5(3)(4)=6$. The difference and sum have variances $25-12$ and $25+12$. Ignoring correlation uses $25$ for the difference, increasing the denominator and making rejection harder. Standardizing by the correct spread gives the exact null law.",
+    "solution": "A test measures how far the observed statistic lies from its null value in standard errors. The alternative determines which outcomes are at least as extreme. Two symmetric tails count twice the area of one tail at the same absolute distance.\n\nThe covariance is $0.5(3)(4)=6$. The difference and sum have variances $25-12$ and $25+12$. Ignoring correlation uses $25$ for the difference, increasing the denominator and making rejection harder. Standardizing by the correct spread gives the exact null law.",
     "pitfall": "Assuming a positive covariance enlarges the variance of a difference"
   },
   {
@@ -180,7 +180,7 @@
     "prompt": "An i.i.d. sample is drawn from a normal population that has known standard deviation $10$. A right-tailed level $5\\%$ test should have at least $90\\%$ power when the true mean exceeds the null by $4$. Use $z_{0.95}=1.645$ and $z_{0.90}=1.282$. Find the minimum sample size.",
     "options": [],
     "answer": "54",
-    "solution": "The alternative shifts the statistic by $4\\sqrt n/10$. The threshold must be at least $1.282$ standard deviations below this shifted mean. Thus $n\\ge[(1.645+1.282)10/4]^2=53.54580625$. Round up to $54$.",
+    "solution": "First fix the rejection boundary under the null. Under an alternative that boundary stays put while the sampling distribution shifts. Its area inside the rejection region is power, and the remaining area is the type II error probability.\n\nThe alternative shifts the statistic by $4\\sqrt n/10$. The threshold must be at least $1.282$ standard deviations below this shifted mean. Thus $n\\ge[(1.645+1.282)10/4]^2=53.54580625$. Round up to $54$.",
     "pitfall": "Subtracting the two positive quantiles"
   },
   {
@@ -196,7 +196,7 @@
       "$0.16005$"
     ],
     "answer": "D",
-    "solution": "Under the alternative the two critical points standardize to $-3$ and $1$. The rejection tails sum to $(1-0.99865)+(1-0.8413)=0.16005$.",
+    "solution": "First fix the rejection boundary under the null. Under an alternative that boundary stays put while the sampling distribution shifts. Its area inside the rejection region is power, and the remaining area is the type II error probability.\n\nUnder the alternative the two critical points standardize to $-3$ and $1$. The rejection tails sum to $(1-0.99865)+(1-0.8413)=0.16005$.",
     "pitfall": "Dropping the smaller rejection tail"
   },
   {
@@ -212,7 +212,7 @@
       "$2p$ is a valid two-sided $p$-value."
     ],
     "answer": "ACD",
-    "solution": "The selection always uses the smaller tail. A reported value at most $0.05$ occurs in either of two disjoint $5\\%$ tails, giving $10\\%$. Doubling the selected value restores the usual two-sided calculation.",
+    "solution": "A test measures how far the observed statistic lies from its null value in standard errors. The alternative determines which outcomes are at least as extreme. Two symmetric tails count twice the area of one tail at the same absolute distance.\n\nThe selection always uses the smaller tail. A reported value at most $0.05$ occurs in either of two disjoint $5\\%$ tails, giving $10\\%$. Doubling the selected value restores the usual two-sided calculation.",
     "pitfall": "Treating a data-dependent choice as prespecified"
   }
 ]

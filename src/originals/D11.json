@@ -12,7 +12,7 @@
       "$3,6,5,1,4$"
     ],
     "answer": "A",
-    "solution": "The minimum $1$ is at index $3$. Exchanging it with the first entry moves $6$ to index $3$. All other positions are unchanged.",
+    "solution": "Track the part guaranteed sorted after one pass. Selection places an extreme directly, a forward ascending bubble pass carries a maximum to the right, and insertion expands a sorted prefix. Equal-key order must be tracked by identity.\n\nThe minimum $1$ is at index $3$. Exchanging it with the first entry moves $6$ to index $3$. All other positions are unchanged.",
     "pitfall": "Shifting the entire prefix instead of swapping",
     "figure": {
       "path": "illustrations/D11-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "Make one left-to-right bubble sort pass over the array shown, swapping adjacent entries whenever the left one is larger. How many swaps occur?",
     "options": [],
     "answer": "3",
-    "solution": "The value $4$ passes $1$ and $3$, then stays before $5$. Finally $5$ passes $2$. That gives three swaps.",
+    "solution": "An inversion is a larger key before a smaller one. Swapping an inverted adjacent pair changes no other pair’s order, removing exactly one inversion. A comparison that finds an ordered pair still costs time even though no exchange occurs.\n\nThe value $4$ passes $1$ and $3$, then stays before $5$. Finally $5$ passes $2$. That gives three swaps.",
     "pitfall": "Comparing only pairs from the original array",
     "figure": {
       "path": "illustrations/D11-02.svg",
@@ -47,7 +47,7 @@
       "D precedes A."
     ],
     "answer": "CD",
-    "solution": "B precedes D among the ones and A precedes C among the twos. Both orders survive and all ones precede all twos. The result is B, D, A, C.",
+    "solution": "Track the part guaranteed sorted after one pass. Selection places an extreme directly, a forward ascending bubble pass carries a maximum to the right, and insertion expands a sorted prefix. Equal-key order must be tracked by identity.\n\nB precedes D among the ones and A precedes C among the twos. Both orders survive and all ones precede all twos. The result is B, D, A, C.",
     "pitfall": "Checking only the numerical ordering",
     "figure": {
       "path": "illustrations/D11-03.svg",
@@ -67,7 +67,7 @@
       "$2,5,6,7,9,1$"
     ],
     "answer": "D",
-    "solution": "Shift $9$ and $7$ right, then place $6$ immediately after $5$. The final $1$ has not yet been processed.",
+    "solution": "An inversion is a larger key before a smaller one. Swapping an inverted adjacent pair changes no other pair’s order, removing exactly one inversion. A comparison that finds an ordered pair still costs time even though no exchange occurs.\n\nShift $9$ and $7$ right, then place $6$ immediately after $5$. The final $1$ has not yet been processed.",
     "pitfall": "Sorting the unprocessed suffix",
     "figure": {
       "path": "illustrations/D11-04.svg",
@@ -82,7 +82,7 @@
     "prompt": "Selection sort on $13$ distinct entries finds the minimum of each remaining suffix by comparing the current candidate with each later entry once. How many key comparisons occur on already sorted input?",
     "options": [],
     "answer": "78",
-    "solution": "The comparison counts are $12$ down to $1$ regardless of order. Their sum is $12\\cdot13/2=78$. The number of actual exchanges may be zero.",
+    "solution": "Track the part guaranteed sorted after one pass. Selection places an extreme directly, a forward ascending bubble pass carries a maximum to the right, and insertion expands a sorted prefix. Equal-key order must be tracked by identity.\n\nThe comparison counts are $12$ down to $1$ regardless of order. Their sum is $12\\cdot13/2=78$. The number of actual exchanges may be zero.",
     "pitfall": "Confusing comparisons with swaps"
   },
   {
@@ -98,7 +98,7 @@
       "A largest key reaches the last position after the first pass."
     ],
     "answer": "ABD",
-    "solution": "A maximum travels to the end of the active prefix each pass. A pass with no swaps finds the remaining prefix ordered. Sorted input thus ends after one pass of $n-1$ comparisons.",
+    "solution": "Track the part guaranteed sorted after one pass. Selection places an extreme directly, a forward ascending bubble pass carries a maximum to the right, and insertion expands a sorted prefix. Equal-key order must be tracked by identity.\n\nA maximum travels to the end of the active prefix each pass. A pass with no swaps finds the remaining prefix ordered. Sorted input thus ends after one pass of $n-1$ comparisons.",
     "pitfall": "Ignoring early termination"
   },
   {
@@ -114,7 +114,7 @@
       "C B D A"
     ],
     "answer": "B",
-    "solution": "The first swap exchanges A and C. The remaining suffix has keys $3$, $3$ and $4$, so the leftmost minimum already occupies the correct position on each remaining pass. B stays ahead of A.",
+    "solution": "An inversion is a larger key before a smaller one. Swapping an inverted adjacent pair changes no other pair’s order, removing exactly one inversion. A comparison that finds an ordered pair still costs time even though no exchange occurs.\n\nThe first swap exchanges A and C. The remaining suffix has keys $3$, $3$ and $4$, so the leftmost minimum already occupies the correct position on each remaining pass. B stays ahead of A.",
     "pitfall": "Assuming leftmost minimum selection guarantees stability",
     "figure": {
       "path": "illustrations/D11-07.svg",
@@ -129,7 +129,7 @@
     "prompt": "Standard ascending insertion sort shifts an earlier entry to the right only if its key is strictly greater than the key being inserted. How many such shifts occur over the whole input? Exclude final placements.",
     "options": [],
     "answer": "8",
-    "solution": "The incoming values $2$, $4$, $2$ and $1$ cause $1$, $1$, $2$ and $4$ shifts. Equal keys do not cross. The total is $8$.",
+    "solution": "An inversion is a larger key before a smaller one. Swapping an inverted adjacent pair changes no other pair’s order, removing exactly one inversion. A comparison that finds an ordered pair still costs time even though no exchange occurs.\n\nThe incoming values $2$, $4$, $2$ and $1$ cause $1$, $1$, $2$ and $4$ shifts. Equal keys do not cross. The total is $8$.",
     "pitfall": "Counting the equal pair as an inversion",
     "figure": {
       "path": "illustrations/D11-08.svg",
@@ -149,7 +149,7 @@
       "Insertion sort has every processed key in its final position."
     ],
     "answer": "AC",
-    "solution": "Selection fixes successive minima and bubble sort fixes successive maxima. Insertion maintains internal order of the processed prefix, but a later minimum can move every earlier entry right.",
+    "solution": "Track the part guaranteed sorted after one pass. Selection places an extreme directly, a forward ascending bubble pass carries a maximum to the right, and insertion expands a sorted prefix. Equal-key order must be tracked by identity.\n\nSelection fixes successive minima and bubble sort fixes successive maxima. Insertion maintains internal order of the processed prefix, but a later minimum can move every earlier entry right.",
     "pitfall": "Equating an ordered prefix with a finalized prefix"
   },
   {
@@ -165,7 +165,7 @@
       "$10$"
     ],
     "answer": "C",
-    "solution": "Inserting $2$, $4$, $1$ and $3$ takes $1$, $2$, $3$ and $3$ key comparisons. Two insertions end at the left boundary without a final failed key test. The total is $9$.",
+    "solution": "An inversion is a larger key before a smaller one. Swapping an inverted adjacent pair changes no other pair’s order, removing exactly one inversion. A comparison that finds an ordered pair still costs time even though no exchange occurs.\n\nInserting $2$, $4$, $1$ and $3$ takes $1$, $2$, $3$ and $3$ key comparisons. Two insertions end at the left boundary without a final failed key test. The total is $9$.",
     "pitfall": "Adding a failed key comparison after every insertion"
   },
   {
@@ -176,7 +176,7 @@
     "prompt": "A uniformly random permutation of $12$ distinct keys is sorted by adjacent exchanges of inverted neighbours only. What is the expected number of exchanges until sorted?",
     "options": [],
     "answer": "33",
-    "solution": "Each of $\\binom{12}2=66$ pairs is inverted with probability $1/2$. Every adjacent inverted swap removes exactly one inversion. The expected count is therefore $33$.",
+    "solution": "An inversion is a larger key before a smaller one. Swapping an inverted adjacent pair changes no other pair’s order, removing exactly one inversion. A comparison that finds an ordered pair still costs time even though no exchange occurs.\n\nEach of $\\binom{12}2=66$ pairs is inverted with probability $1/2$. Every adjacent inverted swap removes exactly one inversion. The expected count is therefore $33$.",
     "pitfall": "Assuming all inputs take the worst-case number of swaps"
   },
   {
@@ -192,7 +192,7 @@
       "With distinct keys it performs more shifts than the strict comparison version."
     ],
     "answer": "AC",
-    "solution": "Each arrival goes before earlier ties, reversing their order without disturbing numerical sortedness. Equal keys cause $1+2+\\cdots+(n-1)$ shifts. With distinct keys the equality branch never matters. Hence both versions make the same shifts on distinct keys.",
+    "solution": "An inversion is a larger key before a smaller one. Swapping an inverted adjacent pair changes no other pair’s order, removing exactly one inversion. A comparison that finds an ordered pair still costs time even though no exchange occurs.\n\nEach arrival goes before earlier ties, reversing their order without disturbing numerical sortedness. Equal keys cause $1+2+\\cdots+(n-1)$ shifts. With distinct keys the equality branch never matters. Hence both versions make the same shifts on distinct keys.",
     "pitfall": "Treating equality as irrelevant to stability"
   },
   {
@@ -208,7 +208,7 @@
       "$21$"
     ],
     "answer": "A",
-    "solution": "The $1$ moves left one position per pass and reaches the front after three passes. A fourth pass detects no swaps. The comparison counts are $6+5+4+3=18$.",
+    "solution": "Track the part guaranteed sorted after one pass. Selection places an extreme directly, a forward ascending bubble pass carries a maximum to the right, and insertion expands a sorted prefix. Equal-key order must be tracked by identity.\n\nThe $1$ moves left one position per pass and reaches the front after three passes. A fourth pass detects no swaps. The comparison counts are $6+5+4+3=18$.",
     "pitfall": "Stopping as soon as the array first becomes sorted",
     "figure": {
       "path": "illustrations/D11-13.svg",
@@ -223,7 +223,7 @@
     "prompt": "Take all permutations of $1,2,3,4,5,6$. For how many inputs is the array sorted after one left-to-right bubble pass? Compare each adjacent pair once in order, swapping inverted pairs. Include the already sorted input.",
     "options": [],
     "answer": "32",
-    "solution": "The minimum must start first or second because it can move left at most once. The first comparison fixes it and leaves the other five keys in their original relative order. Apply the same argument to the remaining pass. There are two choices at each size from $6$ down to $2$, giving $2^5=32$.",
+    "solution": "Track the part guaranteed sorted after one pass. Selection places an extreme directly, a forward ascending bubble pass carries a maximum to the right, and insertion expands a sorted prefix. Equal-key order must be tracked by identity.\n\nThe minimum must start first or second because it can move left at most once. The first comparison fixes it and leaves the other five keys in their original relative order. Apply the same argument to the remaining pass. There are two choices at each size from $6$ down to $2$, giving $2^5=32$.",
     "pitfall": "Allowing the minimum to travel several steps left"
   },
   {
@@ -239,7 +239,7 @@
       "The number of selection sort swaps and $I$ have the same parity."
     ],
     "answer": "ABD",
-    "solution": "Insertion crosses every inverted pair exactly once, as does bubble sort. Swapping positions at distance $d$ is equivalent to $2d-1$ adjacent swaps, so it changes inversion parity. Selection can fix several inversions at once. On $(3,2,1)$ it needs one swap for three inversions.",
+    "solution": "An inversion is a larger key before a smaller one. Swapping an inverted adjacent pair changes no other pair’s order, removing exactly one inversion. A comparison that finds an ordered pair still costs time even though no exchange occurs.\n\nInsertion crosses every inverted pair exactly once, as does bubble sort. Swapping positions at distance $d$ is equivalent to $2d-1$ adjacent swaps, so it changes inversion parity. Selection can fix several inversions at once. On $(3,2,1)$ it needs one swap for three inversions.",
     "pitfall": "Assuming every kind of exchange changes inversion count by exactly one"
   }
 ]

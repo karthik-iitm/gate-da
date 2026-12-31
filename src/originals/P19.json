@@ -7,7 +7,7 @@
     "prompt": "For $14$ i.i.d. normal observations with unknown variance, how many degrees of freedom does the usual one-sample Student statistic for the mean have?",
     "options": [],
     "answer": "13",
-    "solution": "Estimating the sample mean imposes one constraint on the residuals. Their dimension is $14-1=13$.",
+    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nEstimating the sample mean imposes one constraint on the residuals. Their dimension is $14-1=13$.",
     "pitfall": "Using the sample size directly"
   },
   {
@@ -23,7 +23,7 @@
       "$0.98$"
     ],
     "answer": "A",
-    "solution": "Symmetry gives lower tail $0.04$ as well. The central probability is $1-2(0.04)=0.92$. The endpoints carry no probability because the distribution is continuous.",
+    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nSymmetry gives lower tail $0.04$ as well. The central probability is $1-2(0.04)=0.92$. The endpoints carry no probability because the distribution is continuous.",
     "pitfall": "Removing one tail only"
   },
   {
@@ -39,7 +39,7 @@
       "$\\dfrac{Z+W}{\\sqrt{2V/5}}$"
     ],
     "answer": "BCD",
-    "solution": "The numerator must be standard normal and independent of the square root of $V/5$. Both $Z$ and $-Z$ qualify. The sum $Z+W$ has variance $2$, so dividing it by $\\sqrt2$ gives another independent standard normal numerator. In contrast, $Z/\\sqrt V$ is smaller in scale by a factor of $\\sqrt5$.",
+    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nThe numerator must be standard normal and independent of the square root of $V/5$. Both $Z$ and $-Z$ qualify. The sum $Z+W$ has variance $2$, so dividing it by $\\sqrt2$ gives another independent standard normal numerator. In contrast, $Z/\\sqrt V$ is smaller in scale by a factor of $\\sqrt5$.",
     "pitfall": "Forgetting to normalize the denominator"
   },
   {
@@ -55,7 +55,7 @@
       "$t_{0.975,12}$"
     ],
     "answer": "C",
-    "solution": "The excluded $10\\%$ splits into two $5\\%$ tails. The upper endpoint therefore has cumulative probability $0.95$.",
+    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nThe excluded $10\\%$ splits into two $5\\%$ tails. The upper endpoint therefore has cumulative probability $0.95$.",
     "pitfall": "Using the central coverage as a quantile"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A sample of size $16$ has mean $24$ and sample standard deviation $8$. Find the Student statistic for reference mean $27$.",
     "options": [],
     "answer": "-1.5",
-    "solution": "The estimated standard error is $8/\\sqrt{16}=2$. The signed statistic is $(24-27)/2=-1.5$.",
+    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nThe estimated standard error is $8/\\sqrt{16}=2$. The signed statistic is $(24-27)/2=-1.5$.",
     "pitfall": "Dropping the direction of the deviation"
   },
   {
@@ -82,7 +82,7 @@
       "They approach the standard normal as degrees of freedom grow."
     ],
     "answer": "ACD",
-    "solution": "The independent random denominator preserves symmetry and produces heavier tails. At four degrees of freedom the variance is $2$. As the degrees of freedom grow the normalized denominator concentrates at one, giving the normal limit.",
+    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nThe independent random denominator preserves symmetry and produces heavier tails. At four degrees of freedom the variance is $2$. As the degrees of freedom grow the normalized denominator concentrates at one, giving the normal limit.",
     "pitfall": "Assuming standard Student means unit variance"
   },
   {
@@ -98,7 +98,7 @@
       "$E[T^4]$ is finite."
     ],
     "answer": "AC",
-    "solution": "The density decays like $\\lvert t\\rvert^{-3}$. Absolute moments of order $k$ therefore require $k<2$. The first exists and symmetry gives mean zero, while the second and fourth diverge.",
+    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nThe density decays like $\\lvert t\\rvert^{-3}$. Absolute moments of order $k$ therefore require $k<2$. The first exists and symmetry gives mean zero, while the second and fourth diverge.",
     "pitfall": "Using symmetry to infer existence of all moments"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "A standard Student variable has variance $1.25$. Find its degrees of freedom.",
     "options": [],
     "answer": "10",
-    "solution": "For $\\nu>2$ the variance is $\\nu/(\\nu-2)$. Solving $4\\nu=5(\\nu-2)$ gives $\\nu=10$.",
+    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nFor $\\nu>2$ the variance is $\\nu/(\\nu-2)$. Solving $4\\nu=5(\\nu-2)$ gives $\\nu=10$.",
     "pitfall": "Using the standard deviation in the variance formula"
   },
   {
@@ -125,7 +125,7 @@
       "$1-2p$"
     ],
     "answer": "D",
-    "solution": "The squared inequality keeps values from $-2$ to $2$. Each excluded tail has mass $p$, so the retained mass is $1-2p$.",
+    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nThe squared inequality keeps values from $-2$ to $2$. Each excluded tail has mass $p$, so the retained mass is $1-2p$.",
     "pitfall": "Ignoring negative values with large magnitude"
   },
   {
@@ -136,7 +136,7 @@
     "prompt": "Independent standard normals $Z_0,\\ldots,Z_6$ define $R=Z_0/\\sqrt{\\sum_{i=1}^6 Z_i^2}$. Find $E[R^2]$.",
     "options": [],
     "answer": "0.25",
-    "solution": "The variable $\\sqrt6 R$ has a $t_6$ law with second moment $6/(6-2)=1.5$. Dividing by six gives $E[R^2]=1/4$.",
+    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nThe variable $\\sqrt6 R$ has a $t_6$ law with second moment $6/(6-2)=1.5$. Dividing by six gives $E[R^2]=1/4$.",
     "pitfall": "Treating the raw sum of squares as its average"
   },
   {
@@ -152,7 +152,7 @@
       "$\\dfrac13$"
     ],
     "answer": "B",
-    "solution": "The antiderivative is $\\arctan(t)/\\pi$. Evaluate at the endpoints to get $(\\pi/3-\\pi/4)/\\pi=1/12$.",
+    "solution": "With $t=\\tan\\theta$, the differential is $dt=(1+\\tan^2\\theta)d\\theta$. This cancels the variable part of the density, leaving constant density $1/\\pi$ in the angle.\n\nThe antiderivative is $\\arctan(t)/\\pi$. Evaluate at the endpoints to get $(\\pi/3-\\pi/4)/\\pi=1/12$.",
     "pitfall": "Counting both symmetric intervals"
   },
   {
@@ -168,7 +168,7 @@
       "$\\sqrt n(\\bar X-\\mu)/\\sigma$ is standard normal."
     ],
     "answer": "ABD",
-    "solution": "The normal sample decomposes into an independent mean coordinate and $n-1$ orthogonal residual coordinates. Their standardized squared length is chi-squared. Replacing the fixed scale with $S$ therefore yields $t_{n-1}$, while the fixed-scale statistic stays normal.",
+    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nThe normal sample decomposes into an independent mean coordinate and $n-1$ orthogonal residual coordinates. Their standardized squared length is chi-squared. Replacing the fixed scale with $S$ therefore yields $t_{n-1}$, while the fixed-scale statistic stays normal.",
     "pitfall": "Assigning all coordinates to residual variation"
   },
   {
@@ -184,7 +184,7 @@
       "$(T_1+T_2)/\\sqrt2\\sim t_8$."
     ],
     "answer": "ACD",
-    "solution": "Each numerator and their normalized sum are standard normal independent of $V$. Conditional means and the conditional cross moment are zero. Yet $E[T_1^2T_2^2]=E[(8/V)^2]$ exceeds $E[8/V]^2$ because the shared scale varies. This rules out independence.",
+    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nEach numerator and their normalized sum are standard normal independent of $V$. Conditional means and the conditional cross moment are zero. Yet $E[T_1^2T_2^2]=E[(8/V)^2]$ exceeds $E[8/V]^2$ because the shared scale varies. This rules out independence.",
     "pitfall": "Treating independent numerators as independent ratios"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "An independent random sample of size $9$ from a normal population has mean $12$ and sample standard deviation $3$ (divisor $8$ for the variance). A new, independent observation from the same population equals $17$. Let $T$ be the usual Student prediction statistic comparing this new observation with the sample mean. Find $T^2$.",
     "options": [],
     "answer": "2.5",
-    "solution": "The future observation and sample mean contribute variances $\\sigma^2$ and $\\sigma^2/9$. The difference is independent of the sample variance, yielding a $t_8$ pivot. Its square is $(17-12)^2/[9(1+1/9)]=25/10=2.5$.",
+    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nThe future observation and sample mean contribute variances $\\sigma^2$ and $\\sigma^2/9$. The difference is independent of the sample variance, yielding a $t_8$ pivot. Its square is $(17-12)^2/[9(1+1/9)]=25/10=2.5$.",
     "pitfall": "Using only the uncertainty of the sample mean"
   },
   {
@@ -211,7 +211,7 @@
       "$R/\\sqrt3$"
     ],
     "answer": "C",
-    "solution": "Set $U=(A+B)/\\sqrt2$ and $W=(A-B)/\\sqrt2$. These are independent standard normals by orthogonality. Cancelling $\\sqrt2$ gives $R=U/\\sqrt{W^2+C^2+D^2}$. Dividing the squared denominator by three produces $\\sqrt3R$.",
+    "solution": "The defining ratio is $Z/\\sqrt{V/\\nu}$ with independent $Z\\sim N(0,1)$ and $V\\sim\\chi^2_\\nu$. The denominator is positive and random. It preserves symmetry and occasionally becomes small, producing heavier tails.\n\nSet $U=(A+B)/\\sqrt2$ and $W=(A-B)/\\sqrt2$. These are independent standard normals by orthogonality. Cancelling $\\sqrt2$ gives $R=U/\\sqrt{W^2+C^2+D^2}$. Dividing the squared denominator by three produces $\\sqrt3R$.",
     "pitfall": "Assuming a shared input always creates dependent contrasts"
   }
 ]

@@ -12,7 +12,7 @@
       "Single flat table"
     ],
     "answer": "A",
-    "solution": "One central fact table connects directly to independent dimensions. There is neither a dimension branch nor another fact table.",
+    "solution": "State what one fact row represents before following any link. If a single event matches multiple dimension rows the join can repeat its measure. A unique matching version or explicit allocation keeps the total meaningful.\n\nOne central fact table connects directly to independent dimensions. There is neither a dimension branch nor another fact table.",
     "pitfall": "Calling every multidimensional schema a snowflake",
     "figure": {
       "path": "illustrations/B13-01.svg",
@@ -27,7 +27,7 @@
     "prompt": "A sales cube has $12$ months, $5$ stores and $8$ products. How many possible base cells exist before considering sparsity?",
     "options": [],
     "answer": "480",
-    "solution": "The independent coordinates yield $12(5)(8)=480$ combinations. Some may have no sales.",
+    "solution": "Each dimension offers a choice of detail level or aggregation. Choices across dimensions multiply. Counting possible grouping structures differs from counting the cells populated by actual facts within those structures.\n\nThe independent coordinates yield $12(5)(8)=480$ combinations. Some may have no sales.",
     "pitfall": "Counting occupied cells only"
   },
   {
@@ -43,7 +43,7 @@
       "Line number"
     ],
     "answer": "ACD",
-    "solution": "An invoice can contain different products and quantities distinguished by line number. Its identifier stays fixed across all its lines.",
+    "solution": "State what one fact row represents before following any link. If a single event matches multiple dimension rows the join can repeat its measure. A unique matching version or explicit allocation keeps the total meaningful.\n\nAn invoice can contain different products and quantities distinguished by line number. Its identifier stays fixed across all its lines.",
     "pitfall": "Mixing header and line grain"
   },
   {
@@ -59,7 +59,7 @@
       "Snowflaking of the store dimension"
     ],
     "answer": "D",
-    "solution": "Splitting location attributes into related dimension tables is snowflaking. No sales event or measure has been added.",
+    "solution": "State what one fact row represents before following any link. If a single event matches multiple dimension rows the join can repeat its measure. A unique matching version or explicit allocation keeps the total meaningful.\n\nSplitting location attributes into related dimension tables is snowflaking. No sales event or measure has been added.",
     "pitfall": "Confusing dimension normalization with aggregation"
   },
   {
@@ -70,7 +70,7 @@
     "prompt": "A cube has $20$ products, $10$ locations and $30$ dates. Exactly $450$ base cells have records. What percentage of possible base cells is occupied?",
     "options": [],
     "answer": "7.5",
-    "solution": "The cube has $6000$ possible cells. Thus $100(450/6000)=7.5$ percent are occupied.",
+    "solution": "Each dimension offers a choice of detail level or aggregation. Choices across dimensions multiply. Counting possible grouping structures differs from counting the cells populated by actual facts within those structures.\n\nThe cube has $6000$ possible cells. Thus $100(450/6000)=7.5$ percent are occupied.",
     "pitfall": "Reporting the empty fraction"
   },
   {
@@ -86,7 +86,7 @@
       "The ship-date key alone always determines the calendar month of the order."
     ],
     "answer": "ABC",
-    "solution": "The two foreign keys give Date two roles. They share calendar definitions, but an order in January may ship in February. Joining Date once per role under different aliases retrieves both months even when they differ.",
+    "solution": "State what one fact row represents before following any link. If a single event matches multiple dimension rows the join can repeat its measure. A unique matching version or explicit allocation keeps the total meaningful.\n\nThe two foreign keys give Date two roles. They share calendar definitions, but an order in January may ship in February. Joining Date once per role under different aliases retrieves both months even when they differ.",
     "pitfall": "Equating shared domains with identical values"
   },
   {
@@ -102,7 +102,7 @@
       "$15$"
     ],
     "answer": "A",
-    "solution": "There are $2^4=16$ subsets of retained dimensions. The empty subset is the grand total.",
+    "solution": "Each dimension offers a choice of detail level or aggregation. Choices across dimensions multiply. Counting possible grouping structures differs from counting the cells populated by actual facts within those structures.\n\nThere are $2^4=16$ subsets of retained dimensions. The empty subset is the grand total.",
     "pitfall": "Omitting the empty grouping"
   },
   {
@@ -113,7 +113,7 @@
     "prompt": "A customer dimension initially has $800$ current rows. Under type-$2$ history tracking, $60$ customers change once and a different $10$ change twice. No new customers enter. How many rows exist after all changes?",
     "options": [],
     "answer": "880",
-    "solution": "Every change appends one version without deleting the old one. The table gains $60+2(10)=80$ rows for a total of $880$.",
+    "solution": "State what one fact row represents before following any link. If a single event matches multiple dimension rows the join can repeat its measure. A unique matching version or explicit allocation keeps the total meaningful.\n\nEvery change appends one version without deleting the old one. The table gains $60+2(10)=80$ rows for a total of $880$.",
     "pitfall": "Counting only changed customers"
   },
   {
@@ -129,7 +129,7 @@
       "A direct join on product alone may multiply records."
     ],
     "answer": "ACD",
-    "solution": "Conformed dimensions provide common meanings without pairing events. A raw join can create all combinations. Aggregating each side first avoids multiplication at the comparison grain.",
+    "solution": "State what one fact row represents before following any link. If a single event matches multiple dimension rows the join can repeat its measure. A unique matching version or explicit allocation keeps the total meaningful.\n\nConformed dimensions provide common meanings without pairing events. A raw join can create all combinations. Aggregating each side first avoids multiplication at the comparison grain.",
     "pitfall": "Treating shared dimensions as unique fact keys"
   },
   {
@@ -145,7 +145,7 @@
       "One row per student and session attended"
     ],
     "answer": "D",
-    "solution": "An attendance event is identified by both the student and the session. Count these pairs by student or by session for the two reports. A day or course can contain multiple sessions, and a session row without a student cannot distinguish one attendee from many.",
+    "solution": "State what one fact row represents before following any link. If a single event matches multiple dimension rows the join can repeat its measure. A unique matching version or explicit allocation keeps the total meaningful.\n\nAn attendance event is identified by both the student and the session. Count these pairs by student or by session for the two reports. A day or course can contain multiple sessions, and a session row without a student cannot distinguish one attendee from many.",
     "pitfall": "Assuming every fact requires a numeric measure"
   },
   {
@@ -156,7 +156,7 @@
     "prompt": "A dense base cube has dimensions of sizes $3$, $4$ and $5$. Materialize all groupings, allowing each coordinate its base values or one distinct ALL marker. How many cells exist across all groupings?",
     "options": [],
     "answer": "120",
-    "solution": "Each cell chooses among $4$, $5$ and $6$ coordinate values respectively. Their product is $120$, including the all-ALL cell.",
+    "solution": "Each dimension offers a choice of detail level or aggregation. Choices across dimensions multiply. Counting possible grouping structures differs from counting the cells populated by actual facts within those structures.\n\nEach cell chooses among $4$, $5$ and $6$ coordinate values respectively. Their product is $120$, including the all-ALL cell.",
     "pitfall": "Counting grouping sets instead of cells"
   },
   {
@@ -172,7 +172,7 @@
       "If every event time falls in a validity interval for that customer, every event has at least one match."
     ],
     "answer": "ACD",
-    "solution": "An end is excluded and the next start is included. Coverage avoids gaps at event times and nonoverlap prevents duplicate matches. An ID alone can match historical rows.",
+    "solution": "State what one fact row represents before following any link. If a single event matches multiple dimension rows the join can repeat its measure. A unique matching version or explicit allocation keeps the total meaningful.\n\nAn end is excluded and the next start is included. Coverage avoids gaps at event times and nonoverlap prevents duplicate matches. An ID alone can match historical rows.",
     "pitfall": "Using inclusive endpoints on both versions"
   },
   {
@@ -188,7 +188,7 @@
       "$120$ and $120$"
     ],
     "answer": "A",
-    "solution": "The two products are $120(0.25)=30$ and $120(0.75)=90$. Equal splitting preserves the total but ignores the stated weights.",
+    "solution": "State what one fact row represents before following any link. If a single event matches multiple dimension rows the join can repeat its measure. A unique matching version or explicit allocation keeps the total meaningful.\n\nThe two products are $120(0.25)=30$ and $120(0.75)=90$. Equal splitting preserves the total but ignores the stated weights.",
     "pitfall": "Counting full revenue for each campaign"
   },
   {
@@ -199,7 +199,7 @@
     "prompt": "The table lists all occupied product–store cells. A cube emits one row per occupied base cell, one per represented product, one per represented store and one grand total. How many rows are emitted?",
     "options": [],
     "answer": "12",
-    "solution": "There are five base pairs, three products and three stores. Including the grand total gives $5+3+3+1=12$.",
+    "solution": "Each dimension offers a choice of detail level or aggregation. Choices across dimensions multiply. Counting possible grouping structures differs from counting the cells populated by actual facts within those structures.\n\nThere are five base pairs, three products and three stores. Including the grand total gives $5+3+3+1=12$.",
     "pitfall": "Filling unoccupied base cells",
     "figure": {
       "path": "illustrations/B13-14.svg",
@@ -219,7 +219,7 @@
       "Monthly regional sales totals"
     ],
     "answer": "ABD",
-    "solution": "Add amounts and counts over disjoint groups, then divide to recover a transaction mean. Customer overlap cannot be reconstructed without customer information.",
+    "solution": "Each dimension offers a choice of detail level or aggregation. Choices across dimensions multiply. Counting possible grouping structures differs from counting the cells populated by actual facts within those structures.\n\nAdd amounts and counts over disjoint groups, then divide to recover a transaction mean. Customer overlap cannot be reconstructed without customer information.",
     "pitfall": "Averaging daily averages without weights"
   }
 ]

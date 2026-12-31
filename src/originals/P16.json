@@ -7,7 +7,7 @@
     "prompt": "A bus arrives uniformly between $8{:}00$ and $8{:}20$. What is the probability it arrives between $8{:}06$ and $8{:}11$?",
     "options": [],
     "answer": "0.25",
-    "solution": "Five of the twenty minutes qualify. Uniformity gives $5/20=0.25$. For a continuous uniform arrival time, including or excluding the two endpoints leaves the probability unchanged.",
+    "solution": "For a uniform input on $[a,b]$, each length $\\ell$ inside the support carries probability $\\ell/(b-a)$. For a transformed value, measure the original inputs mapping into the event, since the output need not be uniform.\n\nFive of the twenty minutes qualify. Uniformity gives $5/20=0.25$. For a continuous uniform arrival time, including or excluding the two endpoints leaves the probability unchanged.",
     "pitfall": "Counting minute labels instead of elapsed time"
   },
   {
@@ -23,7 +23,7 @@
       "$1/9$"
     ],
     "answer": "C",
-    "solution": "The constant height times the width $8$ must equal one. Zero is interior, so the height there is $1/8$.",
+    "solution": "For a uniform input on $[a,b]$, each length $\\ell$ inside the support carries probability $\\ell/(b-a)$. For a transformed value, measure the original inputs mapping into the event, since the output need not be uniform.\n\nThe constant height times the width $8$ must equal one. Zero is interior, so the height there is $1/8$.",
     "pitfall": "Counting integer values"
   },
   {
@@ -39,7 +39,7 @@
       "$P(X<5)=1/3$"
     ],
     "answer": "ACD",
-    "solution": "Symmetry gives mean and median $6$. A single point has zero mass. The length below $5$ is two out of six.",
+    "solution": "For a uniform input on $[a,b]$, each length $\\ell$ inside the support carries probability $\\ell/(b-a)$. For a transformed value, measure the original inputs mapping into the event, since the output need not be uniform.\n\nSymmetry gives mean and median $6$. A single point has zero mass. The length below $5$ is two out of six.",
     "pitfall": "Confusing density and mass"
   },
   {
@@ -55,7 +55,7 @@
       "$1$"
     ],
     "answer": "B",
-    "solution": "Intersect the event with the support. Only $(-1,2)$ contributes, so the ratio is $3/5$.",
+    "solution": "For a uniform input on $[a,b]$, each length $\\ell$ inside the support carries probability $\\ell/(b-a)$. For a transformed value, measure the original inputs mapping into the event, since the output need not be uniform.\n\nIntersect the event with the support. Only $(-1,2)$ contributes, so the ratio is $3/5$.",
     "pitfall": "Using the entire requested interval"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A continuous measurement is uniformly distributed over an interval of length $12$. Find its variance.",
     "options": [],
     "answer": "12",
-    "solution": "Translation preserves variance. On $(0,12)$ the mean is $6$ and the second moment is $12^2/3=48$. Subtract $36$ to get $12$.",
+    "solution": "For a uniform input on $[a,b]$, each length $\\ell$ inside the support carries probability $\\ell/(b-a)$. For a transformed value, measure the original inputs mapping into the event, since the output need not be uniform.\n\nTranslation preserves variance. On $(0,12)$ the mean is $6$ and the second moment is $12^2/3=48$. Subtract $36$ to get $12$.",
     "pitfall": "Using the discrete uniform formula"
   },
   {
@@ -82,7 +82,7 @@
       "$\\operatorname{Var}(Y)=3$"
     ],
     "answer": "ABD",
-    "solution": "The endpoints map to $5$ and $-1$. Constant scaling preserves uniformity. The midpoint is $2$, the negative portion has length one of six, and variance is $6^2/12=3$.",
+    "solution": "For a uniform input on $[a,b]$, each length $\\ell$ inside the support carries probability $\\ell/(b-a)$. For a transformed value, measure the original inputs mapping into the event, since the output need not be uniform.\n\nThe endpoints map to $5$ and $-1$. Constant scaling preserves uniformity. The midpoint is $2$, the negative portion has length one of six, and variance is $6^2/12=3$.",
     "pitfall": "Overlooking reversal of the endpoints"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "A continuous uniform variable has $20$th percentile $7$ and $80$th percentile $19$. Find its lower endpoint.",
     "options": [],
     "answer": "3",
-    "solution": "The central $60\\%$ spans $12$ units, so the full width is $20$. Subtract $0.2(20)$ from $7$ to obtain $3$.",
+    "solution": "For a uniform input on $[a,b]$, each length $\\ell$ inside the support carries probability $\\ell/(b-a)$. For a transformed value, measure the original inputs mapping into the event, since the output need not be uniform.\n\nThe central $60\\%$ spans $12$ units, so the full width is $20$. Subtract $0.2(20)$ from $7$ to obtain $3$.",
     "pitfall": "Using the percentile difference as full width"
   },
   {
@@ -109,7 +109,7 @@
       "$\\dfrac7{16}$"
     ],
     "answer": "D",
-    "solution": "In the unit square of arrival times, missing each other gives two triangles of leg $3/4$. Their total area is $9/16$, leaving $7/16$.",
+    "solution": "For uniform points in a region, the constant density cancels in a probability ratio. The numerator is the area satisfying the event and the denominator is the area of the entire sampling region.\n\nIn the unit square of arrival times, missing each other gives two triangles of leg $3/4$. Their total area is $9/16$, leaving $7/16$.",
     "pitfall": "Ignoring arrivals near the ends of the hour"
   },
   {
@@ -125,7 +125,7 @@
       "$\\sqrt V$ is uniform on $(0,1)$."
     ],
     "answer": "BCD",
-    "solution": "For $0<v<1$, the preimage has length $2\\sqrt v$, giving CDF $\\sqrt v$. Also $E[U^2]=\\int_0^1u^2du=1/3$. Absolute value folds the two halves into a uniform variable.",
+    "solution": "For a uniform input on $[a,b]$, each length $\\ell$ inside the support carries probability $\\ell/(b-a)$. For a transformed value, measure the original inputs mapping into the event, since the output need not be uniform.\n\nFor $0<v<1$, the preimage has length $2\\sqrt v$, giving CDF $\\sqrt v$. Also $E[U^2]=\\int_0^1u^2du=1/3$. Absolute value folds the two halves into a uniform variable.",
     "pitfall": "Assuming nonlinear maps preserve uniformity"
   },
   {
@@ -136,7 +136,7 @@
     "prompt": "A point is uniform in a unit square. Let $D$ be its distance to the nearest side. Find $6E[D]$.",
     "options": [],
     "answer": "1",
-    "solution": "For $0<t<1/2$ the remaining inner square has side $1-2t$. Integrating its area gives $E[D]=\\int_0^{1/2}(1-2t)^2dt=1/6$. Multiply by six.",
+    "solution": "For a uniform input on $[a,b]$, each length $\\ell$ inside the support carries probability $\\ell/(b-a)$. For a transformed value, measure the original inputs mapping into the event, since the output need not be uniform.\n\nFor $0<t<1/2$ the remaining inner square has side $1-2t$. Integrating its area gives $E[D]=\\int_0^{1/2}(1-2t)^2dt=1/6$. Multiply by six.",
     "pitfall": "Counting overlapping boundary strips twice"
   },
   {
@@ -152,7 +152,7 @@
       "$\\dfrac1{64}$"
     ],
     "answer": "A",
-    "solution": "At least two draws must exceed $3/4$. Exactly two contribute $3(1/4)^2(3/4)=9/64$ and all three contribute $1/64$. The sum is $5/32$.",
+    "solution": "For uniform points in a region, the constant density cancels in a probability ratio. The numerator is the area satisfying the event and the denominator is the area of the entire sampling region.\n\nAt least two draws must exceed $3/4$. Exactly two contribute $3(1/4)^2(3/4)=9/64$ and all three contribute $1/64$. The sum is $5/32$.",
     "pitfall": "Omitting the all-three case"
   },
   {
@@ -168,7 +168,7 @@
       "$P(R>\\sqrt3)=1/4$"
     ],
     "answer": "BCD",
-    "solution": "Area ratios give $F_R(r)=r^2/4$ for $0\\le r\\le2$. Thus $R^2$ has CDF $s/4$ there on its own support. The radial density is $r/2$, giving mean $\\int_0^2r^2/2\\,dr=4/3$. Substitution gives the two probabilities $1/4$ and $1/4$.",
+    "solution": "For uniform points in a region, the constant density cancels in a probability ratio. The numerator is the area satisfying the event and the denominator is the area of the entire sampling region.\n\nArea ratios give $F_R(r)=r^2/4$ for $0\\le r\\le2$. Thus $R^2$ has CDF $s/4$ there on its own support. The radial density is $r/2$, giving mean $\\int_0^2r^2/2\\,dr=4/3$. Substitution gives the two probabilities $1/4$ and $1/4$.",
     "pitfall": "Sampling the radius uniformly"
   },
   {
@@ -184,7 +184,7 @@
       "$1-\\dfrac{\\ln2}2$"
     ],
     "answer": "B",
-    "solution": "Condition on $U=u$. If $0<u\\le 1/2$, the inequality holds with probability one. Otherwise it requires $V<1/(2u)$. Averaging the two cases gives $$\\frac12+\\int_{1/2}^1\\frac{du}{2u}=\\frac{1+\\ln 2}{2}.$$",
+    "solution": "For uniform points in a region, the constant density cancels in a probability ratio. The numerator is the area satisfying the event and the denominator is the area of the entire sampling region.\n\nCondition on $U=u$. If $0<u\\le 1/2$, the inequality holds with probability one. Otherwise it requires $V<1/(2u)$. Averaging the two cases gives $$\\frac12+\\int_{1/2}^1\\frac{du}{2u}=\\frac{1+\\ln 2}{2}.$$",
     "pitfall": "Extending the hyperbola above the square"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "Two independent uniform cuts split a unit stick into three pieces. What is the probability that the shortest piece exceeds $0.2$?",
     "options": [],
     "answer": "0.16",
-    "solution": "For ordered cuts $x<y$, require $x>0.2$, $y>x+0.2$ and $y<0.8$. The feasible triangle has leg $0.4$. Both orderings contribute, giving $2(0.4^2/2)=0.16$.",
+    "solution": "The two cuts can occur in either order. On the half of the unit square with $x<y$ the lengths are $x$, $y-x$ and $1-y$. Requiring each to exceed the threshold cuts a smaller triangle out of that half.\n\nFor ordered cuts $x<y$, require $x>0.2$, $y>x+0.2$ and $y<0.8$. The feasible triangle has leg $0.4$. Both orderings contribute, giving $2(0.4^2/2)=0.16$.",
     "pitfall": "Checking only the two end pieces"
   },
   {
@@ -211,7 +211,7 @@
       "$E[B-A]=1/3$"
     ],
     "answer": "ABD",
-    "solution": "The ordered pair has density $2$ on $0<a<b<1$. Given $B=b$, $A$ is uniform on $(0,b)$, so the ratio has a fixed uniform law while $A$ depends on $b$. The conditional mean gap is $b/2$. Since $B$ has density $2b$, averaging gives $\\int_0^1 b^2db=1/3$.",
+    "solution": "For uniform points in a region, the constant density cancels in a probability ratio. The numerator is the area satisfying the event and the denominator is the area of the entire sampling region.\n\nThe ordered pair has density $2$ on $0<a<b<1$. Given $B=b$, $A$ is uniform on $(0,b)$, so the ratio has a fixed uniform law while $A$ depends on $b$. The conditional mean gap is $b/2$. Since $B$ has density $2b$, averaging gives $\\int_0^1 b^2db=1/3$.",
     "pitfall": "Treating the ordered values as independent"
   }
 ]

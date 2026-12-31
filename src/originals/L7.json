@@ -7,7 +7,7 @@
     "prompt": "If $P^2=P$ and $(Px)_1=7$, find $(P^{100}x)_1$.",
     "options": [],
     "answer": "7",
-    "solution": "Since $P^2=P$, multiplying by $P$ again leaves $P$ unchanged. By induction $P^k=P$ for every positive integer $k$. Thus $(P^{100}x)_1=(Px)_1=7$.",
+    "solution": "When $P^2=P$, write $x=Px+(x-Px)$. Applying $P$ fixes the first term and sends the second to zero. These two subspaces give eigenvalues one and zero, even if they are not perpendicular.\n\nSince $P^2=P$, multiplying by $P$ again leaves $P$ unchanged. By induction $P^k=P$ for every positive integer $k$. Thus $(P^{100}x)_1=(Px)_1=7$.",
     "pitfall": "Multiplying by the exponent"
   },
   {
@@ -23,7 +23,7 @@
       "$I$"
     ],
     "answer": "BD",
-    "solution": "Squaring each diagonal entry preserves zeros and ones. Squaring $-I$ changes its sign. Squaring $2I$ gives $4I$, so it fails as well.",
+    "solution": "When $P^2=P$, write $x=Px+(x-Px)$. Applying $P$ fixes the first term and sends the second to zero. These two subspaces give eigenvalues one and zero, even if they are not perpendicular.\n\nSquaring each diagonal entry preserves zeros and ones. Squaring $-I$ changes its sign. Squaring $2I$ gives $4I$, so it fails as well.",
     "pitfall": "Requiring a nontrivial kernel"
   },
   {
@@ -39,7 +39,7 @@
       "$x^2=x$"
     ],
     "answer": "D",
-    "solution": "On an eigenvector the equation reduces to $\\lambda^2=\\lambda$, leaving only zero and one. Both occur for a coordinate projector.",
+    "solution": "When $P^2=P$, write $x=Px+(x-Px)$. Applying $P$ fixes the first term and sends the second to zero. These two subspaces give eigenvalues one and zero, even if they are not perpendicular.\n\nOn an eigenvector the equation reduces to $\\lambda^2=\\lambda$, leaving only zero and one. Both occur for a coordinate projector.",
     "pitfall": "Ignoring zero eigenvalues"
   },
   {
@@ -55,7 +55,7 @@
       "$P+Q=I$"
     ],
     "answer": "ABD",
-    "solution": "Expanding and replacing $P^2$ by $P$ yields the three identities. For $P=I$ the transpose differs from zero.",
+    "solution": "When $P^2=P$, write $x=Px+(x-Px)$. Applying $P$ fixes the first term and sends the second to zero. These two subspaces give eigenvalues one and zero, even if they are not perpendicular.\n\nExpanding and replacing $P^2$ by $P$ yields the three identities. For $P=I$ the transpose differs from zero.",
     "pitfall": "Confusing complementary and transposed maps"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "A real idempotent matrix of order $12$ has rank $5$. Find the rank of $I-P$ where $P$ denotes this matrix.",
     "options": [],
     "answer": "7",
-    "solution": "The complement maps onto the kernel of $P$, fixing all its members. Rank-nullity gives $12-5=7$.",
+    "solution": "When $P^2=P$, write $x=Px+(x-Px)$. Applying $P$ fixes the first term and sends the second to zero. These two subspaces give eigenvalues one and zero, even if they are not perpendicular.\n\nThe complement maps onto the kernel of $P$, fixing all its members. Rank-nullity gives $12-5=7$.",
     "pitfall": "Assuming both ranks agree"
   },
   {
@@ -82,7 +82,7 @@
       "Every orthogonal matrix"
     ],
     "answer": "C",
-    "solution": "Left multiplication by $P^{-1}$ gives $P=I$, which indeed works.",
+    "solution": "An invertible matrix can be cancelled on the left. Without this hypothesis the zero matrix would also satisfy the original equation, so cancelling an arbitrary idempotent matrix would lose solutions.\n\nLeft multiplication by $P^{-1}$ gives $P=I$, which indeed works.",
     "pitfall": "Cancelling without checking invertibility"
   },
   {
@@ -98,7 +98,7 @@
       "$t(t-1)$"
     ],
     "answer": "D",
-    "solution": "The minimal polynomial divides $t(t-1)$. Either linear divisor would make $P$ zero or identity.",
+    "solution": "When $P^2=P$, write $x=Px+(x-Px)$. Applying $P$ fixes the first term and sends the second to zero. These two subspaces give eigenvalues one and zero, even if they are not perpendicular.\n\nThe minimal polynomial divides $t(t-1)$. Either linear divisor would make $P$ zero or identity.",
     "pitfall": "Using the characteristic degree"
   },
   {
@@ -114,7 +114,7 @@
       "The image and kernel are perpendicular."
     ],
     "answer": "AC",
-    "solution": "Write $x=Px+(I-P)x$. Image vectors are fixed, kernel vectors killed. The map $(x,y)\\mapsto(x+y,0)$ has nonperpendicular image and kernel. For $P=0$ no nonzero kernel vector is fixed.",
+    "solution": "When $P^2=P$, write $x=Px+(x-Px)$. Applying $P$ fixes the first term and sends the second to zero. These two subspaces give eigenvalues one and zero, even if they are not perpendicular.\n\nWrite $x=Px+(I-P)x$. Image vectors are fixed, kernel vectors killed. The map $(x,y)\\mapsto(x+y,0)$ has nonperpendicular image and kernel. For $P=0$ no nonzero kernel vector is fixed.",
     "pitfall": "Assuming symmetry"
   },
   {
@@ -125,7 +125,7 @@
     "prompt": "Find $a$ so that $P=\\begin{pmatrix}2&1\\\\a&-1\\end{pmatrix}$ satisfies $P^2=P$.",
     "options": [],
     "answer": "-2",
-    "solution": "The upper-left entry requires $4+a=2$. With $a=-2$ the remaining entries are $1,-2,-1$ as needed.",
+    "solution": "When $P^2=P$, write $x=Px+(x-Px)$. Applying $P$ fixes the first term and sends the second to zero. These two subspaces give eigenvalues one and zero, even if they are not perpendicular.\n\nThe upper-left entry requires $4+a=2$. With $a=-2$ the remaining entries are $1,-2,-1$ as needed.",
     "pitfall": "Checking necessity without sufficiency"
   },
   {
@@ -141,7 +141,7 @@
       "$P-Q$ has eigenvalues only among $0,1,-1$."
     ],
     "answer": "ABD",
-    "solution": "Split into image and kernel of $P$, each invariant under $Q$, then split each by $Q$. In this basis both are binary diagonal. Subtraction may give $-1$. For instance $P=0,Q=I$ gives a difference of $-I$.",
+    "solution": "A proposed projection $T$ must reproduce its own output. In expanding $T^2$, adjacent copies of an idempotent factor collapse, but mixed terms such as $PQ$ and $QP$ must stay in their original order.\n\nSplit into image and kernel of $P$, each invariant under $Q$, then split each by $Q$. In this basis both are binary diagonal. Subtraction may give $-1$. For instance $P=0,Q=I$ gives a difference of $-I$.",
     "pitfall": "Assuming differences remain binary"
   },
   {
@@ -157,7 +157,7 @@
       "Equal ranks"
     ],
     "answer": "A",
-    "solution": "Expansion requires $PQ+QP=0$. Multiply separately on left and right by $P$ to get $PQ=QP$. Thus both vanish. The converse follows by expansion. Equal ranks, equality and mere commutation all fail as sufficient conditions when $P=Q=I$.",
+    "solution": "A proposed projection $T$ must reproduce its own output. In expanding $T^2$, adjacent copies of an idempotent factor collapse, but mixed terms such as $PQ$ and $QP$ must stay in their original order.\n\nExpansion requires $PQ+QP=0$. Multiply separately on left and right by $P$ to get $PQ=QP$. Thus both vanish. The converse follows by expansion. Equal ranks, equality and mere commutation all fail as sufficient conditions when $P=Q=I$.",
     "pitfall": "Stopping at commutation"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "Let $P=\\begin{pmatrix}1&4\\\\0&0\\end{pmatrix}$. Find the square of its induced Euclidean operator norm, $\\Vert P\\Vert_2^2$.",
     "options": [],
     "answer": "17",
-    "solution": "The only nonzero row has squared length $17$. Cauchy–Schwarz attains this bound on its normalized transpose.",
+    "solution": "When $P^2=P$, write $x=Px+(x-Px)$. Applying $P$ fixes the first term and sends the second to zero. These two subspaces give eigenvalues one and zero, even if they are not perpendicular.\n\nThe only nonzero row has squared length $17$. Cauchy–Schwarz attains this bound on its normalized transpose.",
     "pitfall": "Using eigenvalue magnitude for a nonsymmetric map"
   },
   {
@@ -179,7 +179,7 @@
     "prompt": "An idempotent $P$ of order $7$ has trace $4$. Find $\\det(2I-P)$.",
     "options": [],
     "answer": "8",
-    "solution": "Image and kernel give four eigenvalues $1$ and three zeros. The shifted matrix has four ones and three twos, giving $8$.",
+    "solution": "When $P^2=P$, write $x=Px+(x-Px)$. Applying $P$ fixes the first term and sends the second to zero. These two subspaces give eigenvalues one and zero, even if they are not perpendicular.\n\nImage and kernel give four eigenvalues $1$ and three zeros. The shifted matrix has four ones and three twos, giving $8$.",
     "pitfall": "Reversing multiplicities"
   },
   {
@@ -195,7 +195,7 @@
       "$29$"
     ],
     "answer": "D",
-    "solution": "A commuting map preserves both image and kernel and is arbitrary within each. The two free square blocks give $2^2+5^2=29$. In these coordinates the two diagonal blocks are unrestricted. Both off-diagonal blocks must vanish since the map cannot send a fixed vector to the kernel or vice versa.",
+    "solution": "When $P^2=P$, write $x=Px+(x-Px)$. Applying $P$ fixes the first term and sends the second to zero. These two subspaces give eigenvalues one and zero, even if they are not perpendicular.\n\nA commuting map preserves both image and kernel and is arbitrary within each. The two free square blocks give $2^2+5^2=29$. In these coordinates the two diagonal blocks are unrestricted. Both off-diagonal blocks must vanish since the map cannot send a fixed vector to the kernel or vice versa.",
     "pitfall": "Counting off-diagonal freedoms"
   },
   {
@@ -211,7 +211,7 @@
       "$PQ=Q$"
     ],
     "answer": "AD",
-    "solution": "Each fixes the output of the other, so the square of their difference cancels. The maps $(x,y)\\mapsto(x,0)$ and $(x,y)\\mapsto(x+y,0)$ show different kernels are possible. If $P=Q=I$, the difference has rank zero.",
+    "solution": "When $P^2=P$, write $x=Px+(x-Px)$. Applying $P$ fixes the first term and sends the second to zero. These two subspaces give eigenvalues one and zero, even if they are not perpendicular.\n\nEach fixes the output of the other, so the square of their difference cancels. The maps $(x,y)\\mapsto(x,0)$ and $(x,y)\\mapsto(x+y,0)$ show different kernels are possible. If $P=Q=I$, the difference has rank zero.",
     "pitfall": "Assuming the image uniquely specifies an oblique projection"
   }
 ]

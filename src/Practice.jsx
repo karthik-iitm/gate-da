@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { grade, levels, validNumber } from "./content";
 import hints from "./hints.json";
+import furtherHints from "./furtherHints.json";
 import katex from "katex";
 import CodeBlock from "./CodeBlock";
 function Formula({ s }) {
@@ -81,7 +82,8 @@ function MathText({ s }) {
   });
 }
 
-function Hint({ used, attempted, reveal, text }) {
+function Hint({ used, attempted, reveal, text, steps = [] }) {
+  const [count, setCount] = useState(0);
   const [visible, setVisible] = useState(false);
   return (
     <div className="hint">
@@ -94,7 +96,23 @@ function Hint({ used, attempted, reveal, text }) {
       {!attempted && <small>{used
         ? "Excluded from first-try accuracy"
         : "Using a hint excludes this question from first-try accuracy."}</small>}
-      {visible && <div className="hintText"><Formula s={text} /></div>}
+      {visible && (
+        <>
+          <div aria-live="polite" className="hintText">
+            {[text, ...steps.slice(0, count)].map((hint, i) => (
+              <div key={i} className="hintStep">
+                {steps.length > 0 && <strong>Hint {i + 1} of {steps.length + 1}</strong>}
+                <Formula s={hint} />
+              </div>
+            ))}
+          </div>
+          {count < steps.length && (
+            <button type="button" onClick={() => setCount(count + 1)}>
+              Show next hint
+            </button>
+          )}
+        </>
+      )}
     </div>
   );
 }
@@ -194,7 +212,7 @@ export default function Practice({
           </details>
         )}
         {!done && !test && !review && hints[id] && (
-          <Hint key={id} text={hints[id]} used={r.hinted}
+          <Hint key={id} text={hints[id]} steps={furtherHints[id]} used={r.hinted}
             attempted={mock || !!r.attempts} reveal={() => update({ hinted: true })} />
         )}
         <form
@@ -296,7 +314,11 @@ export default function Practice({
               </strong>
               <div>
                 {meta && <h3>Worked solution</h3>}
-                <Formula s={solution} />
+                {solution.split(/\n\n+/).map((step, index) => (
+                  <div className="solutionStep" key={index}>
+                    <Formula s={step} />
+                  </div>
+                ))}
                 {meta && (
                   <>
                     <h3>Common mistake</h3>

@@ -12,7 +12,7 @@
       "Maximize the squared reconstruction error after retaining this direction"
     ],
     "answer": "A",
-    "solution": "For a unit direction $u$ and covariance matrix $S$, the variance of the scores is $u^TSu$. Ordinary PCA maximizes this quantity. This minimizes the squared reconstruction error for one retained component. Absolute deviations use a different objective and class separation requires labels.",
+    "solution": "Centering subtracts the feature means, making the centered rows sum to zero. Their covariance is symmetric, so it admits perpendicular unit eigenvectors. Each eigenvalue measures the spread along its corresponding principal axis.\n\nFor a unit direction $u$ and covariance matrix $S$, the variance of the scores is $u^TSu$. Ordinary PCA maximizes this quantity. This minimizes the squared reconstruction error for one retained component. Absolute deviations use a different objective and class separation requires labels.",
     "pitfall": "Using a supervised objective"
   },
   {
@@ -28,7 +28,7 @@
       "All its entries are positive."
     ],
     "answer": "AB",
-    "solution": "The covariance is a positive multiple of a centered Gram matrix. Opposite features give negative covariance and dependent columns can make it singular.",
+    "solution": "Centering subtracts the feature means, making the centered rows sum to zero. Their covariance is symmetric, so it admits perpendicular unit eigenvectors. Each eigenvalue measures the spread along its corresponding principal axis.\n\nThe covariance is a positive multiple of a centered Gram matrix. Opposite features give negative covariance and dependent columns can make it singular.",
     "pitfall": "Confusing entrywise positivity and semidefiniteness"
   },
   {
@@ -39,7 +39,7 @@
     "prompt": "A feature has values $2$, $5$ and $11$. Find the centered value of $11$.",
     "options": [],
     "answer": "5",
-    "solution": "The mean is $18/3=6$. Subtract $6$ from $11$ to obtain $5$.",
+    "solution": "Centering subtracts the feature means, making the centered rows sum to zero. Their covariance is symmetric, so it admits perpendicular unit eigenvectors. Each eigenvalue measures the spread along its corresponding principal axis.\n\nThe mean is $18/3=6$. Subtract $6$ from $11$ to obtain $5$.",
     "pitfall": "Dividing by the standard deviation"
   },
   {
@@ -55,7 +55,7 @@
       "The scores along that direction change sign."
     ],
     "answer": "BCD",
-    "solution": "Both direction and score gain a minus sign, which cancels in their product. Variance and the eigenvalue are unchanged.",
+    "solution": "Centering subtracts the feature means, making the centered rows sum to zero. Their covariance is symmetric, so it admits perpendicular unit eigenvectors. Each eigenvalue measures the spread along its corresponding principal axis.\n\nBoth direction and score gain a minus sign, which cancels in their product. Variance and the eigenvalue are unchanged.",
     "pitfall": "Comparing fitted directions without sign alignment"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "Covariance eigenvalues are $9$, $4$, $2$ and $1$. What percent of total variance do the first two components capture?",
     "options": [],
     "answer": "81.25",
-    "solution": "Their sum is $13$ and total variance is $16$. The percentage is $100(13/16)=81.25$.",
+    "solution": "Centering subtracts the feature means, making the centered rows sum to zero. Their covariance is symmetric, so it admits perpendicular unit eigenvectors. Each eigenvalue measures the spread along its corresponding principal axis.\n\nTheir sum is $13$ and total variance is $16$. The percentage is $100(13/16)=81.25$.",
     "pitfall": "Squaring covariance eigenvalues"
   },
   {
@@ -82,7 +82,7 @@
       "$(0,0,1)$"
     ],
     "answer": "B",
-    "solution": "The largest eigenvalue is $7$ and its eigenspace is the second axis. Either unit sign works.",
+    "solution": "Projecting centered observations onto $u$ gives variance $u^T\\Sigma u$. In an orthonormal eigenbasis this is a weighted sum of eigenvalues with weights equal to squared coordinates of $u$. For a unit vector these weights sum to one.\n\nThe largest eigenvalue is $7$ and its eigenspace is the second axis. Either unit sign works.",
     "pitfall": "Choosing the first coordinate by convention"
   },
   {
@@ -98,7 +98,7 @@
       "Distinct principal component scores are necessarily statistically independent."
     ],
     "answer": "ABC",
-    "solution": "Centering and scaling divides covariances by both standard deviations. Unscaled PCA depends on units. The principal basis diagonalizes covariance, which need not imply independence.",
+    "solution": "Centering subtracts the feature means, making the centered rows sum to zero. Their covariance is symmetric, so it admits perpendicular unit eigenvectors. Each eigenvalue measures the spread along its corresponding principal axis.\n\nCentering and scaling divides covariances by both standard deviations. Unscaled PCA depends on units. The principal basis diagonalizes covariance, which need not imply independence.",
     "pitfall": "Equating zero covariance with independence"
   },
   {
@@ -109,7 +109,7 @@
     "prompt": "A covariance matrix has rows $(5,3),(3,5)$. Find the largest eigenvalue.",
     "options": [],
     "answer": "8",
-    "solution": "The sum direction has eigenvalue $5+3=8$ and the difference direction has $5-3=2$. Choose $8$.",
+    "solution": "Projecting centered observations onto $u$ gives variance $u^T\\Sigma u$. In an orthonormal eigenbasis this is a weighted sum of eigenvalues with weights equal to squared coordinates of $u$. For a unit vector these weights sum to one.\n\nThe sum direction has eigenvalue $5+3=8$ and the difference direction has $5-3=2$. Choose $8$.",
     "pitfall": "Reading a diagonal entry as an eigenvalue"
   },
   {
@@ -125,7 +125,7 @@
       "$3.6$"
     ],
     "answer": "D",
-    "solution": "The covariance is $X^TX/10$. Its leading eigenvalue is $6^2/10=3.6$.",
+    "solution": "Projecting centered observations onto $u$ gives variance $u^T\\Sigma u$. In an orthonormal eigenbasis this is a weighted sum of eigenvalues with weights equal to squared coordinates of $u$. For a unit vector these weights sum to one.\n\nThe covariance is $X^TX/10$. Its leading eigenvalue is $6^2/10=3.6$.",
     "pitfall": "Forgetting the sample divisor"
   },
   {
@@ -136,7 +136,7 @@
     "prompt": "A centered matrix with $21$ rows has sample covariance eigenvalues $10$, $4$, $1$ and $0.5$ using divisor $20$. Find total squared reconstruction error retaining the first two components.",
     "options": [],
     "answer": "30",
-    "solution": "The discarded sample variance is $1.5$. Multiply by $20$ to recover the sum of squared residual lengths, giving $30$.",
+    "solution": "Projecting centered observations onto $u$ gives variance $u^T\\Sigma u$. In an orthonormal eigenbasis this is a weighted sum of eigenvalues with weights equal to squared coordinates of $u$. For a unit vector these weights sum to one.\n\nThe discarded sample variance is $1.5$. Multiply by $20$ to recover the sum of squared residual lengths, giving $30$.",
     "pitfall": "Returning mean error instead of total"
   },
   {
@@ -152,7 +152,7 @@
       "$29$"
     ],
     "answer": "B",
-    "solution": "Centered rows sum to zero, so rank is at most $7$. Eight affinely independent observations attain this bound.",
+    "solution": "Centering subtracts the feature means, making the centered rows sum to zero. Their covariance is symmetric, so it admits perpendicular unit eigenvectors. Each eigenvalue measures the spread along its corresponding principal axis.\n\nCentered rows sum to zero, so rank is at most $7$. Eight affinely independent observations attain this bound.",
     "pitfall": "Forgetting centering costs one degree of freedom"
   },
   {
@@ -168,7 +168,7 @@
       "The first direction is unique up to sign."
     ],
     "answer": "ABC",
-    "solution": "The repeated largest root permits rotations in its plane. The gap to $1$ uniquely separates that plane. The Rayleigh quotient is $6$ everywhere on its unit circle.",
+    "solution": "Centering subtracts the feature means, making the centered rows sum to zero. Their covariance is symmetric, so it admits perpendicular unit eigenvectors. Each eigenvalue measures the spread along its corresponding principal axis.\n\nThe repeated largest root permits rotations in its plane. The gap to $1$ uniquely separates that plane. The Rayleigh quotient is $6$ everywhere on its unit circle.",
     "pitfall": "Treating a unique subspace as a unique basis"
   },
   {
@@ -184,7 +184,7 @@
       "Maximum variance is $7$."
     ],
     "answer": "AD",
-    "solution": "Write a feasible direction as $(a,-a,b)$ with $2a^2+b^2=1$. Its variance is $14a^2+b^2=1+12a^2$, maximized at $a^2=1/2$. The second axis violates the constraint.",
+    "solution": "Projecting centered observations onto $u$ gives variance $u^T\\Sigma u$. In an orthonormal eigenbasis this is a weighted sum of eigenvalues with weights equal to squared coordinates of $u$. For a unit vector these weights sum to one.\n\nWrite a feasible direction as $(a,-a,b)$ with $2a^2+b^2=1$. Its variance is $14a^2+b^2=1+12a^2$, maximized at $a^2=1/2$. The second axis violates the constraint.",
     "pitfall": "Removing the largest coordinate without enforcing orthogonality"
   },
   {
@@ -200,7 +200,7 @@
       "$\\Lambda^{-1}U^Tx$"
     ],
     "answer": "A",
-    "solution": "Rotation gives diagonal covariance $\\Lambda$. Scaling both sides by $\\Lambda^{-1/2}$ yields identity. Dividing by eigenvalues instead of their square roots overcorrects.",
+    "solution": "Projecting centered observations onto $u$ gives variance $u^T\\Sigma u$. In an orthonormal eigenbasis this is a weighted sum of eigenvalues with weights equal to squared coordinates of $u$. For a unit vector these weights sum to one.\n\nRotation gives diagonal covariance $\\Lambda$. Scaling both sides by $\\Lambda^{-1/2}$ yields identity. Dividing by eigenvalues instead of their square roots overcorrects.",
     "pitfall": "Confusing variance and standard deviation"
   },
   {
@@ -211,7 +211,7 @@
     "prompt": "A centered two-feature dataset has covariance with rows $(5,-3),(-3,5)$. Keeping only the leading component, find the off-diagonal entry of the reconstructed covariance using the same divisor.",
     "options": [],
     "answer": "-4",
-    "solution": "The leading eigenvalue is $8$ along $u=(1,-1)^T/\\sqrt2$. The retained covariance is $8uu^T$, with off-diagonal $-8/2=-4$.",
+    "solution": "Projecting centered observations onto $u$ gives variance $u^T\\Sigma u$. In an orthonormal eigenbasis this is a weighted sum of eigenvalues with weights equal to squared coordinates of $u$. For a unit vector these weights sum to one.\n\nThe leading eigenvalue is $8$ along $u=(1,-1)^T/\\sqrt2$. The retained covariance is $8uu^T$, with off-diagonal $-8/2=-4$.",
     "pitfall": "Using the original covariance entry"
   }
 ]

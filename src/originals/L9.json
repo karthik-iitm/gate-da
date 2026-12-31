@@ -7,7 +7,7 @@
     "prompt": "If $x+y=8$ and $x-y=2$, find $x$.",
     "options": [],
     "answer": "5",
-    "solution": "Add the two equations to eliminate $y$. This gives $2x=10$, hence $x=5$.",
+    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nAdd the two equations to eliminate $y$. This gives $2x=10$, hence $x=5$.",
     "pitfall": "Returning the difference"
   },
   {
@@ -23,7 +23,7 @@
       "Every column of $A$"
     ],
     "answer": "A",
-    "solution": "Linearity gives $A0=0$. An identity matrix excludes any nonzero universal candidate.",
+    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nLinearity gives $A0=0$. An identity matrix excludes any nonzero universal candidate.",
     "pitfall": "Assuming a nonzero solution"
   },
   {
@@ -39,7 +39,7 @@
       "Zero"
     ],
     "answer": "ABD",
-    "solution": "Contradictory equations give none, identity gives one and a free variable gives infinitely many. Two distinct solutions generate a line.",
+    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nContradictory equations give none, identity gives one and a free variable gives infinitely many. Two distinct solutions generate a line.",
     "pitfall": "Assuming two isolated intersections"
   },
   {
@@ -50,7 +50,7 @@
     "prompt": "For consistency of $2x+y=4$ and $6x+3y=c$, find $c$.",
     "options": [],
     "answer": "12",
-    "solution": "The second left side is triple the first. The right side must be $3\\cdot4=12$.",
+    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nThe second left side is triple the first. The right side must be $3\\cdot4=12$.",
     "pitfall": "Scaling only coefficients"
   },
   {
@@ -66,7 +66,7 @@
       "$2x-y$"
     ],
     "answer": "CD",
-    "solution": "A combination with weights summing to one maps to $b$. The difference gives zero and the sum gives $2b$, which fail for nonzero $b$.",
+    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nA combination with weights summing to one maps to $b$. The difference gives zero and the sum gives $2b$, which fail for nonzero $b$.",
     "pitfall": "Applying homogeneous closure"
   },
   {
@@ -82,7 +82,7 @@
       "$6$"
     ],
     "answer": "A",
-    "solution": "There are $6-4=2$ free variables. A particular solution translates the kernel.",
+    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nThere are $6-4=2$ free variables. A particular solution translates the kernel.",
     "pitfall": "Counting pivots"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "If $x+y+z=2$, $x-y=1$ and $3x+y+2z=t$, find the unique consistent $t$.",
     "options": [],
     "answer": "5",
-    "solution": "Twice the first row plus the second yields the third left side. Thus $t=4+1=5$. The first rows are independent.",
+    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nTwice the first row plus the second yields the third left side. Thus $t=4+1=5$. The first rows are independent.",
     "pitfall": "Overlooking a redundant equation"
   },
   {
@@ -109,7 +109,7 @@
       "The system has no solution."
     ],
     "answer": "D",
-    "solution": "The added column increases rank, so it lies outside the coefficient column space. No input maps to it.",
+    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nThe added column increases rank, so it lies outside the coefficient column space. No input maps to it.",
     "pitfall": "Using augmented rank for nullity"
   },
   {
@@ -125,7 +125,7 @@
       "For every $b$, the solution set has dimension $3$."
     ],
     "answer": "AD",
-    "solution": "Full row rank spans the codomain. Kernel dimension is $7-4=3$. Row independence makes transpose columns independent. The three-dimensional kernel of $A$ is also killed by $A^TA$.",
+    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nFull row rank spans the codomain. Kernel dimension is $7-4=3$. Row independence makes transpose columns independent. The three-dimensional kernel of $A$ is also killed by $A^TA$.",
     "pitfall": "Equating existence with uniqueness"
   },
   {
@@ -141,7 +141,7 @@
       "Never"
     ],
     "answer": "A",
-    "solution": "The determinant vanishes at both signs. At $1$ the equations coincide. At $-1$ adding gives $0=2$.",
+    "solution": "Infinitely many solutions require dependence of the rows. The determinant $1-t^2$ first restricts us to $t=\\pm1$. The right sides must obey the same dependence as the coefficients.\n\nThe determinant vanishes at both signs. At $1$ the equations coincide. At $-1$ adding gives $0=2$.",
     "pitfall": "Testing determinant alone"
   },
   {
@@ -157,7 +157,7 @@
       "The system is consistent for every $b$."
     ],
     "answer": "ABC",
-    "solution": "The image has codimension $2$ and is orthogonal to the left kernel. The right kernel has dimension $4-3=1$.",
+    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nThe image has codimension $2$ and is orthogonal to the left kernel. The right kernel has dimension $4-3=1$.",
     "pitfall": "Swapping the kernels"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "Among real solutions of $x+2y+2z=9$, find the minimum squared norm.",
     "options": [],
     "answer": "9",
-    "solution": "The normal has squared length $9$. Cauchy gives $81\\le9\\Vert(x,y,z)\\Vert^2$. Equality holds at $(1,2,2)$.",
+    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nThe normal has squared length $9$. Cauchy gives $81\\le9\\Vert(x,y,z)\\Vert^2$. Equality holds at $(1,2,2)$.",
     "pitfall": "Using the norm instead of its square"
   },
   {
@@ -184,7 +184,7 @@
       "Any two solutions differ by a matrix of rank at most one."
     ],
     "answer": "AC",
-    "solution": "Fix a solution $X_0$. All solutions are $X_0+N$ where each column of $N$ independently belongs to the three-dimensional kernel of $A$. This gives affine dimension $9$. Choosing a kernel basis as the columns gives a difference of rank $3$. For $B=0$ the zero solution disproves the claim about every solution.",
+    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nFix a solution $X_0$. All solutions are $X_0+N$ where each column of $N$ independently belongs to the three-dimensional kernel of $A$. This gives affine dimension $9$. Choosing a kernel basis as the columns gives a difference of rank $3$. For $B=0$ the zero solution disproves the claim about every solution.",
     "pitfall": "Counting freedom only once"
   },
   {
@@ -200,7 +200,7 @@
       "Only $-1$"
     ],
     "answer": "D",
-    "solution": "For $t\\ne1$ we obtain $y=t+1$ and $x=-t$. Hence the unique limiting pair is $(-1,2)$, and it does satisfy the system at $1$. Although the second equation becomes $0=0$ at $1$, the other solutions there cannot arise as limits.",
+    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nFor $t\\ne1$ we obtain $y=t+1$ and $x=-t$. Hence the unique limiting pair is $(-1,2)$, and it does satisfy the system at $1$. Although the second equation becomes $0=0$ at $1$, the other solutions there cannot arise as limits.",
     "pitfall": "Confusing all solutions at a singular parameter with limits of nearby solutions"
   },
   {
@@ -211,7 +211,7 @@
     "prompt": "Real unknowns $x_1,\\ldots,x_6$ satisfy $2x_i+\\sum_{j\\ne i}x_j=i$ for each $i$. Find $x_6$.",
     "options": [],
     "answer": "3",
-    "solution": "Write $s=\\sum_{j=1}^6 x_j$. Replacing the sum over the other variables by $s-x_i$ gives $x_i+s=i$. Summing all six equations yields $s+6s=21$, so $s=3$ and $x_6=6-3=3$.",
+    "solution": "The columns of $A$ are the directions available to build $b$. If $Ax=b$ has one solution $x_0$, subtracting its equation from any other gives $A(x-x_0)=0$. Thus consistency depends on the column space and uniqueness on the kernel.\n\nWrite $s=\\sum_{j=1}^6 x_j$. Replacing the sum over the other variables by $s-x_i$ gives $x_i+s=i$. Summing all six equations yields $s+6s=21$, so $s=3$ and $x_6=6-3=3$.",
     "pitfall": "Counting the diagonal twice"
   }
 ]

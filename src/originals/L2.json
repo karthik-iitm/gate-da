@@ -7,7 +7,7 @@
     "prompt": "What is the largest number of linearly independent vectors you can choose from $\\{(1,0),(0,1),(1,1)\\}$?",
     "options": [],
     "answer": "2",
-    "solution": "The first two vectors form a basis and the last is their sum. Hence the maximum is $2$.",
+    "solution": "Write $\\sum_i c_i v_i=0$ with unknown scalars. Independence means every coefficient is forced to zero. One relation with any nonzero coefficient suffices for dependence, since it expresses that vector through the others.\n\nThe first two vectors form a basis and the last is their sum. Hence the maximum is $2$.",
     "pitfall": "Counting distinct directions"
   },
   {
@@ -23,7 +23,7 @@
       "$(3,0),(-1,0)$"
     ],
     "answer": "A",
-    "solution": "The swapped pair has determinant $1-4=-3$. Each other pair has a zero vector or proportional columns.",
+    "solution": "Write $\\sum_i c_i v_i=0$ with unknown scalars. Independence means every coefficient is forced to zero. One relation with any nonzero coefficient suffices for dependence, since it expresses that vector through the others.\n\nThe swapped pair has determinant $1-4=-3$. Each other pair has a zero vector or proportional columns.",
     "pitfall": "Ignoring proportionality"
   },
   {
@@ -39,7 +39,7 @@
       "A list containing the zero vector"
     ],
     "answer": "BCD",
-    "solution": "A zero or a repetition gives an explicit nontrivial relation. Four vectors exceed dimension $3$. Two coordinate axes give an independent pair.",
+    "solution": "Write $\\sum_i c_i v_i=0$ with unknown scalars. Independence means every coefficient is forced to zero. One relation with any nonzero coefficient suffices for dependence, since it expresses that vector through the others.\n\nA zero or a repetition gives an explicit nontrivial relation. Four vectors exceed dimension $3$. Two coordinate axes give an independent pair.",
     "pitfall": "Assuming nonzero suffices"
   },
   {
@@ -55,7 +55,7 @@
       "$u+w,v-w,u+v$"
     ],
     "answer": "BC",
-    "solution": "For $a(u+v)+b(v+w)=0$, the coefficients of $u$ and $w$ give $a=b=0$. The same argument works for $a(u+v)+bw=0$. The list containing $u-v$ is dependent because it also contains $u,v$. In the other triple, $(u+w)+(v-w)=u+v$.",
+    "solution": "Write $\\sum_i c_i v_i=0$ with unknown scalars. Independence means every coefficient is forced to zero. One relation with any nonzero coefficient suffices for dependence, since it expresses that vector through the others.\n\nFor $a(u+v)+b(v+w)=0$, the coefficients of $u$ and $w$ give $a=b=0$. The same argument works for $a(u+v)+bw=0$. The list containing $u-v$ is dependent because it also contains $u,v$. In the other triple, $(u+w)+(v-w)=u+v$.",
     "pitfall": "Distrusting overlapping sums"
   },
   {
@@ -66,7 +66,7 @@
     "prompt": "For which real value of $t$ are the vectors $(1,3)$ and $(2,t)$ linearly dependent?",
     "options": [],
     "answer": "6",
-    "solution": "The first coordinate forces multiplier $2$. The second must therefore be $2\\cdot3=6$.",
+    "solution": "Write $\\sum_i c_i v_i=0$ with unknown scalars. Independence means every coefficient is forced to zero. One relation with any nonzero coefficient suffices for dependence, since it expresses that vector through the others.\n\nThe first coordinate forces multiplier $2$. The second must therefore be $2\\cdot3=6$.",
     "pitfall": "Using the reciprocal multiplier"
   },
   {
@@ -82,7 +82,7 @@
       "$1,\\sin^2 x,\\cos^2 x$"
     ],
     "answer": "B",
-    "solution": "Polynomial coefficients are unique. The other lists contain a sum, a multiple or the identity $\\sin^2x+\\cos^2x=1$.",
+    "solution": "Write $\\sum_i c_i v_i=0$ with unknown scalars. Independence means every coefficient is forced to zero. One relation with any nonzero coefficient suffices for dependence, since it expresses that vector through the others.\n\nPolynomial coefficients are unique. The other lists contain a sum, a multiple or the identity $\\sin^2x+\\cos^2x=1$.",
     "pitfall": "Testing at one input"
   },
   {
@@ -93,7 +93,7 @@
     "prompt": "Find the Gram determinant of $(1,1,0),(0,1,1)$ with the standard inner product.",
     "options": [],
     "answer": "3",
-    "solution": "Both squared lengths are $2$ and the dot product is $1$. Thus the determinant is $4-1=3$.",
+    "solution": "Put the vectors in the columns of $V$. For any coefficients $c$, the Gram matrix satisfies $c^TV^TVc=\\|Vc\\|^2$. Its kernel therefore records exactly the linear relations among the columns.\n\nBoth squared lengths are $2$ and the dot product is $1$. Thus the determinant is $4-1=3$.",
     "pitfall": "Using lengths instead of squared lengths"
   },
   {
@@ -109,7 +109,7 @@
       "$A^TA$ is invertible."
     ],
     "answer": "BD",
-    "solution": "Since $x^TA^TAx=\\Vert Ax\\Vert ^2$, the Gram kernel is trivial. Solutions differ by a kernel vector. A single column in a plane shows row independence can fail. The same column misses every vector outside its span.",
+    "solution": "Put the vectors in the columns of $V$. For any coefficients $c$, the Gram matrix satisfies $c^TV^TVc=\\|Vc\\|^2$. Its kernel therefore records exactly the linear relations among the columns.\n\nSince $x^TA^TAx=\\Vert Ax\\Vert ^2$, the Gram kernel is trivial. Solutions differ by a kernel vector. A single column in a plane shows row independence can fail. The same column misses every vector outside its span.",
     "pitfall": "Swapping row and column conditions"
   },
   {
@@ -125,7 +125,7 @@
       "$3$"
     ],
     "answer": "A",
-    "solution": "The coefficient map has seven inputs and rank $5$. Its kernel has dimension $7-5=2$.",
+    "solution": "Write $\\sum_i c_i v_i=0$ with unknown scalars. Independence means every coefficient is forced to zero. One relation with any nonzero coefficient suffices for dependence, since it expresses that vector through the others.\n\nThe coefficient map has seven inputs and rank $5$. Its kernel has dimension $7-5=2$.",
     "pitfall": "Counting vectors before appending"
   },
   {
@@ -141,7 +141,7 @@
       "There are two linearly independent relations among the five vectors."
     ],
     "answer": "ABC",
-    "solution": "Rank is at least $4$ and below $5$. Thus the relation space is one-dimensional. A missing coefficient contradicts independence of four, so solve for any vector.",
+    "solution": "Write $\\sum_i c_i v_i=0$ with unknown scalars. Independence means every coefficient is forced to zero. One relation with any nonzero coefficient suffices for dependence, since it expresses that vector through the others.\n\nRank is at least $4$ and below $5$. Thus the relation space is one-dimensional. A missing coefficient contradicts independence of four, so solve for any vector.",
     "pitfall": "Allowing a zero coefficient"
   },
   {
@@ -152,7 +152,7 @@
     "prompt": "Let $e_1,\\ldots,e_8$ be the standard basis of $\\mathbb R^8$ and take $e_9=e_1$. Define $v_i=e_i+e_{i+1}$ for $1\\le i\\le8$. Find the rank of the matrix with columns $v_1,\\ldots,v_8$.",
     "options": [],
     "answer": "7",
-    "solution": "In a zero combination, adjacent coefficients sum to zero. Alternating signs close after eight steps and leave one free coefficient. Rank is $8-1$.",
+    "solution": "Write $\\sum_i c_i v_i=0$ with unknown scalars. Independence means every coefficient is forced to zero. One relation with any nonzero coefficient suffices for dependence, since it expresses that vector through the others.\n\nIn a zero combination, adjacent coefficients sum to zero. Alternating signs close after eight steps and leave one free coefficient. Rank is $8-1$.",
     "pitfall": "Ignoring the closing relation"
   },
   {
@@ -168,7 +168,7 @@
       "$t=0$"
     ],
     "answer": "B",
-    "solution": "The coordinate determinant is $1+t^3$. It vanishes only at $-1$, where the three differences sum to zero.",
+    "solution": "Write $\\sum_i c_i v_i=0$ with unknown scalars. Independence means every coefficient is forced to zero. One relation with any nonzero coefficient suffices for dependence, since it expresses that vector through the others.\n\nThe coordinate determinant is $1+t^3$. It vanishes only at $-1$, where the three differences sum to zero.",
     "pitfall": "Missing the sign of the cyclic term"
   },
   {
@@ -184,7 +184,7 @@
       "At least one coefficient $a_i$ is zero."
     ],
     "answer": "A",
-    "solution": "Suppose $\\sum_i c_i(v_i-w)=0$ and put $s=\\sum_i c_i$. Comparing basis coefficients in $\\sum_i c_i v_i=sw$ gives $c_i=sa_i$. For a nonzero relation, $s$ cannot vanish. Summing the coefficients and dividing by $s$ gives $\\sum_i a_i=1$. Conversely, if this sum is one, taking $c_i=a_i$ gives a nonzero relation since $\\sum_i a_i(v_i-w)=w-w=0$.",
+    "solution": "Write $\\sum_i c_i v_i=0$ with unknown scalars. Independence means every coefficient is forced to zero. One relation with any nonzero coefficient suffices for dependence, since it expresses that vector through the others.\n\nSuppose $\\sum_i c_i(v_i-w)=0$ and put $s=\\sum_i c_i$. Comparing basis coefficients in $\\sum_i c_i v_i=sw$ gives $c_i=sa_i$. For a nonzero relation, $s$ cannot vanish. Summing the coefficients and dividing by $s$ gives $\\sum_i a_i=1$. Conversely, if this sum is one, taking $c_i=a_i$ gives a nonzero relation since $\\sum_i a_i(v_i-w)=w-w=0$.",
     "pitfall": "Treating translation as a linear isomorphism"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "Six unit vectors in a real inner product space have inner product $-1/5$ for every pair of distinct vectors. What is the dimension of their span?",
     "options": [],
     "answer": "5",
-    "solution": "The Gram matrix is $(6I-J)/5$ with $J$ all ones. It kills the constant direction and scales its five-dimensional orthogonal complement by $6/5$. Gram rank equals span dimension.",
+    "solution": "Put the vectors in the columns of $V$. For any coefficients $c$, the Gram matrix satisfies $c^TV^TVc=\\|Vc\\|^2$. Its kernel therefore records exactly the linear relations among the columns.\n\nThe Gram matrix is $(6I-J)/5$ with $J$ all ones. It kills the constant direction and scales its five-dimensional orthogonal complement by $6/5$. Gram rank equals span dimension.",
     "pitfall": "Counting six nonzero vectors"
   },
   {
@@ -211,7 +211,7 @@
       "$v,Av$ are independent."
     ],
     "answer": "AD",
-    "solution": "Different eigenvalues prevent $Av$ being proportional to $v$. The pair spans the two component directions, an invariant plane. If one eigenvalue is zero, applying $A$ drops that component. For eigenvalues $1$ and $2$, squaring scales the two components by $1$ and $4$, so proportionality fails.",
+    "solution": "Write $\\sum_i c_i v_i=0$ with unknown scalars. Independence means every coefficient is forced to zero. One relation with any nonzero coefficient suffices for dependence, since it expresses that vector through the others.\n\nDifferent eigenvalues prevent $Av$ being proportional to $v$. The pair spans the two component directions, an invariant plane. If one eigenvalue is zero, applying $A$ drops that component. For eigenvalues $1$ and $2$, squaring scales the two components by $1$ and $4$, so proportionality fails.",
     "pitfall": "Assuming every active eigenvalue is nonzero"
   }
 ]

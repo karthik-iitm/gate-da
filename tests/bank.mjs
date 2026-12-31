@@ -6,6 +6,10 @@ const prompts=new Set()
 let count=0
 for (const q of questions) {
   assert(q.answer==="MTA" || q.hint?.trim(), q.id)
+  const steps = [q.hint, ...q.furtherHints]
+  assert.equal(new Set(steps).size, steps.length, q.id)
+  assert(q.furtherHints.every(h => h.trim() && h !== q.solution),q.id)
+  assert(q.answer!=="MTA" || !q.furtherHints.length,q.id)
   assert(q.solution.trim() && q.pitfall.trim() && q.subject && q.topic, q.id)
   assert(!prompts.has(q.prompt.trim()), q.id)
   prompts.add(q.prompt.trim())
@@ -37,7 +41,7 @@ for (const q of questions) {
     assert.match(q.answer,q.format==='MCQ'?/^[ABCD]$/:/^[ABCD]+$/,q.id)
     assert.equal([...new Set(q.answer)].sort().join(''),q.answer,q.id)
   }
-  for (const txt of [q.prompt,...q.options,q.solution,q.hint??"",q.pitfall]) {
+  for (const txt of [q.prompt,...q.options,q.solution,q.hint??"",...q.furtherHints,q.pitfall]) {
     const parts=txt.split('`')
     assert(parts.length%2,q.id)
     for(const s of parts.filter((_,i)=>i%2===0)){
