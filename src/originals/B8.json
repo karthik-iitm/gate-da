@@ -1,0 +1,237 @@
+[
+  {
+    "id": "B8-01",
+    "skill": "Atomic values",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A row stores a list of phone numbers in a field intended to hold one phone number. Under the classical atomic-domain convention, which normal form is already violated?",
+    "options": [
+      "Only second normal form",
+      "Only BCNF",
+      "First normal form",
+      "Only third normal form"
+    ],
+    "answer": "C",
+    "solution": "A list is not one phone number. Storing individual phone values in separate related rows restores the intended atomic domain.",
+    "pitfall": "Testing dependencies before atomicity"
+  },
+  {
+    "id": "B8-02",
+    "skill": "Prime attributes",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A schema has precisely two candidate keys AB and BC. How many distinct prime attributes are there?",
+    "options": [],
+    "answer": "3",
+    "solution": "An attribute is prime if it appears in any candidate key. The union is ABC, so B counts once.",
+    "pitfall": "Taking the intersection"
+  },
+  {
+    "id": "B8-03",
+    "skill": "BCNF criteria",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Which conditions individually guarantee BCNF for an atomic relation?",
+    "options": [
+      "There are no nontrivial functional dependencies.",
+      "Every nontrivial functional dependency has a superkey determinant.",
+      "Every determinant of a nontrivial functional dependency is a candidate key.",
+      "Every attribute is prime."
+    ],
+    "answer": "ABC",
+    "solution": "Candidate keys are superkeys and an empty set of violations satisfies BCNF. All-prime schemas can still have a non-key determinant, as with $AB\\to C,C\\to B$ on ABC.",
+    "pitfall": "Applying the prime exception to BCNF"
+  },
+  {
+    "id": "B8-04",
+    "skill": "Partial dependency",
+    "level": 2,
+    "marks": 1,
+    "prompt": "An atomic enrolment relation has only key (student, course). The nonprime attribute studentName depends on student alone. What is its highest normal form?",
+    "options": [
+      "3NF",
+      "1NF",
+      "2NF",
+      "BCNF"
+    ],
+    "answer": "B",
+    "solution": "Student alone determines a nonprime field. This partial dependency violates second normal form, so only first normal form remains.",
+    "pitfall": "Checking only the full key"
+  },
+  {
+    "id": "B8-05",
+    "skill": "Lossless split",
+    "level": 2,
+    "marks": 1,
+    "prompt": "For $R(A,B,C)$ with only $A\\to B$, consider the three splits AB with AC, AB with BC, and AC with BC. How many are guaranteed lossless?",
+    "options": [],
+    "answer": "1",
+    "solution": "Only the first split shares A, which determines AB. Neither B nor C determines a full side in the other splits.",
+    "pitfall": "Assuming any overlap suffices"
+  },
+  {
+    "id": "B8-06",
+    "skill": "Transitive dependency",
+    "level": 2,
+    "marks": 1,
+    "prompt": "An atomic schema $R(A,B,C)$ has only $A\\to B$ and $B\\to C$ as generators. Which statements hold?",
+    "options": [
+      "R is in second normal form.",
+      "R is in third normal form.",
+      "Splitting into AB and BC preserves both rules.",
+      "A is the sole candidate key."
+    ],
+    "answer": "ACD",
+    "solution": "A reaches all attributes and has no partial dependency here. B is not a superkey and C is nonprime, violating third normal form. Both rules remain local after splitting.",
+    "pitfall": "Overlooking transitive dependence",
+    "figure": {
+      "path": "illustrations/B8-06.svg",
+      "description": "Functional dependencies: A determines B determines C."
+    }
+  },
+  {
+    "id": "B8-07",
+    "skill": "Third normal form",
+    "level": 3,
+    "marks": 2,
+    "prompt": "On an atomic schema $R(A,B,C)$ the dependencies are $AB\\to C$ and $C\\to B$. What is the highest normal form among those listed?",
+    "options": [
+      "1NF",
+      "BCNF",
+      "2NF",
+      "3NF"
+    ],
+    "answer": "D",
+    "solution": "AB and AC are keys, making every attribute prime. The rule from C to B satisfies the prime exception in third normal form but violates BCNF since C cannot determine A.",
+    "pitfall": "Testing only the declared primary key"
+  },
+  {
+    "id": "B8-08",
+    "skill": "Spurious join",
+    "level": 3,
+    "marks": 2,
+    "prompt": "The shown relation is projected to AB and BC, then the projections are naturally joined. How many tuples in that join were absent originally?",
+    "options": [],
+    "answer": "3",
+    "solution": "For x there are three A values and two C values, giving six combinations instead of three. The y group stays unchanged. Three rows are spurious.",
+    "pitfall": "Counting duplicate projection values",
+    "figure": {
+      "path": "illustrations/B8-08.svg",
+      "description": "Columns: A, B, C. Rows: a, x, u; b, x, v; c, x, u; d, y, w."
+    }
+  },
+  {
+    "id": "B8-09",
+    "skill": "Preservation",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Let $R(A,B,C)$ have dependencies $A\\to B$ and $B\\to C$. For the split into AB and AC, which claims hold?",
+    "options": [
+      "The rule $B\\to C$ is preserved by the projected dependencies.",
+      "The projection on AC satisfies $A\\to C$.",
+      "The split is lossless.",
+      "Both components are in BCNF."
+    ],
+    "answer": "BCD",
+    "solution": "A determines both components and is a key in each. Transitivity supplies the AC rule. From B alone neither local rule yields C, so preservation fails.",
+    "pitfall": "Equating losslessness with preservation",
+    "figure": {
+      "path": "illustrations/B8-09.svg",
+      "description": "Functional dependencies: A determines B determines C."
+    }
+  },
+  {
+    "id": "B8-10",
+    "skill": "BCNF decomposition",
+    "level": 4,
+    "marks": 2,
+    "prompt": "For $R(A,B,C,D)$ with $A\\to B$, $B\\to C$ and $C\\to D$, which decomposition is lossless, dependency preserving and entirely in BCNF?",
+    "options": [
+      "ABC, CD",
+      "AB, AC, AD",
+      "AB, BCD",
+      "AB, BC, CD"
+    ],
+    "answer": "D",
+    "solution": "Successive joins on B and C are lossless since each determines its next component. Each pair is in BCNF. The star loses local rules and the larger components retain violations.",
+    "pitfall": "Choosing any lossless split",
+    "figure": {
+      "path": "illustrations/B8-10.svg",
+      "description": "Functional dependencies: A determines B determines C determines D."
+    }
+  },
+  {
+    "id": "B8-11",
+    "skill": "Synthesis",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Apply standard third-normal-form synthesis to $R(A,B,C,D,E)$ with minimal cover $A\\to B,B\\to C,D\\to E$. Create one relation per rule and add a key relation if needed. How many relations result after removing contained schemas?",
+    "options": [],
+    "answer": "4",
+    "solution": "The rules give AB, BC and DE. AD is the only key and occurs in none, so add AD. No schema contains another.",
+    "pitfall": "Skipping the key relation"
+  },
+  {
+    "id": "B8-12",
+    "skill": "Projected rules",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Let $R(A,B,C,D)$ have $A\\to B,B\\to C,C\\to D$. Which dependencies hold in the projection on ACD?",
+    "options": [
+      "$A\\to D$",
+      "$C\\to D$",
+      "$D\\to A$",
+      "$A\\to C$"
+    ],
+    "answer": "ABD",
+    "solution": "The original chain derives C and D from A. C still determines D. D alone has no outgoing rule, so it need not determine A.",
+    "pitfall": "Discarding implications through removed columns",
+    "figure": {
+      "path": "illustrations/B8-12.svg",
+      "description": "Functional dependencies: A determines B determines C determines D."
+    }
+  },
+  {
+    "id": "B8-13",
+    "skill": "Lossy witness",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Two relations AB and BC each satisfy all projected dependencies from $F=\\{A\\to B\\}$ on ABC. Which condition on an original instance guarantees that joining its projections introduces a spurious tuple?",
+    "options": [
+      "Each B determines A.",
+      "Each B occurs once.",
+      "Two distinct A values with the same B each occur with just one C and these C values differ.",
+      "Each B determines C."
+    ],
+    "answer": "C",
+    "solution": "The shared B recombines the two A values with both C values, creating missing cross-pairs. Either one-sided uniqueness would prevent this.",
+    "pitfall": "Mistaking repeated B alone for a violation"
+  },
+  {
+    "id": "B8-14",
+    "skill": "Counting decompositions",
+    "level": 5,
+    "marks": 2,
+    "prompt": "For $R(A,B,C,D)$ with only $A\\to B$, count unordered splits into two three-attribute schemas whose union is R and whose join is guaranteed lossless.",
+    "options": [],
+    "answer": "2",
+    "solution": "Only B can be generated, so A must be shared and B must not be shared. The shared pair can be AC or AD. Each determines one unordered split.",
+    "pitfall": "Counting swapped components twice"
+  },
+  {
+    "id": "B8-15",
+    "skill": "Preservation tradeoff",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Let $R(A,B,C)$ have $AB\\to C$ and $C\\to B$. Consider the decomposition into AC and BC. Which statements hold?",
+    "options": [
+      "The decomposition is lossless.",
+      "Every component is in BCNF.",
+      "No decomposition using only proper subsets of ABC preserves both dependencies.",
+      "The projected rules imply $AB\\to C$."
+    ],
+    "answer": "ABC",
+    "solution": "C determines BC, giving losslessness. BC has key C and AC has no nontrivial rule. Even adding AB yields no new nontrivial local rule, so AB cannot derive C locally.",
+    "pitfall": "Assuming all binary projections suffice"
+  }
+]

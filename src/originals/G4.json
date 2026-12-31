@@ -1,0 +1,277 @@
+[
+  {
+    "id": "G4-01",
+    "skill": "Bar heights",
+    "level": 1,
+    "marks": 1,
+    "prompt": "The chart gives daily parcel counts. Which day had the most parcels?",
+    "options": [
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Monday"
+    ],
+    "answer": "A",
+    "solution": "Tuesday reaches $30$, above Thursday at $27$ and the other two days.",
+    "pitfall": "Reading the last bar as the maximum",
+    "figure": {
+      "path": "illustrations/G4-01.svg",
+      "description": "Bar chart, observations from left to right: Mon 18, Tue 30, Wed 24, Thu 27."
+    }
+  },
+  {
+    "id": "G4-02",
+    "skill": "Tabular totals",
+    "level": 1,
+    "marks": 1,
+    "prompt": "The table gives ticket sales by class. How many adult tickets were sold across both shows?",
+    "options": [],
+    "answer": "150",
+    "solution": "Adult sales are $64$ and $86$. Their sum is $150$. The child column is not part of this total.",
+    "pitfall": "Adding across a row",
+    "figure": {
+      "path": "illustrations/G4-02.svg",
+      "description": "Columns: Show, Adult, Child. Rows: Matinee, 64, 27; Evening, 86, 19."
+    }
+  },
+  {
+    "id": "G4-03",
+    "skill": "Line chart",
+    "level": 1,
+    "marks": 1,
+    "prompt": "The line shows tank contents in litres at four readings. Which statements hold?",
+    "options": [
+      "The level rose from A to B.",
+      "C was lower than B.",
+      "D was twice A.",
+      "The level rose at every step."
+    ],
+    "answer": "ABC",
+    "solution": "The changes are $+15,-10,+15$. The final $40$ litres are twice the initial $20$, but the middle interval shows a decline.",
+    "pitfall": "Inferring a steady trend from endpoints",
+    "figure": {
+      "path": "illustrations/G4-03.svg",
+      "description": "Line chart, observations from left to right: A 20, B 35, C 25, D 40."
+    }
+  },
+  {
+    "id": "G4-04",
+    "skill": "Relative share",
+    "level": 2,
+    "marks": 1,
+    "prompt": "The four bars show votes for candidates. What percentage of the total did candidate C receive?",
+    "options": [
+      "$40$",
+      "$24$",
+      "$60$",
+      "$30$"
+    ],
+    "answer": "D",
+    "solution": "There are $80$ votes. Candidate C has $24$, giving $100(24/80)=30$ percent.",
+    "pitfall": "Reporting the raw count as a percentage",
+    "figure": {
+      "path": "illustrations/G4-04.svg",
+      "description": "Bar chart, observations from left to right: A 12, B 18, C 24, D 26."
+    }
+  },
+  {
+    "id": "G4-05",
+    "skill": "Map scale",
+    "level": 2,
+    "marks": 1,
+    "prompt": "The map shows the only roads between four villages. Edge labels are road lengths in centimetres on the map. Each centimetre represents $3$ km. What is the shortest road distance from A to D in kilometres?",
+    "options": [],
+    "answer": "21",
+    "solution": "Via B the length is $4+3=7$ cm. Via C it is $2+6=8$ cm. Scaling the shorter path gives $21$ km.",
+    "pitfall": "Choosing the shortest first road",
+    "figure": {
+      "path": "illustrations/G4-05.svg",
+      "description": "Undirected roads in map centimetres: A to B 4, B to D 3, A to C 2, C to D 6."
+    }
+  },
+  {
+    "id": "G4-06",
+    "skill": "Two series",
+    "level": 2,
+    "marks": 1,
+    "prompt": "The table lists units produced and shipped. Stock starts at zero and there are no other flows. Which statements hold?",
+    "options": [
+      "February ends with negative stock.",
+      "January ends with $10$ units.",
+      "February shipments exceed February production.",
+      "March ends with $10$ units."
+    ],
+    "answer": "BCD",
+    "solution": "Net changes are $10,-7,7$. Closing stocks are $10$, $3$ and $10$. February uses some January stock.",
+    "pitfall": "Resetting inventory at each row",
+    "figure": {
+      "path": "illustrations/G4-06.svg",
+      "description": "Columns: Month, Made, Sent. Rows: Jan, 50, 40; Feb, 35, 42; Mar, 45, 38."
+    }
+  },
+  {
+    "id": "G4-07",
+    "skill": "Growth rates",
+    "level": 3,
+    "marks": 2,
+    "prompt": "The graph shows enrolment at four successive year ends. Which interval has the greatest percentage increase?",
+    "options": [
+      "R to S",
+      "All equal",
+      "P to Q",
+      "Q to R"
+    ],
+    "answer": "C",
+    "solution": "The rates are $20/40=50\\%$, $24/60=40\\%$ and $28/84=1/3$. The largest absolute gain occurs last, but the largest relative gain occurs first.",
+    "pitfall": "Comparing differences alone",
+    "figure": {
+      "path": "illustrations/G4-07.svg",
+      "description": "Line chart, observations from left to right: P 40, Q 60, R 84, S 112."
+    }
+  },
+  {
+    "id": "G4-08",
+    "skill": "Cumulative counts",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A cumulative frequency table gives the number of trips taking at most the indicated minutes. How many took more than $15$ minutes but no more than $35$ minutes?",
+    "options": [],
+    "answer": "57",
+    "solution": "The $86$ trips at or below $35$ include all $29$ at or below $15$. Removing those leaves $57$.",
+    "pitfall": "Adding overlapping totals",
+    "figure": {
+      "path": "illustrations/G4-08.svg",
+      "description": "Columns: Minutes, Trips. Rows: 10, 12; 15, 29; 25, 61; 35, 86; 45, 98."
+    }
+  },
+  {
+    "id": "G4-09",
+    "skill": "Scatter plot",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Each point is an outlet, with visits on the horizontal axis and orders on the vertical axis. Which statements describe the plotted observations?",
+    "options": [
+      "Every outlet with more than $40$ visits has at least $20$ orders.",
+      "Orders strictly increase whenever visits increase.",
+      "An outlet with $30$ visits has $15$ orders.",
+      "Two outlets have the same visit count."
+    ],
+    "answer": "ACD",
+    "solution": "At $30$ visits the two counts are $15$ and $25$. The point at $40$ visits has only $20$ orders, below $25$. The points beyond $40$ meet the threshold.",
+    "pitfall": "Treating a general trend as strict monotonicity",
+    "figure": {
+      "path": "illustrations/G4-09.svg",
+      "description": "Points (visits, orders): (10, 5), (20, 10), (30, 15), (30, 25), (40, 20), (50, 25), (60, 30)."
+    }
+  },
+  {
+    "id": "G4-10",
+    "skill": "Weighted performance",
+    "level": 4,
+    "marks": 2,
+    "prompt": "The table shows two centres in each of two rounds. The pair in each cell is passes out of attempts. Which centre has the higher overall pass rate after pooling rounds?",
+    "options": [
+      "Both have the same rate.",
+      "The attempt counts are insufficient.",
+      "A",
+      "B"
+    ],
+    "answer": "D",
+    "solution": "A leads within each round but totals $45$ passes out of $100$. B totals $75$ out of $100$. B has more attempts in the higher-success round.",
+    "pitfall": "Averaging the two percentages equally",
+    "figure": {
+      "path": "illustrations/G4-10.svg",
+      "description": "Columns: Centre, Round I, Round II. Rows: A, 9 of 10, 36 of 90; B, 72 of 90, 3 of 10."
+    }
+  },
+  {
+    "id": "G4-11",
+    "skill": "Unequal intervals",
+    "level": 4,
+    "marks": 2,
+    "prompt": "The histogram uses frequency density as height. The bins cover $0$ to $2$, $2$ to $5$ and $5$ to $9$ with the displayed heights. How many observations are represented?",
+    "options": [],
+    "answer": "40",
+    "solution": "The widths are $2$, $3$ and $4$. Multiplying by densities $6$, $4$ and $4$ gives $12+12+16=40$ observations.",
+    "pitfall": "Adding heights despite unequal widths",
+    "figure": {
+      "path": "illustrations/G4-11.svg",
+      "description": "Histogram. Bins 0 to 2, 2 to 5, 5 to 9. Frequency densities 6, 4, 4."
+    }
+  },
+  {
+    "id": "G4-12",
+    "skill": "Matrix of flows",
+    "level": 4,
+    "marks": 2,
+    "prompt": "The table counts journeys from each row station to each column station. Which statements hold?",
+    "options": [
+      "The A to B and B to A counts are equal.",
+      "C receives more journeys than it sends.",
+      "A sends $10$ journeys.",
+      "B receives $9$ journeys."
+    ],
+    "answer": "BCD",
+    "solution": "A sends $7+3=10$. B receives $7+2=9$. C receives $11$ and sends $7$. The two directions between A and B have counts $7$ and $4$.",
+    "pitfall": "Reversing rows and columns",
+    "figure": {
+      "path": "illustrations/G4-12.svg",
+      "description": "Columns: From →, A, B, C. Rows: A, 0, 7, 3; B, 4, 0, 8; C, 5, 2, 0."
+    }
+  },
+  {
+    "id": "G4-13",
+    "skill": "Index values",
+    "level": 5,
+    "marks": 2,
+    "prompt": "The graph shows a cost index whose initial value P equals $100$. Between Q and R, which percentage change occurred in cost?",
+    "options": [
+      "A decrease of $12$ percent",
+      "A decrease of $10$ percent",
+      "An increase of $15$ percent",
+      "A decrease of $15$ percent"
+    ],
+    "answer": "A",
+    "solution": "The fall is $15$ index points from $125$. Its relative size is $15/125=0.12$, a decrease of $12$ percent.",
+    "pitfall": "Using the initial base year for every comparison",
+    "figure": {
+      "path": "illustrations/G4-13.svg",
+      "description": "Line chart, observations from left to right: P 100, Q 125, R 110, S 132."
+    }
+  },
+  {
+    "id": "G4-14",
+    "skill": "Stacked heights",
+    "level": 5,
+    "marks": 2,
+    "prompt": "The three-dimensional plot shows unit cubes stacked on six base squares. Each stack is solid and labelled with its height. How many cubes lie strictly below the top cube of their own stack?",
+    "options": [],
+    "answer": "9",
+    "solution": "The heights sum to $4+3+3+2+2+1=15$. Each of the six occupied positions contributes one top cube, leaving $9$ others.",
+    "pitfall": "Counting only visible faces",
+    "figure": {
+      "path": "illustrations/G4-14.svg",
+      "description": "Six solid stacks of unit cubes. Back row from left to right: 4, 3, 3. Front row: 2, 2, 1."
+    }
+  },
+  {
+    "id": "G4-15",
+    "skill": "Bounds from margins",
+    "level": 5,
+    "marks": 2,
+    "prompt": "The table gives totals for two overlapping activities among the same $100$ students. Each student is counted at most once per activity. Which claims must hold?",
+    "options": [
+      "At most $57$ do both.",
+      "At least $25$ do both.",
+      "At most $32$ do neither.",
+      "Exactly $25$ do neither."
+    ],
+    "answer": "ABC",
+    "solution": "The overlap is at least $68+57-100=25$ and at most $57$. The union ranges from $68$ to $100$, so the number in neither ranges from $0$ to $32$.",
+    "pitfall": "Assuming the union covers everyone",
+    "figure": {
+      "path": "illustrations/G4-15.svg",
+      "description": "Columns: Activity, Students. Rows: Music, 68; Sport, 57."
+    }
+  }
+]

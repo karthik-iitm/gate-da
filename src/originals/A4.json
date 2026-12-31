@@ -1,0 +1,217 @@
+[
+  {
+    "id": "A4-01",
+    "skill": "Material implication",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Which assignment makes $P\\to Q$ false? In each pair the first value is for $P$.",
+    "options": [
+      "False, true",
+      "True, false",
+      "True, true",
+      "False, false"
+    ],
+    "answer": "B",
+    "solution": "An implication fails only when its premise holds but its conclusion does not. A false premise makes the implication true.",
+    "pitfall": "Reading implication as equivalence"
+  },
+  {
+    "id": "A4-02",
+    "skill": "Truth table size",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A formula uses four independent propositional variables. How many rows are needed for a complete truth table?",
+    "options": [],
+    "answer": "16",
+    "solution": "The independent assignments number $2^4=16$. Repeated occurrences of a variable use the same value.",
+    "pitfall": "Counting literal occurrences"
+  },
+  {
+    "id": "A4-03",
+    "skill": "Tautologies",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Which formulas are true under every assignment?",
+    "options": [
+      "$(P\\land Q)\\to P$",
+      "$P\\to(P\\land Q)$",
+      "$P\\lor\\neg P$",
+      "$P\\land\\neg P$"
+    ],
+    "answer": "AC",
+    "solution": "Excluded middle always holds and a conjunction implies its first component. A contradiction is always false. Taking P true and Q false defeats $P\\to(P\\land Q)$.",
+    "pitfall": "Confusing satisfiability with validity"
+  },
+  {
+    "id": "A4-04",
+    "skill": "Negating a rule",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Which formula is equivalent to $\\neg(P\\to Q)$?",
+    "options": [
+      "$P\\land\\neg Q$",
+      "$\\neg P\\land Q$",
+      "$\\neg P\\lor Q$",
+      "$Q\\to P$"
+    ],
+    "answer": "A",
+    "solution": "Negating $\\neg P\\lor Q$ gives $P\\land\\neg Q$ by De Morgan’s law.",
+    "pitfall": "Taking the converse"
+  },
+  {
+    "id": "A4-05",
+    "skill": "Counting models",
+    "level": 2,
+    "marks": 1,
+    "prompt": "How many assignments to $P,Q,R$ satisfy $(P\\lor Q)\\land\\neg R$?",
+    "options": [],
+    "answer": "3",
+    "solution": "R must be false. Of four choices for P and Q, only the all-false pair fails. This leaves $3$ assignments.",
+    "pitfall": "Treating inclusive OR as exclusive"
+  },
+  {
+    "id": "A4-06",
+    "skill": "Entailment",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A knowledge base contains $P\\to Q$, $Q\\to R$ and $\\neg R$. Which conclusions follow?",
+    "options": [
+      "$Q$",
+      "$\\neg P$",
+      "$\\neg Q$",
+      "$P\\lor Q$"
+    ],
+    "answer": "BC",
+    "solution": "If Q held, R would hold. Thus Q is false. The first rule then forces P false as well. The all-false assignment satisfies the premises.",
+    "pitfall": "Inferring that a premise must hold because a rule exists"
+  },
+  {
+    "id": "A4-07",
+    "skill": "Clause conversion",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Which conjunctive normal form is equivalent to $P\\to(Q\\land R)$?",
+    "options": [
+      "$(P\\land Q)\\lor R$",
+      "$(P\\lor Q)\\land(P\\lor R)$",
+      "$(\\neg P\\lor Q)\\land(\\neg P\\lor R)$",
+      "$\\neg P\\lor Q\\lor R$"
+    ],
+    "answer": "C",
+    "solution": "Distribute $\\neg P$ over the conjunction. When P holds both Q and R must hold, so a single disjunction allowing either is too weak.",
+    "pitfall": "Dropping one required conclusion"
+  },
+  {
+    "id": "A4-08",
+    "skill": "Chained rules",
+    "level": 3,
+    "marks": 2,
+    "prompt": "How many assignments to $P,Q,R,S$ satisfy all three implications $P\\to Q$, $Q\\to R$ and $R\\to S$?",
+    "options": [],
+    "answer": "5",
+    "solution": "Every valid sequence consists of an initial block of false values followed by true values. The false block can have length $0$ through $4$, giving five choices.",
+    "pitfall": "Forgetting constant assignments"
+  },
+  {
+    "id": "A4-09",
+    "skill": "Resolution",
+    "level": 3,
+    "marks": 2,
+    "prompt": "The two clauses are $P\\lor Q$ and $\\neg P\\lor R$. Which formulas are logically entailed by their conjunction?",
+    "options": [
+      "$Q\\land R$",
+      "$P\\lor R$",
+      "$\\neg R\\to\\neg P$",
+      "$Q\\lor R$"
+    ],
+    "answer": "CD",
+    "solution": "If $P$ is false, $Q$ must hold. If $P$ is true, $R$ must hold. Hence $Q\\lor R$. The second premise also gives $\\neg R\\to\\neg P$ by contraposition. Taking only $Q$ true refutes the other two claims.",
+    "pitfall": "Requiring both alternatives"
+  },
+  {
+    "id": "A4-10",
+    "skill": "Exclusive choice",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Exactly one of $P,Q$ is true and $R$ has the same truth value as $P$. Which formula must be true?",
+    "options": [
+      "$Q\\leftrightarrow R$",
+      "$Q\\leftrightarrow\\neg R$",
+      "$P\\to Q$",
+      "$Q\\land R$"
+    ],
+    "answer": "B",
+    "solution": "Since R equals P and Q is opposite to P, Q equals the negation of R. A true P rules out $P\\to Q$.",
+    "pitfall": "Treating exactly one as at least one"
+  },
+  {
+    "id": "A4-11",
+    "skill": "Circular constraints",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Five propositions are arranged on a cycle. Adjacent propositions cannot both be true. How many assignments satisfy the restriction? Include the all-false assignment.",
+    "options": [],
+    "answer": "11",
+    "solution": "At most two vertices can be true. There is one empty choice and five singleton choices. Of $\\binom52=10$ pairs, five are adjacent. The total is $1+5+5=11$.",
+    "pitfall": "Ignoring the closing edge"
+  },
+  {
+    "id": "A4-12",
+    "skill": "Inconsistent premises",
+    "level": 4,
+    "marks": 2,
+    "prompt": "In classical propositional logic let $K=\\{P,\\neg P\\lor Q,\\neg Q\\}$. Which statements hold?",
+    "options": [
+      "$K$ entails an unrelated atom $R$.",
+      "Deleting any single premise restores satisfiability.",
+      "$K$ entails $\\neg R$.",
+      "$K$ has a satisfying assignment."
+    ],
+    "answer": "ABC",
+    "solution": "P forces Q, contradicting its negation. There are no countermodels to either conclusion about R. Removing P allows both false, removing the rule allows only P true among P and Q, and removing the last premise allows both true.",
+    "pitfall": "Assuming an inconsistent theory entails nothing"
+  },
+  {
+    "id": "A4-13",
+    "skill": "Functional completeness",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Which single binary connective can express every Boolean function of one or more variables using repeated applications and no constants?",
+    "options": [
+      "AND",
+      "Implication",
+      "NAND",
+      "XOR"
+    ],
+    "answer": "C",
+    "solution": "NAND applied to two copies of P gives its negation. Negating a NAND gives AND, from which OR follows by De Morgan’s law. AND and XOR preserve the all-zero input, while implication preserves the all-one input.",
+    "pitfall": "Assuming every noncommutative connective is complete"
+  },
+  {
+    "id": "A4-14",
+    "skill": "Equivalent pairs",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Over three Boolean variables, how many unordered pairs of distinct truth assignments agree on the truth value of $(P\\to Q)\\land(Q\\to R)$?",
+    "options": [],
+    "answer": "12",
+    "solution": "The satisfying rows are precisely the four nondecreasing Boolean triples. The other four falsify the formula. Choosing two rows from either group gives $2\\binom42=12$.",
+    "pitfall": "Counting ordered pairs"
+  },
+  {
+    "id": "A4-15",
+    "skill": "Forgetting a variable",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Let $F=(P\\lor Q)\\land(\\neg P\\lor R)$. Define $G(Q,R)$ to be true if at least one setting of P makes F true. Which statements hold?",
+    "options": [
+      "When Q and R are true, both choices of P satisfy F.",
+      "F entails G.",
+      "$G$ is equivalent to $Q\\lor R$.",
+      "G entails F for every value of P."
+    ],
+    "answer": "ABC",
+    "solution": "Setting P false leaves Q and setting P true leaves R. Their disjunction is G. Every model of F satisfies G. With only Q true among Q and R, choosing P true makes F false even though G holds.",
+    "pitfall": "Replacing existence by a universal condition"
+  }
+]

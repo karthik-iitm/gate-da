@@ -1,0 +1,242 @@
+[
+  {
+    "id": "G2-01",
+    "skill": "Context clues",
+    "level": 1,
+    "marks": 1,
+    "prompt": "“The trail was arduous. Even the experienced hikers needed frequent rests.” Which word best replaces “arduous”?",
+    "options": [
+      "Narrow",
+      "Scenic",
+      "Demanding",
+      "Familiar"
+    ],
+    "answer": "C",
+    "solution": "Frequent rests even for experienced hikers indicate a demanding journey. The passage gives no evidence about width or scenery.",
+    "pitfall": "Choosing a plausible feature of a trail"
+  },
+  {
+    "id": "G2-02",
+    "skill": "Antonyms",
+    "level": 1,
+    "marks": 1,
+    "prompt": "“The committee reached a unanimous decision.” Which revision most directly contradicts “unanimous”?",
+    "options": [
+      "The decision was delayed.",
+      "One committee member voted against the decision.",
+      "The decision surprised the audience.",
+      "The decision was written down."
+    ],
+    "answer": "B",
+    "solution": "Unanimity requires agreement from every participating member. One dissenting vote defeats it, whereas an audience reaction does not.",
+    "pitfall": "Confusing agreement with popularity"
+  },
+  {
+    "id": "G2-03",
+    "skill": "Phrasal verbs",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Which sentences use “put off” to mean postpone?",
+    "options": [
+      "They put the meeting off for a week.",
+      "His rude manner put off several clients.",
+      "We put off the inspection until May.",
+      "The smell put me off my lunch."
+    ],
+    "answer": "AC",
+    "solution": "The inspection and meeting move to a later time. In the other contexts the phrase describes an aversion or loss of interest.",
+    "pitfall": "Applying one meaning to every context"
+  },
+  {
+    "id": "G2-04",
+    "skill": "Idioms",
+    "level": 2,
+    "marks": 1,
+    "prompt": "“The pilot project broke even in June.” What does this mean financially for the period being described?",
+    "options": [
+      "It recovered exactly its costs.",
+      "It split its budget equally.",
+      "It stopped operating.",
+      "It doubled its profits."
+    ],
+    "answer": "A",
+    "solution": "At break-even, revenue equals costs. There is neither a net gain nor a net loss. Equal shares of a budget are unrelated.",
+    "pitfall": "Interpreting the words literally"
+  },
+  {
+    "id": "G2-05",
+    "skill": "Collocation",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Which verb most naturally completes the sentence in formal English? “The independent audit will ___ light on the discrepancy.”",
+    "options": [
+      "ignite",
+      "pour",
+      "throw away",
+      "shed"
+    ],
+    "answer": "D",
+    "solution": "“Shed light on” means make something easier to understand. The other choices refer to physical actions or form a different phrase.",
+    "pitfall": "Translating each word separately"
+  },
+  {
+    "id": "G2-06",
+    "skill": "Multiple meanings",
+    "level": 2,
+    "marks": 1,
+    "prompt": "In which sentences does “fine” refer to a monetary penalty?",
+    "options": [
+      "The overdue book attracted a fine.",
+      "The instrument needs fine adjustment.",
+      "The court imposed a fine.",
+      "The thread was unusually fine."
+    ],
+    "answer": "AC",
+    "solution": "A court order and an overdue return can generate a financial charge. In the other uses “fine” describes precision or thinness.",
+    "pitfall": "Relying on position alone"
+  },
+  {
+    "id": "G2-07",
+    "skill": "Word choice",
+    "level": 3,
+    "marks": 2,
+    "prompt": "“The two methods ___ each other. One finds errors that the other misses.” Which word fits?",
+    "options": [
+      "complement",
+      "implement",
+      "compliment",
+      "supplementary"
+    ],
+    "answer": "A",
+    "solution": "Complementary methods supply what the other lacks. “Compliment” means praise, and “supplementary” is an adjective where a verb is required.",
+    "pitfall": "Confusing similar spellings"
+  },
+  {
+    "id": "G2-08",
+    "skill": "Analogy",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Choose the pair with the same relation as “thermometer : temperature”.",
+    "options": [
+      "Compass : map",
+      "Clock : battery",
+      "Barometer : pressure",
+      "Ruler : wood"
+    ],
+    "answer": "C",
+    "solution": "A thermometer measures temperature and a barometer measures pressure. A battery powers a clock and wood may form a ruler, but neither is the measured quantity.",
+    "pitfall": "Choosing an associated object"
+  },
+  {
+    "id": "G2-09",
+    "skill": "Tone in context",
+    "level": 3,
+    "marks": 2,
+    "prompt": "“The finding is tentative and awaits replication.” Which descriptions preserve the writer’s position?",
+    "options": [
+      "The finding is provisional.",
+      "The finding is conclusively established.",
+      "The finding has been disproved.",
+      "The finding remains open to revision."
+    ],
+    "answer": "AD",
+    "solution": "Tentative findings may change when more evidence arrives. The writer neither confirms the finding beyond doubt nor rejects it.",
+    "pitfall": "Treating caution as denial"
+  },
+  {
+    "id": "G2-10",
+    "skill": "Figurative usage",
+    "level": 4,
+    "marks": 2,
+    "prompt": "“After a promising start, negotiations reached an impasse.” Which development would most directly end that impasse?",
+    "options": [
+      "Both sides repeat their demands.",
+      "The venue changes but positions remain fixed.",
+      "Both sides accept a compromise that lets talks proceed.",
+      "The minutes are translated."
+    ],
+    "answer": "C",
+    "solution": "An impasse is a deadlock. A compromise that enables further progress breaks it. Administrative changes alone need not resolve a disagreement.",
+    "pitfall": "Equating activity with progress"
+  },
+  {
+    "id": "G2-11",
+    "skill": "Precision",
+    "level": 4,
+    "marks": 2,
+    "prompt": "“The director was reticent about the merger, answering in single words.” Which description best captures “reticent” here?",
+    "options": [
+      "Openly hostile",
+      "Unable to remember details",
+      "Eager to persuade",
+      "Unwilling to say much"
+    ],
+    "answer": "D",
+    "solution": "Reticence is a reluctance to speak freely. Brief replies support that meaning without establishing hostility or poor memory.",
+    "pitfall": "Inventing a motive"
+  },
+  {
+    "id": "G2-12",
+    "skill": "Idiomatic force",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Which statements accurately paraphrase “The manager took the forecast with a pinch of salt”?",
+    "options": [
+      "The manager accepted it without reservation.",
+      "The manager treated it with some scepticism.",
+      "The manager did not take its accuracy for granted.",
+      "The manager proved it false."
+    ],
+    "answer": "BC",
+    "solution": "The idiom signals caution about reliability. It implies neither complete trust nor proof of error.",
+    "pitfall": "Turning doubt into certainty"
+  },
+  {
+    "id": "G2-13",
+    "skill": "Connotation",
+    "level": 5,
+    "marks": 2,
+    "prompt": "“The report was concise, whereas the reply was curt.” What contrast does the writer draw?",
+    "options": [
+      "Both were courteous and elaborate.",
+      "The report was longer than the reply by necessity.",
+      "Both were brief, but the reply sounded abrupt.",
+      "The report was vague and the reply precise."
+    ],
+    "answer": "C",
+    "solution": "“Concise” suggests economical expression. “Curt” adds an impression of abruptness or discourtesy. Neither word specifies a relative word count.",
+    "pitfall": "Ignoring evaluative tone"
+  },
+  {
+    "id": "G2-14",
+    "skill": "Contextual reversal",
+    "level": 5,
+    "marks": 2,
+    "prompt": "“Far from being a panacea, the new filter removed sediment but left dissolved salts untouched.” What would a panacea be in this contrast?",
+    "options": [
+      "A remedy for every problem under discussion",
+      "A temporary delay in treatment",
+      "A method for sediment removal alone",
+      "A harmful by-product"
+    ],
+    "answer": "A",
+    "solution": "The filter solves only part of the problem. “Far from” rejects the description of the filter as a remedy for everything.",
+    "pitfall": "Assigning the filter’s actual limitation to the rejected word"
+  },
+  {
+    "id": "G2-15",
+    "skill": "Ambiguous wording",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A reviewer wrote, “The proposal is viable, albeit costly.” Which conclusions are conveyed by the wording itself?",
+    "options": [
+      "The reviewer considers the proposal workable.",
+      "The cost is acknowledged as a reservation.",
+      "No cheaper proposal could work.",
+      "The reviewer has formally approved the proposal."
+    ],
+    "answer": "AB",
+    "solution": "“Viable” means workable and “albeit” means although. The reviewer concedes the cost while retaining the judgement of feasibility. Approval and comparisons with alternatives go further.",
+    "pitfall": "Treating feasibility as endorsement"
+  }
+]

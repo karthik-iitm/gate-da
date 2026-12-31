@@ -1,0 +1,242 @@
+[
+  {
+    "id": "G3-01",
+    "skill": "Explicit detail",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A clinic issues tokens until noon. Patients who already have tokens may be seen until four in the afternoon. Meena arrives at one without a token. Which conclusion follows from the stated schedule?",
+    "options": [
+      "The clinic closed at noon.",
+      "She has missed the token window.",
+      "All token holders were seen by noon.",
+      "She must be seen before four."
+    ],
+    "answer": "B",
+    "solution": "One in the afternoon is after the issue deadline. Later consultations serve existing holders and do not extend token distribution.",
+    "pitfall": "Confusing two deadlines"
+  },
+  {
+    "id": "G3-02",
+    "skill": "Reference",
+    "level": 1,
+    "marks": 1,
+    "prompt": "“Leela packed the samples in a crate before sealing it. She then noted the shipment on a checklist.” What does “it” refer to?",
+    "options": [
+      "The samples",
+      "The checklist",
+      "Leela",
+      "The crate"
+    ],
+    "answer": "D",
+    "solution": "The crate is the singular container already mentioned. The samples are plural and the checklist appears later.",
+    "pitfall": "Choosing the most prominent topic"
+  },
+  {
+    "id": "G3-03",
+    "skill": "Notice",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A museum notice reads, “Entry is free on Sundays. The planetarium requires a separate paid ticket every day.” Which statements follow?",
+    "options": [
+      "The planetarium is free whenever museum entry is free.",
+      "The museum is closed on weekdays.",
+      "Sunday museum entry is free.",
+      "The planetarium costs extra on Sundays."
+    ],
+    "answer": "CD",
+    "solution": "The admission waiver covers the museum. The separate ticket rule applies every day, including Sundays. Weekday closures are never stated.",
+    "pitfall": "Extending a rule beyond its scope"
+  },
+  {
+    "id": "G3-04",
+    "skill": "Main idea",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A town planted trees along bus routes. The council expected a prettier street, but passengers most often praised the shade while waiting. What contrast is central to the passage?",
+    "options": [
+      "Rising fares and falling demand",
+      "Trees that survived and trees that died",
+      "Two competing bus companies",
+      "An expected visual benefit and a valued practical benefit"
+    ],
+    "answer": "D",
+    "solution": "The council anticipated an improvement in appearance. Passengers emphasized comfort. The passage contrasts how the two groups valued the same change.",
+    "pitfall": "Choosing a broader transport issue"
+  },
+  {
+    "id": "G3-05",
+    "skill": "Chronology",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Arrange the events in the only order consistent with the references. P. She mailed the signed form. Q. A blank form arrived. R. She signed that form. S. A receipt for the mailed form came back.",
+    "options": [
+      "Q R P S",
+      "Q P R S",
+      "Q R S P",
+      "R Q P S"
+    ],
+    "answer": "A",
+    "solution": "Arrival supplies the form, signing creates the signed form, mailing permits a receipt and the receipt comes last.",
+    "pitfall": "Ignoring the change in the form’s state"
+  },
+  {
+    "id": "G3-06",
+    "skill": "Eligibility",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A grant notice says applicants must be enrolled students and must submit a budget. Meeting both requirements permits consideration but does not guarantee funding. Which claims follow?",
+    "options": [
+      "Every enrolled student receives funding.",
+      "Funding is guaranteed once a budget is approved.",
+      "A budget alone is insufficient.",
+      "A qualifying application can still be rejected."
+    ],
+    "answer": "CD",
+    "solution": "Both conditions are required to enter consideration. Neither one alone nor their combination promises an award.",
+    "pitfall": "Mistaking necessary conditions for sufficient ones"
+  },
+  {
+    "id": "G3-07",
+    "skill": "Author’s purpose",
+    "level": 3,
+    "marks": 2,
+    "prompt": "“A faster train saves little time if passengers spend an extra hour reaching its station. Timetables should therefore report typical door-to-door journeys as well as time on the rails.” What is the author advocating?",
+    "options": [
+      "Reducing the speed of every train",
+      "Building stations exclusively in city centres",
+      "Supplementing train times with whole-journey estimates",
+      "Eliminating rail timetables"
+    ],
+    "answer": "C",
+    "solution": "The example explains why access time matters. “As well as” explicitly retains rail times and adds a broader measure.",
+    "pitfall": "Replacing the recommendation with an inferred policy"
+  },
+  {
+    "id": "G3-08",
+    "skill": "Evidence",
+    "level": 3,
+    "marks": 2,
+    "prompt": "After a library extended its hours, evening visits doubled. In the same month, a nearby reading room closed for repairs. Which claim is best supported?",
+    "options": [
+      "Daytime visits also doubled.",
+      "The closure caused the entire increase.",
+      "Longer hours had no effect.",
+      "Evening visits increased, but the effect of longer hours alone is uncertain."
+    ],
+    "answer": "D",
+    "solution": "The measured increase is clear. Displaced readers could also contribute, and the passage gives no comparison that separates the two effects.",
+    "pitfall": "Attributing the change to a single cause"
+  },
+  {
+    "id": "G3-09",
+    "skill": "Narrative links",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Consider the actual sequence of events described by these sentences. P introduces a leak. Q describes a repair of that leak. R reports a test performed after the repair. S describes a photograph taken before the repair but after the leak appeared. Which event orders are forced?",
+    "options": [
+      "Q precedes R.",
+      "P precedes S.",
+      "S precedes Q.",
+      "R precedes S."
+    ],
+    "answer": "ABC",
+    "solution": "The chronology is leak, photograph, repair, test. The test therefore cannot precede the photograph.",
+    "pitfall": "Treating presentation order as event order"
+  },
+  {
+    "id": "G3-10",
+    "skill": "Selection bias",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A city surveyed only people using its public bicycle stations at noon. Most respondents wanted more midday bicycles. Which proposed conclusion goes furthest beyond the evidence?",
+    "options": [
+      "The survey sampled users at noon.",
+      "Most city residents want more midday bicycles.",
+      "Most respondents supported more midday bicycles.",
+      "People who never use the stations were excluded."
+    ],
+    "answer": "B",
+    "solution": "Respondents were selected from a group especially likely to value midday availability. Their preference cannot establish a majority among all residents.",
+    "pitfall": "Generalizing beyond the sample"
+  },
+  {
+    "id": "G3-11",
+    "skill": "Reconstructing a paragraph",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Choose the most coherent order. P. This delay made overnight storage necessary. Q. The ferry once carried the catch straight to market. R. The new storehouse solved that problem. S. When the ferry closed, the road trip took an extra day.",
+    "options": [
+      "P S Q R",
+      "Q S P R",
+      "Q P S R",
+      "S R Q P"
+    ],
+    "answer": "B",
+    "solution": "The former ferry service sets the baseline. Its closure creates the delay, which creates a storage need. The storehouse then addresses that need.",
+    "pitfall": "Pairing a pronoun with a later cause"
+  },
+  {
+    "id": "G3-12",
+    "skill": "Conditional policy",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A journal sends a manuscript for external review only after an editor checks it. Some checked manuscripts are declined without external review. Which inferences are valid?",
+    "options": [
+      "Some checked manuscripts never reach external review.",
+      "Every externally reviewed manuscript was checked.",
+      "Every declined manuscript was externally reviewed.",
+      "An editorial check guarantees external review."
+    ],
+    "answer": "AB",
+    "solution": "External review requires a prior check. The explicitly described early declines show that checking alone is insufficient and that decline can occur without review.",
+    "pitfall": "Reversing a prerequisite"
+  },
+  {
+    "id": "G3-13",
+    "skill": "Comparative inference",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Two reservoirs each released more water this June than last June. Yet the combined release per day of operation fell. Release per day is defined as total volume divided by the sum of operating days across the two reservoirs. What must have happened?",
+    "options": [
+      "Total operating days grew proportionally more than total volume.",
+      "Each reservoir’s daily rate fell.",
+      "Combined total volume fell.",
+      "Each reservoir operated fewer days."
+    ],
+    "answer": "A",
+    "solution": "Total volume rose. For the ratio to fall, the denominator must grow by a larger factor. The totals alone do not fix either individual rate.",
+    "pitfall": "Transferring an aggregate change to both components"
+  },
+  {
+    "id": "G3-14",
+    "skill": "Implicit premise",
+    "level": 5,
+    "marks": 2,
+    "prompt": "“A survey found that most passengers would choose a quieter carriage at the same fare. Therefore charging a premium for quiet carriages will raise ticket revenue.” Which missing information most directly tests the leap in this argument?",
+    "options": [
+      "How many seats face forward",
+      "How many passengers would actually pay the premium and how ticket purchases would change",
+      "Who printed the questionnaire",
+      "Which colour passengers prefer for quiet carriages"
+    ],
+    "answer": "B",
+    "solution": "The survey held price fixed. Revenue under a surcharge depends on willingness to pay and changes in ticket demand, neither measured by a same-price preference.",
+    "pitfall": "Treating stated preference as paid demand"
+  },
+  {
+    "id": "G3-15",
+    "skill": "Scope of evidence",
+    "level": 5,
+    "marks": 2,
+    "prompt": "An archive digitized all letters dated before $1900$ that were legible. Some undated letters were also digitized. No claim was made about other letters. Which conclusions are warranted?",
+    "options": [
+      "An undigitized letter dated $1880$ in the archive cannot be legible.",
+      "Every digitized letter is legible.",
+      "At least one digitized letter lacks a date.",
+      "A legible letter dated $1890$ in the archive was digitized."
+    ],
+    "answer": "ACD",
+    "solution": "Legible dated letters before $1900$ are covered. An undigitized one in that range must therefore fail legibility. Some undated letters were included, but the passage gives no universal condition on everything digitized.",
+    "pitfall": "Treating a sufficient condition as necessary"
+  }
+]

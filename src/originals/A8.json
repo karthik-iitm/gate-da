@@ -1,0 +1,237 @@
+[
+  {
+    "id": "A8-01",
+    "skill": "Empirical probabilities",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A simulator generates $200$ independent draws from the joint distribution of binary $X,Y$. In $60$ draws $X=1$, including $15$ with $Y=1$. What is the empirical estimate of $P(X=1)$?",
+    "options": [
+      "$0.225$",
+      "$0.30$",
+      "$0.075$",
+      "$0.75$"
+    ],
+    "answer": "B",
+    "solution": "All $60$ draws with $X=1$ count, regardless of $Y$. Their fraction is $60/200=0.30$.",
+    "pitfall": "Subtracting the overlap estimates a different event."
+  },
+  {
+    "id": "A8-02",
+    "skill": "Acceptance rate",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A rejection sampler draws $500$ independent prior samples. The probability of matching the evidence is $0.04$ on each draw. What is the expected number retained?",
+    "options": [],
+    "answer": "20",
+    "solution": "Each indicator has mean $0.04$. Summing their means gives $500(0.04)=20$.",
+    "pitfall": "The expected count need not equal the realized count."
+  },
+  {
+    "id": "A8-03",
+    "skill": "Ancestral sampling",
+    "level": 1,
+    "marks": 1,
+    "prompt": "For the Bayesian network shown, which sampling orders can generate a prior draw using each node’s own conditional table once, with its parents already sampled?",
+    "options": [
+      "A, C, B, D",
+      "B, A, C, D",
+      "A, B, D, C",
+      "A, B, C, D"
+    ],
+    "answer": "AD",
+    "solution": "A must come first and D must follow both B and C. Either ordering of the two middle nodes is valid.",
+    "pitfall": "The absence of an edge between siblings does not imply marginal independence.",
+    "figure": {
+      "path": "illustrations/A8-03.svg",
+      "description": "Directed graph. Edges: A to B, A to C, B to D, C to D."
+    }
+  },
+  {
+    "id": "A8-04",
+    "skill": "Rejection estimates",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Of $1000$ prior samples, $80$ match the evidence $E=e$. Among these $80$, exactly $12$ have $H=1$. What does rejection sampling estimate for $P(H=1\\mid E=e)$?",
+    "options": [
+      "$0.08$",
+      "$0.012$",
+      "$0.15$",
+      "$0.85$"
+    ],
+    "answer": "C",
+    "solution": "The estimate is the fraction of accepted samples with $H=1$, namely $12/80=0.15$.",
+    "pitfall": "Dividing by all draws estimates a joint probability."
+  },
+  {
+    "id": "A8-05",
+    "skill": "Evidence weights",
+    "level": 2,
+    "marks": 1,
+    "prompt": "In likelihood weighting, B and C are observed and A is sampled. For the sampled value $A=a$, the conditional probabilities of the observed values of B and C are $0.6$ and $0.25$ respectively. Starting at weight $1$, what is this sample’s final weight?",
+    "options": [],
+    "answer": "0.15",
+    "solution": "The fixed observations contribute their conditional probabilities. Given A, the two factors multiply to $0.6(0.25)=0.15$.",
+    "pitfall": "The sampled value of A is already accounted for by the proposal.",
+    "figure": {
+      "path": "illustrations/A8-05.svg",
+      "description": "Directed graph. Edges: A to B, A to C."
+    }
+  },
+  {
+    "id": "A8-06",
+    "skill": "Likelihood weighting",
+    "level": 2,
+    "marks": 1,
+    "prompt": "In ordinary forward likelihood weighting on a discrete Bayesian network with evidence of positive probability, which statements are true?",
+    "options": [
+      "Unobserved nodes are sampled from their local tables given their parents.",
+      "All generated samples must have equal weights.",
+      "Evidence nodes are clamped to observed values.",
+      "A generated sample can have zero weight."
+    ],
+    "answer": "ACD",
+    "solution": "Each observation is fixed and contributes a likelihood factor. A zero factor gives zero weight even when other parent settings support the observation. Unobserved nodes are sampled in topological order.",
+    "pitfall": "Clamping evidence does not generally produce unweighted posterior draws."
+  },
+  {
+    "id": "A8-07",
+    "skill": "Weighted estimates",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Each row gives one sampled value of a binary query variable and its unnormalized importance weight. What is the self-normalized estimate of $P(X=1)$ under the target distribution?",
+    "options": [
+      "$0.75$",
+      "$0.25$",
+      "$0.60$",
+      "$0.50$"
+    ],
+    "answer": "A",
+    "solution": "The rows with $X=1$ contribute $2+4=6$ out of $2+1+4+1=8$. The estimate is $6/8=0.75$.",
+    "pitfall": "Counting rows ignores their unequal weights.",
+    "figure": {
+      "path": "illustrations/A8-07.svg",
+      "description": "Table by row: Draw, X, Weight; 1, 1, 2; 2, 0, 1; 3, 1, 4; 4, 0, 1."
+    }
+  },
+  {
+    "id": "A8-08",
+    "skill": "Empty accepted set",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A rejection sampler makes three independent draws with evidence probability $0.1$ each. What is the probability that it cannot form a conditional frequency estimate because no draw is accepted?",
+    "options": [],
+    "answer": "0.729",
+    "solution": "Each draw fails with probability $0.9$. Independence gives $0.9^3=0.729$.",
+    "pitfall": "The complementary probability describes at least one acceptance."
+  },
+  {
+    "id": "A8-09",
+    "skill": "Gibbs updates",
+    "level": 3,
+    "marks": 2,
+    "prompt": "All local probabilities in the shown Bayesian network are strictly positive. A single-site Gibbs sampler resamples B given the current values of all other nodes. Which factors are needed in general to compute the relative probabilities of candidate values of B?",
+    "options": [
+      "$P(E\\mid C)$",
+      "$P(D)$",
+      "$P(C\\mid B,D)$",
+      "$P(B\\mid A)$"
+    ],
+    "answer": "CD",
+    "solution": "Only B’s own table and C’s table contain B. All other factors are constant across candidate values and cancel on normalization.",
+    "pitfall": "A co-parent can enter a child’s table even though its own prior cancels.",
+    "figure": {
+      "path": "illustrations/A8-09.svg",
+      "description": "Directed graph. Edges: A to B, B to C, D to C, C to E."
+    }
+  },
+  {
+    "id": "A8-10",
+    "skill": "Estimator precision",
+    "level": 4,
+    "marks": 2,
+    "prompt": "An independent Monte Carlo estimate of an event probability $0<p<1$ averages binary indicators. By what factor must the sample count be multiplied to reduce the standard deviation of this estimate to one third of its original value?",
+    "options": [
+      "$3$",
+      "$27$",
+      "$6$",
+      "$9$"
+    ],
+    "answer": "D",
+    "solution": "For $n$ draws the variance is $p(1-p)/n$. Standard deviation scales as $1/\\sqrt{n}$, so multiplying the count by $9$ divides it by $3$.",
+    "pitfall": "Variance and standard deviation scale differently."
+  },
+  {
+    "id": "A8-11",
+    "skill": "Effective sample size",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Use the weight-based effective sample size $(\\sum_i w_i)^2/\\sum_i w_i^2$. Four importance samples have weights $1,1,1,3$. What is their effective sample size?",
+    "options": [],
+    "answer": "3",
+    "solution": "The weight sum is $6$ and the squared weights sum to $1+1+1+9=12$. Hence the effective size is $36/12=3$.",
+    "pitfall": "This diagnostic measures weight imbalance and does not correct for serial dependence."
+  },
+  {
+    "id": "A8-12",
+    "skill": "Importance support",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A finite target distribution gives positive probability to every state. An independent importance sampler uses a proposal assigning zero probability to one state and positive probability to every other state. Which statements hold?",
+    "options": [
+      "Rescaling all sampled weights by the same positive constant repairs the mismatch.",
+      "More draws alone remove the support mismatch.",
+      "The self-normalized estimate of the omitted state’s mass is always zero for any nonempty sample.",
+      "Each draw has zero probability of producing the omitted state."
+    ],
+    "answer": "CD",
+    "solution": "Every sampled indicator for that state is zero. No weighting or common rescaling can create the missing contribution, so even an arbitrarily large sample fails for this query.",
+    "pitfall": "A proposal must cover all target states needed for the estimate."
+  },
+  {
+    "id": "A8-13",
+    "skill": "Reducible Gibbs chains",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A binary pair $(X,Y)$ has probability $1/2$ each on $(0,0)$ and $(1,1)$ and zero elsewhere. Starting at $(0,0)$, a sampler alternately resamples one coordinate from its full conditional. What is the limiting fraction of visits with $X=1$?",
+    "options": [
+      "$0$",
+      "$1/4$",
+      "$1/2$",
+      "$1$"
+    ],
+    "answer": "A",
+    "solution": "Given either coordinate is zero, the other must also be zero. No single update can leave the starting state, so the empirical fraction remains zero.",
+    "pitfall": "A stationary target alone does not guarantee convergence from every starting point."
+  },
+  {
+    "id": "A8-14",
+    "skill": "Conditional resampling",
+    "level": 5,
+    "marks": 2,
+    "prompt": "In this binary network $P(B=1\\mid A=a)=0.4$. The likelihoods of the current observation $C=c$ for $B=0,1$ are $0.2,0.9$ respectively. A Gibbs step updates B with A and C held fixed. What is the probability that the new B equals $1$?",
+    "options": [],
+    "answer": "0.75",
+    "solution": "For $B=1$ the mass is $0.4(0.9)=0.36$, and for $B=0$ it is $0.6(0.2)=0.12$. Normalizing gives $0.36/0.48=0.75$.",
+    "pitfall": "The forward probability alone ignores the fixed child.",
+    "figure": {
+      "path": "illustrations/A8-14.svg",
+      "description": "Directed graph. Edges: A to B, B to C."
+    }
+  },
+  {
+    "id": "A8-15",
+    "skill": "Chain averages",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A finite irreducible aperiodic Markov chain starts in its stationary distribution. We estimate a bounded function’s stationary mean by averaging its values along the chain. Which claims are true?",
+    "options": [
+      "The sample average is unbiased at every positive sample size.",
+      "The sample average converges almost surely to the stationary mean.",
+      "Each recorded value has the same marginal distribution.",
+      "Successive recorded values must be independent."
+    ],
+    "answer": "ABC",
+    "solution": "Stationarity gives identical marginals and therefore unbiasedness by linearity. A chain can favor staying at its current state, creating dependence. The finite-state ergodic theorem gives almost sure convergence.",
+    "pitfall": "The independent-sample variance formula need not apply to a stationary chain."
+  }
+]

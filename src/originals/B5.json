@@ -1,0 +1,245 @@
+[
+  {
+    "id": "B5-01",
+    "skill": "Duplicate rows",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Given the table T, how many rows does this query return?\n`SELECT x\nFROM T`",
+    "options": [
+      "$1$",
+      "$3$",
+      "$2$",
+      "$6$"
+    ],
+    "answer": "B",
+    "solution": "SQL retains both occurrences of a by default. Together with b this gives three rows.",
+    "pitfall": "Applying relational set semantics",
+    "figure": {
+      "path": "illustrations/B5-01.svg",
+      "description": "Columns: id, x. Rows: 1, a; 2, a; 3, b."
+    }
+  },
+  {
+    "id": "B5-02",
+    "skill": "Counting values",
+    "level": 1,
+    "marks": 1,
+    "prompt": "What number does this query return on T? NULL denotes a missing value.\n`SELECT COUNT(x)\nFROM T`",
+    "options": [],
+    "answer": "3",
+    "solution": "Each non-null entry contributes one, including repeated values. The two occurrences of $5$ and one of $7$ give $3$.",
+    "pitfall": "Deduplicating before counting",
+    "figure": {
+      "path": "illustrations/B5-02.svg",
+      "description": "Columns: x. Rows: 5; NULL; 5; 7; NULL."
+    }
+  },
+  {
+    "id": "B5-03",
+    "skill": "Null comparisons",
+    "level": 1,
+    "marks": 1,
+    "prompt": "In a WHERE clause on nullable integer x, which predicates accept a row where x is NULL?",
+    "options": [
+      "$x=x$",
+      "$x\\ \\text{IS NOT NULL}$",
+      "$\\operatorname{COALESCE}(x,0)=0$",
+      "$x\\ \\text{IS NULL}$"
+    ],
+    "answer": "CD",
+    "solution": "The null test succeeds and COALESCE substitutes zero. Comparing a missing value with itself yields UNKNOWN. The non-null test is false.",
+    "pitfall": "Treating UNKNOWN as TRUE"
+  },
+  {
+    "id": "B5-04",
+    "skill": "Filtering groups",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Table T is shown. Which group labels does the query return?\n`SELECT g\nFROM T\nWHERE x >= 2\nGROUP BY g\nHAVING COUNT(*) > 1`",
+    "options": [
+      "Only b",
+      "a and c",
+      "Only a",
+      "All three labels"
+    ],
+    "answer": "C",
+    "solution": "The row with value $1$ disappears. Only a still has two rows, so the group test removes b and c.",
+    "pitfall": "Applying HAVING first",
+    "figure": {
+      "path": "illustrations/B5-04.svg",
+      "description": "Columns: g, x. Rows: a, 3; a, 4; b, 6; c, 1; c, 2."
+    }
+  },
+  {
+    "id": "B5-05",
+    "skill": "Bag join",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Column k in R contains $1,1,2,3$. In S it contains $1,1,1,2,4$. What does the query return?\n`SELECT COUNT(*)\nFROM R JOIN S\n  ON R.k = S.k`",
+    "options": [],
+    "answer": "7",
+    "solution": "The two ones each match three rows and the two values equal to $2$ form one pair. The count is $2(3)+1=7$.",
+    "pitfall": "Counting shared keys only"
+  },
+  {
+    "id": "B5-06",
+    "skill": "Empty aggregates",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Table T has an integer column x. The following query filters out every row. Which statements hold?\n`SELECT COUNT(*), SUM(x),\n       AVG(x)\nFROM T\nWHERE 1 = 0`",
+    "options": [
+      "Exactly one row is returned.",
+      "The sum is $0$.",
+      "The average is NULL.",
+      "The count is $0$."
+    ],
+    "answer": "ACD",
+    "solution": "An ungrouped aggregate returns one row even on empty input. COUNT gives zero, while SUM and AVG give NULL when no non-null inputs exist.",
+    "pitfall": "Assuming all aggregates have a zero identity"
+  },
+  {
+    "id": "B5-07",
+    "skill": "Outer joins",
+    "level": 3,
+    "marks": 2,
+    "prompt": "R has one row per key $1,2,3$. S has the rows shown. What does the query return?\n`SELECT COUNT(*)\nFROM R LEFT JOIN S\n  ON R.k = S.k\n AND S.flag = 'Y'`",
+    "options": [
+      "$5$",
+      "$3$",
+      "$4$",
+      "$2$"
+    ],
+    "answer": "C",
+    "solution": "Key $1$ generates two matches. Keys $2$ and $3$ each generate one null-extended row because the flag condition belongs to ON. Total $4$.",
+    "pitfall": "Treating ON like WHERE after an outer join",
+    "figure": {
+      "path": "illustrations/B5-07.svg",
+      "description": "Columns: k, flag. Rows: 1, Y; 1, Y; 2, N."
+    }
+  },
+  {
+    "id": "B5-08",
+    "skill": "Subquery with NULL",
+    "level": 3,
+    "marks": 2,
+    "prompt": "R.x contains $1,2,3$ and S.x contains $2$ and NULL. What number is returned?\n`SELECT COUNT(*)\nFROM R\nWHERE x NOT IN (\n  SELECT x FROM S\n)`",
+    "options": [],
+    "answer": "0",
+    "solution": "For $2$ the predicate is false. For $1$ and $3$ the comparison against NULL prevents a TRUE result. No rows pass.",
+    "pitfall": "Ignoring the unknown comparison"
+  },
+  {
+    "id": "B5-09",
+    "skill": "Group counts",
+    "level": 3,
+    "marks": 2,
+    "prompt": "For the given T, which statements describe the query result?\n`SELECT g, COUNT(x) AS n\nFROM T\nGROUP BY g`",
+    "options": [
+      "The group for b has n equal to $0$.",
+      "There are three groups.",
+      "The NULL group has n equal to $2$.",
+      "The group for a has n equal to $2$."
+    ],
+    "answer": "ABC",
+    "solution": "The two NULL keys form one group with two non-null values. Group a has one non-null value and b has none. All three groups remain.",
+    "pitfall": "Discarding rows with null grouping keys",
+    "figure": {
+      "path": "illustrations/B5-09.svg",
+      "description": "Columns: g, x. Rows: a, 2; a, NULL; b, NULL; NULL, 3; NULL, 3."
+    }
+  },
+  {
+    "id": "B5-10",
+    "skill": "Correlated average",
+    "level": 4,
+    "marks": 2,
+    "prompt": "For the scores in T, how many rows are returned?\n`SELECT t.x FROM T t\nWHERE t.x > (\n  SELECT AVG(u.x)\n  FROM T u\n  WHERE u.g = t.g\n)`",
+    "options": [
+      "$2$",
+      "$0$",
+      "$3$",
+      "$1$"
+    ],
+    "answer": "D",
+    "solution": "The means for a, b and c are $5$, $5$ and $7$. Only the score $9$ strictly exceeds its own group mean.",
+    "pitfall": "Using the global average",
+    "figure": {
+      "path": "illustrations/B5-10.svg",
+      "description": "Columns: g, x. Rows: a, 2; a, 4; a, 9; b, 5; b, 5; c, 7."
+    }
+  },
+  {
+    "id": "B5-11",
+    "skill": "Second largest",
+    "level": 4,
+    "marks": 2,
+    "prompt": "T.x contains $9,9,7,7,4,2$. What number does the outer query return?\n`SELECT COUNT(*) FROM T t\nWHERE 1 = (\n SELECT COUNT(DISTINCT u.x)\n FROM T u\n WHERE u.x > t.x\n)`",
+    "options": [],
+    "answer": "2",
+    "solution": "Only $7$ has one distinct larger score, namely $9$. Both copies qualify because the outer count preserves duplicates.",
+    "pitfall": "Counting distinct values in the outer query"
+  },
+  {
+    "id": "B5-12",
+    "skill": "Anti-join semantics",
+    "level": 4,
+    "marks": 2,
+    "prompt": "R.id is a non-null key and S.rid may be NULL. Which statements about the query are true?\n`SELECT R.id FROM R\nWHERE NOT EXISTS (\n  SELECT 1 FROM S\n  WHERE S.rid = R.id\n)`",
+    "options": [
+      "Duplicate rows in S cannot change the result.",
+      "A NULL in S always empties the result.",
+      "Replacing the inner projection by NULL preserves the result.",
+      "It returns IDs without a match."
+    ],
+    "answer": "ACD",
+    "solution": "Existence depends only on whether a matching row survives. Duplicate witnesses and their projected values do not matter. A null reference cannot match a non-null ID.",
+    "pitfall": "Confusing NOT EXISTS with NOT IN"
+  },
+  {
+    "id": "B5-13",
+    "skill": "Universal coverage",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Student IDs in S are a, b and c. Required courses in R are X and Y. Table E is shown. Which IDs are returned?\n`SELECT id FROM S\nWHERE NOT EXISTS (\n SELECT 1 FROM R\n WHERE NOT EXISTS (\n  SELECT 1 FROM E\n  WHERE E.s = S.id\n    AND E.c = R.c\n )\n)`",
+    "options": [
+      "a and c",
+      "All students",
+      "Only b",
+      "Only a"
+    ],
+    "answer": "A",
+    "solution": "The inner test finds missing courses. Only b lacks a required course. The extra course of c creates no violation.",
+    "pitfall": "Demanding identical course sets",
+    "figure": {
+      "path": "illustrations/B5-13.svg",
+      "description": "Columns: s, c. Rows: a, X; a, Y; b, X; c, X; c, Y; c, Z."
+    }
+  },
+  {
+    "id": "B5-14",
+    "skill": "Join inflation",
+    "level": 5,
+    "marks": 2,
+    "prompt": "One order has two payment rows with amounts $30$ and $40$ and three item rows. Another has one payment of $20$ and two item rows. These are all rows. What sum is returned?\n`SELECT SUM(p.amount)\nFROM Payment p\nJOIN Item i\n ON p.oid = i.oid`",
+    "options": [],
+    "answer": "250",
+    "solution": "The first two payments occur three times each. The last occurs twice. This gives $3(30+40)+2(20)=250$.",
+    "pitfall": "Summing payments before accounting for multiplicity"
+  },
+  {
+    "id": "B5-15",
+    "skill": "Tied ranks",
+    "level": 5,
+    "marks": 2,
+    "prompt": "T.x contains $8,8,6,4,4$ with no NULLs. Which statements about this result are true?\n`SELECT t.x, COUNT(*) AS n\nFROM T t JOIN T u\n ON u.x >= t.x\nGROUP BY t.x`",
+    "options": [
+      "There are three rows.",
+      "For value $4$, n is $5$.",
+      "For value $6$, n is $3$.",
+      "For value $8$, n is $4$."
+    ],
+    "answer": "ACD",
+    "solution": "Each $8$ matches two rows, giving four pairs. The single $6$ matches three rows. Each $4$ matches all five, so their combined count is $10$.",
+    "pitfall": "Forgetting duplicate left rows"
+  }
+]

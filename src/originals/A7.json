@@ -1,0 +1,241 @@
+[
+  {
+    "id": "A7-01",
+    "skill": "Marginalization",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A normalized joint table for discrete X and Y is available. Which operation gives the marginal mass $P(X=x)$?",
+    "options": [
+      "Divide each entry by $P(x)$",
+      "Sum $P(x,y)$ over all y",
+      "Maximize $P(x,y)$ over y",
+      "Multiply $P(x,y)$ over y"
+    ],
+    "answer": "B",
+    "solution": "The events with fixed X and different Y values are disjoint and exhaustive. Their probabilities add. Maximization would retain only one joint assignment.",
+    "pitfall": "Confusing marginal and maximum probability"
+  },
+  {
+    "id": "A7-02",
+    "skill": "Factor size",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A dense factor has scope $\\{A,B,C\\}$ with cardinalities $2$, $3$ and $5$ respectively. How many scalar entries does it store?",
+    "options": [],
+    "answer": "30",
+    "solution": "There are $2\\cdot3\\cdot5=30$ assignments. A general factor need not be a normalized conditional table.",
+    "pitfall": "Subtracting one from each cardinality"
+  },
+  {
+    "id": "A7-03",
+    "skill": "Elimination step",
+    "level": 1,
+    "marks": 1,
+    "prompt": "The current factors are $f(A,B)$, $g(B,C)$ and $r(C,D)$. To eliminate B by ordinary sum-product variable elimination without simplifying constant factors, which actions are appropriate?",
+    "options": [
+      "Leave r outside this sum.",
+      "Replace f and g by separate sums over B and multiply those sums.",
+      "Multiply f and g before summing out B.",
+      "Retain A and C in the new factor scope."
+    ],
+    "answer": "ACD",
+    "solution": "The replacement is $\\sum_b f(A,b)g(b,C)$. The factor r does not depend on B. Separate sums would incorrectly allow different values of B in f and g.",
+    "pitfall": "Summing shared variables independently"
+  },
+  {
+    "id": "A7-04",
+    "skill": "Evidence restriction",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A dense factor has $24$ entries over A, B and C with cardinalities $2$, $3$ and $4$. B is observed in one particular state. How many entries remain after restricting the factor to the evidence?",
+    "options": [
+      "$3$",
+      "$8$",
+      "$12$",
+      "$6$"
+    ],
+    "answer": "B",
+    "solution": "Fixing B selects one slice indexed by A and C. It has $2\\cdot4=8$ entries. There is no sum over B.",
+    "pitfall": "Removing an additional unobserved axis"
+  },
+  {
+    "id": "A7-05",
+    "skill": "Normalizing scores",
+    "level": 2,
+    "marks": 1,
+    "prompt": "After eliminating hidden variables, the unnormalized weights for three mutually exclusive and exhaustive hypotheses are $2$, $3$ and $7$. What is the posterior probability of the second hypothesis? Give an exact decimal.",
+    "options": [],
+    "answer": "0.25",
+    "solution": "The total weight is $2+3+7=12$. The second probability is $3/12=0.25$.",
+    "pitfall": "Dividing by the largest score"
+  },
+  {
+    "id": "A7-06",
+    "skill": "Elimination order",
+    "level": 2,
+    "marks": 1,
+    "prompt": "For a fixed query and evidence of positive probability, consider exact sum-product elimination of all hidden variables in different orders. Which quantities can differ between orders?",
+    "options": [
+      "The number of arithmetic operations",
+      "The normalized answer in exact arithmetic",
+      "The largest intermediate table size",
+      "The true probability of the evidence"
+    ],
+    "answer": "AC",
+    "solution": "Distributivity and reordering finite sums preserve the result. Different orders bring different sets of variables together, changing table sizes and operation counts.",
+    "pitfall": "Assuming all correct algorithms have identical costs"
+  },
+  {
+    "id": "A7-07",
+    "skill": "Binary mixture",
+    "level": 3,
+    "marks": 2,
+    "prompt": "In the network shown all variables are binary. Suppose $P(A=1)=0.3$, $P(B=1\\mid A=1)=0.8$ and $P(B=1\\mid A=0)=0.2$. What is $P(B=1)$?",
+    "options": [
+      "$0.50$",
+      "$0.24$",
+      "$0.62$",
+      "$0.38$"
+    ],
+    "answer": "D",
+    "solution": "The two joint contributions are $0.3(0.8)=0.24$ and $0.7(0.2)=0.14$. Adding gives $0.38$.",
+    "pitfall": "Keeping only one parent configuration",
+    "figure": {
+      "path": "illustrations/A7-07.svg",
+      "description": "Directed graph. Edges: A to B."
+    }
+  },
+  {
+    "id": "A7-08",
+    "skill": "Factor product",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Binary B is eliminated from two factors. For fixed $A=a,C=c$ the entries of $f(a,B)$ are $(2,5)$ and those of $g(B,c)$ are $(3,4)$, both in state order $0,1$. What is the resulting entry at $(a,c)$?",
+    "options": [],
+    "answer": "26",
+    "solution": "The terms for the two states are $2(3)$ and $5(4)$. Summing them gives $26$. Multiplying separate row sums would include mismatched states.",
+    "pitfall": "Forming all cross-products"
+  },
+  {
+    "id": "A7-09",
+    "skill": "Pruning leaves",
+    "level": 3,
+    "marks": 2,
+    "prompt": "In the shown Bayesian network the query is $P(A\\mid D=d)$ with positive evidence probability. All other nodes are hidden. Which nodes may be removed by repeatedly summing out unobserved leaves whose own conditional tables are normalized? Assume generic parameters.",
+    "options": [
+      "C",
+      "E",
+      "D",
+      "B"
+    ],
+    "answer": "AB",
+    "solution": "E sums out to one for each C. Then C is an unobserved leaf and sums out to one for each B. B still connects the query to observed D, whose likelihood cannot generally be discarded.",
+    "pitfall": "Pruning an observed leaf",
+    "figure": {
+      "path": "illustrations/A7-09.svg",
+      "description": "Directed graph. Edges: A to B, B to C, B to D, C to E."
+    }
+  },
+  {
+    "id": "A7-10",
+    "skill": "Posterior odds",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A binary hypothesis has prior odds $P(H=1)/P(H=0)=1/4$. Two observed findings are conditionally independent given H. Their likelihood ratios in favour of $H=1$ are $3$ and $4$. What is the posterior probability of $H=1$?",
+    "options": [
+      "$1/2$",
+      "$1/4$",
+      "$3$",
+      "$3/4$"
+    ],
+    "answer": "D",
+    "solution": "Conditional independence lets the likelihood ratios multiply. Posterior odds are $(1/4)3(4)=3$, giving probability $3/(1+3)=3/4$.",
+    "pitfall": "Reporting odds as a probability"
+  },
+  {
+    "id": "A7-11",
+    "skill": "Intermediate product",
+    "level": 4,
+    "marks": 2,
+    "prompt": "All variables are binary. The only factors are $f(A,B)$, $g(B,C)$, $h(B,D)$ and $k(D,E)$. Eliminate B first. How many entries are in the dense product of all factors containing B immediately before summation?",
+    "options": [],
+    "answer": "16",
+    "solution": "The first three factors involve exactly A, B, C and D, giving $2^4=16$ entries. Summing over B later leaves only $8$ entries. The factor involving E is not in this product.",
+    "pitfall": "Counting only the post-sum table"
+  },
+  {
+    "id": "A7-12",
+    "skill": "Star network",
+    "level": 4,
+    "marks": 2,
+    "prompt": "In the shown Bayesian network all variables are binary. We seek the marginal of E without evidence. Use dense factors and ignore numerical simplifications. Which statements hold?",
+    "options": [
+      "Eliminating A first forms a product over five variables.",
+      "Eliminating B, C and D before A can keep every product at four entries or fewer.",
+      "Every elimination order requires a product with $32$ entries.",
+      "Eliminating B first produces a factor with scope containing only A."
+    ],
+    "answer": "ABD",
+    "solution": "The parent occurs in its prior and all four child tables. Its first product has $2^5=32$ entries. Each leaf instead sums to a unary factor on A. After three such eliminations the final product needs only A and E.",
+    "pitfall": "Inferring cost from the total number of variables alone",
+    "figure": {
+      "path": "illustrations/A7-12.svg",
+      "description": "Directed graph. Edges: A to B, A to C, A to D, A to E."
+    }
+  },
+  {
+    "id": "A7-13",
+    "skill": "Max versus sum",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A joint probability table is shown. A decision selects one value of X to maximize its marginal probability, with Y unobserved. Which result is correct?",
+    "options": [
+      "$X=0$ with probability $0.55$",
+      "$X=1$ with probability $0.45$",
+      "$X=0$ with probability $0.40$",
+      "$X=1$ with probability $0.60$"
+    ],
+    "answer": "A",
+    "solution": "The first row sums to $0.28+0.27=0.55$. The second sums to $0.40+0.05=0.45$. The largest individual cell belongs to the second row, but the first row wins after marginalization.",
+    "pitfall": "Taking the X coordinate of the joint mode",
+    "figure": {
+      "path": "illustrations/A7-13.svg",
+      "description": "Table by row: X / Y, Y = 0, Y = 1; X = 0, 0.28, 0.27; X = 1, 0.40, 0.05."
+    }
+  },
+  {
+    "id": "A7-14",
+    "skill": "Elimination width",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Five binary variables form an undirected cycle with a pairwise factor on each edge. Eliminate four variables to leave one query variable. Use dense tables, multiplying all incident factors before summation. Over all orders, what is the smallest possible peak number of entries in any pre-sum product?",
+    "options": [],
+    "answer": "8",
+    "solution": "The first product necessarily contains the eliminated variable and two neighbours, so at least $8$ entries are needed. The fill edge leaves a shorter cycle until only a triangle remains. No later step needs more than three variables.",
+    "pitfall": "Forgetting that the eliminated variable is in the product",
+    "figure": {
+      "path": "illustrations/A7-14.svg",
+      "description": "Undirected graph. Edges: A–B, B–C, C–D, D–E, E–A."
+    }
+  },
+  {
+    "id": "A7-15",
+    "skill": "Evidence likelihood",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A binary chain has $P(A=1)=0.5$. In parent order $0,1$, the probabilities of $B=1$ are $(0.2,0.8)$ and of $C=1$ given B are $(0.1,0.9)$. Which statements hold?",
+    "options": [
+      "$P(A=1,C=1)=0.37$",
+      "$P(C=1)=0.5$",
+      "$P(C=1\\mid A=1)=0.74$",
+      "$P(A=1\\mid C=1)=0.9$"
+    ],
+    "answer": "ABC",
+    "solution": "For A equal to $1$ the likelihood is $0.8(0.9)+0.2(0.1)=0.74$. For A equal to $0$ it is $0.26$. Their average is $0.5$. The joint mass is $0.5(0.74)=0.37$, yielding posterior $0.74$.",
+    "pitfall": "Substituting the final transition probability for the posterior",
+    "figure": {
+      "path": "illustrations/A7-15.svg",
+      "description": "Directed graph. Edges: A to B, B to C."
+    }
+  }
+]

@@ -1,0 +1,217 @@
+[
+  {
+    "id": "G6-01",
+    "skill": "Independent choices",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A meal consists of one of four mains and one of three drinks. Every pairing is available. How many different meals are possible?",
+    "options": [
+      "$24$",
+      "$7$",
+      "$16$",
+      "$12$"
+    ],
+    "answer": "D",
+    "solution": "Each main has three choices, so the four disjoint groups contain $4(3)=12$ meals.",
+    "pitfall": "Adding choices made together"
+  },
+  {
+    "id": "G6-02",
+    "skill": "Arithmetic sequence",
+    "level": 1,
+    "marks": 1,
+    "prompt": "The first term of an arithmetic sequence is $7$ and its common difference is $4$. What is the 20th term?",
+    "options": [],
+    "answer": "83",
+    "solution": "Nineteen steps separate the first and twentieth terms. Thus $7+19(4)=83$.",
+    "pitfall": "Taking twenty increments"
+  },
+  {
+    "id": "G6-03",
+    "skill": "Permutation counts",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Which tasks have exactly six possible outcomes?",
+    "options": [
+      "Arrange the letters of EYE in a row, treating equal letters as identical.",
+      "Choose two people from four without assigning roles.",
+      "Assign a captain and deputy from three people with no repetition.",
+      "Arrange three distinct books in a row."
+    ],
+    "answer": "BCD",
+    "solution": "The counts are $3!=6$, $\\binom42=6$ and $3(2)=6$ for the books, pair and officers. EYE has only $3!/2!=3$ distinct orders.",
+    "pitfall": "Counting identical letters as distinct"
+  },
+  {
+    "id": "G6-04",
+    "skill": "Infinite series",
+    "level": 2,
+    "marks": 1,
+    "prompt": "What is the sum of the infinite geometric series $\\displaystyle 3+\\frac32+\\frac34+\\frac38+\\cdots$?",
+    "options": [
+      "$12$",
+      "$9/2$",
+      "$9$",
+      "$6$"
+    ],
+    "answer": "D",
+    "solution": "The tail is half the sum S. Therefore $S=3+S/2$, giving $S=6$. The ratio has magnitude below one.",
+    "pitfall": "Using the ratio as the first term"
+  },
+  {
+    "id": "G6-05",
+    "skill": "Distinct arrangements",
+    "level": 2,
+    "marks": 1,
+    "prompt": "How many distinct strings can be formed by using all letters of LEVEL exactly once?",
+    "options": [],
+    "answer": "30",
+    "solution": "L and E occur twice each. Dividing all labelled orders by both repeat factors gives $5!/(2!2!)=30$.",
+    "pitfall": "Correcting only one repeated letter"
+  },
+  {
+    "id": "G6-06",
+    "skill": "Binomial choices",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Which expressions count ways to choose a committee of three from eight distinct people without roles?",
+    "options": [
+      "$8\\cdot7\\cdot6$",
+      "$\\binom85$",
+      "$\\binom83$",
+      "$8!/(5!3!)$"
+    ],
+    "answer": "BCD",
+    "solution": "Choosing three members is equivalent to excluding five. The factorial expression divides ordered selections by the six possible orders of each committee.",
+    "pitfall": "Leaving in the ordering factor"
+  },
+  {
+    "id": "G6-07",
+    "skill": "Circular seating",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Six distinct people sit around a circular table. Rotations are identical but reflections are distinct. Two designated people must sit together. How many arrangements are possible?",
+    "options": [
+      "$240$",
+      "$120$",
+      "$24$",
+      "$48$"
+    ],
+    "answer": "D",
+    "solution": "The five units have $4!$ circular orders. Either member of the pair may come first clockwise, so there are $2(4!)=48$ arrangements.",
+    "pitfall": "Fixing the pair’s internal order"
+  },
+  {
+    "id": "G6-08",
+    "skill": "Telescoping",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Evaluate $\\displaystyle 110\\sum_{k=1}^{10}\\frac{1}{k(k+1)}$.",
+    "options": [],
+    "answer": "100",
+    "solution": "The term equals $1/k-1/(k+1)$. Only $1-1/11$ survives, so multiplication by $110$ gives $100$.",
+    "pitfall": "Stopping at denominator $10$"
+  },
+  {
+    "id": "G6-09",
+    "skill": "Subset constraints",
+    "level": 3,
+    "marks": 2,
+    "prompt": "From five distinct students including Arun and Bala, choose a three-person team. Which counts are correct?",
+    "options": [
+      "Exactly $6$ teams contain just one of the two.",
+      "Exactly $3$ teams contain both.",
+      "Exactly $7$ teams contain at least one of the two.",
+      "Exactly $1$ team contains neither."
+    ],
+    "answer": "ABD",
+    "solution": "Both leave three choices for the last seat. Neither forces all three others. Exactly one gives $2\\binom32=6$. Thus nine teams contain at least one.",
+    "pitfall": "Counting teams containing both twice"
+  },
+  {
+    "id": "G6-10",
+    "skill": "Restricted strings",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A four-digit number is formed without repetition from $0,1,2,3,4$. How many such numbers are even?",
+    "options": [
+      "$72$",
+      "$96$",
+      "$60$",
+      "$48$"
+    ],
+    "answer": "C",
+    "solution": "Ending in zero allows $4(3)(2)=24$. Ending in $2$ or $4$ allows $2(3)(3)(2)=36$, since the leading digit cannot be zero. Total $60$.",
+    "pitfall": "Allowing leading zero"
+  },
+  {
+    "id": "G6-11",
+    "skill": "Nonadjacent selections",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Eight chairs are in a row. In how many ways can three chairs be marked so no two marked chairs are adjacent?",
+    "options": [],
+    "answer": "20",
+    "solution": "For positions $i<j<k$ subtract $0$, $1$ and $2$ respectively. The resulting positions are any three distinct increasing values from $1$ through $6$. Thus $\\binom63=20$.",
+    "pitfall": "Reserving an unnecessary end gap"
+  },
+  {
+    "id": "G6-12",
+    "skill": "Series convergence",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Which infinite series converge to a finite real sum, with the index starting at $1$?",
+    "options": [
+      "$\\sum_{n=1}^\\infty (-1)^n$",
+      "$\\sum_{n=1}^\\infty 2^{-n}$",
+      "$\\sum_{n=1}^\\infty n^{-2}$",
+      "$\\sum_{n=1}^\\infty 1/[n(n+1)]$"
+    ],
+    "answer": "BCD",
+    "solution": "The geometric series converges. The alternating unit terms never approach zero. The series with terms $1/[n(n+1)]$ telescopes, and $1/n^2\\le 2/[n(n+1)]$ bounds the square reciprocals by a convergent series.",
+    "pitfall": "Assuming alternating signs ensure convergence"
+  },
+  {
+    "id": "G6-13",
+    "skill": "Task allocation",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Five distinct tasks are assigned to three labelled workers, exactly one worker per task. Every worker must receive a task. How many assignments are possible?",
+    "options": [
+      "$120$",
+      "$150$",
+      "$210$",
+      "$180$"
+    ],
+    "answer": "B",
+    "solution": "There are $3^5$ unrestricted assignments. Subtract $3(2^5)$ for missing workers and add back the three single-worker cases. The result is $150$.",
+    "pitfall": "Failing to restore doubly subtracted assignments"
+  },
+  {
+    "id": "G6-14",
+    "skill": "Weighted series",
+    "level": 5,
+    "marks": 2,
+    "prompt": "What is the exact value of $\\displaystyle \\sum_{n=1}^{\\infty}\\frac{3n}{2^n}$?",
+    "options": [],
+    "answer": "6",
+    "solution": "For $S=\\sum_{n\\ge1}n/2^n$, the difference $S-S/2$ is $\\sum_{n\\ge1}2^{-n}=1$. Thus $S=2$ and the requested sum is $6$.",
+    "pitfall": "Applying the geometric formula directly to changing numerators"
+  },
+  {
+    "id": "G6-15",
+    "skill": "Grid paths",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A path from $(0,0)$ to $(4,3)$ uses only unit steps right or up. Which statements hold?",
+    "options": [
+      "Exactly $18$ paths pass through $(2,1)$.",
+      "Every path through $(2,1)$ passes through $(3,2)$.",
+      "There are $35$ paths in all.",
+      "Exactly $17$ paths avoid $(2,1)$."
+    ],
+    "answer": "ACD",
+    "solution": "All paths number $\\binom73=35$. Through the point there are $\\binom31\\binom42=18$, leaving $17$. Moving right twice from the point and then up twice avoids $(3,2)$.",
+    "pitfall": "Adding independent segment counts"
+  }
+]

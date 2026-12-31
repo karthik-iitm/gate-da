@@ -1,0 +1,237 @@
+[
+  {
+    "id": "A1-01",
+    "skill": "Frontier discipline",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Which frontier operation gives breadth-first tree search when children are appended at the rear?",
+    "options": [
+      "Remove the oldest entry",
+      "Remove a random entry",
+      "Remove the cheapest last edge",
+      "Remove the newest entry"
+    ],
+    "answer": "A",
+    "solution": "A FIFO queue removes earlier entries first. Children join behind the remaining nodes of the current depth, so no deeper level overtakes it.",
+    "pitfall": "Using stack order"
+  },
+  {
+    "id": "A1-02",
+    "skill": "Branching",
+    "level": 1,
+    "marks": 1,
+    "prompt": "In a search tree, every node at depth less than $4$ has exactly $3$ children. The root has depth $0$. How many nodes lie exactly at depth $4$?",
+    "options": [],
+    "answer": "81",
+    "solution": "The level sizes are $1,3,9,27,81$. Only the last level counts, giving $3^4=81$.",
+    "pitfall": "Summing all levels"
+  },
+  {
+    "id": "A1-03",
+    "skill": "Search objectives",
+    "level": 1,
+    "marks": 1,
+    "prompt": "In a finite graph with a reachable goal, BFS marks states on discovery. Which guarantees hold?",
+    "options": [
+      "A goal will be found.",
+      "Every state is expanded before termination.",
+      "The first goal found uses the fewest edges.",
+      "The cheapest goal is found for arbitrary positive costs."
+    ],
+    "answer": "AC",
+    "solution": "BFS visits reachable layers in increasing depth. A single costly edge can be worse than two cheap ones. The search may stop with many states still pending.",
+    "pitfall": "Equating depth with cost"
+  },
+  {
+    "id": "A1-04",
+    "skill": "Depth first",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Recursive DFS starts at A and considers outgoing neighbours alphabetically. What is its first route to F?",
+    "options": [
+      "A C E F",
+      "A B C F",
+      "A B D F",
+      "A B E F"
+    ],
+    "answer": "C",
+    "solution": "B precedes C, and D precedes E at B. D leads directly to F. DFS therefore reaches F without visiting C or E.",
+    "pitfall": "Switching branches too early",
+    "figure": {
+      "path": "illustrations/A1-04.svg",
+      "description": "Directed graph. Edges: A to B, A to C, B to D, B to E, C to E, D to F, E to F."
+    }
+  },
+  {
+    "id": "A1-05",
+    "skill": "Tree expansion",
+    "level": 2,
+    "marks": 1,
+    "prompt": "BFS tests for a goal on removal from the queue. In a binary tree with every level through depth $4$ completely filled, the first node removed at depth $4$ is the goal. How many non-goal nodes have been expanded by then?",
+    "options": [],
+    "answer": "15",
+    "solution": "Every node at depths $0$ through $3$ is expanded, giving $1+2+4+8=15$. The goal itself is tested but not expanded.",
+    "pitfall": "Counting generated children as expansions"
+  },
+  {
+    "id": "A1-06",
+    "skill": "Uniform cost",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Uniform-cost graph search starts at A, always removing the state with minimum tentative path cost and updating cheaper frontier paths. Which statements hold?",
+    "options": [
+      "The optimal cost to F is $6$.",
+      "B is removed with cost $5$.",
+      "The cheapest route uses three edges.",
+      "C is removed before B."
+    ],
+    "answer": "AD",
+    "solution": "C costs $1$ and improves B to $3$. D then costs $5$ and F costs $6$ via A–C–B–D–F. Both three-edge routes cost $8$.",
+    "pitfall": "Freezing a cost at first discovery",
+    "figure": {
+      "path": "illustrations/A1-06.svg",
+      "description": "Directed graph. Edges: A to B weight 5, A to C weight 1, C to B weight 2, B to D weight 2, C to E weight 6, D to F weight 1, E to F weight 1."
+    }
+  },
+  {
+    "id": "A1-07",
+    "skill": "Stack implementation",
+    "level": 3,
+    "marks": 2,
+    "prompt": "An iterative depth-first search starts with A on a stack. Each expansion pushes all unseen neighbours in alphabetical order, marking them on push. Which vertex is popped third?",
+    "options": [
+      "B",
+      "D",
+      "E",
+      "C"
+    ],
+    "answer": "C",
+    "solution": "A pushes B then C. C is popped second and pushes E above B, so E is third.",
+    "pitfall": "Confusing push order with visit order",
+    "figure": {
+      "path": "illustrations/A1-07.svg",
+      "description": "Directed graph. Edges: A to B, A to C, B to D, C to E, D to F, E to F."
+    }
+  },
+  {
+    "id": "A1-08",
+    "skill": "Repeated work",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Iterative deepening runs depth limits $0$ through $3$ on an infinite tree with two children per node with no goal. Count each node visit, including visits at the limit, on every iteration. What is the total?",
+    "options": [],
+    "answer": "26",
+    "solution": "The four searches visit $1,3,7,15$ nodes. Their sum is $26$. The root alone contributes four visits.",
+    "pitfall": "Counting distinct nodes only"
+  },
+  {
+    "id": "A1-09",
+    "skill": "Infinite spaces",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Consider tree search with finite branching, a goal at finite depth and all edge costs at least a fixed $\\epsilon>0$. Which algorithms are guaranteed to find a goal?",
+    "options": [
+      "Unbounded depth-first search",
+      "Iterative deepening with successive depth limits",
+      "Breadth-first search",
+      "Uniform-cost search testing on removal"
+    ],
+    "answer": "BCD",
+    "solution": "Each bounded depth contains finitely many nodes. A finite cost bound also bounds depth by the positive cost floor. DFS can instead follow one infinite branch forever.",
+    "pitfall": "Assuming finite branching implies a finite tree"
+  },
+  {
+    "id": "A1-10",
+    "skill": "Premature termination",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Uniform-cost graph search from A stops as soon as F is generated, even inside an expansion. By how much does the returned cost exceed the optimum?",
+    "options": [
+      "$7$",
+      "$6$",
+      "$0$",
+      "$9$"
+    ],
+    "answer": "B",
+    "solution": "D is reached at $2$ before E at $4$. D generates F with cost $11$, while E could reach it at $5$. The loss is $11-5=6$.",
+    "pitfall": "Testing a weighted goal at generation",
+    "figure": {
+      "path": "illustrations/A1-10.svg",
+      "description": "Directed graph. Edges: A to B weight 1, A to C weight 2, B to D weight 1, C to E weight 2, D to F weight 9, E to F weight 1."
+    }
+  },
+  {
+    "id": "A1-11",
+    "skill": "Frontier size",
+    "level": 4,
+    "marks": 2,
+    "prompt": "BFS on a ternary tree with every level through depth $4$ completely filled has just finished expanding all nodes above depth $4$. After $17$ more expansions at depth $4$, what is the queue size? All expanded nodes have three children.",
+    "options": [],
+    "answer": "115",
+    "solution": "Initially the queue contains $3^4=81$ nodes. Each expansion removes one and adds three, so the new size is $81+2(17)=115$.",
+    "pitfall": "Ignoring removals"
+  },
+  {
+    "id": "A1-12",
+    "skill": "Depth-limited search",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A depth-limited DFS checks for a goal before applying the cutoff. It never expands a node at the limit. Which claims hold for a finitely branching tree?",
+    "options": [
+      "A finite nonnegative limit ensures termination.",
+      "A cutoff proves that no goal exists deeper.",
+      "The first returned goal must be shallowest.",
+      "A goal exactly at the limit can be found."
+    ],
+    "answer": "AD",
+    "solution": "Only finitely many nodes lie within the limit and boundary nodes are tested. Their descendants remain unknown. DFS can reach a deep goal before checking a shallower sibling.",
+    "pitfall": "Interpreting cutoff as failure"
+  },
+  {
+    "id": "A1-13",
+    "skill": "Zero-cost chain",
+    "level": 5,
+    "marks": 2,
+    "prompt": "At the root, one edge reaches a goal at cost $1$. A second starts an infinite chain of distinct states, with every edge on that route costing zero. What happens under uniform-cost search with a goal test on removal?",
+    "options": [
+      "A reached-state set ends the chain.",
+      "The goal remains pending forever.",
+      "The goal is returned immediately.",
+      "It depends on ties between the two branches."
+    ],
+    "answer": "B",
+    "solution": "Each expansion supplies another distinct cost-zero state. The cost-one goal is never minimal. No repeated state exists for a reached set to eliminate.",
+    "pitfall": "Treating nonnegative costs as bounded away from zero"
+  },
+  {
+    "id": "A1-14",
+    "skill": "Transpositions",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A layered directed graph has a single root and five further layers of three vertices each. Every vertex points to all vertices in the next layer only. With no goal, how many more node removals does BFS tree search make than BFS graph search marking on enqueue? Include the root and leaves.",
+    "options": [],
+    "answer": "348",
+    "solution": "Tree search removes $1+3+9+27+81+243=364$ paths. Graph search removes $1+5(3)=16$ vertices. The difference is $348$.",
+    "pitfall": "Counting incoming edges instead of root paths"
+  },
+  {
+    "id": "A1-15",
+    "skill": "Depth budget",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Depth-limited DFS from A tests for F on entry, uses alphabetical order and a limit of three edges. A global visited set marks each vertex on entry, even at the cutoff, and never reopens it. Which statements hold?",
+    "options": [
+      "The first visit to E is at depth $3$.",
+      "Allowing a revisit at a strictly smaller depth suffices here.",
+      "The search finds F.",
+      "A path-local cycle check would find F."
+    ],
+    "answer": "ABD",
+    "solution": "The first route A–B–C–E stops at depth $3$. C is later skipped directly from A, losing the feasible A–C–E–F route. Reopening C and E with more budget or checking only the current path recovers it.",
+    "pitfall": "Merging states with different remaining budgets",
+    "figure": {
+      "path": "illustrations/A1-15.svg",
+      "description": "Directed graph. Edges: A to B, A to C, B to C, C to E, E to F, B to D."
+    }
+  }
+]

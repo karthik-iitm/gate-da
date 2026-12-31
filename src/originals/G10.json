@@ -1,0 +1,277 @@
+[
+  {
+    "id": "G10-01",
+    "skill": "Translation",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A counter starts on the marked square. It moves two columns right and one row up. Which labelled square does it reach?",
+    "options": [
+      "D",
+      "B",
+      "A",
+      "C"
+    ],
+    "answer": "D",
+    "solution": "After two horizontal steps the counter is on D, directly below C. One upward step then reaches C.",
+    "pitfall": "Counting the starting square as a step",
+    "figure": {
+      "path": "illustrations/G10-01.svg",
+      "description": "Five by five grid, rows from top. Start row 3 column 2. A at (2,3), B at (1,4), C at (2,4), D at (3,4)."
+    }
+  },
+  {
+    "id": "G10-02",
+    "skill": "Quarter turns",
+    "level": 1,
+    "marks": 1,
+    "prompt": "An arrow initially points north. It rotates clockwise through $90$ degrees at each step. How many steps are needed to point west for the first time?",
+    "options": [],
+    "answer": "3",
+    "solution": "The arrow first faces east, then south, then west. The first westward position occurs on step $3$.",
+    "pitfall": "Turning anticlockwise",
+    "figure": {
+      "path": "illustrations/G10-02.svg",
+      "description": "An arrow points vertically up toward north."
+    }
+  },
+  {
+    "id": "G10-03",
+    "skill": "Mirror line",
+    "level": 1,
+    "marks": 1,
+    "prompt": "The dashed line is a vertical mirror. Which properties of the reflected triangle match those of the original?",
+    "options": [
+      "Area",
+      "Clockwise order of the labelled vertices",
+      "Distance of each vertex from the mirror",
+      "Lengths of corresponding edges"
+    ],
+    "answer": "ACD",
+    "solution": "Reflection preserves distances, including perpendicular distance from the mirror, and preserves area. A clockwise traversal becomes anticlockwise.",
+    "pitfall": "Treating reflection as a rotation",
+    "figure": {
+      "path": "illustrations/G10-03.svg",
+      "description": "Triangle ABC with A above B and C to the right of B. A vertical mirror stands to the right of the triangle."
+    }
+  },
+  {
+    "id": "G10-04",
+    "skill": "Grid rotation",
+    "level": 2,
+    "marks": 1,
+    "prompt": "The marked cell lies in a square grid. Rotate the entire pattern $90$ degrees clockwise about its centre. Counting rows from the top and columns from the left, where does the mark finish?",
+    "options": [
+      "Row $2$, column $4$",
+      "Row $3$, column $1$",
+      "Row $4$, column $2$",
+      "Row $1$, column $3$"
+    ],
+    "answer": "A",
+    "solution": "The original cell is in row $1$, column $2$. In a four-by-four grid the new position is $(c,5-r)$, giving $(2,4)$.",
+    "pitfall": "Using the anticlockwise rule",
+    "figure": {
+      "path": "illustrations/G10-04.svg",
+      "description": "Four-by-four grid with a dot at row 1, column 2."
+    }
+  },
+  {
+    "id": "G10-05",
+    "skill": "Scaling a tile",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Each coloured unit square in the pattern is replaced by a solid square of side three units. How many coloured unit squares are in the enlarged pattern?",
+    "options": [],
+    "answer": "45",
+    "solution": "The five original cells each become a block of nine. The enlarged pattern has $5(3^2)=45$ coloured cells.",
+    "pitfall": "Scaling area by the length factor",
+    "figure": {
+      "path": "illustrations/G10-05.svg",
+      "description": "Three-by-three grid. The top left, entire middle row and bottom right squares are shaded."
+    }
+  },
+  {
+    "id": "G10-06",
+    "skill": "Opposite faces",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Fold the displayed net into a cube with the letters outside. Which pairs of faces are opposite?",
+    "options": [
+      "A and C",
+      "B and E",
+      "E and F",
+      "B and D"
+    ],
+    "answer": "ACD",
+    "solution": "The strip forms a ring, so faces two positions apart oppose each other. E and F close the top and bottom. B and E share an edge.",
+    "pitfall": "Treating every separated pair as opposite",
+    "figure": {
+      "path": "illustrations/G10-06.svg",
+      "description": "Cube net. Horizontal row A B C D, with E above B and F below B."
+    }
+  },
+  {
+    "id": "G10-07",
+    "skill": "Single fold",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A square sheet is folded along the dashed vertical line, left half onto right. A hole is punched through both layers at the dot. What does the unfolded sheet show?",
+    "options": [
+      "One hole on the crease",
+      "Two holes on the same vertical line",
+      "Two holes on the same horizontal line",
+      "Four holes at the corners"
+    ],
+    "answer": "C",
+    "solution": "The fold reverses horizontal position and preserves vertical position. Since the dot is off the crease, it produces two distinct holes at equal height.",
+    "pitfall": "Reflecting across the wrong axis",
+    "figure": {
+      "path": "illustrations/G10-07.svg",
+      "description": "Vertical centre fold. A hole lies to the right of the fold above mid-height."
+    }
+  },
+  {
+    "id": "G10-08",
+    "skill": "Block assembly",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Numbers indicate the heights of solid stacks of unit cubes viewed from above. A zero means no stack. How many stacks of height at least two are present?",
+    "options": [],
+    "answer": "5",
+    "solution": "The rows contain two, two and one stacks reaching at least two units. Five columns qualify in all.",
+    "pitfall": "Summing the heights",
+    "figure": {
+      "path": "illustrations/G10-08.svg",
+      "description": "Heights by row: 2 1 3, 3 2 0, 1 0 4."
+    }
+  },
+  {
+    "id": "G10-09",
+    "skill": "Cube corners",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Using the displayed net, which triples of faces meet at a single cube vertex?",
+    "options": [
+      "A, C and F",
+      "B, D and E",
+      "C, D and F",
+      "A, B and E"
+    ],
+    "answer": "CD",
+    "solution": "The opposite pairs are A with C, B with D and E with F. A triple meeting at a corner contains neither both members of a pair nor a repeated face. The triples ABE and CDF qualify.",
+    "pitfall": "Checking only adjacency in the flat net",
+    "figure": {
+      "path": "illustrations/G10-09.svg",
+      "description": "Cube net. Horizontal row A B C D, with E above B and F below B."
+    }
+  },
+  {
+    "id": "G10-10",
+    "skill": "Two reflections",
+    "level": 4,
+    "marks": 2,
+    "prompt": "The dot is reflected first across the vertical centre line and then across the horizontal centre line. Which single motion produces the same final pattern?",
+    "options": [
+      "A clockwise quarter-turn",
+      "A reflection across the falling diagonal",
+      "A half-turn about the centre",
+      "A reflection across the rising diagonal"
+    ],
+    "answer": "C",
+    "solution": "The two reflections negate the horizontal and vertical offsets in turn. This is a $180$-degree rotation. The marked point is away from both diagonals and axes, so the other motions differ.",
+    "pitfall": "Treating two reflections as one reflection",
+    "figure": {
+      "path": "illustrations/G10-10.svg",
+      "description": "Square with horizontal and vertical centre lines and a dot 50 units right and 32 above centre."
+    }
+  },
+  {
+    "id": "G10-11",
+    "skill": "Painted solid",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A solid cuboid measuring $5\\times4\\times3$ unit cubes is painted on every outer face and then separated into unit cubes. How many cubes have exactly two painted faces?",
+    "options": [],
+    "answer": "24",
+    "solution": "There are four edges of each length. Excluding corners gives $4[(5-2)+(4-2)+(3-2)]=24$. Interior face cubes have only one painted side.",
+    "pitfall": "Including corners with three painted faces",
+    "figure": {
+      "path": "illustrations/G10-11.svg",
+      "description": "Cuboid with length 5, depth 4 and height 3 in unit lengths."
+    }
+  },
+  {
+    "id": "G10-12",
+    "skill": "Paper folding",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A square sheet is folded left onto right and then bottom onto top along its centre lines. A single punch through the folded stack is made at the dot, away from the folds. Which statements hold after unfolding?",
+    "options": [
+      "There are four holes.",
+      "The holes form the corners of a rectangle.",
+      "All holes are equally far from the centre.",
+      "There are only two distinct holes."
+    ],
+    "answer": "ABC",
+    "solution": "The first unfolding creates a reflected pair and the second mirrors both. The four positions have independent signs for the two offsets, giving a rectangle and equal distances to the centre.",
+    "pitfall": "Reflecting only the original punch during the second unfolding",
+    "figure": {
+      "path": "illustrations/G10-12.svg",
+      "description": "Square with horizontal and vertical centre folds. Punch 50 units right and 32 above centre."
+    }
+  },
+  {
+    "id": "G10-13",
+    "skill": "Orthographic view",
+    "level": 5,
+    "marks": 2,
+    "prompt": "The diagram gives stack heights viewed from above. Looking horizontally from the front indicated, which heights appear in the silhouette from left to right?",
+    "options": [
+      "$6,6,5$",
+      "$3,4,2$",
+      "$4,3,2$",
+      "$2,1,2$"
+    ],
+    "answer": "B",
+    "solution": "A taller stack hides shorter ones along the same line of sight. The column maxima are $3$, $4$ and $2$. Adding heights would stack cubes that are actually behind one another.",
+    "pitfall": "Summing instead of taking maxima",
+    "figure": {
+      "path": "illustrations/G10-13.svg",
+      "description": "From back to front the rows are 3 1 2, 1 4 1, 2 1 2. View from below the diagram."
+    }
+  },
+  {
+    "id": "G10-14",
+    "skill": "Minimum assembly",
+    "level": 5,
+    "marks": 2,
+    "prompt": "The front silhouette requires column heights $3$, $2$ and $1$. The side silhouette requires row heights $2$ and $3$. All columns are solid stacks resting on the table and empty positions are allowed. What is the smallest possible number of cubes?",
+    "options": [],
+    "answer": "6",
+    "solution": "The front alone requires at least $3+2+1=6$ cubes. Put the height-three stack in the row needing three, the height-two stack in the other row, and the single cube in either. Both profiles are met.",
+    "pitfall": "Adding requirements from perpendicular views",
+    "figure": {
+      "path": "illustrations/G10-14.svg",
+      "description": "Required silhouettes. Front heights 3, 2, 1. Side heights 2, 3."
+    }
+  },
+  {
+    "id": "G10-15",
+    "skill": "Tiling invariants",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Two opposite corner squares have been removed from the displayed checkerboard. A domino covers exactly two edge-adjacent remaining squares. Which statements hold?",
+    "options": [
+      "The remaining numbers of the two colours differ by two.",
+      "Every domino covers one square of each colour.",
+      "All remaining squares can be tiled by dominoes.",
+      "At least two squares must remain uncovered in any nonoverlapping domino placement."
+    ],
+    "answer": "ABD",
+    "solution": "Both removed corners have the same colour. Starting from equal counts this leaves an excess of two of the other colour. Each domino removes one of each, so the imbalance cannot disappear.",
+    "pitfall": "Checking only whether the remaining area is even",
+    "figure": {
+      "path": "illustrations/G10-15.svg",
+      "description": "Six-by-six checkerboard with upper left and lower right squares missing."
+    }
+  }
+]

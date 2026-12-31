@@ -1,0 +1,237 @@
+[
+  {
+    "id": "B3-01",
+    "skill": "Filtering",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Which relational algebra operator keeps precisely the tuples satisfying a predicate without changing the schema?",
+    "options": [
+      "Renaming",
+      "Projection",
+      "Selection",
+      "Division"
+    ],
+    "answer": "C",
+    "solution": "Selection tests each tuple. Projection instead chooses attributes and can merge duplicate results.",
+    "pitfall": "Swapping rows and columns"
+  },
+  {
+    "id": "B3-02",
+    "skill": "Projection count",
+    "level": 1,
+    "marks": 1,
+    "prompt": "How many tuples are in $\\pi_B(R)$ under set semantics?",
+    "options": [],
+    "answer": "3",
+    "solution": "The second column contains x, z and y. Repeated occurrences collapse, leaving $3$.",
+    "pitfall": "Keeping duplicates",
+    "figure": {
+      "path": "illustrations/B3-02.svg",
+      "description": "Columns: A, B. Rows: 1, x; 2, x; 3, z; 4, y; 5, z."
+    }
+  },
+  {
+    "id": "B3-03",
+    "skill": "Set identities",
+    "level": 1,
+    "marks": 1,
+    "prompt": "For union-compatible relations R and S, which expressions always equal R?",
+    "options": [
+      "$(R-S)\\cup(R\\cap S)$",
+      "$R\\cap R$",
+      "$R\\cup R$",
+      "$R-(R-S)$"
+    ],
+    "answer": "ABC",
+    "solution": "Union and intersection are idempotent. The two disjoint parts reconstruct R. Removing the part outside S alone leaves just the intersection.",
+    "pitfall": "Misreading nested difference"
+  },
+  {
+    "id": "B3-04",
+    "skill": "Join schema",
+    "level": 2,
+    "marks": 1,
+    "prompt": "What is the degree of the natural join of $R(A,B,C)$ and $S(B,C,D,E)$?",
+    "options": [
+      "$7$",
+      "$5$",
+      "$4$",
+      "$3$"
+    ],
+    "answer": "B",
+    "solution": "The common attributes B and C merge, leaving $3+4-2=5$ attributes.",
+    "pitfall": "Counting join columns twice"
+  },
+  {
+    "id": "B3-05",
+    "skill": "Join count",
+    "level": 2,
+    "marks": 1,
+    "prompt": "The table gives frequencies of each B value in $R(A,B)$ and $S(B,C)$. How many tuples are in their natural join?",
+    "options": [],
+    "answer": "10",
+    "solution": "Every matching pair produces a distinct tuple. The count is $2(3)+4(1)+1(0)=10$.",
+    "pitfall": "Adding frequencies within groups",
+    "figure": {
+      "path": "illustrations/B3-05.svg",
+      "description": "Columns: B, R, S. Rows: x, 2, 3; y, 4, 1; z, 1, 0."
+    }
+  },
+  {
+    "id": "B3-06",
+    "skill": "Selection laws",
+    "level": 2,
+    "marks": 1,
+    "prompt": "For $R(A,B)$ and $S(B,C)$ let p test only A. Which expressions equal $\\sigma_p(R\\bowtie S)$ under set semantics?",
+    "options": [
+      "$(R\\bowtie S)\\bowtie(\\sigma_p R)$",
+      "$(R\\bowtie S)-\\sigma_{\\neg p}(R\\bowtie S)$",
+      "$(\\sigma_p R)\\bowtie S$",
+      "$R\\bowtie S$ for every p"
+    ],
+    "answer": "ABC",
+    "solution": "A comes from R, so early filtering works. Joining the result again with the qualifying R rows enforces the same test on A and B. Removing failing rows also works. Dropping the test can retain failures.",
+    "pitfall": "Filtering the wrong input"
+  },
+  {
+    "id": "B3-07",
+    "skill": "Division",
+    "level": 3,
+    "marks": 2,
+    "prompt": "The displayed relation records completed courses. Divide it by the unary course relation containing X and Y. Which students remain?",
+    "options": [
+      "a, b and c",
+      "Only a",
+      "Only c",
+      "a and c"
+    ],
+    "answer": "D",
+    "solution": "Both a and c cover X and Y. Division permits additional courses. Student b lacks X.",
+    "pitfall": "Requiring exactly the divisor",
+    "figure": {
+      "path": "illustrations/B3-07.svg",
+      "description": "Columns: Student, Course. Rows: a, X; a, Y; b, Y; c, X; c, Y; c, Z."
+    }
+  },
+  {
+    "id": "B3-08",
+    "skill": "Difference after projection",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Let $R(A,B)$ be shown and $S=\\{(a,1),(b,1)\\}$. How many tuples are in $\\pi_A(R-S)-\\pi_A(S)$?",
+    "options": [],
+    "answer": "1",
+    "solution": "The survivors project to a and c. Removing the A values present in S eliminates a, leaving only c.",
+    "pitfall": "Pushing projection through difference",
+    "figure": {
+      "path": "illustrations/B3-08.svg",
+      "description": "Columns: A, B. Rows: a, 1; a, 2; b, 1; c, 3."
+    }
+  },
+  {
+    "id": "B3-09",
+    "skill": "Projection laws",
+    "level": 3,
+    "marks": 2,
+    "prompt": "For $R(A,B)$ and $S(A,B)$, which operations always commute with projection onto A under set semantics? For a binary operation project both inputs.",
+    "options": [
+      "Intersection",
+      "Selection on A alone",
+      "Union",
+      "Difference"
+    ],
+    "answer": "BC",
+    "solution": "Union needs a witness in either input. Filtering A ignores B. With rows $(a,1)$ and $(a,2)$ in separate relations, projection changes both intersection and difference behavior.",
+    "pitfall": "Assuming matching projections mean equal rows"
+  },
+  {
+    "id": "B3-10",
+    "skill": "Anti-join",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Which expression returns exactly the tuples of $R(A,B)$ with no matching B in $S(B,C)$?",
+    "options": [
+      "$\\pi_{A,B}(R\\bowtie S)$",
+      "$R-\\pi_{A,B}(R\\bowtie S)$",
+      "$R\\bowtie\\pi_B(S)$",
+      "$R\\cup\\pi_{A,B}(R\\bowtie S)$"
+    ],
+    "answer": "B",
+    "solution": "Projecting the join gives all matched R rows. Subtracting these from R keeps only unmatched rows. Union would retain all R.",
+    "pitfall": "Returning matching rows"
+  },
+  {
+    "id": "B3-11",
+    "skill": "Self-join",
+    "level": 4,
+    "marks": 2,
+    "prompt": "An employee relation has distinct IDs and department sizes $3$, $4$ and $5$. Join two renamed copies on department and retain pairs with the first ID smaller than the second. How many pairs remain?",
+    "options": [],
+    "answer": "19",
+    "solution": "Each unordered pair passes in exactly one orientation. The count is $\\binom32+\\binom42+\\binom52=19$.",
+    "pitfall": "Keeping both orders"
+  },
+  {
+    "id": "B3-12",
+    "skill": "Empty divisor",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Define division of $R(A,B)$ by $S(B)$ using candidates from $\\pi_A R$. Which statements hold?",
+    "options": [
+      "Adding tuples to R can remove an existing answer.",
+      "Every answer occurs in $\\pi_A R$.",
+      "Adding divisor tuples can only shrink or preserve the result.",
+      "An empty divisor returns every candidate."
+    ],
+    "answer": "BCD",
+    "solution": "Every required B must be covered. An empty list imposes no tests. More tests cannot help, and more dividend rows cannot destroy witnesses already present.",
+    "pitfall": "Demanding at least one divisor row"
+  },
+  {
+    "id": "B3-13",
+    "skill": "Relational comparison",
+    "level": 5,
+    "marks": 2,
+    "prompt": "For $R(A,B)$ and $S(A,B)$, which condition is necessary and sufficient for $\\pi_A(R-S)$ to differ from $\\pi_A(R)-\\pi_A(S)$?",
+    "options": [
+      "S is nonempty.",
+      "The relations have a common tuple.",
+      "Some A occurs only in R.",
+      "Some A occurs in S and also in a tuple of R absent from S."
+    ],
+    "answer": "D",
+    "solution": "The right side is always contained in the left. A discrepancy needs a surviving R tuple whose A appears somewhere in S, even paired with another B.",
+    "pitfall": "Looking only for identical tuples"
+  },
+  {
+    "id": "B3-14",
+    "skill": "Three-way join",
+    "level": 5,
+    "marks": 2,
+    "prompt": "The table lists all pairs in $S(B,C)$. In $R(A,B)$ the B frequencies for x and y are $2$ and $3$. In $T(C,D)$ the C frequencies for u and v are $4$ and $5$. How many tuples are in $R\\bowtie S\\bowtie T$?",
+    "options": [],
+    "answer": "33",
+    "solution": "The three bridges contribute $2(4),2(5),3(5)$ respectively. Their disjoint contributions sum to $33$.",
+    "pitfall": "Including an absent bridge",
+    "figure": {
+      "path": "illustrations/B3-14.svg",
+      "description": "Columns: B, C. Rows: x, u; x, v; y, v."
+    }
+  },
+  {
+    "id": "B3-15",
+    "skill": "Composing relations",
+    "level": 5,
+    "marks": 2,
+    "prompt": "For a binary relation R, let $R^2$ contain pairs joined by a path of exactly two edges in R. Which claims hold for all finite R?",
+    "options": [
+      "If R is symmetric, $R^2$ is symmetric.",
+      "$R^2$ is always transitive.",
+      "If R is reflexive, $R\\subseteq R^2$.",
+      "If R is transitive, $R^2\\subseteq R$."
+    ],
+    "answer": "ACD",
+    "solution": "Transitivity shortcuts two steps, reflexivity allows padding and symmetry reverses both edges. A directed chain of four edges gives two consecutive two-step paths but no two-step shortcut.",
+    "pitfall": "Confusing a fixed power with transitive closure"
+  }
+]

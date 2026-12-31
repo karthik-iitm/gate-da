@@ -1,0 +1,217 @@
+[
+  {
+    "id": "B11-01",
+    "skill": "Identifier type",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A postal code consists of exactly six decimal characters, may start with zero and is never used in arithmetic. Which storage type directly preserves the entered characters?",
+    "options": [
+      "Integer",
+      "Boolean",
+      "Fixed-length character string of length six",
+      "Floating point"
+    ],
+    "answer": "C",
+    "solution": "Character storage preserves leading zeros and the specified width. A numeric value alone loses the original padding.",
+    "pitfall": "Treating digit strings as quantities"
+  },
+  {
+    "id": "B11-02",
+    "skill": "Unsigned capacity",
+    "level": 1,
+    "marks": 1,
+    "prompt": "An unsigned field occupies $12$ bits with every pattern valid. How many distinct values can it represent?",
+    "options": [],
+    "answer": "4096",
+    "solution": "The number of bit patterns is $2^{12}=4096$. The largest value is one less than this count.",
+    "pitfall": "Returning the maximum value"
+  },
+  {
+    "id": "B11-03",
+    "skill": "Measurement scales",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Which attributes are naturally nominal rather than ordinal or quantitative?",
+    "options": [
+      "A district identifier",
+      "Blood group",
+      "Race finishing position",
+      "Product category"
+    ],
+    "answer": "ABD",
+    "solution": "Blood groups, district codes and product categories identify classes. Race position imposes an order, even if gaps have no fixed meaning.",
+    "pitfall": "Inferring order from numeric codes"
+  },
+  {
+    "id": "B11-04",
+    "skill": "Fixed precision",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A decimal field has precision $6$ and scale $2$. What is its largest positive representable value?",
+    "options": [
+      "$99.9999$",
+      "$999999.99$",
+      "$9999.99$",
+      "$10000.00$"
+    ],
+    "answer": "C",
+    "solution": "Two of six digits follow the point. The four remaining integer digits and two fractional digits can all be nines.",
+    "pitfall": "Counting only integer digits"
+  },
+  {
+    "id": "B11-05",
+    "skill": "Encoding labels",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A column has $33$ possible categories plus a separate missing-value code. What minimum fixed number of bits per row is sufficient for distinct codes?",
+    "options": [],
+    "answer": "6",
+    "solution": "We need $34$ codes. Five bits give $32$ and six give $64$, so six suffice.",
+    "pitfall": "Rounding the logarithm down"
+  },
+  {
+    "id": "B11-06",
+    "skill": "Exact storage",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Which quantities can be represented exactly in a decimal field with precision $5$ and scale $2$, without rounding?",
+    "options": [
+      "$0.125$",
+      "$123.45$",
+      "$999.99$",
+      "$1000.00$"
+    ],
+    "answer": "BC",
+    "solution": "Three integer digits and two fractional digits fit. One thousand needs four integer digits, and one eighth requires three fractional digits in decimal.",
+    "pitfall": "Checking magnitude alone"
+  },
+  {
+    "id": "B11-07",
+    "skill": "Signed bounds",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A two’s-complement sensor field uses $8$ bits. Which value lies outside its range?",
+    "options": [
+      "$128$",
+      "$-128$",
+      "$127$",
+      "$-1$"
+    ],
+    "answer": "A",
+    "solution": "The range is $-2^7$ through $2^7-1$, namely $-128$ through $127$. Positive $128$ overflows.",
+    "pitfall": "Assuming a symmetric range"
+  },
+  {
+    "id": "B11-08",
+    "skill": "Variable bytes",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A UTF-$8$ field contains four one-byte characters, three two-byte characters and one four-byte character. Its length prefix occupies two bytes. What is its total byte size?",
+    "options": [],
+    "answer": "16",
+    "solution": "Payload size is $4+3(2)+4=14$. Two prefix bytes bring storage to $16$.",
+    "pitfall": "Equating characters with bytes"
+  },
+  {
+    "id": "B11-09",
+    "skill": "Conversions",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Canonical decimal text uses no leading zeros for positive integers. Compare nonempty digit strings by ordinary lexicographic order. Which claims hold?",
+    "options": [
+      "Text $\\texttt{10}$ sorts before text $\\texttt{2}$.",
+      "Canonical variable-width strings always preserve numeric order.",
+      "Equal-width zero-padded strings preserve unsigned numeric order.",
+      "Parsing $\\texttt{01}$ and $\\texttt{1}$ as base-ten integers merges them."
+    ],
+    "answer": "ACD",
+    "solution": "The first digit of $10$ precedes $2$. Parsing discards zeros. With equal widths the first difference is the highest differing place, but unequal widths invalidate that reasoning.",
+    "pitfall": "Assuming numeric sorting of text"
+  },
+  {
+    "id": "B11-10",
+    "skill": "Rounding",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A system rounds exact decimal values to the nearest integer, breaking exact ties toward the even integer. What is the sum of independently rounded $2.5,3.5,4.5$?",
+    "options": [
+      "$11$",
+      "$9$",
+      "$12$",
+      "$10$"
+    ],
+    "answer": "D",
+    "solution": "The nearest even choices are $2$, $4$ and $4$. Their sum is $10$. Always rounding upward would give $12$.",
+    "pitfall": "Changing the tie rule"
+  },
+  {
+    "id": "B11-11",
+    "skill": "Null bitmap",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A record stores $19$ nullable columns. Null flags occupy one bit each, packed into whole bytes independently per record. How many bytes do the bitmaps use across $100$ records?",
+    "options": [],
+    "answer": "300",
+    "solution": "Nineteen flags require three bytes per record. The per-record boundary prevents sharing the spare five bits, so the total is $300$.",
+    "pitfall": "Packing across records"
+  },
+  {
+    "id": "B11-12",
+    "skill": "Type suitability",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Which statements about exact and approximate representations are correct?",
+    "options": [
+      "An integer number of cents represents cent-denominated amounts exactly within range.",
+      "A finite binary fraction represents $0.125$ exactly.",
+      "Converting distinct exact integers to low-precision floating point can merge values.",
+      "A finite binary fraction represents $0.1$ exactly."
+    ],
+    "answer": "ABC",
+    "solution": "One eighth is a power-of-two fraction, but one tenth includes a factor of five. Finite precision can erase unit differences for large integers. Integer cents avoid fractions within range.",
+    "pitfall": "Confusing rounded display with exact storage"
+  },
+  {
+    "id": "B11-13",
+    "skill": "Timestamp comparison",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Two events occur on the same local calendar date. P is recorded at $09{:}30$ with UTC offset $+05{:}30$ and Q at $05{:}00$ with UTC offset $+00{:}00$. Which is true?",
+    "options": [
+      "They are simultaneous.",
+      "P is four and a half hours later.",
+      "P is one hour earlier.",
+      "P is one hour later."
+    ],
+    "answer": "C",
+    "solution": "Subtracting five hours and thirty minutes puts P at $04{:}00$ UTC. Q is at $05{:}00$ UTC. The difference is one hour.",
+    "pitfall": "Comparing wall clocks directly"
+  },
+  {
+    "id": "B11-14",
+    "skill": "Decimal widening",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A decimal type with precision $7$ and scale $3$ and another with precision $6$ and scale $1$ must both convert exactly to one fixed decimal type. What is the smallest sufficient precision?",
+    "options": [],
+    "answer": "8",
+    "solution": "The first needs four integer digits and three fractional digits. The second needs five integer digits. The combined type needs $5+3=8$ digits.",
+    "pitfall": "Taking only the larger precision"
+  },
+  {
+    "id": "B11-15",
+    "skill": "Ordered encodings",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A column contains low, medium and high in that order. Which transformations preserve all strict comparisons and ties when output is compared numerically?",
+    "options": [
+      "Apply a strictly increasing function to the codes $1,2,3$.",
+      "Map low and medium to $0$ and high to $1$.",
+      "Encode as $1,2,3$ respectively.",
+      "Encode as $0,10,11$ respectively."
+    ],
+    "answer": "ACD",
+    "solution": "Any strictly increasing assignment preserves every order relation and every tie. Merging two distinct ranks destroys their strict comparison. Distances need not be meaningful.",
+    "pitfall": "Requiring evenly spaced ranks"
+  }
+]

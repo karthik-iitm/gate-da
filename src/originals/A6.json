@@ -1,0 +1,269 @@
+[
+  {
+    "id": "A6-01",
+    "skill": "Chain",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Which conditional independence is implied by the Bayesian network shown, for all distributions that factorize over it?",
+    "options": [
+      "$A\\perp C\\mid B$",
+      "$B\\perp C\\mid A$",
+      "$A\\perp C$",
+      "$A\\perp B$"
+    ],
+    "answer": "A",
+    "solution": "B is a noncollider on the chain. Conditioning on B blocks the only path from A to C. Direct edges do not imply independence.",
+    "pitfall": "Dropping the conditioning variable",
+    "figure": {
+      "path": "illustrations/A6-01.svg",
+      "description": "Directed graph. Edges: A to B, B to C."
+    }
+  },
+  {
+    "id": "A6-02",
+    "skill": "Local parameters",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Every variable in the Bayesian network shown is binary. How many independent probability parameters are needed for the conditional table of D alone, without parameter sharing?",
+    "options": [],
+    "answer": "8",
+    "solution": "Three binary parents have $8$ configurations. Each row needs just one probability because the two outcomes sum to $1$.",
+    "pitfall": "Counting both entries of a normalized row",
+    "figure": {
+      "path": "illustrations/A6-02.svg",
+      "description": "Directed graph. Edges: A to D, B to D, C to D."
+    }
+  },
+  {
+    "id": "A6-03",
+    "skill": "Common cause",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Which statements are guaranteed by this Bayesian network?",
+    "options": [
+      "B is a collider on the A to C path.",
+      "A and C are independent given B.",
+      "A and C must be marginally dependent.",
+      "The joint factors as $P(B)P(A\\mid B)P(C\\mid B)$."
+    ],
+    "answer": "BD",
+    "solution": "B is a common cause. Conditioning on it separates its children. The child distributions may ignore B, so marginal dependence is possible but not compulsory.",
+    "pitfall": "Reading an open path as forced dependence",
+    "figure": {
+      "path": "illustrations/A6-03.svg",
+      "description": "Directed graph. Edges: B to A, B to C."
+    }
+  },
+  {
+    "id": "A6-04",
+    "skill": "Collider",
+    "level": 2,
+    "marks": 1,
+    "prompt": "In the shown network, which pair is d-separated without observations?",
+    "options": [
+      "B and D",
+      "C and D",
+      "A and C",
+      "A and B"
+    ],
+    "answer": "D",
+    "solution": "The only A to B path meets at the unobserved collider C. Every other listed pair has a direct edge or an open chain.",
+    "pitfall": "Treating a collider like a fork",
+    "figure": {
+      "path": "illustrations/A6-04.svg",
+      "description": "Directed graph. Edges: A to C, B to C, C to D."
+    }
+  },
+  {
+    "id": "A6-05",
+    "skill": "Joint dimension",
+    "level": 2,
+    "marks": 1,
+    "prompt": "All variables in the network are binary. How many free parameters specify the whole joint distribution using unrestricted local conditional tables?",
+    "options": [],
+    "answer": "9",
+    "solution": "A needs $1$ parameter. B and C need $2$ apiece and D needs $4$, giving $1+2+2+4=9$.",
+    "pitfall": "Using the unrestricted joint table size",
+    "figure": {
+      "path": "illustrations/A6-05.svg",
+      "description": "Directed graph. Edges: A to B, A to C, B to D, C to D."
+    }
+  },
+  {
+    "id": "A6-06",
+    "skill": "Conditioning on descendants",
+    "level": 2,
+    "marks": 1,
+    "prompt": "In the network shown, which observation sets make A and B d-connected? No variables other than the listed ones are observed.",
+    "options": [
+      "Only E",
+      "The empty set",
+      "Only C",
+      "Only D"
+    ],
+    "answer": "ACD",
+    "solution": "C is the only collider between A and B. Observing C or any descendant activates that path. With no observations it stays blocked.",
+    "pitfall": "Checking only direct children of a collider",
+    "figure": {
+      "path": "illustrations/A6-06.svg",
+      "description": "Directed graph. Edges: A to C, B to C, C to D, D to E."
+    }
+  },
+  {
+    "id": "A6-07",
+    "skill": "Two paths",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Which is a smallest conditioning set that d-separates A and D? Neither endpoint may be observed.",
+    "options": [
+      "The empty set",
+      "Only C",
+      "Only B",
+      "Both B and C"
+    ],
+    "answer": "D",
+    "solution": "The two directed chains have different internal nodes. Conditioning on just one leaves the other path open. Both are necessary and sufficient.",
+    "pitfall": "Stopping after blocking one path",
+    "figure": {
+      "path": "illustrations/A6-07.svg",
+      "description": "Directed graph. Edges: A to B, A to C, B to D, C to D."
+    }
+  },
+  {
+    "id": "A6-08",
+    "skill": "Mixed cardinalities",
+    "level": 3,
+    "marks": 2,
+    "prompt": "In the network shown, A has $3$ states, B has $2$ and C has $4$. How many free parameters are required by all local tables together?",
+    "options": [],
+    "answer": "21",
+    "solution": "The roots contribute $2+1=3$. C has six rows with three free probabilities each. This gives $3+6(3)=21$.",
+    "pitfall": "Multiplying child cardinality by the number of rows without normalization",
+    "figure": {
+      "path": "illustrations/A6-08.svg",
+      "description": "Directed graph. Edges: A to C, B to C."
+    }
+  },
+  {
+    "id": "A6-09",
+    "skill": "Markov blanket",
+    "level": 3,
+    "marks": 2,
+    "prompt": "For the Bayesian network shown, which vertices belong to the standard graphical Markov blanket of B?",
+    "options": [
+      "E",
+      "A",
+      "D",
+      "C"
+    ],
+    "answer": "BCD",
+    "solution": "A is a parent, C a child, and D the other parent of C. E is a grandchild and is outside this blanket.",
+    "pitfall": "Omitting a co-parent",
+    "figure": {
+      "path": "illustrations/A6-09.svg",
+      "description": "Directed graph. Edges: A to B, B to C, D to C, C to E."
+    }
+  },
+  {
+    "id": "A6-10",
+    "skill": "Explaining away",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Independent fair binary causes A and B produce an alarm $C=A\\lor B$. Given that the alarm is on and A is absent, what is $P(B=1\\mid C=1,A=0)$?",
+    "options": [
+      "$1/2$",
+      "$1$",
+      "$0$",
+      "$2/3$"
+    ],
+    "answer": "B",
+    "solution": "With A absent the alarm equals B. The two observations leave only $(A,B)=(0,1)$. Conditioning on the alarm alone would instead give $2/3$.",
+    "pitfall": "Using the prior after observing the common effect",
+    "figure": {
+      "path": "illustrations/A6-10.svg",
+      "description": "Directed graph. Edges: A to C, B to C."
+    }
+  },
+  {
+    "id": "A6-11",
+    "skill": "Separating sets",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Among the eight subsets of $\\{B,C,E\\}$, how many d-separate A and D in the network shown?",
+    "options": [],
+    "answer": "1",
+    "solution": "The chain through B requires B observed. The collider at C must stay closed, so neither C nor its descendant E can be observed. Only the singleton containing B works.",
+    "pitfall": "Assuming adding observations always preserves separation",
+    "figure": {
+      "path": "illustrations/A6-11.svg",
+      "description": "Directed graph. Edges: A to B, B to D, A to C, D to C, C to E."
+    }
+  },
+  {
+    "id": "A6-12",
+    "skill": "Independence laws",
+    "level": 4,
+    "marks": 2,
+    "prompt": "For finite random variables with strictly positive joint mass, suppose $X\\perp (Y,Z)\\mid W$. Which statements follow?",
+    "options": [
+      "$X\\perp Z\\mid W$",
+      "$Y\\perp Z\\mid W$",
+      "$X\\perp Y\\mid W$",
+      "$X\\perp Z\\mid Y,W$"
+    ],
+    "answer": "ACD",
+    "solution": "Marginalizing either member of the pair gives both individual independences. Conditioning on Y still leaves the same law for X. No factorization between Y and Z is required.",
+    "pitfall": "Assuming the pair must be internally independent"
+  },
+  {
+    "id": "A6-13",
+    "skill": "Equivalent DAGs",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Consider all orientations of the undirected path A–B–C–D. How many give the same d-separation statements as the directed chain from A through B and C to D?",
+    "options": [
+      "$2$",
+      "$8$",
+      "$3$",
+      "$4$"
+    ],
+    "answer": "D",
+    "solution": "The chain has no collider. A collider-free orientation has one source and all edges pointing away from it. Any of the four vertices can be that source. A collider changes a marginal separation.",
+    "pitfall": "Counting all acyclic orientations as equivalent"
+  },
+  {
+    "id": "A6-14",
+    "skill": "Collider combinations",
+    "level": 5,
+    "marks": 2,
+    "prompt": "How many subsets of $\\{B,C,D,F\\}$ make A and E d-connected in the network shown?",
+    "options": [],
+    "answer": "3",
+    "solution": "B and D are colliders while C is a noncollider. D must be observed and C must not be observed. At least one of B and its descendant F must be observed. This gives three choices.",
+    "pitfall": "Activating one collider but leaving the other closed",
+    "figure": {
+      "path": "illustrations/A6-14.svg",
+      "description": "Directed graph. Edges: A to B, C to B, C to D, E to D, B to F."
+    }
+  },
+  {
+    "id": "A6-15",
+    "skill": "Faithfulness",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Three binary variables factorize according to the network shown. No faithfulness assumption is imposed. Which statements are possible for at least one strictly positive joint distribution?",
+    "options": [
+      "A and B become dependent given C.",
+      "A and B are independent given C.",
+      "C is independent of both parents jointly.",
+      "A and B are marginally dependent."
+    ],
+    "answer": "ABC",
+    "solution": "The roots always factorize. A constant conditional table makes C independent of the pair and preserves their independence. With fair roots, give C probability $0.9$ of being $1$ for equal inputs and $0.1$ otherwise. Observing C then favours matching inputs and couples the roots.",
+    "pitfall": "Treating every arrow as a mandatory statistical effect",
+    "figure": {
+      "path": "illustrations/A6-15.svg",
+      "description": "Directed graph. Edges: A to C, B to C."
+    }
+  }
+]

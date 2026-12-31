@@ -1,0 +1,237 @@
+[
+  {
+    "id": "B4-01",
+    "skill": "Tuple variables",
+    "level": 1,
+    "marks": 1,
+    "prompt": "In tuple relational calculus, what does $t.A$ denote when $t$ ranges over $R(A,B)$?",
+    "options": [
+      "The domain of B",
+      "The A value in tuple t",
+      "The number of tuples",
+      "All values of A"
+    ],
+    "answer": "B",
+    "solution": "For each binding, t names one tuple and the dot selects a component.",
+    "pitfall": "Reading a field as a column"
+  },
+  {
+    "id": "B4-02",
+    "skill": "Range restriction",
+    "level": 1,
+    "marks": 1,
+    "prompt": "The table is $R(A,B)$. How many tuples t satisfy $R(t)\\land t.B>3$?",
+    "options": [],
+    "answer": "2",
+    "solution": "Both q and r have value $5$. The boundary value $3$ is excluded and the two tuples remain distinct.",
+    "pitfall": "Counting distinct B values",
+    "figure": {
+      "path": "illustrations/B4-02.svg",
+      "description": "Columns: A, B. Rows: p, 3; q, 5; r, 5; s, 1."
+    }
+  },
+  {
+    "id": "B4-03",
+    "skill": "Quantifier meanings",
+    "level": 1,
+    "marks": 1,
+    "prompt": "For a finite relation R, which statements hold in classical logic?",
+    "options": [
+      "A witness must be unique for an existential test.",
+      "A single counterexample defeats a universal test.",
+      "An existential test over empty R fails.",
+      "A universal test over empty R succeeds."
+    ],
+    "answer": "BCD",
+    "solution": "An existential needs at least one witness. A universal fails exactly when a counterexample exists, so it holds on the empty relation.",
+    "pitfall": "Requiring nonempty universal ranges"
+  },
+  {
+    "id": "B4-04",
+    "skill": "Membership",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Students are in S and enrolments in E. Let $M(s,e)$ mean their IDs match. With s fixed in S, which test selects students with no enrolment?",
+    "options": [
+      "$\\exists e(E(e)\\land\\neg M(s,e))$",
+      "$\\forall e(E(e)\\to M(s,e))$",
+      "$\\neg\\exists e(E(e)\\land M(s,e))$",
+      "$\\exists e(E(e)\\land M(s,e))$"
+    ],
+    "answer": "C",
+    "solution": "A student is unenrolled precisely if no matching row exists. Finding a row for someone else says nothing about that student.",
+    "pitfall": "Moving negation inside without switching quantifiers"
+  },
+  {
+    "id": "B4-05",
+    "skill": "Free variables",
+    "level": 2,
+    "marks": 1,
+    "prompt": "How many tuple variables occur free in $R(t)\\land\\exists u(S(u)\\land u.A=t.A)\\land T(v)$?",
+    "options": [],
+    "answer": "2",
+    "solution": "Only u is quantified. The variables t and v remain free, irrespective of how often t occurs.",
+    "pitfall": "Counting occurrences"
+  },
+  {
+    "id": "B4-06",
+    "skill": "Safe ranges",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Let R and S be finite unary relations on an infinite domain. Which predicates on free t always define finite result sets?",
+    "options": [
+      "$\\neg R(t)$",
+      "$\\exists u(R(u)\\land t.A=u.A)$",
+      "$R(t)\\lor S(t)$",
+      "$R(t)\\land\\neg S(t)$"
+    ],
+    "answer": "BCD",
+    "solution": "Positive membership or equality to a stored unary value bounds the answers. The unrestricted complement contains infinitely many fresh values.",
+    "pitfall": "Assuming every negation is unsafe"
+  },
+  {
+    "id": "B4-07",
+    "skill": "Vacuous truth",
+    "level": 3,
+    "marks": 2,
+    "prompt": "For each supplier s, a query requires that every part in P be supplied by s. There are $12$ suppliers, no parts and no supply records. How many suppliers qualify?",
+    "options": [
+      "$1$",
+      "$0$",
+      "The query is undefined.",
+      "$12$"
+    ],
+    "answer": "D",
+    "solution": "No part can witness failure. All $12$ suppliers pass because candidates come from the supplier relation.",
+    "pitfall": "Taking candidates from supply records"
+  },
+  {
+    "id": "B4-08",
+    "skill": "Maximal tuples",
+    "level": 3,
+    "marks": 2,
+    "prompt": "How many rows t in R satisfy that no row u in R has $u.B>t.B$?",
+    "options": [],
+    "answer": "2",
+    "solution": "Both b and d have the maximum $9$. Neither has a strictly larger competitor.",
+    "pitfall": "Selecting one arbitrary maximum",
+    "figure": {
+      "path": "illustrations/B4-08.svg",
+      "description": "Columns: A, B. Rows: a, 6; b, 9; c, 4; d, 9; e, 7."
+    }
+  },
+  {
+    "id": "B4-09",
+    "skill": "Quantifier order",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Let $M(s,c)$ mean student s completed course c. Both ranges are nonempty. Which statements imply that every student has completed at least one course?",
+    "options": [
+      "Each student completed every course.",
+      "No student lacks a completed course.",
+      "One course was completed by all students.",
+      "Every course was completed by someone."
+    ],
+    "answer": "ABC",
+    "solution": "A common course supplies a witness for everyone, as does universal completion. Negating an unserved student gives the target directly. One student could cover all courses while another did none.",
+    "pitfall": "Exchanging the two ranges"
+  },
+  {
+    "id": "B4-10",
+    "skill": "Universal tests",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A query uses $\\forall u(R(u)\\to P(u))$. Which equivalent form works even when R is empty?",
+    "options": [
+      "$\\forall u(R(u)\\land P(u))$",
+      "$\\neg\\exists u(R(u)\\land\\neg P(u))$",
+      "$\\exists u(R(u)\\land P(u))$",
+      "$\\neg\\exists u(R(u)\\land P(u))$"
+    ],
+    "answer": "B",
+    "solution": "The only violation is membership in R together with a false predicate. Excluding every such witness also handles empty R.",
+    "pitfall": "Using conjunction to restrict a universal"
+  },
+  {
+    "id": "B4-11",
+    "skill": "Unique witnesses",
+    "level": 4,
+    "marks": 2,
+    "prompt": "For each row t in R, require exactly one other row u with $u.B=t.B$. How many t qualify?",
+    "options": [],
+    "answer": "2",
+    "solution": "A group of size two gives one other row per member. Only x has that size, contributing two rows.",
+    "pitfall": "Counting the row itself",
+    "figure": {
+      "path": "illustrations/B4-11.svg",
+      "description": "Columns: A, B. Rows: a, x; b, x; c, y; d, y; e, y; f, z."
+    }
+  },
+  {
+    "id": "B4-12",
+    "skill": "Domain independence",
+    "level": 4,
+    "marks": 2,
+    "prompt": "R and S are finite unary relations over a common nonempty domain. Which predicates on t give unchanged answers whenever only the ambient domain is enlarged?",
+    "options": [
+      "$R(t)\\land\\forall u\\,R(u)$",
+      "$R(t)\\land\\neg S(t)$",
+      "$R(t)\\lor\\neg S(t)$",
+      "$R(t)\\land\\forall u(S(u)\\to R(u))$"
+    ],
+    "answer": "BD",
+    "solution": "The complement can acquire fresh values. An unrestricted universal over R can change from true to false. The other tests depend only on stored tuples.",
+    "pitfall": "Checking only whether output values are stored"
+  },
+  {
+    "id": "B4-13",
+    "skill": "Nested witnesses",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A relation lists directed edges. A query returns vertices x with some successor y such that every successor of y equals x. Vertices with no successors may serve as y. Which result is correct?",
+    "options": [
+      "a, b and c",
+      "Only c",
+      "All four vertices",
+      "a and b"
+    ],
+    "answer": "D",
+    "solution": "The cycle between a and b satisfies both tests. For c the successor d leads to b, and for d the successor b leads to a. Neither returns to its required origin.",
+    "pitfall": "Testing only reachability",
+    "figure": {
+      "path": "illustrations/B4-13.svg",
+      "description": "Columns: From, To. Rows: a, b; b, a; c, d; d, b."
+    }
+  },
+  {
+    "id": "B4-14",
+    "skill": "Proper containment",
+    "level": 5,
+    "marks": 2,
+    "prompt": "The rows give sets of skills (each letter is one skill) per person. How many ordered pairs of people $(x,y)$ satisfy that every skill of x belongs to y and y has some skill absent from x?",
+    "options": [],
+    "answer": "7",
+    "solution": "Person a contributes four pairs. Each of b, c and e contributes one pair with d. The total is $7$.",
+    "pitfall": "Counting equal sets as strict",
+    "figure": {
+      "path": "illustrations/B4-14.svg",
+      "description": "Columns: Person, Skills. Rows: a, P; b, PQ; c, PR; d, PQR; e, PQ."
+    }
+  },
+  {
+    "id": "B4-15",
+    "skill": "Agreement of queries",
+    "level": 5,
+    "marks": 2,
+    "prompt": "For a binary predicate over nonempty finite sets X and Y, let P mean every x has some matching y and Q mean some y matches every x. Which claims hold?",
+    "options": [
+      "P always implies Q when X and Y have equal sizes.",
+      "P implies Q when X is a singleton.",
+      "Q implies P.",
+      "P implies Q when Y is a singleton."
+    ],
+    "answer": "BCD",
+    "solution": "A shared witness works separately for each x. Either singleton removes the choice that separates the statements. On a two-by-two diagonal each x has a different witness and none is shared.",
+    "pitfall": "Assuming equal sizes force a common witness"
+  }
+]

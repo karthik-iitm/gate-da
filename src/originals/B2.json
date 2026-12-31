@@ -1,0 +1,221 @@
+[
+  {
+    "id": "B2-01",
+    "skill": "Degree",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A relation stores $80$ tuples with attributes City, Day and Rainfall. What is its degree?",
+    "options": [
+      "$3$",
+      "$83$",
+      "$80$",
+      "$240$"
+    ],
+    "answer": "A",
+    "solution": "Degree counts attributes. The $80$ tuples give cardinality, while the three attributes give degree $3$.",
+    "pitfall": "Counting rows"
+  },
+  {
+    "id": "B2-02",
+    "skill": "Domain product",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A relation has two attributes with domain sizes $7$ and $4$. With no further constraints, how many distinct tuples are possible?",
+    "options": [],
+    "answer": "28",
+    "solution": "The Cartesian product has $7\\cdot4=28$ elements. A relation can contain any subset.",
+    "pitfall": "Adding sizes"
+  },
+  {
+    "id": "B2-03",
+    "skill": "Set semantics",
+    "level": 1,
+    "marks": 1,
+    "prompt": "In the classical relational model, which changes preserve the same relation over named attributes?",
+    "options": [
+      "Adding another occurrence of an existing tuple by set union",
+      "Reordering columns while preserving names and associated values",
+      "Removing a distinct tuple",
+      "Permuting rows"
+    ],
+    "answer": "ABD",
+    "solution": "Neither display order matters. Union with an existing member is idempotent. Removing a member changes the set.",
+    "pitfall": "Using SQL bag semantics"
+  },
+  {
+    "id": "B2-04",
+    "skill": "Schema and state",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A student relation gains one row while every column definition and constraint stays fixed. What changed?",
+    "options": [
+      "Only the schema",
+      "Only the domains",
+      "Both schema and degree",
+      "Only the instance"
+    ],
+    "answer": "D",
+    "solution": "The new row changes the current set of tuples. The relation definition and degree remain fixed.",
+    "pitfall": "Treating each update as a schema change"
+  },
+  {
+    "id": "B2-05",
+    "skill": "Relation count",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A unary relation draws from a domain of four values. How many distinct instances exist, including the empty relation?",
+    "options": [],
+    "answer": "16",
+    "solution": "An instance is a subset. Four independent include-or-exclude choices give $2^4=16$.",
+    "pitfall": "Counting tuples instead of subsets"
+  },
+  {
+    "id": "B2-06",
+    "skill": "Possible keys",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Which attribute sets uniquely identify rows in the displayed instance, regardless of future updates?",
+    "options": [
+      "$A$",
+      "$AB$",
+      "$BC$",
+      "$AC$"
+    ],
+    "answer": "BCD",
+    "solution": "Each two-column projection contains three different pairs. The first column repeats a. Snapshot uniqueness alone does not establish a schema key.",
+    "pitfall": "Generalizing from one instance",
+    "figure": {
+      "path": "illustrations/B2-06.svg",
+      "description": "Columns: A, B, C. Rows: a, x, p; a, y, q; b, x, q."
+    }
+  },
+  {
+    "id": "B2-07",
+    "skill": "Bounded domains",
+    "level": 3,
+    "marks": 2,
+    "prompt": "In $R(A,B,C)$, attribute A is a key. Domain sizes are $5$, $3$ and $2$ respectively. What is the largest legal cardinality with no other constraints?",
+    "options": [
+      "$10$",
+      "$5$",
+      "$6$",
+      "$30$"
+    ],
+    "answer": "B",
+    "solution": "Each of five A values permits at most one tuple. Repeating the same B and C for different A values attains $5$.",
+    "pitfall": "Multiplying all domains"
+  },
+  {
+    "id": "B2-08",
+    "skill": "Fixed cardinality",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A binary relation draws from domains of sizes $2$ and $3$. How many distinct instances contain exactly two tuples?",
+    "options": [],
+    "answer": "15",
+    "solution": "There are six possible pairs. Choose two without replacement, giving $\\binom62=15$.",
+    "pitfall": "Counting ordered sequences"
+  },
+  {
+    "id": "B2-09",
+    "skill": "Empty relations",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Let $R(A,B)$ be empty and $S(B,C)$ contain five tuples. Under set semantics which results are empty?",
+    "options": [
+      "$\\pi_B(S)-\\pi_B(R)$",
+      "$\\pi_A(R)$",
+      "$R\\bowtie S$",
+      "$R\\times\\rho_{T(D,E)}(S)$"
+    ],
+    "answer": "BCD",
+    "solution": "No join, product or projection can produce a row from empty R. Subtracting an empty projection leaves the nonempty B projection of S.",
+    "pitfall": "Confusing empty with unknown"
+  },
+  {
+    "id": "B2-10",
+    "skill": "Two uniqueness rules",
+    "level": 4,
+    "marks": 2,
+    "prompt": "In $R(A,B,C)$ both A and B individually must be unique. Their domain sizes are $8$ and $5$, and C has two possible values. What maximum row count can be attained?",
+    "options": [
+      "$5$",
+      "$2$",
+      "$10$",
+      "$8$"
+    ],
+    "answer": "A",
+    "solution": "Five distinct B values can be matched to five different A values. C can repeat, but a sixth row must repeat B.",
+    "pitfall": "Treating C as a key"
+  },
+  {
+    "id": "B2-11",
+    "skill": "Functional instances",
+    "level": 4,
+    "marks": 2,
+    "prompt": "For $R(A,B)$ the domain sizes are $3$ and $4$. A is a key but participation of its values is optional. How many instances are possible?",
+    "options": [],
+    "answer": "125",
+    "solution": "Each A can be absent or paired with one of four B values. The independent choices give $5^3=125$.",
+    "pitfall": "Counting only total functions"
+  },
+  {
+    "id": "B2-12",
+    "skill": "Projections",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A nonempty finite relation $R(A,B)$ has $4$ distinct A values and $6$ distinct B values. Which cardinalities are possible?",
+    "options": [
+      "$4$",
+      "$24$",
+      "$6$",
+      "$13$"
+    ],
+    "answer": "BCD",
+    "solution": "At least six pairs are needed to cover B. Cycle through all four A values for those six, then add arbitrary missing pairs up to $24$.",
+    "pitfall": "Assuming every pair occurs"
+  },
+  {
+    "id": "B2-13",
+    "skill": "Reconstruction",
+    "level": 5,
+    "marks": 2,
+    "prompt": "The unary projections of $R(A,B)$ have sizes $3$ and $4$. The relation equals their Cartesian product. How many tuples may be deleted while keeping both projections unchanged, at most?",
+    "options": [
+      "$8$",
+      "$6$",
+      "$5$",
+      "$9$"
+    ],
+    "answer": "A",
+    "solution": "There are $12$ pairs. Four suffice by using every B once and cycling through A. Fewer cannot cover B. Thus $8$ can be deleted.",
+    "pitfall": "Leaving a domain value uncovered"
+  },
+  {
+    "id": "B2-14",
+    "skill": "Injective instances",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A binary relation has domains of sizes $4$ and $5$. Each column is individually unique. How many distinct instances have exactly three rows?",
+    "options": [],
+    "answer": "240",
+    "solution": "Select three values on each side and a bijection between them. This gives $\\binom43\\binom53 3!=240$.",
+    "pitfall": "Ignoring pairings"
+  },
+  {
+    "id": "B2-15",
+    "skill": "Pair constraints",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A relation $R(A,B,C)$ has two possible values per attribute. Every pair of columns must uniquely identify rows. Which statements hold?",
+    "options": [
+      "One column must itself be unique in every legal instance.",
+      "Every one-column projection must have size two in a four-row instance.",
+      "At most four rows are possible.",
+      "Four rows are attainable."
+    ],
+    "answer": "BCD",
+    "solution": "There are only four AB pairs. Taking all four and setting $C=A\\oplus B$ makes every pair unique. Each pair projection must be full at size four, yet each single column repeats.",
+    "pitfall": "Equating pair uniqueness with individual uniqueness"
+  }
+]

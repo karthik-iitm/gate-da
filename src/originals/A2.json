@@ -1,0 +1,237 @@
+[
+  {
+    "id": "A2-01",
+    "skill": "A-star priority",
+    "level": 1,
+    "marks": 1,
+    "prompt": "An A* frontier contains nodes with $(g,h)$ values A $(4,5)$, B $(7,1)$, C $(2,8)$ and D $(6,6)$. Which node is removed next?",
+    "options": [
+      "D",
+      "C",
+      "A",
+      "B"
+    ],
+    "answer": "D",
+    "solution": "The $g+h$ priorities are $9,8,10,12$ respectively. B has the unique minimum even though C has the cheapest prefix.",
+    "pitfall": "Minimizing only the prefix cost"
+  },
+  {
+    "id": "A2-02",
+    "skill": "Consistency bound",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A directed edge from U to V costs $4$ and $h(V)=7$. What is the largest $h(U)$ allowed by consistency on this edge alone?",
+    "options": [],
+    "answer": "11",
+    "solution": "Consistency requires $h(U)\\le4+h(V)=11$. Equality is allowed.",
+    "pitfall": "Subtracting the step cost"
+  },
+  {
+    "id": "A2-03",
+    "skill": "Admissibility",
+    "level": 1,
+    "marks": 1,
+    "prompt": "The true cheapest remaining cost at a state is $8$. Which nonnegative heuristic values satisfy the admissibility bound there?",
+    "options": [
+      "$0$",
+      "$8$",
+      "$7$",
+      "$9$"
+    ],
+    "answer": "ABC",
+    "solution": "Admissibility requires an estimate no greater than the optimum. Values $0$, $7$ and $8$ meet this condition, while $9$ overestimates.",
+    "pitfall": "Requiring strict underestimation"
+  },
+  {
+    "id": "A2-04",
+    "skill": "Greedy choice",
+    "level": 2,
+    "marks": 1,
+    "prompt": "From A, greedy best-first search sees B with $h=2$ and C with $h=4$. A* sees the same two candidates and the edge costs shown. Which nodes do greedy search and A* respectively select next?",
+    "options": [
+      "C and C",
+      "B and B",
+      "C and B",
+      "B and C"
+    ],
+    "answer": "D",
+    "solution": "Greedy search prefers the smaller estimate at B. A* compares $7+2=9$ with $1+4=5$ and chooses C.",
+    "pitfall": "Using the same priority for both searches",
+    "figure": {
+      "path": "illustrations/A2-04.svg",
+      "description": "Directed graph. Edges: A to B weight 7, A to C weight 1, B to D weight 2, C to E weight 2, D to F weight 1, E to F weight 3."
+    }
+  },
+  {
+    "id": "A2-05",
+    "skill": "Grid estimate",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A robot moves one square horizontally or vertically at cost $2$. Ignoring obstacles, what is the exact cost from $(2,7)$ to $(8,4)$?",
+    "options": [],
+    "answer": "18",
+    "solution": "Six horizontal and three vertical steps suffice and are necessary. The cost is $2(6+3)=18$.",
+    "pitfall": "Allowing diagonal moves"
+  },
+  {
+    "id": "A2-06",
+    "skill": "Combining estimates",
+    "level": 2,
+    "marks": 1,
+    "prompt": "For arbitrary nonnegative admissible heuristics $h_1,h_2$ to the same goal, which combinations are always admissible?",
+    "options": [
+      "$\\max(h_1,h_2)$",
+      "$h_1+h_2$",
+      "$(h_1+h_2)/2$",
+      "$2\\min(h_1,h_2)$"
+    ],
+    "answer": "AC",
+    "solution": "Both the maximum and the mean stay below or at the common upper bound. If both estimates equal a positive true cost, the sum and twice the minimum double it.",
+    "pitfall": "Adding overlapping lower bounds"
+  },
+  {
+    "id": "A2-07",
+    "skill": "Consistency audit",
+    "level": 3,
+    "marks": 2,
+    "prompt": "For goal F take heuristic values $(5,4,2,2,1,0)$ in alphabetical vertex order. Which edge violates consistency?",
+    "options": [
+      "AB",
+      "DF",
+      "BE",
+      "CE"
+    ],
+    "answer": "C",
+    "solution": "The drop from B to E is $4-1=3$, exceeding cost $2$. All remaining drops are at most their edge weights.",
+    "pitfall": "Checking only edges into the goal",
+    "figure": {
+      "path": "illustrations/A2-07.svg",
+      "description": "Directed graph. Edges: A to B weight 1, A to C weight 3, B to D weight 2, B to E weight 2, C to E weight 2, D to F weight 2, E to F weight 1."
+    }
+  },
+  {
+    "id": "A2-08",
+    "skill": "Expansion count",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A* starts at A with goal F. The estimates in alphabetical order are $(4,2,4,1,3,0)$. Test the goal on removal. How many non-goal nodes are expanded?",
+    "options": [],
+    "answer": "3",
+    "solution": "After A, B has priority $4$ and C has $5$. B generates D at priority $4$, then D generates F at $4$. A, B and D are expanded before F is removed.",
+    "pitfall": "Counting all generated vertices",
+    "figure": {
+      "path": "illustrations/A2-08.svg",
+      "description": "Directed graph. Edges: A to B weight 2, A to C weight 1, B to D weight 1, C to E weight 4, D to F weight 1, E to F weight 3."
+    }
+  },
+  {
+    "id": "A2-09",
+    "skill": "Monotonicity",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Assume nonnegative edge costs, a consistent heuristic and zero heuristic at each goal. Which claims follow?",
+    "options": [
+      "Every path to the goal has equal cost.",
+      "The heuristic itself must decrease on every edge.",
+      "The heuristic is admissible for every state that can reach a goal.",
+      "Along any path, $g+h$ never decreases."
+    ],
+    "answer": "CD",
+    "solution": "Rearranging consistency gives nondecreasing path priorities. Summing to a goal bounds the initial estimate by that path’s cost. A constant zero heuristic shows that strict decrease and equal path costs are unnecessary.",
+    "pitfall": "Confusing monotonicity of the priority with that of the estimate"
+  },
+  {
+    "id": "A2-10",
+    "skill": "Dominance",
+    "level": 4,
+    "marks": 2,
+    "prompt": "On a fixed search tree two admissible heuristics satisfy $h_2\\ge h_1$ everywhere. Let $S_i$ contain nodes with $g+h_i<C^*$, where $C^*$ is the optimal solution cost. Which relation necessarily holds?",
+    "options": [
+      "$S_2\\subseteq S_1$",
+      "$S_1=S_2$",
+      "$S_2\\subsetneq S_1$",
+      "$S_1\\subsetneq S_2$"
+    ],
+    "answer": "A",
+    "solution": "If $g+h_2<C^*$, then $g+h_1\\le g+h_2<C^*$. The sets may coincide when the estimates agree. They can differ when only the smaller estimate passes the threshold.",
+    "pitfall": "Claiming a strict improvement from weak dominance"
+  },
+  {
+    "id": "A2-11",
+    "skill": "Scaled heuristic",
+    "level": 4,
+    "marks": 2,
+    "prompt": "For goal F, estimates before scaling are $(10,6,8,4,2,0)$ in alphabetical order. Multiply every estimate by the same nonnegative factor. What is the largest factor giving consistency on every edge?",
+    "options": [],
+    "answer": "0.5",
+    "solution": "Divide each edge cost by its unscaled drop. In the listed order AB, AC, BD, CE, DF, EF the bounds are $0.75,2,1,0.5,0.75,1$. CE is tight, so the largest factor is $0.5$.",
+    "pitfall": "Checking only the start estimate",
+    "figure": {
+      "path": "illustrations/A2-11.svg",
+      "description": "Directed graph. Edges: A to B weight 3, A to C weight 4, B to D weight 2, C to E weight 3, D to F weight 3, E to F weight 2."
+    }
+  },
+  {
+    "id": "A2-12",
+    "skill": "Reopening",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A* runs on a finite graph with positive costs, a reachable goal and an admissible but possibly inconsistent heuristic that is zero at goals. It tests goals on removal. Which claims are valid?",
+    "options": [
+      "Reopening expanded states on strictly cheaper paths can be necessary for optimality.",
+      "The first generated goal is always optimal.",
+      "With best-cost updates and reopening, the first removed goal is optimal.",
+      "A cheaper path to an expanded state is impossible."
+    ],
+    "answer": "AC",
+    "solution": "Inconsistency allows an expensive route to be expanded before a cheaper route reaches the same state. Reopening restores an optimal-prefix frontier node with priority at most the optimal cost. A generated goal can still cost more than that bound.",
+    "pitfall": "Assuming admissibility alone justifies permanent closure"
+  },
+  {
+    "id": "A2-13",
+    "skill": "Inconsistent estimate",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A* searches from A to F with estimates $(0,0,5,0,0,0)$ in alphabetical order. It improves open entries, never reopens closed vertices and tests the goal on removal. What cost does it return?",
+    "options": [
+      "$11$",
+      "$7$",
+      "$9$",
+      "$6$"
+    ],
+    "answer": "C",
+    "solution": "B closes at cost $4$ and generates D at $6$. C also has priority $6$. Regardless of tie order, its improvement to B is rejected. D reaches F at $9$. The optimal cost $7$ would require reopening B.",
+    "pitfall": "Reporting the optimal cost instead of the implementation’s result",
+    "figure": {
+      "path": "illustrations/A2-13.svg",
+      "description": "Directed graph. Edges: A to B weight 4, A to C weight 1, C to B weight 1, B to D weight 2, D to F weight 3, C to E weight 8, E to F weight 2."
+    }
+  },
+  {
+    "id": "A2-14",
+    "skill": "Weighted search",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A finite search tree has an optimal solution cost of $24$. All path costs are nonnegative. Search removes the minimum $g+1.5h$ node and tests goals on removal. The heuristic is admissible and zero at goals. What is the smallest universal upper bound on the returned cost if ties may favour a goal?",
+    "options": [],
+    "answer": "36",
+    "solution": "An optimal prefix has $h\\le24-g$, hence priority at most $36-0.5g\\le36$. A goal of cost $36$ can tie a zero-cost optimal prefix whose estimate is $24$. Favouring that goal attains the bound.",
+    "pitfall": "Assuming admissibility guarantees exact optimality after weighting"
+  },
+  {
+    "id": "A2-15",
+    "skill": "Potential transformation",
+    "level": 5,
+    "marks": 2,
+    "prompt": "For each directed edge define $c'(u,v)=c(u,v)+h(v)-h(u)$. Assume a consistent heuristic with zero goal estimates. Which statements hold?",
+    "options": [
+      "Every path from start S to node V changes cost by $h(V)-h(S)$.",
+      "Uniform-cost search on transformed costs ranks paths like A* on original costs.",
+      "Every transformed cost is nonnegative.",
+      "All paths retain their original numerical costs."
+    ],
+    "answer": "ABC",
+    "solution": "Consistency gives $c'\\ge0$. Intermediate estimates cancel, leaving $g+h(V)-h(S)$. The last term is constant across frontier paths, preserving the A* ordering. The numerical change need not be zero.",
+    "pitfall": "Reversing the potential difference"
+  }
+]

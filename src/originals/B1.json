@@ -1,0 +1,225 @@
+[
+  {
+    "id": "B1-01",
+    "skill": "Participation",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Every employee works in exactly one department. A department may have no employees. Which side has mandatory participation?",
+    "options": [
+      "Both",
+      "Department only",
+      "Employee only",
+      "Neither"
+    ],
+    "answer": "C",
+    "solution": "Every employee needs a link. An empty department is legal, so only employees participate totally.",
+    "pitfall": "Confusing minimum and maximum"
+  },
+  {
+    "id": "B1-02",
+    "skill": "Relationship size",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Each of $24$ books belongs to exactly one of $5$ categories. How many book–category pairs are recorded?",
+    "options": [],
+    "answer": "24",
+    "solution": "Each book contributes one distinct pair, giving $24$ even when categories repeat.",
+    "pitfall": "Multiplying entity counts"
+  },
+  {
+    "id": "B1-03",
+    "skill": "Attribute kinds",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A person has a name split into given and family names, several phone numbers and an age computed from birth date. Which classifications fit?",
+    "options": [
+      "Birth date must be a key.",
+      "Name is composite.",
+      "Phone number is multivalued.",
+      "Age is derived."
+    ],
+    "answer": "BCD",
+    "solution": "Name has parts, phones can repeat per person and age is calculated. Two people may share a birthday.",
+    "pitfall": "Assuming uniqueness"
+  },
+  {
+    "id": "B1-04",
+    "skill": "Cardinality",
+    "level": 2,
+    "marks": 1,
+    "prompt": "The pair beside each entity gives the minimum and maximum links per instance. Which registration is legal under the diagram?",
+    "options": [
+      "A course with no students",
+      "A course with $31$ students",
+      "A student with no courses",
+      "A student with five courses"
+    ],
+    "answer": "A",
+    "solution": "A course permits zero links. The other cases violate either the student bounds or the course capacity.",
+    "pitfall": "Reading bounds backwards",
+    "figure": {
+      "path": "illustrations/B1-04.svg",
+      "description": "Students enrol in courses. Each student has 1 to 4 links. Each course has 0 to 30 links."
+    }
+  },
+  {
+    "id": "B1-05",
+    "skill": "Pair capacity",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A club has $8$ members and $6$ activities. Each member may join at most $3$ distinct activities, and each activity accepts all members. What is the maximum number of membership links?",
+    "options": [],
+    "answer": "24",
+    "solution": "Each member contributes at most $3$ links. All can take the same three activities, attaining $8\\cdot3=24$.",
+    "pitfall": "Treating an upper bound as mandatory"
+  },
+  {
+    "id": "B1-06",
+    "skill": "Weak entities",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A room number is unique only within its building. Each room belongs to exactly one building identified by a code. Which statements hold in the usual weak-entity mapping?",
+    "options": [
+      "Room number alone must be globally unique.",
+      "Building code and room number jointly identify a room.",
+      "Room number is a partial key.",
+      "The room relation contains a reference to its building."
+    ],
+    "answer": "BCD",
+    "solution": "The owner code supplies the scope for local uniqueness. It serves as a foreign key and combines with the partial key to identify a room.",
+    "pitfall": "Dropping owner identity"
+  },
+  {
+    "id": "B1-07",
+    "skill": "Mapping costs",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Each order has exactly one buyer. Buyers may place many orders. Which mapping enforces the buyer assignment without a separate relationship table?",
+    "options": [
+      "A mandatory buyer foreign key in Orders",
+      "An order foreign key in Buyers",
+      "A nullable buyer foreign key in Orders",
+      "A unique buyer foreign key in Orders"
+    ],
+    "answer": "A",
+    "solution": "One mandatory reference per order suffices. Uniqueness would prevent repeat buyers, while a nullable field permits unassigned orders.",
+    "pitfall": "Reversing the foreign key"
+  },
+  {
+    "id": "B1-08",
+    "skill": "Participation bounds",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Every project needs at least $3$ distinct engineers. Each of $10$ engineers can join at most $2$ projects. What is the largest possible number of projects?",
+    "options": [],
+    "answer": "6",
+    "solution": "There are at most $20$ links, so at most $6$ projects. Split nine engineers into three triples and give each triple two projects.",
+    "pitfall": "Rounding a capacity upward"
+  },
+  {
+    "id": "B1-09",
+    "skill": "Recursive roles",
+    "level": 3,
+    "marks": 2,
+    "prompt": "An employee may mentor many employees and may have at most one mentor. Only these cardinalities apply. Which statements hold?",
+    "options": [
+      "The constraints exclude all cycles.",
+      "Mentor and mentee are roles of one entity type.",
+      "Two employees can mentor each other.",
+      "A nullable self-reference can store the links."
+    ],
+    "answer": "BCD",
+    "solution": "A single mentor reference per employee captures the upper bound. Mutual mentoring respects it because each has just one mentor. Acyclicity needs another rule.",
+    "pitfall": "Assuming a hierarchy"
+  },
+  {
+    "id": "B1-10",
+    "skill": "One-to-one mapping",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Each passport in a model has exactly one holder and a person holds at most one passport. Passport numbers are primary keys. What additional constraint on a holder foreign key in Passport captures both rules?",
+    "options": [
+      "Non-null only",
+      "Unique and non-null",
+      "Unique but nullable",
+      "No additional constraint"
+    ],
+    "answer": "B",
+    "solution": "Non-null requires an owner for every passport. Uniqueness prevents the same person from holding two passports.",
+    "pitfall": "Relying on referential integrity alone"
+  },
+  {
+    "id": "B1-11",
+    "skill": "Counting assignments",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Four labelled trainees each need one of two labelled supervisors. Both supervisors must receive at least one trainee. How many assignments are possible?",
+    "options": [],
+    "answer": "14",
+    "solution": "There are $2^4$ functions. Exactly two constant functions leave one supervisor unused, giving $16-2=14$.",
+    "pitfall": "Ignoring total participation"
+  },
+  {
+    "id": "B1-12",
+    "skill": "Ternary links",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A supply link records supplier, part and project. Each part–project pair has at most one supplier. No other constraints hold. Which statements follow?",
+    "options": [
+      "The same supplier and project may occur with several parts.",
+      "Part alone determines supplier.",
+      "A supplier may serve several projects.",
+      "Part and project form a candidate key of Supply."
+    ],
+    "answer": "ACD",
+    "solution": "Only the full part–project pair determines the remaining field. Reusing a supplier across projects or parts does not repeat that pair.",
+    "pitfall": "Inferring extra dependencies"
+  },
+  {
+    "id": "B1-13",
+    "skill": "Projection ambiguity",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A ternary relationship contains precisely the triples shown. Which additional triple appears when the three binary projections are naturally joined?",
+    "options": [
+      "$(a,u,y)$",
+      "$(a,v,x)$",
+      "$(b,v,y)$",
+      "$(b,u,x)$"
+    ],
+    "answer": "A",
+    "solution": "The pairs $(a,u),(a,y),(u,y)$ occur in different rows and recombine. Each other proposed triple lacks a required pair.",
+    "pitfall": "Assuming binary links recover triples",
+    "figure": {
+      "path": "illustrations/B1-13.svg",
+      "description": "Columns: S, P, J. Rows: a, u, x; a, v, y; b, u, y."
+    }
+  },
+  {
+    "id": "B1-14",
+    "skill": "Capacity matching",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Six labelled workers each join exactly one of three labelled teams. Each team must have exactly two workers. How many assignments meet these rules?",
+    "options": [],
+    "answer": "90",
+    "solution": "Choose two of six for the first team and two of four for the second. The last pair is forced, giving $\\binom62\\binom42=90$.",
+    "pitfall": "Dividing out labelled teams"
+  },
+  {
+    "id": "B1-15",
+    "skill": "Specialization",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Every account is a savings account, a current account, or both. Each subtype uses the parent account ID as its key. Which requirements implement this design with three tables?",
+    "options": [
+      "A parent may have one row in each subtype.",
+      "Each subtype ID references Account.",
+      "The subtype ID sets are disjoint.",
+      "Every parent ID occurs in the union of subtype IDs."
+    ],
+    "answer": "ABD",
+    "solution": "Total specialization requires union coverage. Overlap permits both rows for one account, and subtype references prevent orphan rows. References alone do not ensure coverage.",
+    "pitfall": "Confusing total with disjoint"
+  }
+]

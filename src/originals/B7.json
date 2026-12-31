@@ -1,0 +1,225 @@
+[
+  {
+    "id": "B7-01",
+    "skill": "Closure",
+    "level": 1,
+    "marks": 1,
+    "prompt": "In $R(A,B,C,D)$ the only given dependencies are $A\\to B$ and $B\\to C$. What is $A^+$?",
+    "options": [
+      "$A$",
+      "$ABC$",
+      "$ABCD$",
+      "$AB$"
+    ],
+    "answer": "B",
+    "solution": "Start with A, add B and then C. No rule introduces D.",
+    "pitfall": "Stopping after one rule",
+    "figure": {
+      "path": "illustrations/B7-01.svg",
+      "description": "Functional dependencies: A determines B determines C."
+    }
+  },
+  {
+    "id": "B7-02",
+    "skill": "Superkey count",
+    "level": 1,
+    "marks": 1,
+    "prompt": "In $R(A,B,C)$ the only given dependency is $A\\to BC$. How many superkeys exist?",
+    "options": [],
+    "answer": "4",
+    "solution": "A cannot be derived and alone determines everything. Either of B and C may be included independently, giving $2^2=4$.",
+    "pitfall": "Counting only minimal keys"
+  },
+  {
+    "id": "B7-03",
+    "skill": "Inference",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Given $A\\to B$ and $B\\to C$ only, which dependencies follow?",
+    "options": [
+      "$AC\\to B$",
+      "$B\\to A$",
+      "$AB\\to A$",
+      "$A\\to C$"
+    ],
+    "answer": "ACD",
+    "solution": "Transitivity gives C from A. Adding C cannot remove B. The rule $AB\\to A$ is reflexive. Starting at B cannot produce A.",
+    "pitfall": "Reversing an implication"
+  },
+  {
+    "id": "B7-04",
+    "skill": "Minimality",
+    "level": 2,
+    "marks": 1,
+    "prompt": "For $R(A,B,C,D)$ with only $A\\to B$ and $C\\to D$, which set is a candidate key?",
+    "options": [
+      "$BD$",
+      "$ACD$",
+      "$AB$",
+      "$AC$"
+    ],
+    "answer": "D",
+    "solution": "A and C are necessary and together derive B and D. Adding D makes a nonminimal superkey.",
+    "pitfall": "Accepting a redundant attribute"
+  },
+  {
+    "id": "B7-05",
+    "skill": "Equivalent determinants",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Given only $A\\to B$, $B\\to A$ and $B\\to C$ on $R(A,B,C,D)$, how many candidate keys exist?",
+    "options": [],
+    "answer": "2",
+    "solution": "Either A or B complements D and yields all attributes. Neither C nor D can start the cycle. The keys are AD and BD.",
+    "pitfall": "Combining both equivalent determinants"
+  },
+  {
+    "id": "B7-06",
+    "skill": "Instance evidence",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Which dependencies are satisfied by the shown instance?",
+    "options": [
+      "$C\\to B$",
+      "$B\\to A$",
+      "$AC\\to B$",
+      "$A\\to B$"
+    ],
+    "answer": "CD",
+    "solution": "The repeated A agrees on B, so AC also determines B. Value y occurs with different A values, and p occurs with different B values.",
+    "pitfall": "Inferring rules from distinct rows alone",
+    "figure": {
+      "path": "illustrations/B7-06.svg",
+      "description": "Columns: A, B, C. Rows: 1, x, p; 1, x, q; 2, y, p; 3, y, q."
+    }
+  },
+  {
+    "id": "B7-07",
+    "skill": "Extraneous attributes",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Given $AB\\to C$, $A\\to B$ and $C\\to D$, which attribute is extraneous on the left of the first dependency?",
+    "options": [
+      "B only",
+      "Both individually",
+      "Neither",
+      "A only"
+    ],
+    "answer": "A",
+    "solution": "A gives B and then C, so the first determinant can be reduced to A. B alone triggers no rule.",
+    "pitfall": "Removing both attributes at once"
+  },
+  {
+    "id": "B7-08",
+    "skill": "Closure chain",
+    "level": 3,
+    "marks": 2,
+    "prompt": "On $R(A,B,C,D,E,F,G)$ take $AB\\to C$, $C\\to D$, $AD\\to E$, $E\\to B$ and $FG\\to A$. How many attributes belong to $(AC)^+$?",
+    "options": [],
+    "answer": "5",
+    "solution": "C gives D, then AD gives E and E gives B. Neither F nor G can be derived. The result is ABCDE.",
+    "pitfall": "Applying a composite rule with one input"
+  },
+  {
+    "id": "B7-09",
+    "skill": "Independent cycles",
+    "level": 3,
+    "marks": 2,
+    "prompt": "For $R(A,B,C,D)$ with $A\\leftrightarrow B$ and $C\\leftrightarrow D$ denoting mutual determination and no other rules, which sets are candidate keys?",
+    "options": [
+      "$AB$",
+      "$AC$",
+      "$AD$",
+      "$BD$"
+    ],
+    "answer": "BCD",
+    "solution": "One member from each pair is necessary and sufficient. AB cannot reach C or D. BC also works although it is not listed.",
+    "pitfall": "Counting only one representative per equivalence class"
+  },
+  {
+    "id": "B7-10",
+    "skill": "Cover equivalence",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Let F contain $A\\to B$, $B\\to C$ and $A\\to C$. Which single deletion preserves the full closure?",
+    "options": [
+      "Delete $B\\to C$.",
+      "Delete $A\\to B$.",
+      "Delete $A\\to C$.",
+      "Any of the three works."
+    ],
+    "answer": "C",
+    "solution": "Transitivity recovers the direct A to C rule. Without A to B, B cannot be reached from A. Without B to C, B derives nothing new.",
+    "pitfall": "Using the removed rule in its own proof"
+  },
+  {
+    "id": "B7-11",
+    "skill": "Counting supersets",
+    "level": 4,
+    "marks": 2,
+    "prompt": "The only candidate keys of a six-attribute relation $R(A,B,C,D,E,F)$ are AB and BC. How many superkeys are there?",
+    "options": [],
+    "answer": "24",
+    "solution": "Each key belongs to $16$ supersets. The $8$ supersets of ABC were counted twice. Hence $16+16-8=24$.",
+    "pitfall": "Double counting shared supersets"
+  },
+  {
+    "id": "B7-12",
+    "skill": "Minimal covers",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Let F contain $A\\to BC$, $B\\to C$ and $A\\to B$. Which statements hold under the singleton-right-side convention?",
+    "options": [
+      "Splitting the first dependency preserves equivalence.",
+      "The rules $A\\to B$ and $B\\to C$ form a minimal cover.",
+      "Every equivalent cover entails $A\\to C$.",
+      "The rule $B\\to C$ follows from $A\\to BC$ alone."
+    ],
+    "answer": "ABC",
+    "solution": "Splitting yields a repeated rule and a transitive consequence. The remaining chain is irredundant. Starting from B alone cannot activate a rule requiring A.",
+    "pitfall": "Confusing common right sides with implication"
+  },
+  {
+    "id": "B7-13",
+    "skill": "Key discovery",
+    "level": 5,
+    "marks": 2,
+    "prompt": "In $R(A,B,C,D,E)$ take $A\\to BC$, $CD\\to E$, $B\\to D$ and $E\\to A$. Which listed set is a candidate key?",
+    "options": [
+      "$AC$",
+      "$BC$",
+      "$DE$",
+      "$BD$"
+    ],
+    "answer": "B",
+    "solution": "BC yields D, then E and A. Neither B nor C suffices. BD cannot get C, and AC and DE contain singleton keys.",
+    "pitfall": "Stopping once coverage is shown"
+  },
+  {
+    "id": "B7-14",
+    "skill": "Coupled cycles",
+    "level": 5,
+    "marks": 2,
+    "prompt": "On $R(A,B,C,D)$ let $AB\\to C$, $C\\to A$, $C\\to D$ and $D\\to B$ be the full generating set. How many candidate keys exist?",
+    "options": [],
+    "answer": "3",
+    "solution": "C alone covers all. Without C, A must be supplied and B must be supplied or derived from D. AB and AD both work, giving three keys.",
+    "pitfall": "Missing an indirect source of B"
+  },
+  {
+    "id": "B7-15",
+    "skill": "All legal relations",
+    "level": 5,
+    "marks": 2,
+    "prompt": "On $R(A,B,C,D)$ let the dependencies be $AB\\to C$, $C\\to D$ and $D\\to B$. Which statements follow?",
+    "options": [
+      "Every legal instance must contain repeated A values.",
+      "Every candidate key includes A.",
+      "AC is a candidate key.",
+      "AD is a candidate key."
+    ],
+    "answer": "BCD",
+    "solution": "A is never generated. With A, either C or D starts a chain yielding all attributes. A one-row instance satisfies every rule without repeating A.",
+    "pitfall": "Treating absence of a dependency as a required violation"
+  }
+]

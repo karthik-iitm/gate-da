@@ -1,0 +1,241 @@
+[
+  {
+    "id": "A3-01",
+    "skill": "Minimax root",
+    "level": 1,
+    "marks": 1,
+    "prompt": "MAX moves at the root. Utilities are measured for MAX. What is the minimax value?",
+    "options": [
+      "$8$",
+      "$6$",
+      "$5$",
+      "$3$"
+    ],
+    "answer": "C",
+    "solution": "MIN can hold the left branch to $3$ and the right to $5$. MAX chooses the larger guarantee, $5$.",
+    "pitfall": "Selecting the highest leaf directly",
+    "figure": {
+      "path": "illustrations/A3-01.svg",
+      "description": "MAX root with MIN children. Leaf utilities by child from left to right: 3,8; 5,6."
+    }
+  },
+  {
+    "id": "A3-02",
+    "skill": "Minimum backup",
+    "level": 1,
+    "marks": 1,
+    "prompt": "At a MIN node, terminal successors give MAX the utilities $7,-2,9,0$. What value is backed up to the parent?",
+    "options": [],
+    "answer": "-2",
+    "solution": "MIN chooses the least utility for MAX, which is $-2$. No sign change is needed because the payoffs use one perspective.",
+    "pitfall": "Negating the minimum"
+  },
+  {
+    "id": "A3-03",
+    "skill": "Game assumptions",
+    "level": 1,
+    "marks": 1,
+    "prompt": "In standard minimax for a finite deterministic two-player zero-sum game with perfect information, which statements hold?",
+    "options": [
+      "MIN selects a child with smallest backed-up value.",
+      "The root value assumes optimal play on both sides.",
+      "MAX selects a child with largest backed-up value.",
+      "MIN chooses uniformly at random."
+    ],
+    "answer": "ABC",
+    "solution": "Both players optimize opposite objectives using the same payoff scale. Chance averaging would model a different opponent.",
+    "pitfall": "Confusing an adversary with chance"
+  },
+  {
+    "id": "A3-04",
+    "skill": "Best action",
+    "level": 2,
+    "marks": 1,
+    "prompt": "MAX can choose L, M or R from left to right. The next player is MIN. Which action guarantees the largest utility to MAX?",
+    "options": [
+      "M",
+      "R",
+      "L and R tie for best",
+      "L"
+    ],
+    "answer": "A",
+    "solution": "The guaranteed values are $1$, $4$ and $3$. The middle action protects MAX against the opponent’s best response.",
+    "pitfall": "Optimizing the most favourable response",
+    "figure": {
+      "path": "illustrations/A3-04.svg",
+      "description": "MAX root with MIN children. Leaf utilities by child from left to right: 7,1; 4,5; 3,9."
+    }
+  },
+  {
+    "id": "A3-05",
+    "skill": "Search size",
+    "level": 2,
+    "marks": 1,
+    "prompt": "In a complete game tree each nonterminal position has $3$ legal moves and every game ends after $4$ moves. Without pruning or state reuse, how many terminal evaluations does minimax perform?",
+    "options": [],
+    "answer": "81",
+    "solution": "There are three choices at each of four plies, giving $3^4=81$ leaves. Internal backups do not evaluate terminal positions.",
+    "pitfall": "Counting internal nodes as leaves"
+  },
+  {
+    "id": "A3-06",
+    "skill": "Leaf sensitivity",
+    "level": 2,
+    "marks": 1,
+    "prompt": "In the shown MAX-rooted game tree, which individual changes strictly increase the root value? Apply each independently. Leaf numbers run from left to right starting at $1$.",
+    "options": [
+      "Raise leaf $4$ to $9$.",
+      "Raise leaf $3$ to $5$.",
+      "Raise leaf $1$ to $5$.",
+      "Raise leaf $2$ to $10$."
+    ],
+    "answer": "BC",
+    "solution": "The current minima are $2$ and $4$. Raising either limiting leaf to $5$ makes its branch worth $5$. Raising a nonlimiting leaf leaves both minima unchanged.",
+    "pitfall": "Assuming every improved leaf helps MAX",
+    "figure": {
+      "path": "illustrations/A3-06.svg",
+      "description": "MAX root with MIN children. Leaf utilities by child from left to right: 2,7; 4,6."
+    }
+  },
+  {
+    "id": "A3-07",
+    "skill": "First cutoff",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Alpha-beta searches the MAX-rooted tree left to right with initially unbounded limits. Which leaf is the first skipped? Number leaves from $1$ on the left.",
+    "options": [
+      "$3$",
+      "$6$",
+      "$2$",
+      "$4$"
+    ],
+    "answer": "D",
+    "solution": "The first subtree establishes $5$. Seeing $3$ at the next MIN node caps that branch at $3$, so its second leaf, number $4$, is skipped.",
+    "pitfall": "Skipping the leaf that establishes the cutoff",
+    "figure": {
+      "path": "illustrations/A3-07.svg",
+      "description": "MAX root with MIN children. Leaf utilities by child from left to right: 5,7; 3,9; 8,6."
+    }
+  },
+  {
+    "id": "A3-08",
+    "skill": "Equality pruning",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Run alpha-beta left to right on this MAX-rooted tree with an initially open window. Cut off whenever $\\alpha\\ge\\beta$. How many leaves are evaluated?",
+    "options": [],
+    "answer": "5",
+    "solution": "The left subtree takes two evaluations and sets alpha to $4$. The middle subtree stops after its first $4$. Both right leaves are needed. Total $2+1+2=5$.",
+    "pitfall": "Using strict inequality for cutoffs",
+    "figure": {
+      "path": "illustrations/A3-08.svg",
+      "description": "MAX root with MIN children. Leaf utilities by child from left to right: 4,8; 4,9; 6,7."
+    }
+  },
+  {
+    "id": "A3-09",
+    "skill": "Move ordering",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Consider full-depth alpha-beta search with an initially unbounded window on a finite deterministic game tree. Which quantities can change when children are reordered? Ties are resolved by taking the first optimal action encountered.",
+    "options": [
+      "The terminal utilities assigned by the game rules",
+      "The number of leaves examined",
+      "The exact root minimax value",
+      "The chosen move when several optimal moves tie"
+    ],
+    "answer": "BD",
+    "solution": "Reordering can establish useful bounds earlier or expose a different tied action first. It changes neither the payoff rules nor the root minimax value.",
+    "pitfall": "Assuming all aspects of the traversal are invariant"
+  },
+  {
+    "id": "A3-10",
+    "skill": "Deeper backup",
+    "level": 4,
+    "marks": 2,
+    "prompt": "The root is MIN, its children are MAX and their children are MIN. The leaves from left to right are $8,3,6,5,2,9,7,4$. Every internal node has two children. What is the root value?",
+    "options": [
+      "$3$",
+      "$4$",
+      "$7$",
+      "$5$"
+    ],
+    "answer": "B",
+    "solution": "The four bottom MIN nodes give $3,5,2,4$. MAX then gives $5$ and $4$. The root takes the smaller value, $4$.",
+    "pitfall": "Starting backups with the root player"
+  },
+  {
+    "id": "A3-11",
+    "skill": "Ideal ordering",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A MAX root has four MIN children, each with five terminal children. Every leaf utility is distinct. With ideal move ordering and an initially unbounded window, what is the least number of leaf evaluations needed by ordinary alpha-beta?",
+    "options": [],
+    "answer": "8",
+    "solution": "Evaluate the best MIN branch first. Its five leaves are required. For each of the three remaining branches put its minimum first, proving it cannot beat the incumbent in one evaluation. Total $5+3=8$.",
+    "pitfall": "Expecting a cutoff in the first subtree"
+  },
+  {
+    "id": "A3-12",
+    "skill": "Truncated search",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A depth-limited minimax search evaluates nonterminal cutoff nodes using an estimate from MAX’s perspective. Which statements are true?",
+    "options": [
+      "Exact true minimax values at every cutoff recover the true root value.",
+      "Alpha-beta with identical cutoff evaluations preserves the truncated root value.",
+      "An inaccurate estimate can change the chosen move.",
+      "Increasing depth by one always improves the selected move’s true value."
+    ],
+    "answer": "ABC",
+    "solution": "Alpha-beta preserves the value of the tree it receives. Exact boundary values propagate exactly. Approximation errors may reverse action rankings, even at a deeper boundary.",
+    "pitfall": "Assuming more depth always repairs a poor evaluation"
+  },
+  {
+    "id": "A3-13",
+    "skill": "Changing the opponent",
+    "level": 5,
+    "marks": 2,
+    "prompt": "At the MAX root the left and right actions lead to the two opponent nodes shown. Suppose the opponent now selects uniformly between its two replies. What is the increase in MAX’s optimal expected payoff relative to the original minimax guarantee?",
+    "options": [
+      "$7$",
+      "$2$",
+      "$1$",
+      "$5$"
+    ],
+    "answer": "B",
+    "solution": "Against MIN the best guarantee is $5$. Under uniform replies the means are $7$ and $6$, so MAX switches to the left. The gain is $7-5=2$.",
+    "pitfall": "Keeping the original move fixed",
+    "figure": {
+      "path": "illustrations/A3-13.svg",
+      "description": "MAX root with MIN children. Leaf utilities by child from left to right: 0,14; 5,7."
+    }
+  },
+  {
+    "id": "A3-14",
+    "skill": "Random pruning",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A MAX root has two MIN children. The left one is searched first and returns $6$. The right child’s four leaf utilities $2,5,8,9$ are visited in uniformly random order. With alpha-beta pruning, what is the expected number of right-side leaf evaluations? Round to three decimal places.",
+    "options": [],
+    "answer": "1.667",
+    "solution": "A second leaf is needed with probability $2/4$. A third is needed only if both high leaves come first, with probability $(2/4)(1/3)$. A fourth is impossible. The mean is $1+1/2+1/6=5/3$.",
+    "pitfall": "Averaging the best and worst orders"
+  },
+  {
+    "id": "A3-15",
+    "skill": "Bound interpretation",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A MIN node is entered with $\\alpha=7$ and $\\beta=+\\infty$. Its first child has exact value $5$. Two unevaluated children have arbitrary real utilities. Which conclusions are justified?",
+    "options": [
+      "The node’s true value is exactly $5$.",
+      "The node’s true value is at most $5$.",
+      "The other children may be pruned when only the root value is needed.",
+      "The true value could be negative."
+    ],
+    "answer": "BCD",
+    "solution": "The first value bounds the minimum from above, already below the ancestor’s guarantee. A later child could lower it below zero. The cutoff proves enough for the root without proving equality.",
+    "pitfall": "Treating a cutoff bound as an exact value"
+  }
+]

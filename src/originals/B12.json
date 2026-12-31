@@ -1,0 +1,225 @@
+[
+  {
+    "id": "B12-01",
+    "skill": "Min–max scaling",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A feature ranges from $20$ to $60$. What does $30$ become under linear min–max scaling to $[0,1]$?",
+    "options": [
+      "$0.75$",
+      "$0.15$",
+      "$0.5$",
+      "$0.25$"
+    ],
+    "answer": "D",
+    "solution": "The value lies $10$ units into a range of $40$. The scaled value is $10/40=0.25$.",
+    "pitfall": "Dividing by the maximum alone"
+  },
+  {
+    "id": "B12-02",
+    "skill": "Standardization",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A feature has mean $40$ and standard deviation $6$. What is the z-score of $31$?",
+    "options": [],
+    "answer": "-1.5",
+    "solution": "The signed deviation is $31-40=-9$. Dividing by $6$ yields $-1.5$.",
+    "pitfall": "Using absolute distance"
+  },
+  {
+    "id": "B12-03",
+    "skill": "Linear rescaling",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A nonconstant feature is transformed by $y=3x+7$. Which properties are preserved?",
+    "options": [
+      "Ordering of values",
+      "Numerical variance",
+      "Number of distinct values",
+      "Equality of values"
+    ],
+    "answer": "ACD",
+    "solution": "Differences are multiplied by three, preserving order and ties. The map is injective, while variance is multiplied by nine.",
+    "pitfall": "Assuming a shift and a scale have identical effects"
+  },
+  {
+    "id": "B12-04",
+    "skill": "Equal widths",
+    "level": 2,
+    "marks": 1,
+    "prompt": "The interval from $0$ to $100$ is divided into five equal-width bins numbered from $1$. Each bin includes its left endpoint and only the last includes its right endpoint. Which bin contains $40$?",
+    "options": [
+      "$3$",
+      "$1$",
+      "$4$",
+      "$2$"
+    ],
+    "answer": "A",
+    "solution": "Width is $20$. The second bin excludes $40$ and the third begins there, so $40$ falls in bin $3$.",
+    "pitfall": "Assigning a boundary twice"
+  },
+  {
+    "id": "B12-05",
+    "skill": "Equal frequencies",
+    "level": 2,
+    "marks": 1,
+    "prompt": "The sorted data are $2,3,6,9,12,18,20,25,30$. Split them into three consecutive equal-frequency bins. What is the median of the second bin?",
+    "options": [],
+    "answer": "12",
+    "solution": "The middle bin contains $9,12,18$. Its central observation is $12$.",
+    "pitfall": "Using equal-width cut points"
+  },
+  {
+    "id": "B12-06",
+    "skill": "Sampling designs",
+    "level": 2,
+    "marks": 1,
+    "prompt": "Which statements are true for standard probability sampling?",
+    "options": [
+      "A convenience sample necessarily gives all units equal inclusion probability.",
+      "Sampling with replacement can repeat units.",
+      "Stratified sampling can ensure representation of each nonempty stratum.",
+      "Simple random sampling without replacement cannot select the same unit twice."
+    ],
+    "answer": "BCD",
+    "solution": "Removing units prevents repeat selection. Positive quotas can cover every stratum. Replacement permits recurrence, while convenience does not guarantee uniform inclusion.",
+    "pitfall": "Treating equal values as the same unit"
+  },
+  {
+    "id": "B12-07",
+    "skill": "Training statistics",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Training data range from $10$ to $50$. A test observation equals $60$. Apply the training min–max transformation to $[0,1]$ without clipping. What is the result?",
+    "options": [
+      "$0.8$",
+      "$1.2$",
+      "$1.25$",
+      "$1$"
+    ],
+    "answer": "C",
+    "solution": "The transform gives $(60-10)/(50-10)=1.25$. A new value beyond the training maximum can exceed one.",
+    "pitfall": "Refitting on the test observation"
+  },
+  {
+    "id": "B12-08",
+    "skill": "Run-length encoding",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A stream has runs shown in order. Each original symbol uses one byte and each encoded run stores one byte for the symbol and one for the count. How many bytes are saved?",
+    "options": [],
+    "answer": "13",
+    "solution": "The stream has $8+2+5+6=21$ symbols. Four pairs need eight bytes, saving $13$. The A runs are separated.",
+    "pitfall": "Combining nonadjacent runs",
+    "figure": {
+      "path": "illustrations/B12-08.svg",
+      "description": "Columns: Symbol, Count. Rows: A, 8; B, 2; A, 5; C, 6."
+    }
+  },
+  {
+    "id": "B12-09",
+    "skill": "Discretization",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A fixed binning rule replaces each continuous value by its ordered interval number. Which effects are possible?",
+    "options": [
+      "Different cut points can change frequencies.",
+      "A smaller observation can receive a larger bin number than a larger observation when bins increase left to right.",
+      "Distinct observations can become equal.",
+      "Within-bin distances can be lost."
+    ],
+    "answer": "ACD",
+    "solution": "Ordered bins define a nondecreasing map. They collapse within-bin differences and changing boundaries can move observations, but order cannot reverse.",
+    "pitfall": "Mistaking monotonicity for invertibility"
+  },
+  {
+    "id": "B12-10",
+    "skill": "Stratified mean",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Two strata have population shares $0.8$ and $0.2$. Equal-sized samples give stratum means $10$ and $40$. Which estimate uses the known population shares?",
+    "options": [
+      "$34$",
+      "$16$",
+      "$30$",
+      "$25$"
+    ],
+    "answer": "B",
+    "solution": "Weighting by population gives $0.8(10)+0.2(40)=16$. The unweighted mean of $25$ reflects the balanced sample instead.",
+    "pitfall": "Weighting by sample size"
+  },
+  {
+    "id": "B12-11",
+    "skill": "Dictionary storage",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A column has $1000$ entries drawn from $16$ distinct eight-byte strings. Store each string once and bit-pack fixed-length codes of minimum width. Ignore all other metadata. How many bytes are required?",
+    "options": [],
+    "answer": "628",
+    "solution": "The dictionary takes $16(8)=128$ bytes. Four bits per entry use $500$ bytes, giving $628$ in total.",
+    "pitfall": "Forgetting the dictionary itself"
+  },
+  {
+    "id": "B12-12",
+    "skill": "Outliers",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A dataset of nonnegative measurements includes $0$ and several positive values. Append a single value larger than the old maximum and refit min–max scaling to $[0,1]$. Which claims hold?",
+    "options": [
+      "Zero remains zero.",
+      "The old maximum now maps below $1$.",
+      "Distances between distinct original scaled values shrink.",
+      "The ordering of the original values reverses."
+    ],
+    "answer": "ABC",
+    "solution": "The minimum stays zero and the positive range increases. All old scaled values are multiplied by the same positive factor below one, preserving order and shrinking gaps.",
+    "pitfall": "Assuming preprocessing is fixed after refitting"
+  },
+  {
+    "id": "B12-13",
+    "skill": "Sampling risk",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A population of ten records contains exactly two anomalies. Three records are sampled uniformly without replacement. What is the probability of missing both anomalies?",
+    "options": [
+      "$7/15$",
+      "$64/125$",
+      "$8/15$",
+      "$1/5$"
+    ],
+    "answer": "A",
+    "solution": "There are $\\binom83=56$ anomaly-free triples out of $\\binom{10}3=120$. Their ratio is $7/15$. Independent draws would give a different result.",
+    "pitfall": "Using replacement probabilities"
+  },
+  {
+    "id": "B12-14",
+    "skill": "Quantization error",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Replace every value by the mean of its indicated bin. What is the total squared reconstruction error over both bins?",
+    "options": [],
+    "answer": "16",
+    "solution": "The means are $4$ and $10$. The first contributes $4+0+4=8$ and the second $4+4=8$. Total error is $16$.",
+    "pitfall": "Using a single global mean",
+    "figure": {
+      "path": "illustrations/B12-14.svg",
+      "description": "Columns: Bin, Values. Rows: L, 2 4 6; H, 8 12."
+    }
+  },
+  {
+    "id": "B12-15",
+    "skill": "Compression guarantees",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Consider lossless encoding of every possible binary string of length n, where $n>0$ is fixed and known to the decoder. Codeword boundaries are supplied separately. Which claims hold?",
+    "options": [
+      "Distinct inputs must have distinct codewords.",
+      "Every input can be shortened by at least one bit simultaneously.",
+      "Some inputs can be shortened if others may stay long or grow.",
+      "The original fixed-length strings themselves form a valid lossless code."
+    ],
+    "answer": "ACD",
+    "solution": "Only $2^n-1$ shorter strings exist for $2^n$ inputs. A one-to-one code can shorten selected inputs, but cannot shorten all. A shared codeword would make decoding ambiguous. Keeping the original strings is the identity code.",
+    "pitfall": "Assuming compressibility is universal"
+  }
+]

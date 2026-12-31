@@ -1,0 +1,245 @@
+[
+  {
+    "id": "G7-01",
+    "skill": "Perimeter",
+    "level": 1,
+    "marks": 1,
+    "prompt": "The sides of the rectangular garden are labelled in metres. How many metres of fencing enclose it completely?",
+    "options": [
+      "$40$",
+      "$80$",
+      "$13$",
+      "$26$"
+    ],
+    "answer": "D",
+    "solution": "The two lengths and two widths total $2(8+5)=26$ metres. Their product would measure area.",
+    "pitfall": "Using area instead of perimeter",
+    "figure": {
+      "path": "illustrations/G7-01.svg",
+      "description": "Rectangle 8 metres wide and 5 metres tall."
+    }
+  },
+  {
+    "id": "G7-02",
+    "skill": "Triangle area",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A triangle has base $14$ cm and corresponding perpendicular height $9$ cm. What is its area in square centimetres?",
+    "options": [],
+    "answer": "63",
+    "solution": "The triangle occupies half that area, giving $14(9)/2=63$ square centimetres.",
+    "pitfall": "Using an adjacent side as height"
+  },
+  {
+    "id": "G7-03",
+    "skill": "Angle pairs",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Two straight lines intersect as shown. Which labelled angles have the stated values?",
+    "options": [
+      "Angle A is $115$ degrees.",
+      "Angle A is $65$ degrees.",
+      "Angle B is $115$ degrees.",
+      "Angle C is $115$ degrees."
+    ],
+    "answer": "BCD",
+    "solution": "A is opposite the marked angle, so both are $65$ degrees. Each neighbouring angle is $180-65=115$ degrees.",
+    "pitfall": "Confusing adjacent and opposite angles",
+    "figure": {
+      "path": "illustrations/G7-03.svg",
+      "description": "Intersecting lines. Clockwise sectors from the upper right: 65 degrees, B, A, C."
+    }
+  },
+  {
+    "id": "G7-04",
+    "skill": "Diagonal",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A rectangular screen is $12$ cm wide and $5$ cm high. What is its diagonal length in centimetres?",
+    "options": [
+      "$13$",
+      "$7$",
+      "$60$",
+      "$17$"
+    ],
+    "answer": "A",
+    "solution": "The square of the diagonal is $12^2+5^2=169$. Length is positive, so it is $13$ cm.",
+    "pitfall": "Adding perpendicular lengths"
+  },
+  {
+    "id": "G7-05",
+    "skill": "Cylinder",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A closed cylindrical can has radius $3$ cm and height $8$ cm. Its volume is $k\\pi$ cubic centimetres. Find k.",
+    "options": [],
+    "answer": "72",
+    "solution": "The base has area $9\\pi$. Multiplying by $8$ gives $72\\pi$, hence $k=72$.",
+    "pitfall": "Using circumference for the base area"
+  },
+  {
+    "id": "G7-06",
+    "skill": "Scaling",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A solid cube has its edge length tripled. Which quantities change by the stated factors?",
+    "options": [
+      "Volume increases by a factor of $27$.",
+      "The space diagonal increases by a factor of $9$.",
+      "Face area increases by a factor of $9$.",
+      "Total edge length triples."
+    ],
+    "answer": "ACD",
+    "solution": "Lengths, including diagonals, scale by $3$. Areas scale by $3^2=9$ and volumes by $3^3=27$.",
+    "pitfall": "Squaring the factor for a diagonal"
+  },
+  {
+    "id": "G7-07",
+    "skill": "Shaded area",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A circle is inscribed in a square of side $10$ cm. What is the area inside the square but outside the circle, in square centimetres?",
+    "options": [
+      "$100-100\\pi$",
+      "$100-25\\pi$",
+      "$100-10\\pi$",
+      "$25\\pi$"
+    ],
+    "answer": "B",
+    "solution": "The circle has radius $5$ and area $25\\pi$. Subtracting it from the square’s $100$ gives $100-25\\pi$.",
+    "pitfall": "Taking the diameter as radius",
+    "figure": {
+      "path": "illustrations/G7-07.svg",
+      "description": "A square of side 10 cm with an inscribed circle. The four corner regions outside the circle are shaded."
+    }
+  },
+  {
+    "id": "G7-08",
+    "skill": "Similar triangles",
+    "level": 3,
+    "marks": 2,
+    "prompt": "In the figure, DE is parallel to BC. The lengths AD, DB and DE are $6$, $4$ and $9$ cm respectively. Find BC in centimetres.",
+    "options": [],
+    "answer": "15",
+    "solution": "Parallel sides give similar triangles ADE and ABC. Since $AD/AB=6/10=DE/BC$, the base is $9(10)/6=15$ cm.",
+    "pitfall": "Using DB instead of AB",
+    "figure": {
+      "path": "illustrations/G7-08.svg",
+      "description": "Triangle ABC with A at top, D on AB and E on AC. DE is parallel to BC. AD 6, DB 4, DE 9."
+    }
+  },
+  {
+    "id": "G7-09",
+    "skill": "Polygon angles",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Which statements hold for a regular hexagon of side length s?",
+    "options": [
+      "Its longest diagonal has length $2s$.",
+      "Each interior angle is $120$ degrees.",
+      "Its area is $3s^2$.",
+      "Its perimeter is $6s$."
+    ],
+    "answer": "ABD",
+    "solution": "The six triangles are equilateral. Two central radii span the longest diagonal. Each interior angle combines two $60$-degree angles. The area is $6(\\sqrt3/4)s^2$, not $3s^2$.",
+    "pitfall": "Treating each component as a right triangle"
+  },
+  {
+    "id": "G7-10",
+    "skill": "Walkway",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A uniform path $2$ m wide runs inside all four edges of a $20$ m by $14$ m rectangular plot. What area in square metres does the path cover?",
+    "options": [
+      "$120$",
+      "$160$",
+      "$136$",
+      "$68$"
+    ],
+    "answer": "A",
+    "solution": "Removing $2$ m at each end of both dimensions leaves a $16\\times10$ rectangle. The difference is $280-160=120$.",
+    "pitfall": "Counting corner squares twice",
+    "figure": {
+      "path": "illustrations/G7-10.svg",
+      "description": "Outer rectangle 20 by 14 m, with a uniform shaded 2 m inner border."
+    }
+  },
+  {
+    "id": "G7-11",
+    "skill": "Surface change",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Two solid cubes, each of edge $4$ cm, are glued together along one full face of each. What is the exposed surface area in square centimetres?",
+    "options": [],
+    "answer": "160",
+    "solution": "Two of the twelve square faces become internal. The remaining ten each have area $16$, giving $160$ square centimetres.",
+    "pitfall": "Removing only one face"
+  },
+  {
+    "id": "G7-12",
+    "skill": "Tangent geometry",
+    "level": 4,
+    "marks": 2,
+    "prompt": "PA and PB touch a circle with centre O at A and B. The smaller angle AOB is $110$ degrees. Which statements follow?",
+    "options": [
+      "Angle OPA is $55$ degrees.",
+      "Angle APB is $70$ degrees.",
+      "$OA$ is perpendicular to $PA$.",
+      "$PA=PB$"
+    ],
+    "answer": "BCD",
+    "solution": "The tangent lengths agree and the radii meet them at right angles. The angle at P is $360-180-110=70$ degrees. OP bisects it, giving $35$ degrees at OPA.",
+    "pitfall": "Bisecting the angle at the wrong vertex",
+    "figure": {
+      "path": "illustrations/G7-12.svg",
+      "description": "Circle with centre O. Tangents from P meet the circle at A and B. The angle AOB is 110 degrees."
+    }
+  },
+  {
+    "id": "G7-13",
+    "skill": "Folded cylinder",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A rectangular sheet $12$ cm by $18$ cm can be rolled without overlap into two cylinders. What is the ratio of the volume with circumference $18$ cm to that with circumference $12$ cm?",
+    "options": [
+      "$2/3$",
+      "$1$",
+      "$3/2$",
+      "$9/4$"
+    ],
+    "answer": "C",
+    "solution": "Volume is proportional to circumference squared times height. The ratio is $(18/12)^2(12/18)=3/2$.",
+    "pitfall": "Holding the height fixed"
+  },
+  {
+    "id": "G7-14",
+    "skill": "Incircle",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A right triangle has legs $20$ cm and $21$ cm. Find the radius in centimetres of its inscribed circle.",
+    "options": [],
+    "answer": "6",
+    "solution": "The hypotenuse is $29$, giving semiperimeter $35$. Joining the incenter to the vertices gives three triangles of common height r. Thus $35r=210$, so $r=6$.",
+    "pitfall": "Using the circumradius formula"
+  },
+  {
+    "id": "G7-15",
+    "skill": "Midpoint quadrilateral",
+    "level": 5,
+    "marks": 2,
+    "prompt": "The side midpoints of a nondegenerate convex quadrilateral are joined in cyclic order. Which properties always hold for the new quadrilateral?",
+    "options": [
+      "It is a parallelogram.",
+      "Its area is half the original area.",
+      "Each side is parallel to a diagonal of the original.",
+      "It is a rectangle."
+    ],
+    "answer": "ABC",
+    "solution": "Each new side is half a parallel diagonal, giving equal and parallel opposite sides. The four corner triangles each have one quarter of their corresponding full triangle’s area. Those full triangles together cover the original twice, so half remains. The diagonals need not be perpendicular.",
+    "pitfall": "Assuming a special shape for the original",
+    "figure": {
+      "path": "illustrations/G7-15.svg",
+      "description": "Convex quadrilateral with its four edge midpoints joined successively."
+    }
+  }
+]

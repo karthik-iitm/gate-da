@@ -40,8 +40,8 @@ export default function Home({ onReset }) {
             Practice <ArrowRight />
           </span>
           <p>
-            {originals.length + previous.length} questions across GATE DA
-            subjects. Choose from {originals.length} originals and{" "}
+            {(originals.length + previous.length).toLocaleString("en-IN")} questions across all eight GATE DA subjects. Choose from{" "}
+            {originals.length.toLocaleString("en-IN")} originals and{" "}
             {previous.length} previous-year questions.
           </p>
         </a>

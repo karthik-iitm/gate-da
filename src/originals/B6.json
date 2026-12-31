@@ -1,0 +1,217 @@
+[
+  {
+    "id": "B6-01",
+    "skill": "Primary keys",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Which constraint must every SQL primary key satisfy?",
+    "options": [
+      "Always generated automatically",
+      "Unique and non-null",
+      "Always a single attribute",
+      "Unique only among non-null rows"
+    ],
+    "answer": "B",
+    "solution": "No two rows may share a key and no component may be NULL. A key may be composite and supplied manually.",
+    "pitfall": "Equating keys with serial numbers"
+  },
+  {
+    "id": "B6-02",
+    "skill": "Valid references",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Parent IDs are $2$, $4$ and $7$. A nullable child foreign key is tested separately with $2$, $3$, $4$, $7$ and NULL. How many proposed inserts pass this constraint?",
+    "options": [],
+    "answer": "4",
+    "solution": "Three values match parent rows. NULL needs no match for this optional single-column reference. Only $3$ fails.",
+    "pitfall": "Rejecting optional references"
+  },
+  {
+    "id": "B6-03",
+    "skill": "Composite identity",
+    "level": 1,
+    "marks": 1,
+    "prompt": "An enrolment table has primary key (student, course) and no other constraints. Which are allowed?",
+    "options": [
+      "A row with NULL course",
+      "Repeated identical pairs",
+      "One student in several courses",
+      "Several students in one course"
+    ],
+    "answer": "CD",
+    "solution": "Either component can repeat across distinct pairs. The full pair cannot repeat, and neither component may be NULL.",
+    "pitfall": "Imposing individual uniqueness"
+  },
+  {
+    "id": "B6-04",
+    "skill": "Restricted delete",
+    "level": 2,
+    "marks": 1,
+    "prompt": "An invoice references a customer using ON DELETE RESTRICT. A customer still has an invoice. What happens when that customer alone is deleted?",
+    "options": [
+      "Deletion fails.",
+      "The invoice becomes an orphan.",
+      "The invoice is removed.",
+      "The customer reference becomes NULL."
+    ],
+    "answer": "A",
+    "solution": "RESTRICT blocks removal of a referenced row while a dependent remains. It does not modify the invoice.",
+    "pitfall": "Assuming automatic cascading"
+  },
+  {
+    "id": "B6-05",
+    "skill": "Cascading rows",
+    "level": 2,
+    "marks": 1,
+    "prompt": "One author owns $3$ posts with $2$, $4$ and $1$ comments respectively. Both ownership links cascade on deletion and each child has one owner. How many rows disappear when this author is deleted, including the author?",
+    "options": [],
+    "answer": "11",
+    "solution": "There are $7$ comments, $3$ posts and one author. Cascading down both links removes $11$ rows.",
+    "pitfall": "Omitting the initiating row"
+  },
+  {
+    "id": "B6-06",
+    "skill": "Check predicates",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A nullable integer x has the sole SQL check $x>0$. Which values pass?",
+    "options": [
+      "$1$",
+      "NULL",
+      "$0$",
+      "$12$"
+    ],
+    "answer": "ABD",
+    "solution": "NULL produces UNKNOWN, which passes CHECK. Both positive values pass, while zero produces FALSE.",
+    "pitfall": "Using WHERE semantics"
+  },
+  {
+    "id": "B6-07",
+    "skill": "Composite reference",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A foreign key (a,b) uses MATCH SIMPLE. Its only parent keys are $(1,2)$ and $(3,4)$. Both child columns are nullable. Which child is rejected?",
+    "options": [
+      "$(1,\\mathrm{NULL})$",
+      "$(3,4)$",
+      "$(1,4)$",
+      "$(\\mathrm{NULL},9)$"
+    ],
+    "answer": "C",
+    "solution": "The complete pair $(1,4)$ is missing even though each value occurs. A NULL component exempts a MATCH SIMPLE reference from matching.",
+    "pitfall": "Checking components independently"
+  },
+  {
+    "id": "B6-08",
+    "skill": "Update propagation",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Parent IDs are $1$ and $2$. Five child rows reference $1$ and three reference $2$. A successful ON UPDATE CASCADE changes parent ID $1$ to $9$. How many child foreign key fields change?",
+    "options": [],
+    "answer": "5",
+    "solution": "All five references to $1$ become $9$. The other three still refer to $2$. The parent field itself is excluded.",
+    "pitfall": "Counting the parent update"
+  },
+  {
+    "id": "B6-09",
+    "skill": "Referential actions",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A child reference is mandatory and has a NOT NULL constraint. A parent with dependent rows is deleted. Assume immediate enforcement and no other links. Which statements hold?",
+    "options": [
+      "RESTRICT blocks deletion.",
+      "SET NULL can leave the children unchanged with the old key.",
+      "SET NULL cannot successfully leave NULL references.",
+      "CASCADE can remove the children."
+    ],
+    "answer": "ACD",
+    "solution": "CASCADE removes dependent rows. RESTRICT forbids the action. SET NULL conflicts with the mandatory column and cannot simply ignore the deletion.",
+    "pitfall": "Considering only the foreign key"
+  },
+  {
+    "id": "B6-10",
+    "skill": "Deferred checks",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Two empty tables require each new row to reference a row in the other table. Both foreign keys are deferred until commit. IDs are known in advance. Which transaction can succeed?",
+    "options": [
+      "Insert only one row and commit.",
+      "Insert both rows referencing nonexistent third rows and commit.",
+      "Insert mutually referencing rows and commit together.",
+      "Commit one row before inserting the other."
+    ],
+    "answer": "C",
+    "solution": "The mutual pair satisfies both references at commit despite temporary incompleteness. Each other proposal still has a missing target when checked.",
+    "pitfall": "Checking a deferred rule too early"
+  },
+  {
+    "id": "B6-11",
+    "skill": "Valid pairs",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A self-referencing employee table has four distinct IDs. Each employee must choose exactly one manager from these IDs, excluding themselves. Cycles are permitted. How many complete manager assignments satisfy the rules?",
+    "options": [],
+    "answer": "81",
+    "solution": "Each employee can choose any of three others. No restriction couples their choices, yielding $3^4=81$.",
+    "pitfall": "Assuming a tree is required"
+  },
+  {
+    "id": "B6-12",
+    "skill": "Composite consistency",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Each order stores a customer ID and a shipping address ID. Addresses have primary key (customer ID, address ID). Which statements hold for non-null order fields?",
+    "options": [
+      "The composite reference excludes an address that exists only under another customer.",
+      "A reference to Customers alone guarantees address ownership.",
+      "Different customers may reuse a local address ID.",
+      "A composite foreign key to Addresses enforces ownership."
+    ],
+    "answer": "ACD",
+    "solution": "The pair must match one address row. A customer check alone cannot validate the second field. Local IDs can repeat across different owners.",
+    "pitfall": "Validating existence without ownership"
+  },
+  {
+    "id": "B6-13",
+    "skill": "Shared descendants",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Two departments each own one project. An assignment references one project and one employee, cascading on deletion of either. Each project has three assignments and two employees work on both. Deleting both departments cascades to projects. How many employee rows are deleted if there are no other links?",
+    "options": [
+      "$2$",
+      "$4$",
+      "$6$",
+      "$0$"
+    ],
+    "answer": "D",
+    "solution": "Projects and then assignments disappear. Employees are also parents of assignments, so deleting assignments does not delete employees.",
+    "pitfall": "Cascading from child to parent"
+  },
+  {
+    "id": "B6-14",
+    "skill": "Remaining states",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Three labelled children must each reference one of three labelled parents. Every parent can have at most two children. How many valid assignments exist?",
+    "options": [],
+    "answer": "24",
+    "solution": "There are $3^3=27$ functions. Exactly three send every child to the same parent, leaving $24$.",
+    "pitfall": "Requiring every parent to participate"
+  },
+  {
+    "id": "B6-15",
+    "skill": "Match modes",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Consider a two-column nullable foreign key under standard SQL MATCH FULL. Which rules hold when no other constraints apply?",
+    "options": [
+      "Two NULLs are permitted.",
+      "A fully specified pair must match one parent row.",
+      "Replacing MATCH FULL with MATCH SIMPLE can admit more rows.",
+      "Exactly one NULL is permitted if the other value appears in a parent row."
+    ],
+    "answer": "ABC",
+    "solution": "MATCH FULL permits complete absence or a complete valid reference. Partial NULLs are forbidden even if the known component occurs. MATCH SIMPLE relaxes this case.",
+    "pitfall": "Assuming all match modes agree"
+  }
+]

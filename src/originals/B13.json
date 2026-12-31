@@ -1,0 +1,225 @@
+[
+  {
+    "id": "B13-01",
+    "skill": "Star layout",
+    "level": 1,
+    "marks": 1,
+    "prompt": "The central Sales table links directly to the displayed descriptive tables. No dimension links to another. Which schema is shown?",
+    "options": [
+      "Star",
+      "Fact constellation with several fact tables",
+      "Snowflake with normalized geography",
+      "Single flat table"
+    ],
+    "answer": "A",
+    "solution": "One central fact table connects directly to independent dimensions. There is neither a dimension branch nor another fact table.",
+    "pitfall": "Calling every multidimensional schema a snowflake",
+    "figure": {
+      "path": "illustrations/B13-01.svg",
+      "description": "Sales connects directly to Date, Store and Product. No other links."
+    }
+  },
+  {
+    "id": "B13-02",
+    "skill": "Cube capacity",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A sales cube has $12$ months, $5$ stores and $8$ products. How many possible base cells exist before considering sparsity?",
+    "options": [],
+    "answer": "480",
+    "solution": "The independent coordinates yield $12(5)(8)=480$ combinations. Some may have no sales.",
+    "pitfall": "Counting occupied cells only"
+  },
+  {
+    "id": "B13-03",
+    "skill": "Fact grain",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Each sales fact row represents one invoice line. Which attributes can vary across lines of the same invoice under ordinary retail rules?",
+    "options": [
+      "Product sold",
+      "The invoice identifier itself",
+      "Line quantity",
+      "Line number"
+    ],
+    "answer": "ACD",
+    "solution": "An invoice can contain different products and quantities distinguished by line number. Its identifier stays fixed across all its lines.",
+    "pitfall": "Mixing header and line grain"
+  },
+  {
+    "id": "B13-04",
+    "skill": "Snowflake",
+    "level": 2,
+    "marks": 1,
+    "prompt": "The Store dimension now points to a separate City table, which points to Region. Product still links directly to Sales. What has this change introduced?",
+    "options": [
+      "A mandatory change of fact grain",
+      "A second fact table",
+      "A new sales measure",
+      "Snowflaking of the store dimension"
+    ],
+    "answer": "D",
+    "solution": "Splitting location attributes into related dimension tables is snowflaking. No sales event or measure has been added.",
+    "pitfall": "Confusing dimension normalization with aggregation"
+  },
+  {
+    "id": "B13-05",
+    "skill": "Sparse cube",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A cube has $20$ products, $10$ locations and $30$ dates. Exactly $450$ base cells have records. What percentage of possible base cells is occupied?",
+    "options": [],
+    "answer": "7.5",
+    "solution": "The cube has $6000$ possible cells. Thus $100(450/6000)=7.5$ percent are occupied.",
+    "pitfall": "Reporting the empty fraction"
+  },
+  {
+    "id": "B13-06",
+    "skill": "Dimension roles",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A shipment fact has order-date and ship-date keys, both referencing a common Date table. Which statements hold?",
+    "options": [
+      "Both keys can use the same calendar definitions.",
+      "Date plays two roles.",
+      "Separate aliases can distinguish the roles in a query.",
+      "The two dates must be equal."
+    ],
+    "answer": "ABC",
+    "solution": "Role-playing dimensions reuse definitions while allowing distinct dates. An alias for each join separates order and shipping attributes.",
+    "pitfall": "Equating shared domains with identical values"
+  },
+  {
+    "id": "B13-07",
+    "skill": "Cuboid count",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A full cube has four dimensions. For each dimension a grouping either keeps its base level or aggregates it to ALL. How many distinct grouping sets exist, including the grand total?",
+    "options": [
+      "$16$",
+      "$8$",
+      "$4$",
+      "$15$"
+    ],
+    "answer": "A",
+    "solution": "There are $2^4=16$ subsets of retained dimensions. The empty subset is the grand total.",
+    "pitfall": "Omitting the empty grouping"
+  },
+  {
+    "id": "B13-08",
+    "skill": "Dimension versions",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A customer dimension initially has $800$ current rows. Under type-$2$ history tracking, $60$ customers change once and a different $10$ change twice. No new customers enter. How many rows exist after all changes?",
+    "options": [],
+    "answer": "880",
+    "solution": "Every change appends one version without deleting the old one. The table gains $60+2(10)=80$ rows for a total of $880$.",
+    "pitfall": "Counting only changed customers"
+  },
+  {
+    "id": "B13-09",
+    "skill": "Fact constellation",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Sales and Returns are independent fact tables sharing conformed Date and Product dimensions. Which statements hold?",
+    "options": [
+      "They can have different grains.",
+      "Sharing dimensions forces a one-to-one correspondence between facts.",
+      "Aggregating both to a common product–day grain can support comparison.",
+      "A direct join on product alone may multiply records."
+    ],
+    "answer": "ACD",
+    "solution": "Conformed dimensions provide common meanings without pairing events. A raw join can create all combinations. Aggregating each side first avoids multiplication at the comparison grain.",
+    "pitfall": "Treating shared dimensions as unique fact keys"
+  },
+  {
+    "id": "B13-10",
+    "skill": "Factless events",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A warehouse records each student’s attendance at a scheduled session exactly once when present. Which design supports attendance counts without storing an explicit numeric measure?",
+    "options": [
+      "One row per course without student information",
+      "One row per calendar month",
+      "One row per student without session information",
+      "One row per attending student–session pair"
+    ],
+    "answer": "D",
+    "solution": "A factless attendance table represents the event by row existence. Counting those rows gives attendance. The coarser choices lose the event identity.",
+    "pitfall": "Assuming every fact requires a numeric measure"
+  },
+  {
+    "id": "B13-11",
+    "skill": "Full cube size",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A dense base cube has dimensions of sizes $3$, $4$ and $5$. Materialize all groupings, allowing each coordinate its base values or one distinct ALL marker. How many cells exist across all groupings?",
+    "options": [],
+    "answer": "120",
+    "solution": "Each cell chooses among $4$, $5$ and $6$ coordinate values respectively. Their product is $120$, including the all-ALL cell.",
+    "pitfall": "Counting grouping sets instead of cells"
+  },
+  {
+    "id": "B13-12",
+    "skill": "History joins",
+    "level": 4,
+    "marks": 2,
+    "prompt": "Customer versions use half-open validity intervals $[s,e)$. When joining by customer ID and event time, which statements about matching versions are true?",
+    "options": [
+      "Nonoverlap guarantees at most one match.",
+      "Joining only on customer ID is sufficient for a multiversion customer.",
+      "Adjacent versions can share a boundary without double matching.",
+      "Coverage of all event times guarantees at least one match."
+    ],
+    "answer": "ACD",
+    "solution": "An end is excluded and the next start is included. Coverage avoids gaps at event times and nonoverlap prevents duplicate matches. An ID alone can match historical rows.",
+    "pitfall": "Using inclusive endpoints on both versions"
+  },
+  {
+    "id": "B13-13",
+    "skill": "Bridge allocation",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A sale of $120$ is linked to two campaigns. The bridge gives weights $0.25$ and $0.75$. Which pair of campaign revenues respects the allocation and preserves the original total?",
+    "options": [
+      "$30$ and $90$",
+      "$30$ and $120$",
+      "$60$ and $60$",
+      "$120$ and $120$"
+    ],
+    "answer": "A",
+    "solution": "The two products are $120(0.25)=30$ and $120(0.75)=90$. Equal splitting preserves the total but ignores the stated weights.",
+    "pitfall": "Counting full revenue for each campaign"
+  },
+  {
+    "id": "B13-14",
+    "skill": "Sparse subtotals",
+    "level": 5,
+    "marks": 2,
+    "prompt": "The table lists all occupied product–store cells. A cube emits one row per occupied base cell, one per represented product, one per represented store and one grand total. How many rows are emitted?",
+    "options": [],
+    "answer": "12",
+    "solution": "There are five base pairs, three products and three stores. Including the grand total gives $5+3+3+1=12$.",
+    "pitfall": "Filling unoccupied base cells",
+    "figure": {
+      "path": "illustrations/B13-14.svg",
+      "description": "Columns: Product, Store. Rows: A, X; A, Y; B, Y; C, X; C, Z."
+    }
+  },
+  {
+    "id": "B13-15",
+    "skill": "Aggregate reuse",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A materialized table stores total sales amount and transaction count by day and store. Every store belongs to one fixed region and each transaction is assigned to one store and day. Which results can always be recovered?",
+    "options": [
+      "Daily sales totals across stores",
+      "Monthly average transaction amount per region with positive count",
+      "Number of distinct customers per region",
+      "Monthly regional sales totals"
+    ],
+    "answer": "ABD",
+    "solution": "Add amounts and counts over disjoint groups, then divide to recover a transaction mean. Customer overlap cannot be reconstructed without customer information.",
+    "pitfall": "Averaging daily averages without weights"
+  }
+]

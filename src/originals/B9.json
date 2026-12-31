@@ -1,0 +1,217 @@
+[
+  {
+    "id": "B9-01",
+    "skill": "Heap files",
+    "level": 1,
+    "marks": 1,
+    "prompt": "Which organization permits insertion into any available data page without maintaining a key order?",
+    "options": [
+      "Sorted array of records",
+      "Clustered file ordered by key",
+      "Sorted sequential file",
+      "Unordered heap"
+    ],
+    "answer": "D",
+    "solution": "Heap records have no required sort order. A free-space directory can point directly to a suitable page.",
+    "pitfall": "Confusing a heap file with a priority queue"
+  },
+  {
+    "id": "B9-02",
+    "skill": "Blocking factor",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A page holds $4096$ bytes including a $96$-byte header. Records are $150$ bytes each and cannot span pages. There is no other overhead. How many fit?",
+    "options": [],
+    "answer": "26",
+    "solution": "The usable space is $4000$ bytes. Since $26(150)=3900$ and $27(150)=4050$, the capacity is $26$.",
+    "pitfall": "Rounding to nearest"
+  },
+  {
+    "id": "B9-03",
+    "skill": "Sequential scans",
+    "level": 1,
+    "marks": 1,
+    "prompt": "A heap of $80$ pages has no index or ordering. Each page read costs one I/O and the cache starts empty. Which claims hold?",
+    "options": [
+      "Proving an arbitrary key absent can require $80$ reads.",
+      "A successful search can finish on the first page.",
+      "Binary search on page numbers is guaranteed to find a key.",
+      "A full scan reads $80$ pages."
+    ],
+    "answer": "ABD",
+    "solution": "Page position gives no key information. An early match is possible, but in the worst case every page must be inspected.",
+    "pitfall": "Assuming page numbers order the keys"
+  },
+  {
+    "id": "B9-04",
+    "skill": "Last page",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A packed file stores $101$ records with $10$ records per page and no spanning. How many data pages are used?",
+    "options": [
+      "$11$",
+      "$10$",
+      "$101$",
+      "$100$"
+    ],
+    "answer": "A",
+    "solution": "Ten pages hold $100$ records. One more record requires its own page, giving $11$.",
+    "pitfall": "Dropping a remainder"
+  },
+  {
+    "id": "B9-05",
+    "skill": "Wasted space",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A file packs $60$ unspanned records of $300$ bytes into $1024$-byte pages without headers. How many unused bytes are there in total?",
+    "options": [],
+    "answer": "2480",
+    "solution": "Each page holds three records and leaves $1024-900=124$ bytes. Twenty pages waste $20(124)=2480$ bytes.",
+    "pitfall": "Treating unused tails as contiguous"
+  },
+  {
+    "id": "B9-06",
+    "skill": "Slotted pages",
+    "level": 2,
+    "marks": 1,
+    "prompt": "A record ID consists of a page number and a stable slot number. Which operations can preserve that ID without forwarding pointers?",
+    "options": [
+      "Moving the record to another page and removing its old slot",
+      "Compacting the page while keeping slot numbers",
+      "Growing the record inside its page while updating the slot",
+      "Moving the record inside its page and updating the slot"
+    ],
+    "answer": "BCD",
+    "solution": "A slot can track a new offset on the same page. Moving away and removing the slot invalidates the original page and slot pair.",
+    "pitfall": "Treating offsets as permanent IDs"
+  },
+  {
+    "id": "B9-07",
+    "skill": "Binary search",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A sorted file has $127$ pages with disjoint ordered key ranges. One probe reads a middle page and compares the target to its range. What is the worst-case number of probes using balanced binary search?",
+    "options": [
+      "$8$",
+      "$6$",
+      "$127$",
+      "$7$"
+    ],
+    "answer": "D",
+    "solution": "The remaining sizes can be $127,63,31,15,7,3,1$. Probing each gives seven reads, since $127=2^7-1$.",
+    "pitfall": "Omitting the final page"
+  },
+  {
+    "id": "B9-08",
+    "skill": "Slot overhead",
+    "level": 3,
+    "marks": 2,
+    "prompt": "A $4096$-byte page reserves $64$ bytes for its header. Each $100$-byte record needs a separate $4$-byte slot. How many such records can be stored?",
+    "options": [],
+    "answer": "38",
+    "solution": "Usable space is $4032$ bytes. Each record consumes $104$ bytes, so $38$ need $3952$ while $39$ need $4056$.",
+    "pitfall": "Charging a single slot"
+  },
+  {
+    "id": "B9-09",
+    "skill": "Spanning",
+    "level": 3,
+    "marks": 2,
+    "prompt": "Compare tightly packed spanned records with unspanned storage using the same page size and no fragment overhead. Which claims hold?",
+    "options": [
+      "A record can require multiple page reads.",
+      "Spanning always strictly reduces page count.",
+      "A record larger than a page can be represented by spanning.",
+      "Spanning can reduce unused tails."
+    ],
+    "answer": "ACD",
+    "solution": "Fragments can fill otherwise wasted space and support long records. Reading across a boundary may cost extra. Exact fits need no fewer pages.",
+    "pitfall": "Assuming a strict saving"
+  },
+  {
+    "id": "B9-10",
+    "skill": "Successful lookup",
+    "level": 4,
+    "marks": 2,
+    "prompt": "An unordered file has nine equally full pages. A uniformly chosen existing unique key is sought by scanning from the first page. What is the expected number of pages read?",
+    "options": [
+      "$9$",
+      "$5$",
+      "$4.5$",
+      "$4$"
+    ],
+    "answer": "B",
+    "solution": "The target page is uniform from $1$ to $9$. Its mean position is $(1+9)/2=5$.",
+    "pitfall": "Starting the cost at zero"
+  },
+  {
+    "id": "B9-11",
+    "skill": "Boundary crossings",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A packed byte stream contains $20$ records of $150$ bytes starting at a page boundary. Pages hold $400$ bytes without headers. How many records cross a page boundary?",
+    "options": [],
+    "answer": "5",
+    "solution": "The seven internal boundaries are multiples of $400$ through $2800$. Those at $1200$ and $2400$ are also multiples of $150$. Only the other five split records.",
+    "pitfall": "Counting exact endpoints"
+  },
+  {
+    "id": "B9-12",
+    "skill": "Sorted placement",
+    "level": 4,
+    "marks": 2,
+    "prompt": "A dense sorted file preserves global key order without overflow pages. Which operations can require moving existing records?",
+    "options": [
+      "Deleting a middle row while keeping every nonfinal page packed",
+      "Changing the smallest key to a new maximum",
+      "Inserting a new smallest key into a full first page",
+      "Reading the minimum key"
+    ],
+    "answer": "ABC",
+    "solution": "Insertion may propagate displaced records. A changed key can need relocation and a packed deletion may pull records forward. A read alone leaves positions unchanged.",
+    "pitfall": "Ignoring packing requirements"
+  },
+  {
+    "id": "B9-13",
+    "skill": "Range scan",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A packed sorted file holds $40$ rows per page. A qualifying range starts at the 36th row of a page and contains $85$ consecutive rows. Once the start page is known, how many distinct data pages contain qualifying rows?",
+    "options": [
+      "$2$",
+      "$5$",
+      "$3$",
+      "$4$"
+    ],
+    "answer": "C",
+    "solution": "Five rows fit before the boundary. The remaining $80$ exactly fill two more pages, for three total.",
+    "pitfall": "Using a zero-based offset"
+  },
+  {
+    "id": "B9-14",
+    "skill": "Repacking",
+    "level": 5,
+    "marks": 2,
+    "prompt": "A file has $960$ records of $100$ bytes, stored $8$ per page. A new layout uses $1024$-byte pages with $24$-byte headers and $5$-byte slots per record, without spanning. How many fewer pages does a full repack need?",
+    "options": [],
+    "answer": "13",
+    "solution": "The old layout needs $120$ pages. Each new page fits nine records because $9(105)=945$. The new count is $\\lceil960/9\\rceil=107$, saving $13$.",
+    "pitfall": "Rounding down the file size"
+  },
+  {
+    "id": "B9-15",
+    "skill": "Mixed pages",
+    "level": 5,
+    "marks": 2,
+    "prompt": "Each page holds $1000$ usable bytes. A file contains ten $600$-byte records and ten $400$-byte records. No record spans pages. Which statements hold?",
+    "options": [
+      "Fewer than ten pages are impossible.",
+      "Ten pages suffice if records may be reordered.",
+      "Every order yields the same next-fit page count.",
+      "Packing all large records first then all small ones by next-fit uses $15$ pages."
+    ],
+    "answer": "ABD",
+    "solution": "The byte total requires ten pages, attained by pairing sizes. Large records first use ten pages, the last also takes one small record, and nine small ones need five more. Alternating sizes uses ten.",
+    "pitfall": "Assuming byte totals always determine packing"
+  }
+]
