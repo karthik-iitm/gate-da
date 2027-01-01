@@ -58,7 +58,7 @@ export default function Home({ onReset }) {
         <a href="#Tests">
           <span>Mock papers <ArrowRight /></span>
           <p>
-            Take Mock 01 (Difficult) in untimed practice mode or sit a
+            Choose from five papers (one Easy, two Medium and two Hard). Practise without a timer or sit a
             three-hour exam with a scorecard and subject breakdown.
           </p>
         </a>
@@ -116,7 +116,7 @@ export default function Home({ onReset }) {
               <h3>Take a mock exam</h3>
               <p>
                 Open <a href="#Tests">Mock papers</a> and choose a mode.
-                Both use the same 65 questions, starting with 10 General
+                Both modes use the chosen paper’s 65 questions, starting with 10 General
                 Aptitude questions followed by 55 mixed technical questions.
                 Practice lets you check each answer immediately. In exam mode,
                 the timer keeps running even if you leave. Submit or let time

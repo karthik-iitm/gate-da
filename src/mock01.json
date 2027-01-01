@@ -1,7 +1,7 @@
 {
   "id": "mock01",
   "title": "Mock 01",
-  "difficulty": "Difficult",
+  "difficulty": "Hard",
   "minutes": 180,
   "questions": [
     {

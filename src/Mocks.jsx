@@ -1,15 +1,17 @@
 import { BookOpen, Timer, ArrowRight } from "lucide-react";
 import { topics, subjects, day, grade } from "./content";
-import paper from "./mock01.json";
-export { paper };
-const papers = [paper];
-export const mockBank = paper.questions.map(q => [
+const files = import.meta.glob("./mock[0-9][0-9].json", {eager:true, import:"default"});
+export const papers = Object.keys(files).sort().map(file=>files[file]);
+export const getPaper = id => papers.find(p=>p.id===id) ?? papers[0];
+const banks = Object.fromEntries(papers.map(p=>[p.id,p.questions.map(q => [
   q.id, topics[q.topicCode][0], q.marks, q.prompt, q.options, q.answer, q.solution,
   { format:q.format, level:q.level, pitfall:q.pitfall, related:[] }
-]);
-const max = paper.questions.reduce((sum,q)=>sum+q.marks,0);
+])]));
+export const bankFor = id => banks[getPaper(id).id];
+const total = paper => paper.questions.reduce((sum,q)=>sum+q.marks,0);
 
 export function scoreExam(test) {
+  const paper=getPaper(test.paperId);
   const answers = {}, breakdown = {};
   let thirds=0, answered=0, correctCount=0;
   for(const q of paper.questions){
@@ -27,19 +29,27 @@ export function scoreExam(test) {
     if(correct) correctCount++;
     answers[q.id]={value,correct,solved:correct,attempts:value?1:0};
   }
-  return {answers,breakdown,answered,correctCount,score:thirds/3,day:day(),expired:Date.now()>=test.end};
+  return {paperId:paper.id,answers,breakdown,answered,correctCount,score:thirds/3,day:day(),expired:Date.now()>=test.end};
 }
 import {validNumber} from "./content";
 
-export function Catalogue({drill,test,tests,start,open}) {
+export function Catalogue({paper,choose,drill,test,tests,start,open}) {
+  const max=total(paper);
   return <>
     <div className="row mockCount">
       <strong>{papers.length} mock {papers.length===1?"paper":"papers"} available</strong>
-      <small>Difficulty scale · Easy / Moderate / Difficult</small>
+      <small>{test?"Submit the active exam to unlock the other papers.":"Select a paper, then choose a mode."}</small>
+    </div>
+    <div className="paperPicker" role="group" aria-label="Choose a mock paper">
+      {papers.map(p=><button key={p.id} aria-pressed={paper.id===p.id}
+        disabled={!!test && paper.id!==p.id} onClick={()=>choose(p.id)}>
+        <strong>{p.title}</strong>
+        <span className="difficulty" data-level={p.difficulty}>{p.difficulty}</span>
+      </button>)}
     </div>
     <section>
-      <div className="row"><h2>{paper.title}</h2><span className="difficulty">{paper.difficulty}</span></div>
-      <p>{mockBank.length} questions · {max} marks · General Aptitude and all seven DA subjects</p>
+      <div className="row"><h2>{paper.title}</h2><small>{paper.difficulty}</small></div>
+      <p>{paper.questions.length} questions · {max} marks · General Aptitude and all seven DA subjects</p>
       <div className="mockModes">
         <div>
           <h3><BookOpen/> Practice mode</h3>
@@ -57,18 +67,19 @@ export function Catalogue({drill,test,tests,start,open}) {
     </section>
     {tests.length>0 && !test && <section><h2>Exam history</h2>
       {tests.map((x,j)=><button className="row item" key={j} onClick={()=>open(j)}>
-        Attempt {tests.length-j} · {x.day} <b>{x.score.toFixed(2)} / {max}</b> Scorecard <ArrowRight/>
+        {getPaper(x.paperId).title} · Attempt {tests.length-j} · {x.day} <b>{x.score.toFixed(2)} / {total(getPaper(x.paperId))}</b> Scorecard <ArrowRight/>
       </button>)}
     </section>}
   </>;
 }
 
 export function Scorecard({x,show}){
+  const paper=getPaper(x.paperId), max=total(paper);
   return <>
     <section>
       <div className="row"><strong>{paper.title} · {paper.difficulty}</strong><small>{x.day} · {x.expired?"Time expired":"Submitted"}</small></div>
       <h2 className="mockTotal">{x.score.toFixed(2)} <small>/ {max}</small></h2>
-      <p>{x.correctCount} correct · {x.answered-x.correctCount} incorrect · {mockBank.length-x.answered} skipped</p>
+      <p>{x.correctCount} correct · {x.answered-x.correctCount} incorrect · {paper.questions.length-x.answered} skipped</p>
     </section>
     <section>
       <h2>Marks by subject</h2>

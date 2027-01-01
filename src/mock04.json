@@ -1,0 +1,1003 @@
+{
+  "id": "mock04",
+  "title": "Mock 04",
+  "difficulty": "Medium",
+  "minutes": 180,
+  "questions": [
+    {
+      "id": "Mock04-Q01",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "G1",
+      "prompt": "Choose the correct completion. “Had the guard noticed the leak, she ___ the valve immediately.”",
+      "options": [
+        "would close yesterday",
+        "will close",
+        "had closed",
+        "would have closed"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "“Had she noticed” means “if she had noticed”. This unreal past condition calls for “would have closed” in the result.",
+      "pitfall": "Using a future result for a missed past action"
+    },
+    {
+      "id": "Mock04-Q02",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "G2",
+      "prompt": "Which word best replaces “sporadic” in “Sporadic interruptions made the call difficult”?",
+      "options": [
+        "Continuous",
+        "Predictable",
+        "Intermittent",
+        "Deliberate"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "Sporadic events occur at irregular intervals. Intermittent best captures those breaks without claiming anyone caused them deliberately.",
+      "pitfall": "Inferring intention"
+    },
+    {
+      "id": "Mock04-Q03",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "G3",
+      "prompt": "All submitted designs were tested. Some tested designs failed. What follows with certainty?",
+      "options": [
+        "All tested designs were submitted.",
+        "Every submission passed.",
+        "Some submitted designs failed.",
+        "At least one design was tested."
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "The failure statement guarantees a tested design exists. It might have been submitted or might come from outside the submission pool, so submission outcomes remain unknown.",
+      "pitfall": "Assuming only submissions were tested"
+    },
+    {
+      "id": "Mock04-Q04",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "G5",
+      "prompt": "A map uses the scale $1:25000$. What actual distance in kilometres corresponds to $6$ cm?",
+      "options": [
+        "$150$",
+        "$0.15$",
+        "$1.5$",
+        "$15$"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "The distance is $6(25000)=150000$ cm. Dividing by $100000$ cm per kilometre gives $1.5$ km.",
+      "pitfall": "Converting to metres only"
+    },
+    {
+      "id": "Mock04-Q05",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "G6",
+      "prompt": "A sequence obeys $a_{n+1}=2a_n-1$ with $a_1=3$. Find $a_5$.",
+      "options": [
+        "$31$",
+        "$63$",
+        "$33$",
+        "$17$"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "The successive terms are $3,5,9,17,33$. Each step doubles the preceding term and subtracts one.",
+      "pitfall": "Making five updates"
+    },
+    {
+      "id": "Mock04-Q06",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "G7",
+      "prompt": "A solid metal sphere of radius $6$ cm is melted into spheres of radius $2$ cm without loss. How many small spheres are formed?",
+      "options": [
+        "$9$",
+        "$27$",
+        "$36$",
+        "$3$"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "The common factor $4\\pi/3$ cancels from the volume ratio. The count is $(6/2)^3=27$.",
+      "pitfall": "Comparing surface areas"
+    },
+    {
+      "id": "Mock04-Q07",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "G8",
+      "prompt": "An urn holds three black and five white tokens. Two are drawn uniformly without replacement. Given the first was white, what is the probability the second is black?",
+      "options": [
+        "$2/7$",
+        "$15/56$",
+        "$3/8$",
+        "$3/7$"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "There are seven remaining tokens, including all three black tokens. The conditional probability is $3/7$.",
+      "pitfall": "Multiplying by the probability of the given event"
+    },
+    {
+      "id": "Mock04-Q08",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "G4",
+      "prompt": "A shop sold $30$ percent more units in May than in April but received $10$ percent less per unit. Relative to April, how did revenue change?",
+      "options": [
+        "Increased by $20$ percent",
+        "Decreased by $13$ percent",
+        "Increased by $17$ percent",
+        "Increased by $27$ percent"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "The revenue multiplier is $1.3(0.9)=1.17$, so revenue increased by $17$ percent.",
+      "pitfall": "Adding the signed percentages"
+    },
+    {
+      "id": "Mock04-Q09",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "G9",
+      "prompt": "There are three closed boxes labeled Apples, Oranges and Mixed. Each label is wrong. One box contains only apples, one only oranges and one both. An apple is drawn from the box labeled Mixed. What is in the box labeled Oranges?",
+      "options": [
+        "Both fruits",
+        "Only oranges",
+        "Only apples",
+        "Cannot be determined"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "The Mixed label is false, so the observed apple identifies an all-apple box. The Oranges label cannot contain only oranges and apples alone are taken. It must contain both.",
+      "pitfall": "Assuming one sample identifies a mixture"
+    },
+    {
+      "id": "Mock04-Q10",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "G10",
+      "prompt": "A cube is painted on all faces and cut into $125$ identical smaller cubes. How many have exactly one painted face?",
+      "options": [
+        "$36$",
+        "$60$",
+        "$98$",
+        "$54$"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "Five cubes fit per edge. Each face has a $3\\times3$ interior after excluding edges. Six such interiors give $6(9)=54$.",
+      "pitfall": "Counting edge cubes"
+    },
+    {
+      "id": "Mock04-Q11",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "M7",
+      "prompt": "The two nearest neighbors have responses $3$ and $9$ at distances $1$ and $3$. What does normalized inverse-square weighting predict?",
+      "options": [
+        "$6$",
+        "$3.6$",
+        "$8.4$",
+        "$4.5$"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "Weights are proportional to $9:1$. The weighted mean is $(9(3)+9)/10=3.6$.",
+      "pitfall": "Using inverse distance instead"
+    },
+    {
+      "id": "Mock04-Q12",
+      "marks": 1,
+      "level": 3,
+      "topicCode": "A4",
+      "prompt": "Which formulas are tautologies?",
+      "options": [
+        "$(p\\lor q)\\Rightarrow q$",
+        "$(p\\land q)\\Rightarrow p$",
+        "$p\\Rightarrow q$",
+        "$p\\lor\\neg p$"
+      ],
+      "format": "MSQ",
+      "answer": "BD",
+      "solution": "Excluded middle always holds, and a conjunction implies either conjunct. The suggested assignment falsifies both other implications.",
+      "pitfall": "Checking only the all-true row"
+    },
+    {
+      "id": "Mock04-Q13",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "M4",
+      "prompt": "A full-rank regression design has $40$ rows and six columns including its intercept. What are the residual degrees of freedom?",
+      "options": [
+        "$34$",
+        "$35$",
+        "$33$",
+        "$6$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "The fitted subspace has dimension six. Its orthogonal complement has dimension $40-6=34$.",
+      "pitfall": "Subtracting an additional intercept"
+    },
+    {
+      "id": "Mock04-Q14",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "C4",
+      "prompt": "For $f(x)=\\ln(1+e^{2x})$, find $f'(0)$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "1",
+      "solution": "The chain rule gives $2e^{2x}/(1+e^{2x})$. At zero this is $2/2=1$.",
+      "pitfall": "Dropping the inner factor"
+    },
+    {
+      "id": "Mock04-Q15",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "P25",
+      "prompt": "A contingency table with four rows and five columns has positive margins and no structural zeros. How many degrees of freedom does the usual independence test have?",
+      "options": [
+        "$12$",
+        "$19$",
+        "$20$",
+        "$9$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "The first three rows and four columns can vary freely before the margins determine the rest. This gives $3(4)=12$.",
+      "pitfall": "Counting all cells independently"
+    },
+    {
+      "id": "Mock04-Q16",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "B11",
+      "prompt": "A fixed-width field represents $256$ valid categories and two separate special codes. What is its minimum width in bits?",
+      "options": [
+        "$16$",
+        "$8$",
+        "$9$",
+        "$10$"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "There are $258$ patterns. Eight bits provide $256$, while nine provide $512$. Thus nine are necessary and sufficient.",
+      "pitfall": "Forgetting the special codes"
+    },
+    {
+      "id": "Mock04-Q17",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "D1",
+      "prompt": "What does this Python expression evaluate to?\n`len({1, True, 1.0, \"1\", False, 0})`",
+      "options": [
+        "$6$",
+        "$3$",
+        "$2$",
+        "$4$"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "The numeric values $1$, `True` and `1.0` coincide. Zero and `False` coincide. The string `\"1\"` is separate, giving three elements.",
+      "pitfall": "Counting distinct types"
+    },
+    {
+      "id": "Mock04-Q18",
+      "marks": 1,
+      "level": 3,
+      "topicCode": "L10",
+      "prompt": "Which row operations on a real square matrix always preserve rank?",
+      "options": [
+        "Add twice one row to another.",
+        "Scale a row by a nonzero number.",
+        "Replace a row with zero.",
+        "Exchange two rows."
+      ],
+      "format": "MSQ",
+      "answer": "ABD",
+      "solution": "Swapping, adding and nonzero scaling each have an inverse. Zeroing a row of an identity matrix loses a pivot, reducing rank.",
+      "pitfall": "Confusing rank preservation with determinant preservation"
+    },
+    {
+      "id": "Mock04-Q19",
+      "marks": 1,
+      "level": 3,
+      "topicCode": "D11",
+      "prompt": "Which standard ascending sorts are stable under the stated implementations?",
+      "options": [
+        "Selection sort swapping the first minimum with the first unsorted item",
+        "Bubble sort swapping only inverted adjacent keys",
+        "Merge sort choosing the right half first on ties",
+        "Insertion sort shifting strictly greater keys"
+      ],
+      "format": "MSQ",
+      "answer": "BD",
+      "solution": "Strict shifts and adjacent strict swaps preserve tie order. Selection on $[2_a,2_b,1]$ reverses the twos. Choosing the right half first reverses equal keys across a merge.",
+      "pitfall": "Ignoring identities of equal keys"
+    },
+    {
+      "id": "Mock04-Q20",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "P20",
+      "prompt": "Independent standard normal variables $Z_1,\\ldots,Z_6$ are observed. Which distribution describes $\\sum_{i=1}^6(Z_i-\\bar Z)^2$?",
+      "options": [
+        "$\\chi^2_6$",
+        "$t_5$",
+        "$6\\chi^2_5$",
+        "$\\chi^2_5$"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "Centering removes the direction of the all-ones vector. The other five orthonormal coordinates remain independent standard normals, giving $\\chi^2_5$.",
+      "pitfall": "Counting the removed direction"
+    },
+    {
+      "id": "Mock04-Q21",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "D4",
+      "prompt": "What value does a stack evaluator return for the postfix expression below?\n`9 3 1 + 2 * -`",
+      "options": [
+        "$10$",
+        "$1$",
+        "$-1$",
+        "$40$"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "First compute $3+1=4$, then $4(2)=8$. Subtract from the retained $9$ to obtain $1$.",
+      "pitfall": "Reversing subtraction"
+    },
+    {
+      "id": "Mock04-Q22",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "L13",
+      "prompt": "A matrix of size $6\\times 9$ has rank $5$. Find the dimension of the kernel of its transpose.",
+      "options": [
+        "$4$",
+        "$3$",
+        "$1$",
+        "$5$"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "The transpose acts on $\\mathbb R^6$ and still has rank $5$. Rank-nullity leaves $6-5=1$.",
+      "pitfall": "Using the original column count"
+    },
+    {
+      "id": "Mock04-Q23",
+      "marks": 1,
+      "level": 3,
+      "topicCode": "B1",
+      "prompt": "Each invoice belongs to exactly one customer. A customer may have any number of invoices. Which statements follow?",
+      "options": [
+        "Customer participation is total.",
+        "A customer may have no invoices.",
+        "Every customer must have multiple invoices.",
+        "Invoice participation is total."
+      ],
+      "format": "MSQ",
+      "answer": "BD",
+      "solution": "Every invoice must participate in the relationship. A customer may have no invoices at all, so customer participation is optional and there is no minimum of two invoices.",
+      "pitfall": "Reversing mandatory participation"
+    },
+    {
+      "id": "Mock04-Q24",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "P23",
+      "prompt": "For a standard normal test statistic observed at $-1.5$, find the two-sided p-value using $\\Phi(1.5)=0.9332$.",
+      "options": [
+        "$0.0668$",
+        "$0.1336$",
+        "$0.9332$",
+        "$0.8664$"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "One tail has area $1-0.9332=0.0668$. By symmetry the two disjoint tails total $0.1336$.",
+      "pitfall": "Using only the lower tail"
+    },
+    {
+      "id": "Mock04-Q25",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "D8",
+      "prompt": "A table has $13$ buckets. Five keys all hash to bucket $6$ under separate chaining. How many key comparisons does an unsuccessful search in bucket $6$ require using a plain unsorted linked list?",
+      "options": [
+        "$6$",
+        "$1$",
+        "$5$",
+        "$13$"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "All five keys remain in the same bucket. Failure is established only after comparing all five. The null pointer is not a key.",
+      "pitfall": "Counting the final null test"
+    },
+    {
+      "id": "Mock04-Q26",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "A1",
+      "prompt": "Uniform-cost search first enqueues a goal at cost $11$. A pending state at cost $4$ has a direct edge of cost $3$ to that goal. There are no other routes. What cost should the search return?",
+      "options": [
+        "$11$",
+        "$7$",
+        "$4$",
+        "$3$"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "The state at $4$ leaves before the goal. Its edge improves the goal to $4+3=7$, which becomes the returned cost.",
+      "pitfall": "Stopping at generation"
+    },
+    {
+      "id": "Mock04-Q27",
+      "marks": 1,
+      "level": 3,
+      "topicCode": "M5",
+      "prompt": "Which statements hold for ridge regression minimizing $\\Vert y-Xb\\Vert ^2+\\lambda\\Vert b\\Vert ^2$ with $\\lambda>0$?",
+      "options": [
+        "Every irrelevant feature receives exactly zero weight.",
+        "The coefficient norm is penalized.",
+        "The minimizer is unique.",
+        "The coefficients must all be positive."
+      ],
+      "format": "MSQ",
+      "answer": "BC",
+      "solution": "Adding $\\lambda I$ makes $X^TX+\\lambda I$ positive definite. The squared norm penalizes magnitude irrespective of sign and does not generally force exact zeros.",
+      "pitfall": "Confusing ridge with sparse selection"
+    },
+    {
+      "id": "Mock04-Q28",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "A8",
+      "prompt": "Four likelihood-weighted samples have weights $1,2,3,4$. The query is true only for the second and fourth samples. Find its self-normalized estimate.",
+      "options": [],
+      "format": "NAT",
+      "answer": "0.6",
+      "solution": "The favorable weight is $2+4=6$ out of $1+2+3+4=10$, giving $0.6$.",
+      "pitfall": "Counting samples equally"
+    },
+    {
+      "id": "Mock04-Q29",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "M11",
+      "prompt": "A binary split sends $20$ examples to a pure leaf and $60$ to a leaf with Gini impurity $0.4$. Find the weighted child impurity.",
+      "options": [],
+      "format": "NAT",
+      "answer": "0.3",
+      "solution": "The pure leaf contributes zero. The other contributes $(60/80)(0.4)=0.3$.",
+      "pitfall": "Taking an unweighted average"
+    },
+    {
+      "id": "Mock04-Q30",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "B4",
+      "prompt": "Which variables occur free in $R(x)\\land\\exists y(S(y)\\land y.a=x.a)\\land T(z)$?",
+      "options": [
+        "$x,z$",
+        "$x,y$",
+        "$x,y,z$",
+        "$y$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "Only occurrences of $y$ lie under a quantifier binding their variable. Both $x$ and $z$ remain free.",
+      "pitfall": "Treating relation membership as a quantifier"
+    },
+    {
+      "id": "Mock04-Q31",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "P10",
+      "prompt": "A fair spinner shows an integer from $2$ through $9$ inclusive. Find the expected square of its value.",
+      "options": [],
+      "format": "NAT",
+      "answer": "35.5",
+      "solution": "The squares sum to $4+9+16+25+36+49+64+81=284$. Dividing by eight gives $35.5$.",
+      "pitfall": "Squaring the mean"
+    },
+    {
+      "id": "Mock04-Q32",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "C1",
+      "prompt": "Find the domain of $f(x)=\\ln(9-x^2)$ over the reals.",
+      "options": [
+        "$(-3,3)$",
+        "$\\mathbb R$",
+        "$[-3,3]$",
+        "$(3,\\infty)$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "The inequality $9-x^2>0$ gives $x^2<9$, so both endpoints are excluded and the domain is $(-3,3)$.",
+      "pitfall": "Allowing zero inside the logarithm"
+    },
+    {
+      "id": "Mock04-Q33",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "L6",
+      "prompt": "A reflection about the line $y=x$ is followed by reflection about the horizontal axis. What is the image of $(2,-5)$?",
+      "options": [
+        "$(-2,-5)$",
+        "$(-5,-2)$",
+        "$(5,2)$",
+        "$(2,5)$"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "The first reflection swaps coordinates, giving $(-5,2)$. Negating the second coordinate yields $(-5,-2)$.",
+      "pitfall": "Reversing the reflections"
+    },
+    {
+      "id": "Mock04-Q34",
+      "marks": 1,
+      "level": 3,
+      "topicCode": "P19",
+      "prompt": "Which statements hold for a Student $t$ variable with five degrees of freedom?",
+      "options": [
+        "Its variance exceeds one.",
+        "It has bounded support.",
+        "Its density is asymmetric.",
+        "Its mean is zero."
+      ],
+      "format": "MSQ",
+      "answer": "AD",
+      "solution": "The density is symmetric on the whole real line. With five degrees of freedom the mean exists and is zero. The variance is $5/(5-2)=5/3$.",
+      "pitfall": "Using the standard normal variance"
+    },
+    {
+      "id": "Mock04-Q35",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "L4",
+      "prompt": "A block upper triangular matrix has square diagonal blocks with determinants $-3$ and $5$. Its upper-right block is arbitrary. Find its determinant.",
+      "options": [
+        "$-8$",
+        "$2$",
+        "$15$",
+        "$-15$"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "The zero lower-left block makes the determinant the product of the diagonal block determinants, $(-3)(5)=-15$.",
+      "pitfall": "Adding the two determinants"
+    },
+    {
+      "id": "Mock04-Q36",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "M14",
+      "prompt": "Let $h=\\max(0,wx-1)$ and $y=3h+2$. Find $\\partial y/\\partial w$ at $w=2,x=4$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "12",
+      "solution": "The gate input is $2(4)-1=7$, so its local slope is one. Multiplying by the input and output weight gives $4(3)=12$.",
+      "pitfall": "Differentiating with respect to the input"
+    },
+    {
+      "id": "Mock04-Q37",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "D15",
+      "prompt": "An undirected graph on eight vertices has components of sizes $4$, $3$ and $1$. A full DFS restarts when necessary. How many discovery edges are in its forest?",
+      "options": [
+        "$5$",
+        "$7$",
+        "$8$",
+        "$3$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "Each nonroot is discovered along one edge. There are three roots, leaving $8-3=5$ discovery edges.",
+      "pitfall": "Using a single spanning tree"
+    },
+    {
+      "id": "Mock04-Q38",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "M1",
+      "prompt": "A response equals $1$, $4$ or $20$ with probabilities $0.2,0.6,0.2$. Which constant prediction minimizes expected absolute error?",
+      "options": [
+        "$4$",
+        "$6.6$",
+        "$1$",
+        "$20$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "The cumulative probability crosses one half at $4$. This unique median minimizes absolute error. The mean $6.6$ minimizes squared error instead.",
+      "pitfall": "Using the mean for every loss"
+    },
+    {
+      "id": "Mock04-Q39",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "P1",
+      "prompt": "A committee of three is chosen uniformly from five engineers and four designers. Find the probability that exactly two are designers. Give a fraction in lowest terms by selecting one option.",
+      "options": [
+        "$2/7$",
+        "$5/21$",
+        "$3/7$",
+        "$5/14$"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "Choose two designers and one engineer in $\\binom42\\binom51=30$ ways. Divide by $\\binom93=84$ to get $5/14$.",
+      "pitfall": "Permuting the selected designers"
+    },
+    {
+      "id": "Mock04-Q40",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "B12",
+      "prompt": "A dataset has minimum $10$ and maximum $50$. A linear transformation maps them to $-1$ and $1$ respectively. Find the transformed value of $18$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "-0.6",
+      "solution": "The fraction is $(18-10)/40=0.2$. Move that fraction across the new width of $2$ from $-1$ to get $-1+0.4=-0.6$.",
+      "pitfall": "Forgetting the new lower endpoint"
+    },
+    {
+      "id": "Mock04-Q41",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "D10",
+      "prompt": "A binary search for the first index with value at least $7$ uses a half-open interval $[l,r)$ initialized to $[0,8)$. Set $m=\\lfloor(l+r)/2\\rfloor$, then $r=m$ if the value qualifies and $l=m+1$ otherwise. How many probes occur before $l=r$ on $[1,2,4,7,7,7,9,12]$?",
+      "options": [
+        "$3$",
+        "$4$",
+        "$2$",
+        "$1$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "Index $4$ qualifies, narrowing to $[0,4)$. Index $2$ fails, leaving $[3,4)$. Index $3$ qualifies and the bounds meet after three probes.",
+      "pitfall": "Stopping at the first equality"
+    },
+    {
+      "id": "Mock04-Q42",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "L2",
+      "prompt": "For what value of $k$ do $(1,1,0),(0,1,1),(2,k,3)$ fail to span $\\mathbb R^3$?",
+      "options": [
+        "$-1$",
+        "$1$",
+        "$6$",
+        "$5$"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "Matching the outer coordinates forces coefficients $2$ and $3$. The middle coordinate must then be $2+3=5$. The first two vectors are independent, so this is the only failure.",
+      "pitfall": "Matching only one coordinate"
+    },
+    {
+      "id": "Mock04-Q43",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "A5",
+      "prompt": "Over three named objects, how many different unary predicates satisfy $\\exists x\\,P(x)$ but fail $\\forall x\\,P(x)$?",
+      "options": [],
+      "format": "NAT",
+      "answer": "6",
+      "solution": "There are $2^3=8$ truth sets. Remove the empty and full sets to leave six.",
+      "pitfall": "Counting only singleton predicates"
+    },
+    {
+      "id": "Mock04-Q44",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "M8",
+      "prompt": "A Bernoulli naive Bayes class has eight training examples. A feature is present in two. Estimate its probability of presence using add-one smoothing.",
+      "options": [],
+      "format": "NAT",
+      "answer": "0.3",
+      "solution": "The presence count becomes $3$ and the absence count becomes $7$. The estimate is $3/(3+7)=0.3$.",
+      "pitfall": "Increasing the denominator only once"
+    },
+    {
+      "id": "Mock04-Q45",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "A7",
+      "prompt": "A binary root has probability $0.4$ of being true. Its two children are independent given the root. Their probabilities of being true are $0.8,0.5$ for a true root and $0.2,0.5$ otherwise. Find the probability both children are true.",
+      "options": [],
+      "format": "NAT",
+      "answer": "0.22",
+      "solution": "The conditional joint probabilities are $0.4$ and $0.1$. Weighting gives $0.4(0.4)+0.6(0.1)=0.22$.",
+      "pitfall": "Ignoring the false-root case"
+    },
+    {
+      "id": "Mock04-Q46",
+      "marks": 2,
+      "level": 4,
+      "topicCode": "L5",
+      "prompt": "Let $u=(1,2,2)^T$. Which facts hold for $P=uu^T/9$?",
+      "options": [
+        "$P^2=P$",
+        "$Pu=u$",
+        "$\\operatorname{rank}P=1$",
+        "$P$ is invertible."
+      ],
+      "format": "MSQ",
+      "answer": "ABC",
+      "solution": "Since $u^Tu=9$, multiplication gives $P^2=P$ and $Pu=u$. Every output is proportional to $u$, so the rank is one and the matrix is singular.",
+      "pitfall": "Assuming a nonzero diagonal implies invertibility"
+    },
+    {
+      "id": "Mock04-Q47",
+      "marks": 2,
+      "level": 4,
+      "topicCode": "C6",
+      "prompt": "For $f(x)=x^3-6x^2+9x$, which statements hold?",
+      "options": [
+        "There is a local maximum at $1$.",
+        "There is a local minimum at $3$.",
+        "The function increases throughout $(1,3)$.",
+        "The function is bounded below on $\\mathbb R$."
+      ],
+      "format": "MSQ",
+      "answer": "AB",
+      "solution": "The derivative $3(x-1)(x-3)$ changes from positive to negative at $1$ and back at $3$. The cubic tends to negative infinity on the far left.",
+      "pitfall": "Treating a local minimum as global"
+    },
+    {
+      "id": "Mock04-Q48",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "B3",
+      "prompt": "Enrollments are $(a,X),(a,Y),(b,X),(c,Y),(c,X),(c,Z)$. Divide this set by the course set $\\{X,Y\\}$. Which students remain?",
+      "options": [
+        "All three",
+        "a and c",
+        "b and c",
+        "a only"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "Both a and c have X and Y. Student b lacks Y. The extra Z for c is allowed by division.",
+      "pitfall": "Requiring an exact course set"
+    },
+    {
+      "id": "Mock04-Q49",
+      "marks": 2,
+      "level": 4,
+      "topicCode": "P24",
+      "prompt": "Eight paired differences have mean $3$ and sample variance $8$. For a paired t-test against zero, which statements hold under independent normal differences?",
+      "options": [
+        "The standard error is $1$.",
+        "The statistic is $3$.",
+        "The null reference law has $7$ degrees of freedom.",
+        "There are $14$ degrees of freedom."
+      ],
+      "format": "MSQ",
+      "answer": "ABC",
+      "solution": "The standard error is $\\sqrt{8/8}=1$, giving $t=3/1=3$. Estimating the mean from eight differences leaves seven degrees of freedom.",
+      "pitfall": "Analyzing the paired samples as independent"
+    },
+    {
+      "id": "Mock04-Q50",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "L14",
+      "prompt": "Given $A=LU$ with $L=\\begin{pmatrix}1&0\\\\3&1\\end{pmatrix}$ and $U=\\begin{pmatrix}2&1\\\\0&4\\end{pmatrix}$, solve $Ax=(6,26)^T$. Find $x_1$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "2",
+      "solution": "Forward substitution gives $Ux=(6,26-18)^T=(6,8)^T$. Thus $x_2=2$ and $2x_1=6-2=4$, giving $x_1=2$.",
+      "pitfall": "Solving the factors in reverse order"
+    },
+    {
+      "id": "Mock04-Q51",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "C7",
+      "prompt": "A closed rectangular pen uses $36$ m of fencing, with one extra internal divider parallel to its width included in that total. Find the maximum area in square metres.",
+      "options": [],
+      "format": "NAT",
+      "answer": "54",
+      "solution": "Writing $2l+3w=36$ gives area $18w-1.5w^2$. The derivative vanishes at $w=6$ and the quadratic is concave. Then $l=9$ and area is $54$.",
+      "pitfall": "Ignoring the divider"
+    },
+    {
+      "id": "Mock04-Q52",
+      "marks": 2,
+      "level": 4,
+      "topicCode": "M15",
+      "prompt": "A cluster contains points $0,2,10$ on the line. A medoid must be a data point. Which statements are true?",
+      "options": [
+        "The absolute-distance medoid is $2$.",
+        "The sum of squared deviations is smallest at $2$ over all real centers.",
+        "The medoid is $4$.",
+        "The mean is $4$."
+      ],
+      "format": "MSQ",
+      "answer": "AD",
+      "solution": "Absolute costs at $0$, $2$ and $10$ are $12$, $10$ and $18$. Thus $2$ is the medoid. The arithmetic mean $12/3=4$ minimizes unrestricted squared error.",
+      "pitfall": "Treating a mean as an observed representative"
+    },
+    {
+      "id": "Mock04-Q53",
+      "marks": 2,
+      "level": 4,
+      "topicCode": "D16",
+      "prompt": "A directed graph has arcs $S\\to A:2$, $S\\to B:6$, $A\\to B:1$, $A\\to T:7$, $B\\to T:3$. Which statements hold for Dijkstra’s algorithm from S?",
+      "options": [
+        "T is settled before B.",
+        "B retains predecessor S.",
+        "A is settled before B.",
+        "The final distance to T is $6$."
+      ],
+      "format": "MSQ",
+      "answer": "CD",
+      "solution": "After A is settled the labels for B and T are $3$ and $9$. B is settled next and lowers T to $6$. The final path goes through both A and B.",
+      "pitfall": "Keeping the first tentative distances"
+    },
+    {
+      "id": "Mock04-Q54",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "P15",
+      "prompt": "A point has joint density $2$ on $0<x<y<1$ and zero elsewhere. Find $E[Y\\mid X=0.4]$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "0.7",
+      "solution": "The density along that slice is constant for $0.4<y<1$. After normalization the conditional distribution is uniform there, with midpoint $0.7$.",
+      "pitfall": "Using the marginal mean"
+    },
+    {
+      "id": "Mock04-Q55",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "M9",
+      "prompt": "One-dimensional Gaussian classes have common variance $2$, means $0$ and $2$ and prior probabilities in ratio $e:1$ favoring the first. At what input are their posterior probabilities equal?",
+      "options": [],
+      "format": "NAT",
+      "answer": "2",
+      "solution": "The first log posterior minus the second, up to cancellation of common terms, is $1+((x-2)^2-x^2)/4=2-x$. It vanishes at $2$.",
+      "pitfall": "Ignoring unequal priors"
+    },
+    {
+      "id": "Mock04-Q56",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "P14",
+      "prompt": "A CDF has $F(2^-)=0.2$, $F(2)=0.35$, $F(5^-)=0.8$ and $F(5)=0.9$. Find $P(2\\le X<5)$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "0.6",
+      "solution": "Use mass strictly below $5$ and remove mass strictly below $2$. The difference is $0.8-0.2=0.6$.",
+      "pitfall": "Subtracting the two right-continuous CDF values"
+    },
+    {
+      "id": "Mock04-Q57",
+      "marks": 2,
+      "level": 4,
+      "topicCode": "A2",
+      "prompt": "Let $h_1,h_2$ be admissible nonnegative heuristics. Which combinations are guaranteed admissible?",
+      "options": [
+        "$0.4h_1+0.6h_2$",
+        "$h_1+h_2$",
+        "$\\min(h_1,h_2)$",
+        "$\\max(h_1,h_2)$"
+      ],
+      "format": "MSQ",
+      "answer": "ACD",
+      "solution": "Both estimates lie below or at the true cost. Their extrema and weighted average stay within that bound. If both equal a positive true cost, the sum doubles it.",
+      "pitfall": "Adding estimates without disjoint costs"
+    },
+    {
+      "id": "Mock04-Q58",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "D3",
+      "prompt": "How many times is `print` called?\n`def visit(k):\n    if k <= 0:\n        return\n    print(k)\n    visit(k - 2)\n    visit(k - 2)\nvisit(7)`",
+      "options": [],
+      "format": "NAT",
+      "answer": "15",
+      "solution": "The positive arguments are $7,5,3,1$ with multiplicities $1,2,4,8$. The calls with negative input return silently. The total is $15$.",
+      "pitfall": "Counting base calls as prints"
+    },
+    {
+      "id": "Mock04-Q59",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "B10",
+      "prompt": "An internal index page has $510$ usable bytes. With $p$ child pointers of $6$ bytes each and $p-1$ separators of $12$ bytes each, what is the maximum fanout?",
+      "options": [],
+      "format": "NAT",
+      "answer": "29",
+      "solution": "The page needs $6p+12(p-1)=18p-12$ bytes. Thus $18p\\le522$, giving $p\\le29$.",
+      "pitfall": "Counting as many separators as pointers"
+    },
+    {
+      "id": "Mock04-Q60",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "M17",
+      "prompt": "A centered point $(4,2)$ is projected orthogonally onto the span of $(1,1)$. Find the squared Euclidean reconstruction error.",
+      "options": [],
+      "format": "NAT",
+      "answer": "2",
+      "solution": "The projection is $(3,3)$, the coordinate average repeated. The residual $(1,-1)$ has squared length $1+1=2$.",
+      "pitfall": "Measuring the projection length"
+    },
+    {
+      "id": "Mock04-Q61",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "B5",
+      "prompt": "Table `L(k)` has keys $1$, $2$ and $3$. Table `R(k)` contains $1$, $1$, $3$ and $4$. How many rows are returned by `SELECT * FROM L LEFT JOIN R ON L.k = R.k`?",
+      "options": [],
+      "format": "NAT",
+      "answer": "4",
+      "solution": "Key $1$ gives two matches, key $2$ gives a NULL-extended row and key $3$ gives one match. The right-only key $4$ is excluded, leaving four rows.",
+      "pitfall": "Dropping the unmatched row"
+    },
+    {
+      "id": "Mock04-Q62",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "D2",
+      "prompt": "Find the printed total.\n`s = 0\nfor i in range(1, 6):\n    for j in range(i):\n        if (i+j) % 2 == 0:\n            s += 1\nprint(s)`",
+      "options": [],
+      "format": "NAT",
+      "answer": "6",
+      "solution": "For $i=1,2,3,4,5$, the counts of matching $j$ are $0,1,1,2,2$. Their sum is $6$.",
+      "pitfall": "Including the upper limit of the inner loop"
+    },
+    {
+      "id": "Mock04-Q63",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "C2",
+      "prompt": "Evaluate $\\lim_{x\\to0}(1-\\cos(3x))/x^2$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "4.5",
+      "solution": "The expansion $\\cos(3x)=1-9x^2/2+O(x^4)$ leaves $9x^2/2$ as the leading numerator term. The limit is $9/2=4.5$.",
+      "pitfall": "Forgetting to square the frequency"
+    },
+    {
+      "id": "Mock04-Q64",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "L11",
+      "prompt": "A diagonalizable matrix $A$ has eigenvalues $-2,1,3$ counted with multiplicity. Find the trace of $A^2-2A$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "10",
+      "solution": "The three contributions are $4+4=8$, $1-2=-1$ and $9-6=3$. Their sum is $10$.",
+      "pitfall": "Squaring the trace"
+    },
+    {
+      "id": "Mock04-Q65",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "P21",
+      "prompt": "Independent measurements have mean $20$ and standard deviation $5$. Using the normal approximation with $\\Phi(2)=0.9772$, estimate the probability that their sum over $100$ measurements exceeds $2100$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "0.0228",
+      "solution": "The total has mean $2000$ and standard deviation $5\\sqrt{100}=50$. The threshold lies two standard deviations above the mean, giving $1-0.9772=0.0228$.",
+      "pitfall": "Multiplying standard deviation by sample size"
+    }
+  ]
+}

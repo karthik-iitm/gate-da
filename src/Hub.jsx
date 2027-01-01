@@ -36,8 +36,8 @@ import Practice from "./Practice";
 import "./hub.css";
 import Home from "./Home";
 
-import { Catalogue, Scorecard, scoreExam, mockBank, paper } from "./Mocks";
-const testsEnabled = mockBank.length > 0;
+import { Catalogue, Scorecard, scoreExam, bankFor, papers as mockPapers, getPaper } from "./Mocks";
+const testsEnabled = mockPapers.length > 0;
 const questionIds = new Set(Q.map((q) => q.id));
 const routes = {
   Home: House,
@@ -91,9 +91,16 @@ function Hub() {
         questionIds.has(entry.id),
       );
       // Older attempts saved a position in the original subject-grouped order.
-      for (const attempt of [stored.mockPractice, stored.mockExam]) {
+      if(stored.mockPractice) {
+        stored.drills = {...stored.drills, mock01:stored.mockPractice};
+        delete stored.mockPractice;
+      }
+      for (const attempt of [...Object.values(stored.drills || {}), stored.mockExam]) {
         if (!attempt) continue;
-        const id = attempt.currentId ?? "Mock01-Q" + String(attempt.i + 1).padStart(2, "0");
+        const mockBank = bankFor(attempt.paperId);
+        const id = attempt.currentId ?? (attempt.paperId
+          ? mockBank[attempt.i]?.[0]
+          : "Mock01-Q" + String(attempt.i + 1).padStart(2, "0"));
         attempt.i = Math.max(0, mockBank.findIndex(q => q[0] === id));
         attempt.currentId = mockBank[attempt.i][0];
       }
@@ -150,7 +157,11 @@ function Hub() {
     }
   }
   const { log = [], checks = {}, mockHistory: tests = [] } = d;
-  const test = d.mockExam, drill = d.mockPractice;
+  const test = d.mockExam, paper = getPaper(test ? test.paperId : d.selectedPaper);
+  const drill = d.drills?.[paper.id];
+  function saveDrill(attempt) {
+    save({drills:{...d.drills,[paper.id]:attempt}});
+  }
   const current = Q.find((q) => q.id === d.currentId) || originals[0],
     done = Q.filter((x) => d[x.id]?.attempts),
     unassisted = done.filter((x) => !d[x.id].hinted),
@@ -210,7 +221,7 @@ function Hub() {
     ? Math.max(0, Math.ceil((test.end - (now || Date.now())) / 1000))
     : 0;
   function finish() {
-    save({mockExam:null,mockHistory:[scoreExam(test),...tests]});
+    save({mockExam:null,selectedPaper:paper.id,mockHistory:[scoreExam(test),...tests]});
     R(0);
     I(0);
     show("Scorecard");
@@ -626,14 +637,14 @@ function Hub() {
           </>
         );
       case "Tests":
-        return <Catalogue drill={drill} test={test} tests={tests}
+        return <Catalogue paper={paper} choose={selectedPaper=>save({selectedPaper})} drill={drill} test={test} tests={tests}
           open={j=>{R(j);I(0);show("Scorecard")}}
           start={timed=>{
             if(timed && !test){
               const start=Date.now();
               tick(start);
-              save({mockExam:{i:0,end:start+paper.minutes*60000}});
-            } else if(!timed && !drill) save({mockPractice:{i:0}});
+              save({mockExam:{paperId:paper.id,i:0,end:start+paper.minutes*60000}});
+            } else if(!timed && !drill) saveDrill({paperId:paper.id,i:0});
             show(timed?"Exam":"MockPractice");
           }}/>;
       case "Scorecard":
@@ -644,9 +655,11 @@ function Hub() {
         const x=timed?test:page==="MockPractice"?drill:tests[result];
         if(!x || (test && !timed)) return <button onClick={()=>show("Tests")}>Return to mock papers</button>;
         if(page==="Scorecard") return <Scorecard x={x} show={p=>{I(0);show(p)}}/>;
+        const mockBank=bankFor(x.paperId);
         function persist(patch){
           if(timed && Date.now()>=test.end) return finish();
-          save({[timed?"mockExam":"mockPractice"]:{...x,...patch}});
+          if(timed) save({mockExam:{...x,...patch}});
+          else saveDrill({...x,...patch});
         }
         function submit(){
           if(confirm("Submit this exam and see your score? You cannot change answers after submitting.")) finish();
@@ -732,7 +745,7 @@ function Hub() {
         Exam: paper.title+" · Exam",
         MockPractice: paper.title+" · Practice",
         Scorecard: "Exam scorecard",
-        Review: "Test review",
+        Review: getPaper(tests[result]?.paperId).title+" · Answer review",
         Tests: "Mock papers",
         Home: "GATE DA practice guide",
         Dashboard: "Study dashboard",

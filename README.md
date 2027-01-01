@@ -33,7 +33,7 @@ Project credits
 | Artificial Intelligence | 120 |
 | General Aptitude | 150 |
 
-[Mock papers](https://karthik-iitm.github.io/gate-da/#Tests) has one Difficult paper with 65 additional questions worth 100 marks. Practice mode offers untimed feedback and retries. The three-hour exam timer keeps running even if you leave the site. Only exam attempts receive a scorecard, subject chart and answer review on submission or timeout.
+[Mock papers](https://karthik-iitm.github.io/gate-da/#Tests) offers five papers, one Easy, two Medium and two Hard. Each has 65 questions worth 100 marks, for 325 additional questions in total. Practice mode offers untimed feedback and retries. The three-hour exam timer keeps running even if you leave the site. Only exam attempts receive a scorecard, subject chart and answer review on submission or timeout.
 
 ## How to use the website
 
@@ -43,7 +43,7 @@ Use the sidebar on desktop or the menu on your phone. The site uses the Emerald 
 2. **Try a question.** Pick one option for MCQ, select all correct options for MSQ (one or more) or enter a number for NAT. Choose **Check answer** to see the result and worked solution. Compare your reasoning with the worked steps and check the common mistake. Jump between questions using the numbered palette.
 3. **Review and retry.** Choose **Save** to add a question to Bookmarks. Incorrect answers stay in Mistakes even after a successful retry.
 4. **Track progress.** Resume from the Dashboard and review topic performance in Analytics. A correct retry counts as solved. Choose **Show hint** in Practice, PYQs or untimed mock practice. If you’re still stuck, choose **Show next hint** where available. Opening a hint before your first answer check excludes that question from first-try accuracy. Hints on retries leave the original result intact. Mark topics complete in the Syllabus as you finish them.
-5. **Take a mock.** Open Mock papers and choose Practice or Exam. The first 10 questions cover General Aptitude. The remaining 55 mix technical subjects.
+5. **Take a mock.** Open Mock papers and select a paper, then choose Practice or Exam. The first 10 questions cover General Aptitude. The remaining 55 mix technical subjects.
 
 **Progress, bookmarks and mock attempts stay in this browser on this device.** To reset everything, select **Clear all site data** at the bottom of Home and confirm. This also removes mock attempts, results and your theme preference.
 

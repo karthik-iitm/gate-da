@@ -42,9 +42,13 @@ function generate(){
   if(Object.keys(pyq).length) throw Error('Unindexed PYQs')
   const mixed=read('src/mixed.json')
   for(const q of mixed) add({...q,source:'Mixed Practice'},q.topicCode)
-  const mock=read('src/mock01.json')
-  for(const [index,q] of mock.questions.entries()) add({...q,number:index+1,source:mock.title,mockDifficulty:mock.difficulty},q.topicCode)
-  const data={mixedQuestions:mixed.length,mockQuestions:mock.questions.length,title:'GATE DA Complete Question Bank',total:questions.length,originals,previousYear:rows.length,
+  const mocks=readdirSync('src').filter(f=>/^mock\d{2}\.json$/.test(f)).sort().map(f=>read('src/'+f))
+  for(const mock of mocks){
+    for(const [index,q] of mock.questions.entries()){
+      add({...q,number:index+1,source:mock.title,mockDifficulty:mock.difficulty},q.topicCode)
+    }
+  }
+  const data={mixedQuestions:mixed.length,mockQuestions:mocks.reduce((n,m)=>n+m.questions.length,0),title:'GATE DA Complete Question Bank',total:questions.length,originals,previousYear:rows.length,
     conventions:'Options are A, B, C, D in array order. MSQ keys list all correct letters, which may be a single letter. NAT keys are numbers or inclusive ranges. MTA means marks to all. Math uses LaTeX. Figure descriptions are review aids. Check the linked images for visual details.',questions}
   mkdirSync('review',{recursive:true})
   const temp=target+'.'+process.pid

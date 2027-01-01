@@ -5013,5 +5013,95 @@
   ],
   "P9-15": [
     "Expand each covariance one term at a time. Replace $\\operatorname{Cov}(U,U)$ by $\\operatorname{Var}(U)$ and keep cross terms unless you can show they vanish."
+  ],
+  "Mock02-Q06": [
+    "The path takes a strip from both ends of each dimension. Subtract the area left inside from the full garden area."
+  ],
+  "Mock02-Q58": [
+    "Imagine $1000$ units. Apply each defect rate only to the units produced by that line, then compare the two defect counts."
+  ],
+  "Mock02-Q60": [
+    "Write the projected point as $(t,t)$. Subtract it from the original point and set the dot product with $(1,1)$ to zero."
+  ],
+  "Mock02-Q45": [
+    "Compare the distances to the third and fourth neighbors. A tie inside the first three need not affect which three are selected."
+  ],
+  "Mock02-Q40": [
+    "The first two collisions fill the end of the table and then wrap to its beginning. Track each occupied index after insertion."
+  ],
+  "Mock03-Q40": [
+    "For a binary decomposition, intersect the attribute sets and take the closure of the intersection. Does it contain an entire component?"
+  ],
+  "Mock03-Q65": [
+    "After one full round the order is C, D, E, A. On the next round move C to the rear before removing a letter."
+  ],
+  "Mock03-Q52": [
+    "The only possible count pairs are $(1,0)$ and $(0,1)$. Evaluate their joint probabilities under the independent Poisson laws."
+  ],
+  "Mock03-Q63": [
+    "Use one representative point per cluster for centroid distance. For average linkage, instead give every cross-cluster pair equal weight."
+  ],
+  "Mock03-Q58": [
+    "After factoring the derivative, check whether a zero of a factor is already an endpoint. Compare the values of the function at all distinct candidates."
+  ],
+  "Mock03-Q46": [
+    "R is last in inorder, so the rest lies to its left. Split that subtree at B before deciding where C belongs."
+  ],
+  "Mock03-Q60": [
+    "Compute the covariance between the sum and difference. Ask what extra conclusion is available because they are linear combinations of independent normals."
+  ],
+  "Mock04-Q56": [
+    "Express the target as $P(X<5)-P(X<2)$. Which CDF values count strictly below an endpoint?"
+  ],
+  "Mock04-Q50": [
+    "Let $z=Ux$. First find the entries of $z$ from the lower triangular system, then use the last row of $U$ to find $x_2$."
+  ],
+  "Mock04-Q55": [
+    "In the log posterior ratio, the normalizing constants cancel. The log prior odds remain alongside the difference of squared distances divided by twice the variance."
+  ],
+  "Mock04-Q41": [
+    "A matching key narrows the right endpoint because an earlier copy may exist. Stop only when the endpoints coincide."
+  ],
+  "Mock04-Q45": [
+    "For each root value, multiply the probabilities of both children being true. Weight these two products by the corresponding root probabilities."
+  ],
+  "Mock05-Q50": [
+    "Reserve one R tuple per shared value first. Each remaining R tuple can match at most the largest group in S. How large can that group be?"
+  ],
+  "Mock05-Q53": [
+    "An internal page boundary splits a record unless the byte offset is also a multiple of the record length. Check how often the two align."
+  ],
+  "Mock05-Q57": [
+    "For each count $n$, write the conditional expectation and variance. Use $\\operatorname{Var}(S)=E[\\operatorname{Var}(S\\mid N)]+\\operatorname{Var}(E[S\\mid N])$."
+  ],
+  "Mock05-Q55": [
+    "After resetting the time origin, consider the slower clock ringing at $t$ while the faster one is still silent. Integrate over the allowed interval."
+  ],
+  "Mock05-Q41": [
+    "Line up the failures first. Include the two ends as possible gaps and decide how many successes each gap can hold."
+  ],
+  "Mock05-Q63": [
+    "Because there are no deletions, every key passed during probing must already be in its final position. Work backward from the last occupied slot."
+  ],
+  "Mock05-Q18": [
+    "A pivot strictly between the two ranks separates them permanently. Which pivots in that interval allow a comparison before separation?"
+  ],
+  "Mock05-Q24": [
+    "The nullity is $9-r$ if the rank is $r$. For attainability, try sending some basis vectors to distinct vectors that are themselves mapped to zero."
+  ],
+  "Mock05-Q62": [
+    "Write the matrix as identity plus a strictly upper block matrix. Determine which terms vanish in the binomial expansion."
+  ],
+  "Mock05-Q39": [
+    "After differentiation, denote the two unknown endpoint derivatives by $a$ and $b$. Substitution at the two endpoints exchanges their roles."
+  ],
+  "Mock05-Q61": [
+    "Check whether the given coefficient vector is already perpendicular to the null space. If so, use the Pythagorean identity to compare norms."
+  ],
+  "Mock05-Q42": [
+    "The nearest point on the positive segment need not be a training example. Project the closer negative endpoint onto the line containing the positive segment."
+  ],
+  "Mock05-Q47": [
+    "Observing a descendant can open a collider. A different observed node on the same trail can still block it if that node is a noncollider."
   ]
 }

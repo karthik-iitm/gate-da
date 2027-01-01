@@ -1,0 +1,1003 @@
+{
+  "id": "mock02",
+  "title": "Mock 02",
+  "difficulty": "Easy",
+  "minutes": 180,
+  "questions": [
+    {
+      "id": "Mock02-Q01",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "G1",
+      "prompt": "Choose the correct completion. “Each of the two machines ___ its own power supply.”",
+      "options": [
+        "are having",
+        "have",
+        "were having",
+        "has"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "The subject “each” refers to one machine at a time and takes the singular verb “has”.",
+      "pitfall": "Matching the verb to “machines”"
+    },
+    {
+      "id": "Mock02-Q02",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "G2",
+      "prompt": "“The team deferred the launch until July.” What did the team do?",
+      "options": [
+        "Postponed it",
+        "Announced it",
+        "Cancelled it",
+        "Advanced it"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "To defer is to put off until later. The launch is still planned for July.",
+      "pitfall": "Confusing delay with cancellation"
+    },
+    {
+      "id": "Mock02-Q03",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "G5",
+      "prompt": "A $750$ rupee book is sold at a discount of $12$ percent. What is its selling price in rupees?",
+      "options": [
+        "$660$",
+        "$90$",
+        "$675$",
+        "$840$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "The discount is $750(0.12)=90$ rupees. The buyer pays $750-90=660$.",
+      "pitfall": "Reporting the saving"
+    },
+    {
+      "id": "Mock02-Q04",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "G9",
+      "prompt": "Mira arrives before Noor but after Jai. Dev arrives after Noor. Who arrives second?",
+      "options": [
+        "Jai",
+        "Noor",
+        "Mira",
+        "Dev"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "The constraints give Jai, Mira, Noor, Dev in that order. Mira follows Jai immediately among these four.",
+      "pitfall": "Reversing “after Jai”"
+    },
+    {
+      "id": "Mock02-Q05",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "G6",
+      "prompt": "What is the next term of the geometric sequence $81,54,36,\\ldots$?",
+      "options": [
+        "$18$",
+        "$30$",
+        "$24$",
+        "$27$"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "Both ratios equal $2/3$. Multiplying $36$ by this ratio gives $24$.",
+      "pitfall": "Continuing by a fixed difference"
+    },
+    {
+      "id": "Mock02-Q06",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "G7",
+      "prompt": "A rectangular garden measures $18$ m by $12$ m. A path $1$ m wide runs inside it along all four sides. What is the area of the path in square metres?",
+      "options": [
+        "$60$",
+        "$29$",
+        "$56$",
+        "$160$"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "The inner dimensions are $18-2=16$ and $12-2=10$. Subtract its area from the whole to get $216-160=56$.",
+      "pitfall": "Counting the corner squares twice"
+    },
+    {
+      "id": "Mock02-Q07",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "G8",
+      "prompt": "The mean age of six players is $21$ years. A seventh player joins and the mean becomes $22$. How old is the new player in years?",
+      "options": [
+        "$24$",
+        "$27$",
+        "$22$",
+        "$28$"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "The original total is $6(21)=126$. The new total is $7(22)=154$, so the newcomer is $154-126=28$ years old.",
+      "pitfall": "Adding the change in means to the old mean"
+    },
+    {
+      "id": "Mock02-Q08",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "G5",
+      "prompt": "A cyclist rides $12$ km at $12$ km/h and returns along the same route at $6$ km/h. What is the average speed in km/h?",
+      "options": [
+        "$9$",
+        "$10$",
+        "$8$",
+        "$6$"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "The trips take $1$ and $2$ hours. The total distance of $24$ km divided by $3$ hours gives $8$ km/h.",
+      "pitfall": "Averaging speeds with unequal durations"
+    },
+    {
+      "id": "Mock02-Q09",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "G10",
+      "prompt": "An arrow points north. It turns clockwise through $135^\\circ$ and then anticlockwise through $45^\\circ$. Where does it point?",
+      "options": [
+        "West",
+        "South-east",
+        "East",
+        "South"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "The net clockwise rotation is $135^\\circ-45^\\circ=90^\\circ$. A quarter turn clockwise from north points east.",
+      "pitfall": "Adding rotations in opposite directions"
+    },
+    {
+      "id": "Mock02-Q10",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "G4",
+      "prompt": "Two buses have capacities of $40$ and $60$ seats. The first is half full and the second is $80$ percent full. What percentage of all seats is occupied?",
+      "options": [
+        "$68$",
+        "$65$",
+        "$72$",
+        "$70$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "There are $20+48=68$ passengers for $40+60=100$ seats. The occupied fraction is $68$ percent.",
+      "pitfall": "Giving equal weight to unequal capacities"
+    },
+    {
+      "id": "Mock02-Q11",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "L12",
+      "prompt": "Find the determinant of $\\begin{pmatrix}3&5\\\\2&1\\end{pmatrix}$.",
+      "options": [
+        "$7$",
+        "$-13$",
+        "$-7$",
+        "$13$"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "The signed determinant is $3(1)-5(2)=3-10=-7$.",
+      "pitfall": "Taking the absolute value"
+    },
+    {
+      "id": "Mock02-Q12",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "P14",
+      "prompt": "Which properties hold for every cumulative distribution function on the real line?",
+      "options": [
+        "It is nondecreasing.",
+        "Its limit at positive infinity is one.",
+        "It is continuous everywhere.",
+        "It is right-continuous."
+      ],
+      "format": "MSQ",
+      "answer": "ABD",
+      "solution": "As the threshold rises, the events $X\\le x$ grow to cover all outcomes, so the CDF is nondecreasing and tends to one. Approaching a threshold from above retains its mass, giving right continuity. An atom introduces a jump, so continuity everywhere is not guaranteed.",
+      "pitfall": "Forgetting discrete variables"
+    },
+    {
+      "id": "Mock02-Q13",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "B14",
+      "prompt": "Sales totals are grouped by day and city. Replacing day with month while retaining city is which OLAP operation?",
+      "options": [
+        "Slice",
+        "Pivot",
+        "Drill-down",
+        "Roll-up"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "Monthly groups combine daily groups into a coarser time level. This upward movement is a roll-up.",
+      "pitfall": "Reversing the time hierarchy"
+    },
+    {
+      "id": "Mock02-Q14",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "M1",
+      "prompt": "Which task is ordinarily formulated as regression?",
+      "options": [
+        "Classifying cloud types",
+        "Predicting whether it will rain",
+        "Grouping stations without labels",
+        "Predicting tomorrow’s rainfall in millimetres"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "Millimetres measure an amount. The yes-or-no and cloud-type targets are categories, and grouping unlabeled stations is clustering.",
+      "pitfall": "Treating every prediction as classification"
+    },
+    {
+      "id": "Mock02-Q15",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "B6",
+      "prompt": "Which rules apply to a single-column SQL primary key?",
+      "options": [
+        "It cannot contain NULL.",
+        "Its values are unique.",
+        "It must be numeric.",
+        "It must start at $1$."
+      ],
+      "format": "MSQ",
+      "answer": "AB",
+      "solution": "A primary key uniquely identifies each row and excludes NULL. A text identifier is legal, so neither numbers nor consecutive numbering are required.",
+      "pitfall": "Confusing a key with an automatic sequence"
+    },
+    {
+      "id": "Mock02-Q16",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "A1",
+      "prompt": "Which frontier discipline does ordinary breadth-first search use?",
+      "options": [
+        "Last in, first out",
+        "First in, first out",
+        "Largest path cost first",
+        "Smallest heuristic first"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "A queue processes nodes in discovery order. Newly discovered children wait behind the remaining nodes of the current layer.",
+      "pitfall": "Using the stack discipline of depth-first search"
+    },
+    {
+      "id": "Mock02-Q17",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "L3",
+      "prompt": "A matrix of size $4\\times 3$ multiplies one of size $3\\times 7$ on its right. How many entries are in the product?",
+      "options": [
+        "$28$",
+        "$84$",
+        "$12$",
+        "$21$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "Each of the four rows pairs with each of the seven columns. The product has $4(7)=28$ entries.",
+      "pitfall": "Multiplying the inner dimensions"
+    },
+    {
+      "id": "Mock02-Q18",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "D1",
+      "prompt": "What does this Python code print?\n`a = [3, 5]\nb = a\nb.append(8)\nprint(len(a))`",
+      "options": [
+        "$3$",
+        "$8$",
+        "$1$",
+        "$2$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "Both names point to one list. Appending through `b` grows it from two entries to three, visible through `a`.",
+      "pitfall": "Assuming assignment copies the list"
+    },
+    {
+      "id": "Mock02-Q19",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "B5",
+      "prompt": "A table has four rows with values $7$, NULL, $7$ and $9$ in column `v`. What does `SELECT COUNT(v) FROM T` return if the table is named `T`?",
+      "options": [
+        "$4$",
+        "$3$",
+        "$2$",
+        "$23$"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "The count ignores NULL but includes both occurrences of $7$. The two sevens and one nine give $3$.",
+      "pitfall": "Assuming an implicit DISTINCT"
+    },
+    {
+      "id": "Mock02-Q20",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "D14",
+      "prompt": "An undirected tree has $23$ vertices. How many edges does it have?",
+      "options": [
+        "$24$",
+        "$23$",
+        "$22$",
+        "$21$"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "Each leaf removal deletes one vertex and one edge until only one vertex remains. This requires $23-1=22$ edges.",
+      "pitfall": "Counting the root as having a parent"
+    },
+    {
+      "id": "Mock02-Q21",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "M15",
+      "prompt": "Which statements hold for standard Euclidean $k$-means with nonempty clusters?",
+      "options": [
+        "Assignment uses a nearest center.",
+        "Every initialization yields the same partition.",
+        "Every center must be a data point.",
+        "Each updated center is a mean."
+      ],
+      "format": "MSQ",
+      "answer": "AD",
+      "solution": "Squared distances are minimized by the mean for a fixed group and by a nearest center for a fixed point. The mean of $0$ and $2$ is $1$, absent from the sample. Different starting centers can lead to different local optima.",
+      "pitfall": "Confusing means with medoids"
+    },
+    {
+      "id": "Mock02-Q22",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "P2",
+      "prompt": "If $P(A)=0.45$, $P(B)=0.35$ and $P(A\\cap B)=0.15$, find $P(A\\cup B)$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "0.65",
+      "solution": "Adding the two probabilities counts the intersection twice. Subtract it once to obtain $0.45+0.35-0.15=0.65$.",
+      "pitfall": "Assuming the events are disjoint"
+    },
+    {
+      "id": "Mock02-Q23",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "C1",
+      "prompt": "For $f(x)=2x-3$ and $g(x)=x^2$, find $g(f(-1))$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "25",
+      "solution": "The inner value is $-2-3=-5$. Squaring gives $g(-5)=25$.",
+      "pitfall": "Reversing the composition"
+    },
+    {
+      "id": "Mock02-Q24",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "A2",
+      "prompt": "In A* search a frontier node has path cost $13$ and estimated remaining cost $7$. What is its standard priority score $f$?",
+      "options": [],
+      "format": "NAT",
+      "answer": "20",
+      "solution": "A* uses $f=g+h$. Here $13+7=20$, including the path already traveled.",
+      "pitfall": "Using only the heuristic"
+    },
+    {
+      "id": "Mock02-Q25",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "M13",
+      "prompt": "A dataset of $240$ rows is split into eight equal folds. How many rows are used for validation in each round of eight-fold cross-validation?",
+      "options": [
+        "$30$",
+        "$8$",
+        "$210$",
+        "$32$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "One fold contains $240/8=30$ rows. The remaining $210$ are for training.",
+      "pitfall": "Reporting training size"
+    },
+    {
+      "id": "Mock02-Q26",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "P8",
+      "prompt": "What is the median of $9,1,8,4,3,6,7$?",
+      "options": [],
+      "format": "NAT",
+      "answer": "6",
+      "solution": "The sorted list is $1,3,4,6,7,8,9$. The fourth entry has three observations on either side, so the median is $6$.",
+      "pitfall": "Using the fourth unsorted entry"
+    },
+    {
+      "id": "Mock02-Q27",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "L2",
+      "prompt": "Which vectors have zero dot product with $(1,-2)$?",
+      "options": [
+        "$(2,1)$",
+        "$(1,2)$",
+        "$(-4,-2)$",
+        "$(0,0)$"
+      ],
+      "format": "MSQ",
+      "answer": "ACD",
+      "solution": "The dot product of $(a,b)$ with $(1,-2)$ is $a-2b$. It vanishes for $(2,1)$, $(-4,-2)$ and $(0,0)$. For $(1,2)$ it equals $-3$. Orthogonality in the dot product sense includes the zero vector.",
+      "pitfall": "Checking length instead of direction"
+    },
+    {
+      "id": "Mock02-Q28",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "A4",
+      "prompt": "Which expressions are equivalent to $p\\Rightarrow q$?",
+      "options": [
+        "$\\neg(p\\land\\neg q)$",
+        "$q\\Rightarrow p$",
+        "$\\neg q\\Rightarrow\\neg p$",
+        "$\\neg p\\lor q$"
+      ],
+      "format": "MSQ",
+      "answer": "ACD",
+      "solution": "The implication fails only when $p$ is true and $q$ false. Negating that case gives $\\neg(p\\land\\neg q)$, which equals $\\neg p\\lor q$ by De Morgan’s law. The contrapositive has the same failure case. The converse fails instead when $q$ is true and $p$ false.",
+      "pitfall": "Using the converse"
+    },
+    {
+      "id": "Mock02-Q29",
+      "marks": 1,
+      "level": 2,
+      "topicCode": "D10",
+      "prompt": "Which conditions together support ordinary binary search in logarithmic worst-case time on distinct integers?",
+      "options": [
+        "Constant-time indexed access",
+        "Random ordering of keys",
+        "Only sequential access to keys",
+        "Keys sorted in ascending order"
+      ],
+      "format": "MSQ",
+      "answer": "AD",
+      "solution": "Sorted order tells which half to discard. Direct indexing reaches the midpoint in constant time. Random order loses the elimination rule and sequential traversal can cost linear time.",
+      "pitfall": "Counting comparisons alone"
+    },
+    {
+      "id": "Mock02-Q30",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "C4",
+      "prompt": "Find the slope of $y=x^3+2x$ at $x=-2$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "14",
+      "solution": "The slope is $3x^2+2$, which at $-2$ is $3(4)+2=14$.",
+      "pitfall": "Computing the function value"
+    },
+    {
+      "id": "Mock02-Q31",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "L11",
+      "prompt": "Which number is an eigenvalue of $\\begin{pmatrix}4&7\\\\0&-2\\end{pmatrix}$?",
+      "options": [
+        "$0$",
+        "$-2$",
+        "$2$",
+        "$7$"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "The characteristic polynomial is $(\\lambda-4)(\\lambda+2)$. The roots are $4$ and $-2$, of which only the latter is listed.",
+      "pitfall": "Choosing an off-diagonal entry"
+    },
+    {
+      "id": "Mock02-Q32",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "M6",
+      "prompt": "What probability does a logistic classifier assign to the positive class at logit zero?",
+      "options": [
+        "$0.25$",
+        "$0$",
+        "$1$",
+        "$0.5$"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "The logistic map gives $1/(1+e^0)=1/2$. Zero log odds means equal class probabilities.",
+      "pitfall": "Reading the score as a probability"
+    },
+    {
+      "id": "Mock02-Q33",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "P12",
+      "prompt": "A Poisson count has mean $9$. Find its standard deviation.",
+      "options": [
+        "$9$",
+        "$3$",
+        "$81$",
+        "$4.5$"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "A Poisson variable has variance equal to its mean. The standard deviation is $\\sqrt9=3$.",
+      "pitfall": "Returning the variance"
+    },
+    {
+      "id": "Mock02-Q34",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "D4",
+      "prompt": "Push P, Q, R onto an empty stack in that order. Pop once, push S and pop twice. What is the last item popped?",
+      "options": [
+        "S",
+        "R",
+        "P",
+        "Q"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "The first pop removes R. After S is pushed, the next two pops return S and Q in order.",
+      "pitfall": "Using queue order"
+    },
+    {
+      "id": "Mock02-Q35",
+      "marks": 1,
+      "level": 1,
+      "topicCode": "P11",
+      "prompt": "A fair coin is tossed independently three times. What is the probability of exactly one tail?",
+      "options": [
+        "$0.75$",
+        "$0.375$",
+        "$0.5$",
+        "$0.125$"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "Each sequence has probability $1/8$. Exactly three sequences have one tail, giving $3/8=0.375$.",
+      "pitfall": "Counting only a tail on the first toss"
+    },
+    {
+      "id": "Mock02-Q36",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "C2",
+      "prompt": "Evaluate $\\lim_{x\\to 4}(x^2-16)/(x-4)$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "8",
+      "solution": "For $x\\ne4$, the expression reduces to $x+4$. Its limit at $4$ is $8$.",
+      "pitfall": "Substituting before canceling"
+    },
+    {
+      "id": "Mock02-Q37",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "P6",
+      "prompt": "A ticket costs $3$ rupees and pays $20$ rupees with probability $0.1$ and nothing otherwise. Find the expected net gain in rupees.",
+      "options": [],
+      "format": "NAT",
+      "answer": "-1",
+      "solution": "Expected payout is $20(0.1)=2$. Subtracting the certain cost gives $2-3=-1$.",
+      "pitfall": "Subtracting the price only on a loss"
+    },
+    {
+      "id": "Mock02-Q38",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "M14",
+      "prompt": "A neuron computes $\\max(0,2x_1-x_2+3)$. Find its output for $(x_1,x_2)=(-2,4)$.",
+      "options": [
+        "$5$",
+        "$-5$",
+        "$0$",
+        "$3$"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "The preactivation is $-4-4+3=-5$. ReLU clips this negative value to zero.",
+      "pitfall": "Returning the preactivation"
+    },
+    {
+      "id": "Mock02-Q39",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "A6",
+      "prompt": "In the Bayesian network $A\\to B\\to C$, which conditional independence follows by d-separation?",
+      "options": [
+        "$A\\perp B\\mid C$",
+        "$A\\perp C$",
+        "$A\\perp C\\mid B$",
+        "$B\\perp C\\mid A$"
+      ],
+      "format": "MCQ",
+      "answer": "C",
+      "solution": "Conditioning on B blocks the only path between A and C. The adjacent pairs retain direct edges, and without evidence the chain is open.",
+      "pitfall": "Treating the middle node as a collider"
+    },
+    {
+      "id": "Mock02-Q40",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "D8",
+      "prompt": "An empty table has slots $0$ through $9$. Use $h(k)=k\\bmod 10$ and linear probing forward with wraparound. Insert $18,28,38,48$. Which slot receives $48$?",
+      "options": [],
+      "format": "NAT",
+      "answer": "1",
+      "solution": "All four keys start at $8$. The occupied slots in insertion order are $8,9,0,1$, placing $48$ at $1$.",
+      "pitfall": "Stopping at the last slot"
+    },
+    {
+      "id": "Mock02-Q41",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "M11",
+      "prompt": "A node has three examples of one class and one of another. Find its Gini impurity.",
+      "options": [],
+      "format": "NAT",
+      "answer": "0.375",
+      "solution": "The proportions are $3/4$ and $1/4$. Impurity is $1-9/16-1/16=6/16=0.375$.",
+      "pitfall": "Using counts instead of proportions"
+    },
+    {
+      "id": "Mock02-Q42",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "B3",
+      "prompt": "Under set semantics $R(A)=\\{1,2,3,4\\}$ and $S(A)=\\{2,4,6\\}$. How many tuples are in their union?",
+      "options": [],
+      "format": "NAT",
+      "answer": "5",
+      "solution": "The common values are $2$ and $4$. Removing these two duplicate contributions gives $4+3-2=5$.",
+      "pitfall": "Using bag union"
+    },
+    {
+      "id": "Mock02-Q43",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "D7",
+      "prompt": "A perfect binary tree has height $4$ measured in edges. How many leaves are there?",
+      "options": [
+        "$16$",
+        "$15$",
+        "$31$",
+        "$8$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "Each level doubles the preceding count. The leaves are all at depth $4$, giving $2^4=16$.",
+      "pitfall": "Counting every node"
+    },
+    {
+      "id": "Mock02-Q44",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "L6",
+      "prompt": "Let $Q$ be a real square orthogonal matrix. Which statements must hold?",
+      "options": [
+        "$\\lvert\\det Q\\rvert=1$",
+        "$Q=Q^T$",
+        "$Q^{-1}=Q^T$",
+        "Every entry is nonnegative."
+      ],
+      "format": "MSQ",
+      "answer": "AC",
+      "solution": "The transpose is the inverse. Taking determinants gives $(\\det Q)^2=1$. A quarter-turn rotation has a negative entry and differs from its transpose.",
+      "pitfall": "Assuming orthogonality means symmetry"
+    },
+    {
+      "id": "Mock02-Q45",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "M7",
+      "prompt": "A one-dimensional classifier has red points at $0$ and $4$ and blue points at $6$ and $11$. With three nearest neighbors and majority voting, what label does $5$ receive?",
+      "options": [
+        "A tied vote",
+        "Red",
+        "Blue",
+        "Undefined because two distances coincide"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "The distances to $4$ and $6$ are both $1$, so both are included. The third neighbor is $0$ at distance $5$, closer than $11$ at distance $6$. Two neighbors vote red.",
+      "pitfall": "Stopping at the nearest tie"
+    },
+    {
+      "id": "Mock02-Q46",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "L13",
+      "prompt": "A linear map from $\\mathbb R^8$ to $\\mathbb R^5$ has a kernel of dimension $4$. What is the dimension of its image?",
+      "options": [],
+      "format": "NAT",
+      "answer": "4",
+      "solution": "The domain splits dimensionally into kernel and rank. Thus the image has dimension $8-4=4$, which fits the codomain.",
+      "pitfall": "Subtracting from the codomain dimension"
+    },
+    {
+      "id": "Mock02-Q47",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "C5",
+      "prompt": "Use the linear Taylor approximation of $e^x$ at zero to estimate $e^{0.08}$.",
+      "options": [
+        "$1.8$",
+        "$1.0032$",
+        "$0.08$",
+        "$1.08$"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "Both $e^0$ and the derivative there equal $1$. The linear approximation $1+x$ gives $1.08$.",
+      "pitfall": "Retaining just the constant"
+    },
+    {
+      "id": "Mock02-Q48",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "P4",
+      "prompt": "A fair die is rolled once. Given that the result is greater than $2$, what is the probability it is divisible by $3$?",
+      "options": [],
+      "format": "NAT",
+      "answer": "0.5",
+      "solution": "The remaining equally likely outcomes are $3,4,5,6$. Two of them, $3$ and $6$, qualify, giving $2/4=0.5$.",
+      "pitfall": "Keeping all six outcomes in the denominator"
+    },
+    {
+      "id": "Mock02-Q49",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "B9",
+      "prompt": "A disk page has $2048$ bytes including a $48$-byte header. Fixed records occupy $125$ bytes each with no other overhead and cannot span pages. How many pages store $81$ records when packed tightly?",
+      "options": [],
+      "format": "NAT",
+      "answer": "6",
+      "solution": "Each page holds $(2048-48)/125=16$ records. Five pages fit $80$, so the last record needs a sixth page.",
+      "pitfall": "Discarding the partial page"
+    },
+    {
+      "id": "Mock02-Q50",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "M3",
+      "prompt": "A fitted line predicts $\\hat y=4+1.5x$. At $x=6$ the observed response is $11$. Find the residual, defined as observed minus fitted.",
+      "options": [],
+      "format": "NAT",
+      "answer": "-2",
+      "solution": "The line gives $4+1.5(6)=13$. The signed residual is $11-13=-2$.",
+      "pitfall": "Reversing the difference"
+    },
+    {
+      "id": "Mock02-Q51",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "P9",
+      "prompt": "For random variables with finite second moments, which statements always hold?",
+      "options": [
+        "$\\operatorname{Cov}(X,5)=0$",
+        "$\\operatorname{Cov}(X,Y)=\\operatorname{Cov}(Y,X)$",
+        "$\\operatorname{Cov}(X,X)=1$",
+        "Zero covariance implies independence."
+      ],
+      "format": "MSQ",
+      "answer": "AB",
+      "solution": "Multiplication is symmetric and centering a constant gives zero. Self-covariance is the variance, which can vary. For $X$ uniform on $\\{-1,0,1\\}$, $X^2$ depends on $X$ but their covariance is zero by symmetry.",
+      "pitfall": "Treating covariance as correlation"
+    },
+    {
+      "id": "Mock02-Q52",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "L9",
+      "prompt": "The equations $2x+y=11$ and $x-y=1$ hold. Find $xy$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "12",
+      "solution": "Adding gives $3x=12$, so $x=4$. Then $y=3$, making the product $12$.",
+      "pitfall": "Giving the sum of the coordinates"
+    },
+    {
+      "id": "Mock02-Q53",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "M2",
+      "prompt": "A classifier produces $18$ true positives, $6$ false positives and $2$ false negatives. Find precision.",
+      "options": [
+        "$0.75$",
+        "$0.9$",
+        "$0.3$",
+        "$0.6$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "Among $18+6=24$ positive predictions, $18$ are correct. Precision is $18/24=0.75$.",
+      "pitfall": "Using actual positives as denominator"
+    },
+    {
+      "id": "Mock02-Q54",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "P16",
+      "prompt": "A bus arrives uniformly between $8$ and $20$ minutes from now. Find the probability it arrives between $11$ and $14$ minutes from now.",
+      "options": [],
+      "format": "NAT",
+      "answer": "0.25",
+      "solution": "The desired interval has length $14-11=3$. The full interval has length $20-8=12$, giving $3/12=0.25$.",
+      "pitfall": "Counting integer minutes for a continuous time"
+    },
+    {
+      "id": "Mock02-Q55",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "D2",
+      "prompt": "What integer is printed?\n`s = 1\nfor k in range(2, 8, 2):\n    s *= k\nprint(s)`",
+      "options": [],
+      "format": "NAT",
+      "answer": "48",
+      "solution": "The loop visits $2$, $4$ and $6$. The final product is $1(2)(4)(6)=48$.",
+      "pitfall": "Including the stop value"
+    },
+    {
+      "id": "Mock02-Q56",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "M18",
+      "prompt": "Principal components have variances $9$, $4$ and $2$. What percentage of total variance does the first component explain?",
+      "options": [],
+      "format": "NAT",
+      "answer": "60",
+      "solution": "Total variance is $9+4+2=15$. The leading share is $100(9/15)=60$ percent.",
+      "pitfall": "Normalizing by only the retained variance"
+    },
+    {
+      "id": "Mock02-Q57",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "B7",
+      "prompt": "In $R(A,B,C,D)$ with only $A\\to B$ and $B\\to C$ given, which set is a candidate key?",
+      "options": [
+        "$AD$",
+        "$A$",
+        "$BC$",
+        "$ABD$"
+      ],
+      "format": "MCQ",
+      "answer": "A",
+      "solution": "Both A and D must be supplied. From A derive B and then C. Thus AD covers all attributes and ABD contains a redundant B.",
+      "pitfall": "Ignoring minimality"
+    },
+    {
+      "id": "Mock02-Q58",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "P5",
+      "prompt": "A factory uses lines A and B for $60$ and $40$ percent of production. Their defect rates are $2$ and $3$ percent respectively. Given a defective unit, what is the probability it came from A?",
+      "options": [
+        "$0.02$",
+        "$0.6$",
+        "$0.4$",
+        "$0.5$"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "The shares of total production that are defective from A and B are $0.6(0.02)=0.012$ and $0.4(0.03)=0.012$. Equal contributions give posterior probability $1/2$.",
+      "pitfall": "Using the production share alone"
+    },
+    {
+      "id": "Mock02-Q59",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "B12",
+      "prompt": "Min-max scaling maps $15$ to zero and $55$ to one. Where does $25$ map under this linear scaling?",
+      "options": [],
+      "format": "NAT",
+      "answer": "0.25",
+      "solution": "The offset is $25-15=10$ over a range of $55-15=40$. The scaled value is $10/40=0.25$.",
+      "pitfall": "Dividing by the maximum"
+    },
+    {
+      "id": "Mock02-Q60",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "L5",
+      "prompt": "Find the first coordinate of the orthogonal projection of $(5,1)$ onto the line $y=x$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "3",
+      "solution": "The projected point is $(t,t)$. Orthogonality requires $(5-t)+(1-t)=0$, so $t=3$.",
+      "pitfall": "Using the sum instead of the average"
+    },
+    {
+      "id": "Mock02-Q61",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "A3",
+      "prompt": "A MAX root has two MIN children with terminal payoffs $(7,3)$ and $(5,6)$ respectively. Find the minimax value.",
+      "options": [
+        "$7$",
+        "$3$",
+        "$6$",
+        "$5$"
+      ],
+      "format": "MCQ",
+      "answer": "D",
+      "solution": "The MIN children return $3$ and $5$. MAX takes the larger of these, namely $5$.",
+      "pitfall": "Selecting the largest leaf"
+    },
+    {
+      "id": "Mock02-Q62",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "D11",
+      "prompt": "Starting with $[8,2,6,4]$, perform one left-to-right bubble sort pass for ascending order. Which array results?",
+      "options": [
+        "$[2,8,6,4]$",
+        "$[2,6,4,8]$",
+        "$[8,6,4,2]$",
+        "$[2,4,6,8]$"
+      ],
+      "format": "MCQ",
+      "answer": "B",
+      "solution": "The $8$ swaps with $2$, then $6$, then $4$. The other entries keep their relative order, yielding $[2,6,4,8]$.",
+      "pitfall": "Performing a complete sort"
+    },
+    {
+      "id": "Mock02-Q63",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "A8",
+      "prompt": "In rejection sampling, $80$ draws match the evidence and $28$ of those also satisfy a query. What is the estimated conditional probability?",
+      "options": [],
+      "format": "NAT",
+      "answer": "0.35",
+      "solution": "The estimate is the fraction of accepted draws satisfying the query, $28/80=0.35$.",
+      "pitfall": "Dividing by all proposals"
+    },
+    {
+      "id": "Mock02-Q64",
+      "marks": 2,
+      "level": 3,
+      "topicCode": "C6",
+      "prompt": "For $f(x)=(x+3)^2+7$, which statements hold on $\\mathbb R$?",
+      "options": [
+        "The maximum value is $7$.",
+        "The minimizer is $-3$.",
+        "The minimum value is $7$.",
+        "The derivative is always positive."
+      ],
+      "format": "MSQ",
+      "answer": "BC",
+      "solution": "The square vanishes only at $-3$, where the value is $7$. The function is unbounded above and $2(x+3)$ is negative to the left of $-3$.",
+      "pitfall": "Confusing the minimum with its location"
+    },
+    {
+      "id": "Mock02-Q65",
+      "marks": 2,
+      "level": 2,
+      "topicCode": "D16",
+      "prompt": "A directed network has only the arcs $S\\to A$, $A\\to T$, $S\\to B$, $B\\to T$ and $S\\to T$ with costs $3,6,5,2,8$ respectively. Find the minimum cost from $S$ to $T$.",
+      "options": [],
+      "format": "NAT",
+      "answer": "7",
+      "solution": "Via A the cost is $3+6=9$. Via B it is $5+2=7$. The direct arc costs $8$, so the minimum is $7$.",
+      "pitfall": "Choosing the cheapest first arc"
+    }
+  ]
+}

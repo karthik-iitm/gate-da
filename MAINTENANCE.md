@@ -66,7 +66,7 @@ Run `python3 tests/check_ml.py` with NumPy and SciPy installed. It checks M1–M
 
 Keep hints in `src/hints.json` keyed by stable question ID, including the mock ID before display shuffling. Each scored question needs a hint. A hint opened before the first submission excludes that question from both parts of first-try accuracy. Retrying with a hint leaves an existing first attempt unchanged. Mock practice is separate from bank progress. Timed exams must never display hints.
 
-Run `npm run review:json` followed by `node tests/bank.mjs` to validate the combined export, including hint coverage, solution presence, option structure, numerical ranges and KaTeX syntax. Run `python3 tests/check_papers.py` for the mock and past-paper calculation checks. Run the subject checks listed above after content changes.
+Run `npm run review:json` followed by `node tests/bank.mjs` to validate the combined export, including hint coverage, solution presence, option structure, numerical ranges and KaTeX syntax. Run `python3 tests/check_papers.py` for Mock 01 and past-paper calculation checks. Run `python3 tests/check_mock_series.py` for the paper layouts and Mock 02–05 numerical keys. With the preview running, use `python3 tests/browser/mock_papers.py` to check practice saves, exam scoring and history. The catalogue and review export both discover `src/mockNN.json` files by their two-digit suffix. Preserve existing paper and question IDs so saved attempts still load. Run the subject checks listed above after content changes.
 
 For the browser check, serve the built site at http://127.0.0.1:3000/ or set `SITE_URL` to your preview base URL. Run `python3 tests/browser/hints.py` with Python Playwright and Chromium installed. The test uses an isolated browser session.
 
