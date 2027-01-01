@@ -141,7 +141,7 @@
       "Difference"
     ],
     "answer": "BC",
-    "solution": "Union needs a witness in either input. Filtering A ignores B. With rows $(a,1)$ and $(a,2)$ in separate relations, projection changes both intersection and difference behavior.",
+    "solution": "An $A$ value occurs in a union if it occurs on either side, so projection commutes with union. A selection on $A$ gives the same decision for all rows that collapse to a given $A$ value.\n\nTake $R=\\{(a,1)\\}$ and $S=\\{(a,2)\\}$. Before projection the intersection is empty and the difference is $R$. After projection both inputs equal $\\{a\\}$, so their intersection contains $a$ and their difference is empty. Both operations therefore fail the test.",
     "pitfall": "Assuming matching projections mean equal rows"
   },
   {
@@ -212,7 +212,7 @@
     "prompt": "The table lists all pairs in $S(B,C)$. In $R(A,B)$ the B frequencies for x and y are $2$ and $3$. In $T(C,D)$ the C frequencies for u and v are $4$ and $5$. How many tuples are in $R\\bowtie S\\bowtie T$?",
     "options": [],
     "answer": "33",
-    "solution": "The three bridges contribute $2(4),2(5),3(5)$ respectively. Their disjoint contributions sum to $33$.",
+    "solution": "Fix one row of $S$. Every matching row of $R$ can pair with every matching row of $T$. The rows $(x,u),(x,v),(y,v)$ thus give $2\\cdot4$, $2\\cdot5$ and $3\\cdot5$ tuples, respectively. The joined result retains $B,C$, so different pairs cannot produce the same tuple. The count is $8+10+15=33$.",
     "pitfall": "Including an absent bridge",
     "figure": {
       "path": "illustrations/B3-14.svg",

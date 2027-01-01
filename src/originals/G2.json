@@ -20,7 +20,7 @@
     "skill": "Antonyms",
     "level": 1,
     "marks": 1,
-    "prompt": "“The committee reached a unanimous decision.” Which statement directly contradicts this description of the vote?",
+    "prompt": "“The committee voted unanimously to approve the motion.” Which statement directly contradicts this report of the final vote?",
     "options": [
       "Some members initially opposed the motion.",
       "One member voted against the final motion.",
@@ -28,7 +28,7 @@
       "The chair had expected a divided vote."
     ],
     "answer": "B",
-    "solution": "One dissenting vote at the decision stage is enough to break agreement. An argument followed by agreement is a counterexample to the idea that everyone had to agree throughout.\n\nUnanimity concerns the final decision. A vote against the final motion contradicts unanimity. Earlier disagreement, proposed amendments and expectations about the outcome are all compatible with a unanimous final vote.",
+    "solution": "Unanimous approval means that every vote cast was in favour. A single vote against the final motion contradicts the report. A member could have opposed an earlier draft or suggested a change and still voted for the final version. The chair’s expectation says nothing about the votes cast.",
     "pitfall": "Confusing agreement with popularity"
   },
   {

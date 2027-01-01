@@ -199,7 +199,7 @@
     "prompt": "A binary relation has domains of sizes $4$ and $5$. Each column is individually unique. How many distinct instances have exactly three rows?",
     "options": [],
     "answer": "240",
-    "solution": "Select three values on each side and a bijection between them. This gives $\\binom43\\binom53 3!=240$.",
+    "solution": "Choose the three first-column values in $\\binom43=4$ ways and the three second-column values in $\\binom53=10$ ways. With both columns unique, each selected first value needs a different partner. This gives $3!=6$ matchings. Reordering the rows leaves a relation unchanged, so the total is $4\\cdot10\\cdot6=240$.",
     "pitfall": "Ignoring pairings"
   },
   {

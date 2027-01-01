@@ -74,7 +74,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Changing sample size",
-    "prompt": "An i.i.d. sample size rises from $25$ to $100$ with the same finite-variance population. Which statements are true?",
+    "prompt": "An i.i.d. sample of size $25$ is replaced by an i.i.d. sample of size $100$ from the same population with finite, strictly positive variance. Which statements about the sample mean and the population are true?",
     "options": [
       "The mean’s standard error halves.",
       "The mean’s variance falls to one quarter.",
@@ -82,7 +82,7 @@
       "The expected sample mean is unchanged."
     ],
     "answer": "ABD",
-    "solution": "The sampling variance is $\\sigma^2/n$, so quadrupling size divides it by four and halves its square root. The underlying law and expected mean stay fixed.",
+    "solution": "Let the population have mean $\\mu$ and variance $\\sigma^2>0$. The mean of either sample has expectation $\\mu$. Independence gives $\\operatorname{Var}(\\bar X_n)=n\\sigma^2/n^2=\\sigma^2/n$. Going from $25$ to $100$ observations therefore divides this variance by $4$ and changes the standard error from $\\sigma/5$ to $\\sigma/10$. The individual observations still have variance $\\sigma^2$.",
     "pitfall": "Confusing sampling variability with population variability"
   },
   {

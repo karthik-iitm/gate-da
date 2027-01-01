@@ -181,7 +181,7 @@
       "$R(t)\\land\\forall u(S(u)\\to R(u))$"
     ],
     "answer": "BD",
-    "solution": "The complement can acquire fresh values. An unrestricted universal over R can change from true to false. The other tests depend only on stored tuples.",
+    "solution": "The condition $R(t)\\land\\neg S(t)$ checks only stored tuples. In $R(t)\\land\\forall u(S(u)\\to R(u))$, the universal test just asks whether $S\\subseteq R$. Fresh domain values cannot change either answer.\n\nFor the other two predicates, start with domain $\\{a\\}$ and $R=S=\\{a\\}$. Add $b$ to the domain alone. Now $\\forall u\\,R(u)$ becomes false, so the first predicate loses $a$. The third gains $b$ because $b$ is absent from $S$.",
     "pitfall": "Checking only whether output values are stored"
   },
   {

@@ -187,7 +187,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Nearest validation",
-    "prompt": "Distinct input locations $0$, $1$, $4$, $10$ have labels A, A, B, B. What is the leave-one-out classification error of $1$-NN?",
+    "prompt": "On the real line, training points $0,1,4,10$ have labels A, A, B, B, respectively. Using absolute distance, what fraction of the four points are misclassified in leave-one-out validation of a one-nearest-neighbour classifier?",
     "options": [
       "$0.5$",
       "$0$",

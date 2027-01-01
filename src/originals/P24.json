@@ -168,7 +168,7 @@
       "Welch degrees of freedom cannot exceed $2n-2$."
     ],
     "answer": "ACD",
-    "solution": "With equal sizes the pooled variance is the average of the variances, giving the same standard error as Welch. Writing $a=s_1^2,b=s_2^2$, Welch degrees of freedom are $(n-1)(a+b)^2/(a^2+b^2)$. Since $(a+b)^2\\le2(a^2+b^2)$, the upper bound holds with equality only for equal variances.",
+    "solution": "Write $a=s_1^2$ and $b=s_2^2$. Both samples contribute $n-1$ degrees of freedom, so the pooled variance is $(a+b)/2$. The pooled standard error is $\\sqrt{((a+b)/2)(2/n)}=\\sqrt{(a+b)/n}$, exactly Welch’s standard error. Since the numerators also agree, the test statistics coincide.\n\nWelch’s degrees of freedom simplify to $$\\nu=\\frac{(a/n+b/n)^2}{((a/n)^2+(b/n)^2)/(n-1)}=(n-1)\\frac{(a+b)^2}{a^2+b^2}.$$The gap $2(a^2+b^2)-(a+b)^2=(a-b)^2$ is nonnegative. Therefore $\\nu\\le 2n-2$, with equality only when $a=b$.",
     "pitfall": "Assuming equal statistics force identical reference distributions"
   },
   {
@@ -179,7 +179,7 @@
     "prompt": "Sixteen pairs have sample standard deviations $5$ and $3$, sample correlation $0.8$ and observed mean difference $2$. Find the squared paired $t$-statistic for zero difference.",
     "options": [],
     "answer": "6.4",
-    "solution": "The sample covariance is $0.8(5)(3)=12$. The difference variance is $25+9-24=10$. Therefore $t^2=16(2^2)/10=6.4$.",
+    "solution": "The sample covariance within pairs is $0.8(5)(3)=12$. For paired differences the variance is $s_D^2=5^2+3^2-2(12)=10$. The standard error of the mean difference is $\\sqrt{10/16}$, using the number of pairs. Squaring the ratio gives $t^2=2^2/(10/16)=6.4$.",
     "pitfall": "Omitting the within-pair covariance"
   },
   {

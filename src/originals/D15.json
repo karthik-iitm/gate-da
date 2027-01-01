@@ -212,7 +212,7 @@
       "$p(E) = C$ and $p(G) = D$"
     ],
     "answer": "BC",
-    "solution": "If B goes first, D and E enter before F, so either D or E can discover G. If C goes first, E and F enter before D, so either E or F can discover G.",
+    "solution": "The first of B and C to leave the queue claims E immediately. If B goes first, D and E enter before F. To obtain $p(E)=B$ and $p(G)=D$, enqueue D before E. F cannot claim G in this case.\n\nIf C goes first, E and F enter before D. Enqueue E before F to obtain $p(E)=C$ and $p(G)=E$. D cannot claim G in this case. The two parent choices are linked by the same queue order.",
     "pitfall": "Choosing parents independently across layers",
     "figure": {
       "path": "illustrations/D15-12.svg",
@@ -247,7 +247,7 @@
     "prompt": "Consider the unweighted, undirected graph shown. In a recursive DFS from A, how many non-tree edges have endpoints separated by at least three tree edges? Count each undirected edge once. Scan neighbours in alphabetical order.",
     "options": [],
     "answer": "1",
-    "solution": "The tree edges are AB, BD, DE, EC, EF and FG. The remaining edges are AC, BE and EG. Their tree distances are $4$, $2$ and $2$ respectively. Only AC qualifies.",
+    "solution": "Following the first unvisited neighbor alphabetically gives the tree edges AB, BD, DE, EC, EF and FG. To measure a non-tree edge, follow the tree path joining its endpoints. For AC the path is $A\\to B\\to D\\to E\\to C$, of length $4$. For BE and EG the paths are $B\\to D\\to E$ and $E\\to F\\to G$, both of length $2$. Only $1$ edge meets the threshold.",
     "pitfall": "Measuring distance in the original graph instead of the tree",
     "figure": {
       "path": "illustrations/D15-14.svg",

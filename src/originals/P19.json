@@ -136,7 +136,7 @@
     "prompt": "Independent standard normals $Z_0,\\ldots,Z_6$ define $R=Z_0/\\sqrt{\\sum_{i=1}^6 Z_i^2}$. Find $E[R^2]$.",
     "options": [],
     "answer": "0.25",
-    "solution": "The variable $\\sqrt6 R$ has a $t_6$ law with second moment $6/(6-2)=1.5$. Dividing by six gives $E[R^2]=1/4$.",
+    "solution": "Let $V=\\sum_{i=1}^6 Z_i^2$. This is a $\\chi^2_6$ variable independent of $Z_0$. A Student variable divides by $\\sqrt{V/6}$, so $T=Z_0/\\sqrt{V/6}=\\sqrt6\\,R$. Its mean is zero and its variance is $6/(6-2)=3/2$. Since $T^2=6R^2$, the requested expectation is $(3/2)/6=0.25$.",
     "pitfall": "Treating the raw sum of squares as its average"
   },
   {
@@ -184,7 +184,7 @@
       "$(T_1+T_2)/\\sqrt2\\sim t_8$."
     ],
     "answer": "ACD",
-    "solution": "Each numerator and their normalized sum are standard normal independent of $V$. Conditional means and the conditional cross moment are zero. Yet $E[T_1^2T_2^2]=E[(8/V)^2]$ exceeds $E[8/V]^2$ because the shared scale varies. This rules out independence.",
+    "solution": "Each numerator $Z_i$ is standard normal and independent of $V$, as is $(Z_1+Z_2)/\\sqrt2$. Dividing each by $\\sqrt{V/8}$ therefore gives the three stated $t_8$ distributions.\n\nConditional on $V$, the two ratios are independent with mean zero, so $E[T_1T_2]=0$ and the covariance vanishes. But their conditional second moments both equal $8/V$. Hence $$E[T_1^2T_2^2]-E[T_1^2]E[T_2^2]=\\operatorname{Var}(8/V)>0.$$The shared random scale makes their squares dependent, which rules out independence of the original ratios as well.",
     "pitfall": "Treating independent numerators as independent ratios"
   },
   {

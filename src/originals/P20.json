@@ -152,7 +152,7 @@
     "prompt": "For $12$ independent normal measurements with common variance $3$ and common mean, set $Q=\\sum_i(X_i-\\bar X)^2$. Find $\\operatorname{Var}(Q)$.",
     "options": [],
     "answer": "198",
-    "solution": "The standardized residual sum $Q/3$ has $11$ degrees of freedom and variance $22$. Restoring the factor $3$ multiplies variance by $9$, giving $9(22)=198$.",
+    "solution": "Centering at the sample mean imposes $\\sum_i(X_i-\\bar X)=0$, leaving $12-1=11$ independent normal coordinates after an orthogonal change of basis. Dividing their squared sum by the population variance gives $Q/3\\sim\\chi^2_{11}$.\n\nA chi-square variable with $11$ degrees of freedom has variance $2(11)=22$. Since $Q=3(Q/3)$, its variance is $3^2(22)=198$.",
     "pitfall": "Scaling a variance linearly"
   },
   {

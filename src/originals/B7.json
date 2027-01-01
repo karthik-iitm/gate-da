@@ -160,7 +160,7 @@
     "prompt": "The only candidate keys of a six-attribute relation $R(A,B,C,D,E,F)$ are AB and BC. How many superkeys are there?",
     "options": [],
     "answer": "24",
-    "solution": "Each key belongs to $16$ supersets. The $8$ supersets of ABC were counted twice. Hence $16+16-8=24$.",
+    "solution": "Every superkey contains $AB$ or $BC$. Fixing $AB$ leaves four optional attributes, giving $2^4=16$ supersets. Fixing $BC$ gives another $16$. Sets containing both must contain $ABC$ and have three optional attributes, so $2^3=8$ were counted twice. The total is $16+16-8=24$.",
     "pitfall": "Double counting shared supersets"
   },
   {
@@ -204,7 +204,7 @@
     "prompt": "On $R(A,B,C,D)$ assume exactly the dependencies implied by the following set.$$AB\\to C,\\quad C\\to A,\\quad C\\to D,\\quad D\\to B$$How many candidate keys does $R$ have?",
     "options": [],
     "answer": "3",
-    "solution": "C alone covers all. Without C, A must be supplied and B must be supplied or derived from D. AB and AD both work, giving three keys.",
+    "solution": "Starting from $C$ gives $A,D$ and then $B$, so $C$ is a key. Any other minimal key must omit $C$. To derive it via $AB\\to C$, we need $A$ from the outset, since the only rule supplying $A$ requires $C$.\n\nWe must also supply $B$ or supply $D$ to derive $B$. Thus $AB$ and $AD$ each reach $C$ and hence all attributes. No singleton among $A,B,D$ suffices. This gives exactly $3$ candidate keys.",
     "pitfall": "Missing an indirect source of B"
   },
   {

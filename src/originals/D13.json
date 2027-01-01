@@ -223,7 +223,7 @@
       "$20$"
     ],
     "answer": "BCD",
-    "solution": "The root costs $6$. Up to symmetry, the four possible split sizes are $(0,6),(1,5),(2,4),(3,3)$. Their minimum combined child costs are $8,6,5,4$, so $9$ is impossible. A balanced split gives $6+2+2=10$ or $6+2+3=11$. For $20$, use extreme pivots until size $3$, then its median. This saves one comparison from the maximum $21$.",
+    "solution": "Let $m(n)$ denote the fewest comparisons on $n$ keys. A pivot with $k$ smaller keys leaves $n-1-k$ larger keys, so $$m(n)=n-1+\\min_{0\\le k<n}\\{m(k)+m(n-1-k)\\}.$$Starting with $m(0)=m(1)=0$, the minima for sizes $2$ through $6$ are $1,2,4,6,8$. For $7$ keys the four distinct split patterns give child minima $8,6,5,4$. Adding the root cost $6$ rules out $9$.\n\nA split into two triples gives $6+2+2=10$ if both use median pivots and $6+2+3=11$ if one uses an extreme pivot. For $20$, take extreme pivots down to three keys and then use the median, giving $6+5+4+3+2=20$.",
     "pitfall": "Assuming only perfectly balanced or completely one-sided histories occur"
   }
 ]

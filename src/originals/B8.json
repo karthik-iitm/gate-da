@@ -74,7 +74,7 @@
     "skill": "Transitive dependency",
     "level": 2,
     "marks": 1,
-    "prompt": "For $R(A,B,C)$ in first normal form, all functional dependencies follow from $A\\to B$ and $B\\to C$. Which statements hold?",
+    "prompt": "For $R(A,B,C)$ in first normal form, let $A\\to B$ and $B\\to C$ be a complete basis for its functional dependencies. Which statements hold?",
     "options": [
       "R is in second normal form.",
       "R is in third normal form.",

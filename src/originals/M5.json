@@ -168,7 +168,7 @@
     "prompt": "A design matrix has exactly two columns, both equal to the same unit vector $u$, and $u^Ty=18$. No intercept is fitted. Minimize the residual sum of squares plus $2(b_1^2+b_2^2)$. Find the optimal $b_1$.",
     "options": [],
     "answer": "4.5",
-    "solution": "The two normal equations are $3b_1+b_2=18$ and $b_1+3b_2=18$. Subtracting them gives $b_1=b_2$. Hence $4b_1=18$ and $b_1=4.5$.",
+    "solution": "Both columns equal $u$, so the fitted vector is $(b_1+b_2)u$. Using $u^Tu=1$ and $u^Ty=18$, the part of the objective depending on the coefficients is $$(b_1+b_2)^2-36(b_1+b_2)+2(b_1^2+b_2^2).$$Setting the partial derivatives to zero and dividing by two gives $3b_1+b_2=18$ and $b_1+3b_2=18$. Subtracting yields $b_1=b_2$, so $4b_1=18$ and $b_1=4.5$. The positive quadratic penalty ensures a unique minimum.",
     "pitfall": "Discarding the duplicate without rescaling the penalty"
   },
   {
@@ -208,10 +208,10 @@
     "level": 5,
     "marks": 2,
     "skill": "Recover strength",
-    "prompt": "A design has nonzero squared singular values $2$ and $8$. For penalty $\\lambda\\Vert b\\Vert^2$ added to RSS, find the positive $\\lambda$ giving fitted-value trace $1$.",
+    "prompt": "In ridge regression all coefficients are penalized and the fitted values are $\\hat y=H_\\lambda y$. The design matrix has nonzero squared singular values $2$ and $8$. With penalty $\\lambda\\|b\\|^2$ added to the residual sum of squares, find the positive $\\lambda$ for which $\\operatorname{tr}(H_\\lambda)=1$.",
     "options": [],
     "answer": "4",
-    "solution": "Solve $2/(2+\\lambda)+8/(8+\\lambda)=1$. Clearing denominators gives $\\lambda^2=16$. Only $4$ is admissible.",
+    "solution": "The fitted values are $X(X^TX+\\lambda I)^{-1}X^Ty$. Along a singular direction with singular value $s$, the two outer factors each contribute $s$ and the inverse contributes $1/(s^2+\\lambda)$. Summing the nonzero gains gives $$\\frac2{2+\\lambda}+\\frac8{8+\\lambda}=1.$$Multiplying by both denominators yields $32+10\\lambda=16+10\\lambda+\\lambda^2$. Only $\\lambda=4$ is positive.",
     "pitfall": "Keeping the negative root"
   }
 ]

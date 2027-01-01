@@ -152,7 +152,7 @@
       "Complete"
     ],
     "answer": "BD",
-    "solution": "Minimum and maximum commute with increasing maps. For example, first merge A and B at $0.5$. Let their distances to C be $1$ and $8$ and to D be $5$ and $5$, with CD at $10$. Average linkage chooses C since $4.5<5$. After squaring it chooses D since $32.5>25$. Taking square roots of the original distances reverses this comparison for root mean square linkage.",
+    "solution": "Increasing transformations preserve minima and maxima, so single and complete linkage choose the same pairs in the same order.\n\nFor the other rules take $AB=0.5$, $AC=1$, $BC=8$, $AD=BD=5$, $CD=10$. The first merge is always $AB$. Average linkage then prefers C because $(1+8)/2=4.5<5$. Squaring all distances reverses this choice since $(1+64)/2=32.5>25$.\n\nRoot mean square linkage initially prefers D because $\\sqrt{32.5}>5$. After taking square roots of the original distances, the scores are $\\sqrt{4.5}$ for C and $\\sqrt5$ for D. It now prefers C.",
     "pitfall": "Assuming nonlinear transforms preserve means"
   },
   {

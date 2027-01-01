@@ -203,7 +203,7 @@
     "skill": "Nested powers",
     "level": 5,
     "marks": 2,
-    "prompt": "A positive real x satisfies $x^{\\log_2 x}=16$. Which statements hold about the real solutions?",
+    "prompt": "A positive real $x$ satisfies $x^{\\log_2 x}=16$. Which statements hold about the real solutions?",
     "options": [
       "One lies strictly between $0$ and $1$.",
       "Their product is $1$.",

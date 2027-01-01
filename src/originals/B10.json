@@ -160,7 +160,7 @@
     "prompt": "A packed B+ index needs one entry for each of $1200$ records. Each leaf holds $30$ entries and internal fanout is at most $8$. With the fewest pages at every level, how many index pages are needed, including the root?",
     "options": [],
     "answer": "46",
-    "solution": "There are $40$ leaves, then $5$ parents, then one root. Their total is $46$. Data pages are separate.",
+    "solution": "The leaf level needs $1200/30=40$ pages. At most eight child pointers fit in each parent, so $40/8=5$ internal pages suffice and fewer cannot. One root can point to all five. Counting index pages alone gives $40+5+1=46$.",
     "pitfall": "Counting only leaves"
   },
   {

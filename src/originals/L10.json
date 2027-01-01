@@ -168,7 +168,7 @@
       "$0$"
     ],
     "answer": "B",
-    "solution": "Subtract the first row from the others to obtain pivots $t-1,t^2-1$. Exactly one vanishes only at $-1$.",
+    "solution": "Subtract row one from each of rows two and three. The lower rows become $(0,t-1,0)$ and $(0,0,t^2-1)$. The first row always supplies one pivot. At $t=1$ both lower rows vanish, giving rank $1$. At $t=-1$ only the last vanishes, giving rank $2$. Every other real value gives rank $3$.",
     "pitfall": "Counting both exceptional values equally"
   },
   {

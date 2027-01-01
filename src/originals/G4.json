@@ -192,7 +192,7 @@
     "prompt": "The histogram uses frequency density as height. The bins cover $0$ to $2$, $2$ to $5$ and $5$ to $9$ with the displayed heights. How many observations are represented?",
     "options": [],
     "answer": "40",
-    "solution": "The widths are $2$, $3$ and $4$. Multiplying by densities $6$, $4$ and $4$ gives $12+12+16=40$ observations.",
+    "solution": "In a frequency density histogram the bar area gives the count, so unequal widths matter. The three counts are $(2-0)6=12$, $(5-2)4=12$ and $(9-5)4=16$. The total is $12+12+16=40$ observations.",
     "pitfall": "Adding heights despite unequal widths",
     "figure": {
       "path": "illustrations/G4-11.svg",

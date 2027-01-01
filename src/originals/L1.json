@@ -185,10 +185,10 @@
     "level": 5,
     "marks": 2,
     "skill": "Commutant",
-    "prompt": "Let $D=\\operatorname{diag}(1,1,2,2,2,3)$. Find the dimension of real matrices $X$ satisfying $DX=XD$.",
+    "prompt": "Let $D=\\operatorname{diag}(1,1,2,2,2,3)$. What is the dimension of the real vector space of $6\\times6$ matrices $X$ satisfying $DX=XD$?",
     "options": [],
     "answer": "14",
-    "solution": "Each entry obeys $(d_i-d_j)x_{ij}=0$. Only entries within equal-value blocks are free, giving $2^2+3^2+1=14$.",
+    "solution": "Multiplication on the left scales row $i$ by $d_i$, while multiplication on the right scales column $j$ by $d_j$. Thus $(d_i-d_j)x_{ij}=0$. Entries with unequal labels must vanish. Matching labels allow arbitrary entries in three square blocks of sizes $2,3,1$. Choosing one coordinate per free entry gives dimension $2^2+3^2+1^2=14$.",
     "pitfall": "Counting diagonal entries only"
   },
   {

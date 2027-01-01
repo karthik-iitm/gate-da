@@ -179,7 +179,7 @@
     "prompt": "For the inverse $g$ of $f(x)=x+x^3$, find the coefficient of $y^5$ in the expansion of $g(y)$ about zero.",
     "options": [],
     "answer": "3",
-    "solution": "The inverse is odd and analytic near zero since $f'(0)=1$. Put $g=y+ay^3+by^5+O(y^7)$. Matching $g+g^3=y$ gives $a+1=0$ and $b+3a=0$. Hence $b=3$.",
+    "solution": "Since $f$ is odd with $f'(0)=1$, its local inverse is odd with linear coefficient $1$. Write $g(y)=y+ay^3+by^5+O(y^7)$. In the cube, the degree-five term comes from choosing $ay^3$ from one factor and $y$ from each of the other two. Thus $g(y)^3=y^3+3ay^5+O(y^7)$.\n\nThe identity $g(y)+g(y)^3=y$ requires $a+1=0$ and $b+3a=0$. Therefore $a=-1$ and the requested coefficient is $b=3$.",
     "pitfall": "Dropping the cross term in the cube"
   },
   {

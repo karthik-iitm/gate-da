@@ -203,7 +203,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Noisy interpolation",
-    "prompt": "Training responses are independent of one another and of the distinct input locations. Each has the same mean and variance $9$. A uniform $k$-nearest-neighbour regressor predicts an independent test response with that same mean and variance. Which statements are true?",
+    "prompt": "Training responses are independent of one another and of all input locations. Each has the same mean and variance $9$. A regressor averages the responses of the $k$ nearest distinct training points, breaking distance ties by row order. The test response is independent of the training data and has the same mean and variance. Which statements hold under squared-error loss?",
     "options": [
       "Expected test squared error is $9+9/k$.",
       "If each training point can be its own neighbour, the training error of $1$-NN is an unbiased estimate of its test error.",

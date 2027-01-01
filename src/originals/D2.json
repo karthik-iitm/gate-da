@@ -184,7 +184,7 @@
       "`4 4`"
     ],
     "answer": "D",
-    "solution": "The path begins $0,2,3,1,4,5,3,1,4$. The first match after movement occurs at positions $4$ and $8$, both holding $4$.",
+    "solution": "Each update advances `x` by one link and `y` by two. Starting at $(0,0)$, the pairs after successive updates are $$(2,3),\\quad(3,4),\\quad(1,3),\\quad(4,4).$$The equality test runs after the moves, so the initial pair cannot stop the loop. At the first match `n` and `x` are both $4$, and the program prints `4 4`.",
     "pitfall": "Counting the initial equality"
   },
   {
@@ -195,7 +195,7 @@
     "prompt": "What is the final value printed by this program?\n`i = n = 0\nfor j in range(1, 33):\n    while i < j:\n        i = 2*i + 1\n        n += j\nprint(n)`",
     "options": [],
     "answer": "63",
-    "solution": "The successive thresholds reached by $i$ are $1$, $3$, $7$, $15$, $31$ and $63$. Updates occur at $j=1,2,4,8,16,32$, whose sum is $63$.",
+    "solution": "The inner loop first runs at $j=1$, changing `i` from $0$ to $1$. It next runs at $j=2$, changing `i` to $3$. The iteration $j=3$ is skipped because the test is strict.\n\nEach time `j` first exceeds `i`, we have $j=i+1$, and the update sets $i=2j-1$. The next trigger is therefore $2j$. Only $1,2,4,8,16,32$ are added to `n`, giving $63$.",
     "pitfall": "Resetting the threshold at each iteration"
   },
   {

@@ -157,7 +157,7 @@
       "$0$"
     ],
     "answer": "B",
-    "solution": "The numerator and denominator matrices are transposes, so determinants agree. The denominator is nonsingular since $x^T(I+S)x=x^Tx$.",
+    "solution": "Skew symmetry gives $x^TSx=-x^TSx$, so this scalar is zero. If $(I+S)x=0$, multiplying by $x^T$ gives $\\|x\\|^2=0$. Hence $I+S$ is invertible.\n\nSince $I-S=(I+S)^T$ and transposition preserves determinants, $$\\det Q=\\frac{\\det(I-S)}{\\det(I+S)}=1.$$",
     "pitfall": "Assuming odd dimension forces singularity of the shifted matrix"
   },
   {
@@ -184,7 +184,7 @@
       "$8$"
     ],
     "answer": "C",
-    "solution": "The trace is $6\\cos t+8\\sin t$. Cauchy–Schwarz bounds it by $10$, attained at cosine $3/5$ and sine $4/5$.",
+    "solution": "Write $c=\\cos t$ and $s=\\sin t$. The columns of a rotation are $(c,s)^T$ and $(-s,c)^T$. Their dot products with the corresponding columns of $A$ sum to $(2c+4s)+(4s+4c)=6c+8s$. Since $(c,s)$ is a unit vector, this is at most $\\sqrt{6^2+8^2}=10$. Choosing $(c,s)=(3/5,4/5)$ attains the bound.",
     "pitfall": "Maximizing sine and cosine independently"
   },
   {

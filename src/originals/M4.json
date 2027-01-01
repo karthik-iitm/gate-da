@@ -149,7 +149,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Omitted predictor",
-    "prompt": "A full OLS fit with intercept has slopes $2$ and $3$. Regressing the second predictor on the first with intercept gives slope $-0.5$. What slope results from regressing the response on the first predictor alone, with intercept?",
+    "prompt": "An ordinary least-squares regression on $x_1,x_2$ with an intercept has slopes $2$ and $3$, respectively. On the same observations, regressing $x_2$ on the nonconstant predictor $x_1$ with an intercept gives slope $-0.5$. What slope results from regressing the original response on $x_1$ alone with an intercept?",
     "options": [
       "$3.5$",
       "$-1$",

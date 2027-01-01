@@ -136,7 +136,7 @@
     "prompt": "A point is uniform in a unit square. Let $D$ be its distance to the nearest side. Find $6E[D]$.",
     "options": [],
     "answer": "1",
-    "solution": "For $0<t<1/2$ the remaining inner square has side $1-2t$. Integrating its area gives $E[D]=\\int_0^{1/2}(1-2t)^2dt=1/6$. Multiply by six.",
+    "solution": "The event $D>t$ requires the point to be more than $t$ from each of the four sides. Removing a strip from both ends of each axis leaves a square of side $1-2t$, so $P(D>t)=(1-2t)^2$ for $0\\le t\\le1/2$. Larger distances are impossible.\n\nIntegrating the survival probability of this nonnegative variable gives $$E[D]=\\int_0^{1/2}(1-2t)^2\\,dt=\\left[-\\frac{(1-2t)^3}{6}\\right]_0^{1/2}=\\frac16.$$Thus $6E[D]=1$.",
     "pitfall": "Counting overlapping boundary strips twice"
   },
   {

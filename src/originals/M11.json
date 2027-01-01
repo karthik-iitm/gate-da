@@ -179,7 +179,7 @@
     "prompt": "A leaf splits into children with $3$ and $5$ observations and respective response means $2$ and $10$. Find the decrease in total RSS after fitting both means.",
     "options": [],
     "answer": "120",
-    "solution": "The parent mean is $7$. The between-group sum is $3(2-7)^2+5(10-7)^2=120$. Within-child errors cancel.",
+    "solution": "Before splitting, the best constant prediction is the pooled mean $(3\\cdot2+5\\cdot10)/8=7$. Within either child, deviations from the child mean sum to zero. Expanding the old squared errors around that mean therefore leaves the new errors plus one squared mean shift per observation. The saving is $3(2-7)^2+5(10-7)^2=75+45=120$.",
     "pitfall": "Using an unweighted parent mean"
   },
   {

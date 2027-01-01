@@ -168,7 +168,7 @@
       "$\\max(X,Y)$ has rate $\\lambda/2$."
     ],
     "answer": "ABC",
-    "solution": "The first failure has rate $2\\lambda$. Given its time and identity, the surviving clock has a fresh exponential wait of rate $\\lambda$, so the gap is independent of $M$. The expected maximum is $1/(2\\lambda)+1/\\lambda$, which differs from $2/\\lambda$.",
+    "solution": "For $t\\ge0$, the minimum exceeds $t$ only when both clocks do. Independence gives $P(M>t)=e^{-\\lambda t}e^{-\\lambda t}=e^{-2\\lambda t}$.\n\nOnce the first clock rings, the remaining wait is $D$. By memorylessness, whichever clock survives has remaining time exponential with rate $\\lambda$, regardless of the first ringing time. Thus $D$ is independent of $M$.\n\nThe maximum is $M+D$, with mean $1/(2\\lambda)+1/\\lambda=3/(2\\lambda)$. An exponential variable of rate $\\lambda/2$ would have mean $2/\\lambda$, ruling out that claim.",
     "pitfall": "Assuming the maximum of exponentials is exponential"
   },
   {

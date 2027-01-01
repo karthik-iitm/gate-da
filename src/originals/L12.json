@@ -184,7 +184,7 @@
       "$7$"
     ],
     "answer": "B",
-    "solution": "Eliminate either diagonal block in $\\begin{pmatrix}I&A\\\\-B&I\\end{pmatrix}$ to equate the two unit-shift determinants. Scaling five rows then gives $2^5\\cdot7=224$.",
+    "solution": "Compute the determinant of $\\begin{pmatrix}I_3&A\\\\-B&I_5\\end{pmatrix}$ in two ways. Adding $B$ times the top block row to the bottom one makes the matrix block triangular with diagonal blocks $I_3,I_5+BA$. Alternatively, subtracting $A$ times the original bottom block row from the top gives diagonal blocks $I_3+AB,I_5$.\n\nThese row additions preserve the determinant, so $\\det(I_5+BA)=\\det(I_3+AB)=7$. Factoring $2$ out of each of the five rows gives $2^5\\cdot7=224$.",
     "pitfall": "Using the smaller dimension for scaling"
   },
   {

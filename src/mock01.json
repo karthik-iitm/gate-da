@@ -154,7 +154,7 @@
         "$10$"
       ],
       "answer": "A",
-      "solution": "After merging QR there are four units. Choose which two slots belong to P and the merged block. P must occupy the earlier one. Of the other two slots the earlier is forced to be T, so there is no extra ordering factor.\n\nTreat QR as one block. Interleave the ordered chains P, QR and T, S in $\\binom42=6$ ways.",
+      "solution": "The consecutive talks Q and R act as one unit in that order. The four units are P, QR, T and S. Choose two of the four positions for P and QR in $\\binom42=6$ ways. P has to take the earlier one. The other two positions must contain T followed by S, so each choice gives exactly one schedule.",
       "pitfall": "Counting Q and R separately"
     },
     {
@@ -171,7 +171,7 @@
         "$12$"
       ],
       "answer": "C",
-      "solution": "For slower time $t>5$, $1/t+1/(t-5)=1/6$ gives $(t-15)(t-2)=0$. Only $15$ is feasible.",
+      "solution": "Let $t$ be the slower pump’s time in hours. The faster one takes $t-5$, so $t>5$. Their hourly fractions of a tank add, giving $$\\frac1t+\\frac1{t-5}=\\frac16.$$Multiplying by $6t(t-5)$ gives $6(t-5)+6t=t(t-5)$, or $(t-15)(t-2)=0$. The root $2$ would give a negative time for the faster pump. The slower pump takes $15$ hours, and $1/15+1/10=1/6$ checks the result.",
       "pitfall": "Accepting a root below five"
     },
     {
@@ -418,7 +418,7 @@
         "$8$"
       ],
       "answer": "B",
-      "solution": "Six levels can hold only $63$ keys. Repeated halving leaves at most one key after six unsuccessful midpoint checks, requiring a seventh.",
+      "solution": "Six midpoint checks can cover at most $1+2+4+8+16+32=63$ distinct successful keys in a binary search tree. Thus some key needs at least seven checks. Conversely, following the larger remaining half gives sizes $100,50,25,12,6,3,1$. After six misses at most one candidate remains, so a seventh check always suffices.",
       "pitfall": "Rounding the logarithm down"
     },
     {
@@ -585,7 +585,7 @@
       "prompt": "A file contains $120000$ records of $100$ bytes each. No record may span blocks. Each block holds $4096$ bytes with no overhead. A sparse multilevel index uses one $16$-byte entry per block of the level below. Both data and index blocks are packed as tightly as possible. How many index blocks are needed across all levels, including the root and excluding data blocks?",
       "options": [],
       "answer": "13",
-      "solution": "A data block holds $40$ records, giving $3000$ blocks. Index fanout is $256$. The first level needs $12$ blocks and the next needs one. Total $13$.",
+      "solution": "A data block fits $\\lfloor4096/100\\rfloor=40$ whole records. Thus the file occupies $120000/40=3000$ data blocks. Each gets one sparse index entry, and each index block holds $4096/16=256$ entries.\n\nThe first level requires $\\lceil3000/256\\rceil=12$ index blocks. Their $12$ entries fit in one root block. Counting only the index levels gives $12+1=13$.",
       "pitfall": "Counting data blocks as index pages"
     },
     {
@@ -650,7 +650,7 @@
       "prompt": "A binary Naive Bayes model has prior odds $1$ to $4$ for class A against B. Two observed features have likelihood ratios $3$ and $2$ respectively. A bug treats the first feature as present twice independently. What posterior probability for A does the buggy model report, rounded to three decimals?",
       "options": [],
       "answer": "0.818",
-      "solution": "Reported odds are $(1/4)3^2(2)=4.5$. Converting to probability gives $4.5/5.5=9/11$, which rounds to $0.818$.",
+      "solution": "Naive Bayes multiplies prior odds by each likelihood ratio. The duplicate makes the first factor appear twice, so the reported odds for A against B are $\\frac14\\cdot3\\cdot3\\cdot2=\\frac92$. That is nine parts A to two parts B, hence a probability of $9/(9+2)=9/11\\approx0.818$.",
       "pitfall": "Duplicating the prior along with the feature"
     },
     {
@@ -829,7 +829,7 @@
       "prompt": "Let $c$ denote the coefficient of $x^4$ in the Maclaurin expansion of $e^{x+x^2}$. Enter the value of $24c$.",
       "options": [],
       "answer": "25",
-      "solution": "Multiply the series for $\\exp(x)$ and $\\exp(x^2)$. Contributions are $1/24,1/2,1/2$. Multiplying the sum by $24$ gives $25$.",
+      "solution": "Factor $e^{x+x^2}=e^xe^{x^2}$. The second series has only even powers, so the degree pairs contributing to $x^4$ are $(4,0),(2,2),(0,4)$. Their coefficients add to $c=1/4!+1/2!+1/2!=1/24+1/2+1/2$. Hence $24c=1+12+12=25$.",
       "pitfall": "Missing the product of the quadratic terms"
     },
     {
@@ -892,7 +892,7 @@
       "prompt": "Merge sort splits $32$ distinct keys into equal halves recursively down to singletons. Each merge compares the first remaining keys of the two sorted lists and copies the rest without comparisons once a list empties. What is the maximum total number of key comparisons?",
       "options": [],
       "answer": "129",
-      "solution": "A merge of size $m$ costs at most $m-1$, attained by interleaving. Across five levels the counts are $16$,$24$,$28$,$30$,$31$. Their sum is $129$.",
+      "solution": "Merging $m$ keys uses at most $m-1$ comparisons because the final key can be copied. This bound is attainable by interleaving the sorted halves until the last two keys belong to different halves. Assigning alternating ranks to the two halves recursively achieves this at every level.\n\nFor merged sizes $2,4,8,16,32$ the numbers of merges are $16,8,4,2,1$. The total is $16(1)+8(3)+4(7)+2(15)+1(31)=129$.",
       "pitfall": "Charging one extra comparison per merge"
     },
     {

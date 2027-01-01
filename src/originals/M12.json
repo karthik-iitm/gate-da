@@ -203,7 +203,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Training dependence",
-    "prompt": "At fixed input let $Y=f+\\epsilon$ with zero-mean noise and predictor $T$ possibly dependent on $\\epsilon$. Which statements are true?",
+    "prompt": "At a fixed input, the response is $Y=f+\\epsilon$, where $f$ is constant and $E[\\epsilon]=0$. A random predictor $T$ may depend on $\\epsilon$. Both have finite second moments. Which statements about the squared-error risk $E[(T-Y)^2]$ are true?",
     "options": [
       "Risk includes the term $-2\\operatorname{Cov}(T,\\epsilon)$.",
       "Zero covariance suffices for the usual additive decomposition.",

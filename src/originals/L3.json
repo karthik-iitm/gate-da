@@ -114,7 +114,7 @@
       "$A^{-1}B=BA^{-1}$"
     ],
     "answer": "BD",
-    "solution": "Commuting allows reordering powers and multiplying through by inverses. Taking both matrices equal to a nontrivial shear disproves commutation with the transpose. With $A=B=I$, the inverse is $I$, whereas the sum is $2I$.",
+    "solution": "Expanding $(A+B)^2$ gives cross terms $AB+BA=2AB$. Multiplying $AB=BA$ on both sides by $A^{-1}$, once on the left and once on the right, gives $BA^{-1}=A^{-1}B$.\n\nTake $A=B=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$. They commute, yet the top left entries of $AB^T$ and $B^TA$ are $2$ and $1$. The inverse of a product is $B^{-1}A^{-1}$. With $A=B=I$ this gives $I$, whereas the proposed sum gives $2I$.",
     "pitfall": "Extending commutation to transposes"
   },
   {

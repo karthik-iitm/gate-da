@@ -196,7 +196,7 @@
     "prompt": "Over three Boolean variables, how many unordered pairs of distinct truth assignments agree on the truth value of $(P\\to Q)\\land(Q\\to R)$?",
     "options": [],
     "answer": "12",
-    "solution": "The satisfying rows are precisely the four nondecreasing Boolean triples. The other four falsify the formula. Choosing two rows from either group gives $2\\binom42=12$.",
+    "solution": "An implication fails only on a transition from true to false. Writing false as $0$ and true as $1$, the triples satisfying both implications are $000,001,011,111$. The remaining four triples make the formula false. A pair agrees if both come from the true group or both from the false group, so there are $\\binom42+\\binom42=12$ unordered pairs.",
     "pitfall": "Counting ordered pairs"
   },
   {

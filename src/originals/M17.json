@@ -211,7 +211,7 @@
     "prompt": "A decoder has columns $(1,0,1)^T,(0,1,1)^T$. For input $(1,2,6)^T$, find the sum of coordinates of its least-squares code.",
     "options": [],
     "answer": "5",
-    "solution": "The normal equations are $2a+b=7$ and $a+2b=8$. Adding gives $3(a+b)=15$. Dividing by $3$ gives the requested sum of $5$.",
+    "solution": "For code $(a,b)$ the reconstructed vector is $(a,b,a+b)^T$. Minimize $(a-1)^2+(b-2)^2+(a+b-6)^2$. Setting the two partial derivatives to zero gives $2a+b=7$ and $a+2b=8$. Adding them directly yields $3(a+b)=15$, so the requested sum is $5$.",
     "pitfall": "Using transpose as inverse for a nonorthogonal basis"
   }
 ]

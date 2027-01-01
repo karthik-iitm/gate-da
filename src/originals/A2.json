@@ -184,7 +184,7 @@
       "A cheaper path to an expanded state is impossible."
     ],
     "answer": "AC",
-    "solution": "Inconsistency allows an expensive route to be expanded before a cheaper route reaches the same state. Reopening restores an optimal-prefix frontier node with priority at most the optimal cost. A generated goal can still cost more than that bound.",
+    "solution": "On an optimal route of cost $C^*$, a frontier vertex reached at its optimal cost has $g+h\\le C^*$ by admissibility. Each time one such vertex is expanded, relaxing the next edge carries this property forward. Reopening lets an improved route propagate even through a previously expanded vertex. Thus a more expensive goal, whose priority equals its cost, cannot be removed first.\n\nFor a concrete failure without reopening, use costs $S\\to A:4$, $S\\to B:1$, $B\\to A:1$ and $A\\to G:4$. Let $h(B)=5$ and all other estimates be zero. The estimates never overstate the remaining cost. Yet $A$ is expanded at $4$ before $B$ at priority $6$, generating a goal costing $8$. Via $B$ the cost to $A$ drops to $2$. Expanding $A$ again gives the optimal goal cost $6$.",
     "pitfall": "Assuming admissibility alone justifies permanent closure"
   },
   {

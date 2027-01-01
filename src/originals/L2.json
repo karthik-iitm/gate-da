@@ -93,7 +93,7 @@
     "prompt": "Find the Gram determinant of $(1,1,0),(0,1,1)$ with the standard inner product.",
     "options": [],
     "answer": "3",
-    "solution": "Both squared lengths are $2$ and the dot product is $1$. Thus the determinant is $4-1=3$.",
+    "solution": "A Gram matrix records all pairwise inner products, including each vector with itself. The diagonal entries are both $1^2+1^2=2$. Only the middle coordinate contributes to the cross product of corresponding entries, so the off-diagonal entries are $1$. Thus $\\det\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}=2\\cdot2-1^2=3$.",
     "pitfall": "Using lengths instead of squared lengths"
   },
   {
@@ -168,7 +168,7 @@
       "$t=0$"
     ],
     "answer": "B",
-    "solution": "The coordinate determinant is $1+t^3$. It vanishes only at $-1$, where the three differences sum to zero.",
+    "solution": "In the ordered basis $u,v,w$ of their span, put the coordinates of the three new vectors in columns. Dependence requires $$\\det\\begin{pmatrix}1&0&t\\\\t&1&0\\\\0&t&1\\end{pmatrix}=1+t^3=0.$$The only real root is $-1$. Indeed, at that value the three vectors $u-v,v-w,w-u$ sum to zero.",
     "pitfall": "Missing the sign of the cyclic term"
   },
   {

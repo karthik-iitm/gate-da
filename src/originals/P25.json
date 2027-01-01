@@ -117,7 +117,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Sparse counts",
-    "prompt": "A $2\\times2$ table of independent observations has several very small fitted counts. Which statements are correct?",
+    "prompt": "A $2\\times2$ contingency table of independent observations has positive row and column totals. Several expected counts under independence are very small. Which statements are correct?",
     "options": [
       "A large grand total alone guarantees an accurate chi-squared approximation.",
       "Fisher’s exact test can condition on the margins.",

@@ -208,7 +208,7 @@
       "Only a"
     ],
     "answer": "A",
-    "solution": "The inner test finds missing courses. Only b lacks a required course. The extra course of c creates no violation.",
+    "solution": "Fix a student and a required course. The innermost query looks for the matching enrollment. Its `NOT EXISTS` is true precisely when that course is missing. The outer `NOT EXISTS` therefore keeps students for whom there is no missing required course.\n\nBoth `a` and `c` have X and Y. Student `b` is missing a requirement. The extra enrollment for `c` is harmless because only courses in R are tested.",
     "pitfall": "Demanding identical course sets",
     "figure": {
       "path": "illustrations/B5-13.svg",
@@ -223,7 +223,7 @@
     "prompt": "One order has two payment rows with amounts $30$ and $40$ and three item rows. Another has one payment of $20$ and two item rows. These are all rows. What sum is returned?\n`SELECT SUM(p.amount)\nFROM Payment p\nJOIN Item i\n ON p.oid = i.oid`",
     "options": [],
     "answer": "250",
-    "solution": "The first two payments occur three times each. The last occurs twice. This gives $3(30+40)+2(20)=250$.",
+    "solution": "The join produces one row per payment–item pair for the same order. The first order contributes three copies each of $30$ and $40$. The second contributes two copies of $20$. SQL sums those joined rows, giving $3(30+40)+2(20)=250$. Summing the payment table alone would give $90$.",
     "pitfall": "Summing payments before accounting for multiplicity"
   },
   {

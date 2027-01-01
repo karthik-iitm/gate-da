@@ -136,7 +136,7 @@
     "prompt": "A centered matrix with $21$ rows has sample covariance eigenvalues $10$, $4$, $1$ and $0.5$ using divisor $20$. Find total squared reconstruction error retaining the first two components.",
     "options": [],
     "answer": "30",
-    "solution": "The discarded sample variance is $1.5$. Multiply by $20$ to recover the sum of squared residual lengths, giving $30$.",
+    "solution": "In principal component coordinates the residual contains only the two discarded directions. Their sample variances add to $1+0.5=1.5$. Each variance is a sum of squared scores divided by $20$, so multiplying back gives $20(1.5)=30$ for the total squared error across all rows.",
     "pitfall": "Returning mean error instead of total"
   },
   {

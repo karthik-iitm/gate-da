@@ -152,7 +152,7 @@
     "prompt": "Eight chairs are in a row. In how many ways can three chairs be marked so no two marked chairs are adjacent?",
     "options": [],
     "answer": "20",
-    "solution": "For positions $i<j<k$ subtract $0$, $1$ and $2$ respectively. The resulting positions are any three distinct increasing values from $1$ through $6$. Thus $\\binom63=20$.",
+    "solution": "Let the marked positions be $i<j<k$. The spacing rule gives $j\\ge i+2$ and $k\\ge j+2$. Remove one required gap before the second mark and another before the third. Then $1\\le i<j-1<k-2\\le6$. Conversely, adding those gaps back to any three increasing positions among six recovers one valid marking. Hence there are $\\binom63=20$ choices.",
     "pitfall": "Reserving an unnecessary end gap"
   },
   {

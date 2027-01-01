@@ -66,7 +66,7 @@
     "prompt": "A real idempotent matrix of order $12$ has rank $5$. Find the rank of $I-P$ where $P$ denotes this matrix.",
     "options": [],
     "answer": "7",
-    "solution": "The complement maps onto the kernel of $P$, fixing all its members. Rank-nullity gives $12-5=7$.",
+    "solution": "Since $P^2=P$, we have $P(I-P)=0$, so every output of $I-P$ lies in $\\ker P$. Conversely, for $x$ in that kernel we have $(I-P)x=x$. Thus the image of $I-P$ is exactly $\\ker P$, of dimension $12-5=7$ by rank-nullity.",
     "pitfall": "Assuming both ranks agree"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "Let $P=\\begin{pmatrix}1&4\\\\0&0\\end{pmatrix}$. Find the square of its induced Euclidean operator norm, $\\Vert P\\Vert_2^2$.",
     "options": [],
     "answer": "17",
-    "solution": "The only nonzero row has squared length $17$. Cauchy–Schwarz attains this bound on its normalized transpose.",
+    "solution": "For a unit input $(a,b)^T$, the output is $(a+4b,0)^T$. The squared operator norm is the maximum squared output length. By Cauchy–Schwarz, $(a+4b)^2\\le(1^2+4^2)(a^2+b^2)=17$. The input $(1,4)^T/\\sqrt{17}$ attains equality, so the requested square is $17$.",
     "pitfall": "Using eigenvalue magnitude for a nonsymmetric map"
   },
   {
@@ -195,7 +195,7 @@
       "$29$"
     ],
     "answer": "D",
-    "solution": "A commuting map preserves both image and kernel and is arbitrary within each. The two free square blocks give $2^2+5^2=29$. In these coordinates the two diagonal blocks are unrestricted. Both off-diagonal blocks must vanish since the map cannot send a fixed vector to the kernel or vice versa.",
+    "solution": "Every vector splits as $Px+(x-Px)$, with the two terms in the image and kernel respectively. Since $P^2=P$, it acts as identity on the image and zero on the kernel. In a basis adapted to these spaces, $P=\\operatorname{diag}(I_2,0_5)$.\n\nFor $X=\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}$ the equation becomes $$\\begin{pmatrix}A&0\\\\C&0\\end{pmatrix}=\\begin{pmatrix}A&B\\\\0&0\\end{pmatrix}.$$Thus $B=C=0$ while $A,D$ have $2^2+5^2=29$ free entries.",
     "pitfall": "Counting off-diagonal freedoms"
   },
   {
@@ -203,7 +203,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Equal images",
-    "prompt": "Real idempotents $P,Q$ have the same image. Which statements must be true?",
+    "prompt": "Let $P$ and $Q$ be real square matrices of the same size with $P^2=P$, $Q^2=Q$ and the same image. Which statements must be true?",
     "options": [
       "$QP=P$",
       "$\\operatorname{rank}(P-Q)=\\operatorname{rank}P$",
@@ -211,7 +211,7 @@
       "$PQ=Q$"
     ],
     "answer": "AD",
-    "solution": "Each fixes the output of the other, so the square of their difference cancels. The maps $(x,y)\\mapsto(x,0)$ and $(x,y)\\mapsto(x+y,0)$ show different kernels are possible. If $P=Q=I$, the difference has rank zero.",
+    "solution": "If $y=Qz$, then $Qy=Q^2z=y$. Since every $Px$ belongs to this same image, $QPx=Px$ for all $x$. Hence $QP=P$, and exchanging the roles gives $PQ=Q$.\n\nThe maps $(x,y)\\mapsto(x,0)$ and $(x,y)\\mapsto(x+y,0)$ both fix the horizontal axis and have that axis as image, yet give different outputs on $(0,1)$. For the rank claim take $P=Q=I_2$. Then $P-Q$ has rank $0$ while $P$ has rank $2$.",
     "pitfall": "Assuming the image uniquely specifies an oblique projection"
   }
 ]

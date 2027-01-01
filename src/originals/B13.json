@@ -219,7 +219,7 @@
       "Monthly regional sales totals"
     ],
     "answer": "ABD",
-    "solution": "Add amounts and counts over disjoint groups, then divide to recover a transaction mean. Customer overlap cannot be reconstructed without customer information.",
+    "solution": "Daily totals require summing the store amounts for that day. For a month and region, collect the corresponding store–day rows and sum their amounts. Divide that total by their combined transaction count to obtain the transaction mean.\n\nTwo sales of equal value on different days could belong to one returning customer or two different customers. Both histories give the same stored amounts and counts, so the distinct-customer count cannot be recovered.",
     "pitfall": "Averaging daily averages without weights"
   }
 ]

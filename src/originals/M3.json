@@ -152,7 +152,7 @@
     "prompt": "At $x=(0,1,3,4)$ the first two residuals (observed minus fitted) of an OLS line with intercept are $2,-1$. Find the fourth residual.",
     "options": [],
     "answer": "4",
-    "solution": "Let the others be $a,b$. Then $a+b=-1$ and $3a+4b=1$. Subtract three times the first equation to get $b=4$.",
+    "solution": "Least squares makes the residuals orthogonal to both design columns, the all-ones column and the input column. Write the residuals as $(2,-1,a,b)$. The two zero dot products give $$2-1+a+b=0,\\qquad -1+3a+4b=0.$$Thus $a+b=-1$ and $3a+4b=1$. Subtracting three times the first equation from the second gives $b=1-3(-1)=4$.",
     "pitfall": "Using only the zero sum"
   },
   {
@@ -160,7 +160,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Duplication",
-    "prompt": "For nonconstant inputs, duplicate every observation once and refit OLS with intercept. Which of the following statements are true?",
+    "prompt": "Fit a simple linear regression with an intercept by ordinary least squares to data with at least two distinct predictor values. Make one additional copy of each row and refit, treating the copies as separate observations. Which statements are true?",
     "options": [
       "The fitted coefficients stay the same.",
       "The leverage of each original observation is halved.",

@@ -82,7 +82,7 @@
     "prompt": "A complete binary tree has $86$ nodes. Levels fill from left to right, and all but the last level are full. How many nodes have no children?",
     "options": [],
     "answer": "43",
-    "solution": "Node $i$ has a left child if $2i\\le86$. There are $43$ internal nodes, leaving $86-43=43$ leaves.",
+    "solution": "Number the nodes in level order starting at $1$. Completeness leaves no gaps, so node $i$ has a left child exactly when $2i\\le86$. Any node with children has a left child. Thus nodes $1$ through $43$ are internal, leaving $86-43=43$ leaves.",
     "pitfall": "Counting only the nodes on the deepest level"
   },
   {
@@ -212,7 +212,7 @@
       "$8$"
     ],
     "answer": "D",
-    "solution": "A has subtrees rooted at B and D. B has only C. D has only E, which has only F. Each of the three single-child links may independently go left or right. This yields $2^3=8$ trees.",
+    "solution": "Preorder starts with the root A and then B. In postorder, the first subtree ends at B, so its entire postorder is C B. The remaining F E D before A is the second subtree. Thus A has two children, B and D.\n\nB has just C. Within D’s subtree the preorder is D E F and the postorder is F E D, forcing the chain D to E to F. A lone child can sit on either side without changing either traversal. The independent choices at B, D and E give $2^3=8$ trees.",
     "pitfall": "Treating a whole chain as one orientation choice"
   },
   {

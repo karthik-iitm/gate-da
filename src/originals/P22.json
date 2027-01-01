@@ -195,7 +195,7 @@
     "prompt": "Suppose $(\\bar X-\\mu)/s$ is standard normal for known standard error $s>0$. An interval is $[\\bar X-s,\\bar X+2s]$. Use $\\Phi(1)=0.8413$ and $\\Phi(2)=0.9772$ to estimate its coverage. Give your estimate to four decimal places.",
     "options": [],
     "answer": "0.8185",
-    "solution": "Membership is equivalent to $-2\\le(\\bar X-\\mu)/s\\le1$. Subtract the lower CDF value $1-0.9772$ from $0.8413$ to obtain $0.8185$.",
+    "solution": "Coverage means that the random interval contains the fixed mean. Rearranging $\\bar X-s\\le\\mu\\le\\bar X+2s$ gives $-2s\\le\\bar X-\\mu\\le s$. The unequal endpoints switch roles when solving for $\\bar X-\\mu$.\n\nDividing by $s>0$ gives a standard normal variable between $-2$ and $1$. By symmetry $\\Phi(-2)=1-\\Phi(2)=0.0228$, so the coverage is $0.8413-0.0228=0.8185$.",
     "pitfall": "Using a symmetric interval with the same length"
   },
   {

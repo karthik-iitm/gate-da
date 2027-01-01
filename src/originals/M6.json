@@ -185,7 +185,7 @@
       "$0.8$"
     ],
     "answer": "C",
-    "solution": "Sampling multiplies the odds by $4$. Population odds are $6/4=1.5$, giving probability $1.5/2.5=0.6$.",
+    "solution": "Among the cases at a given input, sampling keeps positives four times as often as negatives. Thus the reported odds equal $0.8/0.2=4$ times the population odds. Undoing that factor gives $6/4=3/2$, or three positives for every two negatives. The positive probability is $3/(3+2)=0.6$.",
     "pitfall": "Correcting probabilities instead of odds"
   },
   {
@@ -193,10 +193,10 @@
     "level": 5,
     "marks": 2,
     "skill": "Newton update",
-    "prompt": "For logit $wx$ without intercept, observations are $(1,1),(2,1),(-1,0)$. Starting at zero, find the slope after one full Newton step minimizing total log loss. Round to two decimals.",
+    "prompt": "A binary logistic model uses logit $wx$ without an intercept. The observed $(x,y)$ pairs are $(1,1),(2,1),(-1,0)$. Starting at zero, find the slope after one full Newton step minimizing total log loss. Round to two decimals.",
     "options": [],
     "answer": "1.33",
-    "solution": "At zero all probabilities are $0.5$. Gradient is $-0.5-1-0.5=-2$ and curvature is $(1+4+1)/4=1.5$. The step yields $2/1.5=4/3$. Rounded to two decimals this gives $1.33$.",
+    "solution": "Write $p_i=1/(1+e^{-wx_i})$. For total log loss the slope derivative is $\\sum_i x_i(p_i-y_i)$ and its derivative is $\\sum_i x_i^2p_i(1-p_i)$.\n\nAt $w=0$ all probabilities equal $1/2$. The gradient is $-1/2-1-1/2=-2$ and the curvature is $(1+4+1)/4=3/2$. Newton’s update subtracts the gradient divided by the curvature, giving $0-(-2)/(3/2)=4/3\\approx1.33$.",
     "pitfall": "Using the gradient alone"
   },
   {

@@ -74,7 +74,7 @@
     "topicCode": "D16",
     "level": 3,
     "marks": 1,
-    "prompt": "A directed acyclic network has edges SA $5$, SB $2$, AB $-6$, AT $1$ and BT $4$. What is the shortest distance from S to T?",
+    "prompt": "A directed acyclic graph has the following weighted edges, with each weight in parentheses. $$\\begin{aligned}S&\\to A\\ (5),& S&\\to B\\ (2),\\\\ A&\\to B\\ (-6),& A&\\to T\\ (1),\\\\ B&\\to T\\ (4).\\end{aligned}$$What is the shortest path cost from $S$ to $T$?",
     "options": [
       "$4$",
       "$6$",
@@ -83,7 +83,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "Going through A reduces the cost to B to $-1$. Continuing to T gives $3$, beating both two-edge routes.",
+    "solution": "The routes $S\\to A\\to T$ and $S\\to B\\to T$ each cost $6$. The remaining route $S\\to A\\to B\\to T$ costs $5-6+4=3$. Finalizing $B$ at cost $2$ would miss the cheaper arrival via $A$ at cost $-1$.",
     "pitfall": "Finalizing B too early"
   },
   {
@@ -216,7 +216,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "The squared distances to the two red points become $s^2+9$ and $4s^2+4$, while blue has squared distance $9s^2$. A unique blue win requires both comparisons to be strict. The first gives $s^2<9/8$ and the second gives $s^2<4/5$.\n\nRequire $9s^2<s^2+9$ and $9s^2<4s^2+4$. The second bound is tighter, giving $s<2/\\sqrt5$.",
+    "solution": "Scaling moves blue to $(3s,0)$ and the red points to $(s,3)$ and $(2s,2)$. Compare squared distances to avoid square roots. Blue must beat both red points strictly, so $$\\begin{aligned}9s^2<s^2+9&\\iff s^2<9/8,\\\\9s^2<4s^2+4&\\iff s^2<4/5.\\end{aligned}$$The second bound is tighter. With $s>0$ this gives $0<s<2/\\sqrt5$. At the upper endpoint blue ties the second red point.",
     "pitfall": "Checking just one competitor"
   },
   {
@@ -325,7 +325,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "The residual sum of squares is chi-squared with $3$ degrees of freedom. Its variance is twice that number.",
+    "solution": "Subtracting $\\bar Z$ forces the four centered values to sum to zero. In an orthonormal basis whose first axis is the all-ones direction, this removes one standard normal coordinate. The remaining three independent standard normal squares sum to a $\\chi^2_3$ variable. Its variance is $2\\cdot3=6$.",
     "pitfall": "Counting the fitted mean as free"
   },
   {
@@ -395,7 +395,7 @@
     "options": [],
     "answer": "129",
     "format": "NAT",
-    "solution": "The five levels contain $1$, $2$, $4$, $8$ and $16$ keys. Weighting by probe counts gives $1+4+12+32+80=129$.",
+    "solution": "The first probe finds the middle key. The two remaining halves each contain $15$ keys, then the next halves have $7$, then $3$, then $1$. Thus $1,2,4,8,16$ keys require $1,2,3,4,5$ probes respectively. Summing over successful searches gives $1+2(2)+4(3)+8(4)+16(5)=129$.",
     "pitfall": "Counting depth from zero"
   },
   {
@@ -432,7 +432,7 @@
     "topicCode": "D11",
     "level": 3,
     "marks": 1,
-    "prompt": "Sort $6$, $2$, $5$, $1$, $4$, $3$ by adjacent inverted swaps. How many swaps are necessary?",
+    "prompt": "Starting with $[6,2,5,1,4,3]$, repeatedly swap two adjacent entries whenever the left entry is larger than the right one. How many swaps are required to sort the list in ascending order?",
     "options": [
       "$12$",
       "$9$",
@@ -441,7 +441,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "The contributions are $5$, $1$, $3$, $0$, $1$ and $0$. Each swap removes exactly one inversion.",
+    "solution": "Count smaller entries to the right of each position. For instance, $6$ exceeds all five later entries, while $5$ exceeds only $1,4,3$. The counts sum to $5+1+3+0+1+0=10$.\n\nAn adjacent swap reverses the order of just that pair, leaving its order relative to every other entry unchanged. Each allowed swap therefore removes exactly one inversion, and the sorted list has none. Exactly $10$ swaps are needed.",
     "pitfall": "Counting only adjacent initial inversions"
   },
   {
@@ -545,7 +545,7 @@
     "options": [],
     "answer": "6",
     "format": "NAT",
-    "solution": "One column gives odds $2$ and two give $12$. The redundant evidence contributes a spurious factor of $6$.",
+    "solution": "With a single report, the posterior odds are $(1/3)6=2$. The copied column contains no new observation, but the independence assumption makes the classifier multiply by the likelihood ratio again. It reports $(1/3)6^2=12$, inflating the odds by $12/2=6$.",
     "pitfall": "Comparing probabilities instead of odds"
   },
   {
@@ -562,7 +562,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "The sign changes cancel. The final determinant is five times the original, so the original was $1/5$.",
+    "solution": "Let $d$ be the original determinant. Each exchange reverses its sign, scaling one row multiplies it by $5$, and adding a multiple of another row leaves it unchanged. The final matrix is the identity, so $1=(-1)^2(5)d$. Solving for the starting value gives $d=1/5=0.2$.",
     "pitfall": "Applying the scaling backwards"
   },
   {
@@ -654,7 +654,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "Only the iterations with upper limits $1$ and $2$ exhaust the inner loop normally. Their sum is $3$.",
+    "solution": "The `else` belongs to the inner `for`. It runs when that loop finishes without a `break`. For $i=1,2$, the values of `j` never reach $2$, so both iterations add to `s`. For $i=3,4,5$, the loop breaks at $j=2$ and skips the addition. The printed value is $1+2=3$.",
     "pitfall": "Executing else after a break"
   },
   {
@@ -678,7 +678,7 @@
     "options": [],
     "answer": "8",
     "format": "NAT",
-    "solution": "All differences have the same sign, so the mean distance equals the difference of the means, $12-4=8$.",
+    "solution": "Each point in the second cluster lies to the right of both points in the first. From $0$ the distances are $9,12,15$ and from $8$ they are $1,4,7$. Every cross pair gets equal weight, giving $(9+12+15+1+4+7)/6=8$.",
     "pitfall": "Using the nearest pair"
   },
   {
@@ -695,7 +695,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "The polynomial factors as $(t-3)(t+1)$. Scalar matrices realize each root. The value $2$ fails the equation.",
+    "solution": "For an eigenvector $v\\ne0$ with $Av=tv$, the identity requires $t^2v=(2t+3)v$. Hence $(t-3)(t+1)=0$. Both roots are possible because $3I$ and $-I$ each satisfy the matrix equation. The proposed value $2$ gives $4\\ne7$ and is impossible.",
     "pitfall": "Reading coefficients as roots"
   },
   {
@@ -840,7 +840,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "There are $5$ diagonal and $20$ ordered off-diagonal terms. Thus $25(8)=16(5+20\\rho)$, giving $\\rho=3/8$.",
+    "solution": "Write $\\rho$ for the common correlation. Each pair has covariance $4\\cdot4\\rho=16\\rho$. The sum of five estimators has five variance terms and twice the covariance for each of $\\binom52=10$ pairs. Dividing by $5^2$ for the mean gives $$8=\\frac{5(16)+20(16\\rho)}{25}.$$Thus $320\\rho=200-80=120$, or $\\rho=3/8$.",
     "pitfall": "Counting each covariance only once"
   },
   {
@@ -876,7 +876,7 @@
     "options": [],
     "answer": "30",
     "format": "NAT",
-    "solution": "Each pair adds $mn(a-b)^2/(m+n)$. In order of pairs first–second, second–third and first–third the costs are $30$, $32$ and $121.5$. Choose $30$.",
+    "solution": "For groups of sizes $m,n$ and means $a,b$, the merged mean is $c=(ma+nb)/(m+n)$. In each group the deviations from its old mean sum to zero. Expanding the new squared deviations therefore adds just $$m(a-c)^2+n(b-c)^2=\\frac{mn}{m+n}(a-b)^2.$$For the first two groups this gives $\\frac{2\\cdot3}{5}(5-0)^2=30$. For the last two it gives $\\frac{3\\cdot6}{9}(9-5)^2=32$. For the outer pair it gives $\\frac{2\\cdot6}{8}(9-0)^2=121.5$. The smallest increase is $30$.",
     "pitfall": "Choosing the closest centroids without weighting"
   },
   {
@@ -888,7 +888,7 @@
     "options": [],
     "answer": "0.74",
     "format": "NAT",
-    "solution": "The likelihoods for root values $1$ and $0$ are $0.8(0.9)+0.2(0.1)=0.74$ and $0.26$. Equal priors give normalized probability $0.74$.",
+    "solution": "Sum over both possible values of $Y$. For $X=1$ the chance of $Z=1$ is $0.8(0.9)+0.2(0.1)=0.74$. For $X=0$ it is $0.2(0.9)+0.8(0.1)=0.26$. The prior probabilities are equal, so Bayes’ rule gives $0.74/(0.74+0.26)=0.74$.",
     "pitfall": "Using only paths with a positive intermediate state"
   },
   {
@@ -924,7 +924,7 @@
     "options": [],
     "answer": "80",
     "format": "NAT",
-    "solution": "The surviving scope is $A,B,C,D$, with $2(4)(2)(5)=80$ assignments. The shared variable occurs once.",
+    "solution": "The product is indexed by $X,A,B,C,D$. The two appearances of $B$ refer to the same variable, so it contributes only one factor of $4$ to the table size. Each output entry sums over the three states of $X$ for one fixed $(A,B,C,D)$. There are $2\\cdot4\\cdot2\\cdot5=80$ such assignments.",
     "pitfall": "Counting the intermediate product"
   },
   {
@@ -958,7 +958,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "The cross sum is $12$. Explained and residual sums are $24$ and $18$. The reverse slope is $12/(24+18)=2/7$.",
+    "solution": "Write $S_{xx}$ and $S_{yy}$ for centered sums of squares and $S_{xy}$ for the centered cross product. The forward slope gives $S_{xy}=2S_{xx}=12$. Its fitted values have centered sum of squares $2^2S_{xx}=24$. Orthogonality of the residuals to the fitted values gives $S_{yy}=24+18=42$. Reversal keeps the numerator but changes the denominator, so the slope is $12/42=2/7$.",
     "pitfall": "Inverting a regression slope"
   },
   {
@@ -1016,7 +1016,7 @@
     ],
     "answer": "ABC",
     "format": "MSQ",
-    "solution": "The triples are $000$, $011$, $101$ and $110$. Each pair takes every value once, but any two determine the third.",
+    "solution": "The two input bits give four equally likely triples $000,011,101,110$. Each has zero or two ones, and each column contains two ones. Keeping any two columns yields each of $00,01,10,11$ once, so every pair is independent. Mutual independence would give $111$ probability $1/8$, yet it never occurs.",
     "pitfall": "Extending pairwise independence to the triple"
   },
   {
@@ -1058,7 +1058,7 @@
     "topicCode": "A6",
     "level": 3,
     "marks": 1,
-    "prompt": "A Bayesian network on exactly four nodes has only the arrows $A\\to C,B\\to C,C\\to D$. Which evidence sets d-separate $A$ and $B$?",
+    "prompt": "A Bayesian network on exactly four nodes has only the arrows $A\\to C,B\\to C,C\\to D$. Among all subsets of $\\{C,D\\}$, which evidence sets d-separate $A$ and $B$?",
     "options": [
       "Both $\\{C\\}$ and $\\{D\\}$",
       "Only the empty set",
@@ -1067,7 +1067,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "The unique trail is blocked by the unobserved collider. Observing it or its descendant activates the trail, so only empty evidence separates the parents.",
+    "solution": "The only path is $A\\to C\\leftarrow B$. Both arrows point into $C$, so this collider blocks the path with no evidence. Observing $C$ opens it. Observing $D$ also opens it because $D$ is a descendant of $C$. This covers $\\{C\\}$, $\\{D\\}$ and $\\{C,D\\}$, leaving just the empty set.",
     "pitfall": "Treating the common effect as a chain"
   },
   {
@@ -1224,7 +1224,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "Four positions exist there. Two are internal and each has four leaf descendants two levels down, giving $8$.",
+    "solution": "Since no leaf occurs before depth $2$, the first two levels branch fully, giving $2^2=4$ nodes at depth $2$. Two are already leaves. Each remaining node has two children at depth $3$, none of which can be a leaf. Their children give $2\\cdot2\\cdot2=8$ leaves at depth $4$.",
     "pitfall": "Assuming every position branches"
   },
   {
@@ -1236,7 +1236,7 @@
     "options": [],
     "answer": "1.5",
     "format": "NAT",
-    "solution": "Symmetry and idempotence give squared norm equal to trace $3$. Diagonal squares contribute $1.5$. The rest contribute $1.5$.",
+    "solution": "For an orthogonal projector $P$, symmetry and idempotence give $P^TP=P^2=P$. Hence the sum of squares of all entries is $\\operatorname{tr}(P^TP)=\\operatorname{tr}(P)=6(0.5)=3$. The diagonal alone contributes $6(0.5)^2=1.5$. Subtracting leaves $3-1.5=1.5$ for all off-diagonal entries combined.",
     "pitfall": "Counting only the upper triangle"
   },
   {
@@ -1289,7 +1289,7 @@
     "options": [],
     "answer": "7",
     "format": "NAT",
-    "solution": "Both must reach the cycle and the extra distance must be a multiple of $7$. The first multiple at least $5$ is $7$.",
+    "solution": "After $r$ rounds the pointers have traveled $r$ and $2r$ links. Before the slower pointer enters the cycle at round $5$, its node cannot be revisited by the faster one. Once both are in the cycle they coincide exactly when their lead $2r-r=r$ is a multiple of $7$. The first such round is $7$.",
     "pitfall": "Adding the prefix twice"
   },
   {
@@ -1376,7 +1376,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "Centering cancels $7$ and multiplies deviations by $-3$. Standard deviation triples, leaving the sign reversed.",
+    "solution": "Write $\\mu,\\sigma$ for the original mean and standard deviation. The transformed mean is $7-3\\mu$, but the new standard deviation is positive, $3\\sigma$. Thus the refitted score is $$\\frac{(7-3x)-(7-3\\mu)}{3\\sigma}=-\\frac{x-\\mu}{\\sigma}=-z.$$",
     "pitfall": "Using signed standard deviation"
   },
   {
@@ -1456,7 +1456,7 @@
     ],
     "answer": "AD",
     "format": "MSQ",
-    "solution": "The inequality $4+9w<10+2w$ reduces to $w<6/7$. Equality gives a tie and larger weights prefer the second node.",
+    "solution": "Strict preference means $4+9w<10+2w$, or $7w<6$. The weights $4/5$ and $1/2$ lie below $6/7$. At $6/7$ the priorities tie, and at $1$ the second node wins.",
     "pitfall": "Treating a tie as a strict preference"
   },
   {
@@ -1468,7 +1468,7 @@
     "options": [],
     "answer": "11",
     "format": "NAT",
-    "solution": "The strip height is $\\min(x,1/2)$. Its integral is $3/8$ and its first moment is $1/24+3/16=11/48$. The ratio is $11/18$.",
+    "solution": "At a fixed $x$, the restrictions $0<y<x$ and $y<1/2$ leave a vertical strip of height $\\min(x,1/2)$. Since the density is constant, we can divide the first moment of this region by its area.\n\nThe area is $\\int_0^{1/2}x\\,dx+\\int_{1/2}^1\\frac12\\,dx=3/8$. Weighting each strip by $x$ gives $$\\int_0^{1/2}x^2\\,dx+\\int_{1/2}^1\\frac x2\\,dx=\\frac1{24}+\\frac3{16}=\\frac{11}{48}.$$The conditional mean is $(11/48)/(3/8)=11/18$, so the requested multiple is $11$.",
     "pitfall": "Using a rectangular region"
   },
   {
@@ -1480,7 +1480,7 @@
     "options": [],
     "answer": "19",
     "format": "NAT",
-    "solution": "With base count $1$ the counts for $3$, $4$, $6$, $9$ and $12$ are $3$, $3$, $7$, $11$ and $19$. Each internal call adds one besides its two children.",
+    "solution": "Let $C(n)$ count activations. Even a base call counts once, so $C(n)=1$ for $n<3$. Otherwise $C(n)=1+C(\\lfloor n/2\\rfloor)+C(n-3)$, with the first $1$ counting the current call.\n\nWe get $C(3)=C(4)=3$, then $C(6)=1+3+3=7$ and $C(9)=1+3+7=11$. Hence $C(12)=1+7+11=19$. The two occurrences of `g(6)` run separately because the function does not cache results.",
     "pitfall": "Counting just leaves"
   },
   {
@@ -1550,7 +1550,7 @@
     "options": [],
     "answer": "1",
     "format": "NAT",
-    "solution": "The initial $8$ survives the route through $B$ costing $11$. The route through $B,A$ costs $7$, the only improvement.",
+    "solution": "Expanding $S$ records $T$ at $8$, $A$ at $6$ and $B$ at $2$. Expanding $B$ next improves $A$ to $2+1=3$, but its route to $T$ costs $2+9=11$, so $T$ stays at $8$. Expanding $A$ at the improved cost lowers $T$ to $3+4=7$. This is the only strict decrease after discovery, so the answer is $1$.",
     "pitfall": "Counting a rejected route"
   },
   {
@@ -1586,7 +1586,7 @@
     "options": [],
     "answer": "40",
     "format": "NAT",
-    "solution": "Selling for $112$ after a discount requires a marked price of $112/0.8=140$. The excess over cost is $40$ percent.",
+    "solution": "Take the cost to be $100$ monetary units. A profit of $12\\%$ makes the selling price $112$. The discount leaves $80\\%$ of the marked price, so that price was $112/0.8=140$. Relative to the cost, the markup is $(140-100)/100=40\\%$.",
     "pitfall": "Adding the discount and profit percentages"
   },
   {
@@ -1615,7 +1615,7 @@
     ],
     "answer": "ACD",
     "format": "MSQ",
-    "solution": "Below $2$ the derivative is $2-2x$, changing from positive to negative at $1$. At $2$ the slopes are $-2$ and $2$.",
+    "solution": "For $x<2$, $f(x)=2x-x^2$ has derivative $2-2x$. It is differentiable at zero and its slope changes from positive to negative at $1$, giving a local maximum. For $x>2$, $f(x)=x^2-2x$ has derivative $2x-2$. At the join the left slope is $-2$ and the right slope is $2$, so no derivative exists there.",
     "pitfall": "Placing the corner at zero"
   },
   {
@@ -1644,7 +1644,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "Any interior pivot separates the endpoints. Exactly two of the ten possible first pivots compare them.",
+    "solution": "If the first pivot is the minimum or maximum, partitioning compares it directly with the other extreme. Every other first pivot sends the two extremes to different recursive calls, so they can never meet later. Exactly two of the ten equally likely pivots work, giving $2/10=0.2$.",
     "pitfall": "Including later pivots after separation"
   },
   {
@@ -1656,7 +1656,7 @@
     "options": [],
     "answer": "20",
     "format": "NAT",
-    "solution": "Two nonmembers of R allow six choices each. Four members allow three each. Remove the two diagonal nonmembers and the two common members to get $20$.",
+    "solution": "For either of the two $x$ values outside $R$, the implication is automatically true. Excluding $y=x$ leaves $2\\cdot5=10$ pairs.\n\nFor $x$ in $R$, we need $y$ in $S$. There are $4\\cdot3=12$ such pairs before excluding the diagonal. Exactly the two elements in $R\\cap S$ give forbidden equal pairs. The total is $10+(12-2)=20$.",
     "pitfall": "Removing every diagonal pair"
   },
   {
@@ -1705,7 +1705,7 @@
     "topicCode": "C7",
     "level": 5,
     "marks": 2,
-    "prompt": "For $x>0$ minimize $\\max(12/x,3x,x+1)$.",
+    "prompt": "What is the minimum value of $\\max(12/x,3x,x+1)$ over all real $x>0$?",
     "options": [
       "$6$",
       "$4$",
@@ -1790,7 +1790,7 @@
     "topicCode": "A8",
     "level": 5,
     "marks": 2,
-    "prompt": "A Bayesian network consists of a binary root and two observed children. The root has prior probability $0.3$ of being $1$. Given node values $1$ and $0$ respectively, likelihoods of the two observed, conditionally independent children are $(0.8,0.5)$ and $(0.2,0.4)$. In a Gibbs update of the root, what is the probability of sampling $1$?",
+    "prompt": "A binary root $R$ has prior probability $P(R=1)=0.3$ and two observed children that are independent given $R$. For $R=1$, the likelihoods of the observed child values are $0.8$ and $0.5$. For $R=0$, they are $0.2$ and $0.4$. In a Gibbs update with both children held fixed, what is the probability of sampling $R=1$?",
     "options": [
       "$15/22$",
       "$3/10$",
@@ -1799,7 +1799,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "Weights are $0.3(0.8)(0.5)=0.12$ and $0.7(0.2)(0.4)=0.056$. Normalizing gives $120/176=15/22$.",
+    "solution": "The Gibbs update uses the root’s conditional distribution given both observations. For $R=1$ the prior times the two likelihoods gives $0.3(0.8)(0.5)=0.12$. For $R=0$ it gives $0.7(0.2)(0.4)=0.056$. Divide the first weight by their sum to get $0.12/(0.12+0.056)=15/22$.",
     "pitfall": "Dropping the node prior"
   },
   {
@@ -1857,7 +1857,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "For $k$ qualifying values at least $3k+5-k$ rows are needed. Thus at most $3$ qualify. Three complete triples and three rows split across two incomplete values attain it.",
+    "solution": "A qualifying $A$ needs one row for each required $B$. If $k$ values qualify, the other $5-k$ still need at least one row each to occur in the table. Thus $3k+(5-k)\\le12$, giving $k\\le3$ since $k$ is an integer.\n\nTo attain this bound, use all three required values for each of three $A$ values. That uses $9$ rows. Give the fourth $A$ two distinct required values and the fifth just one. This uses all $12$ rows and produces exactly $3$ quotient rows.",
     "pitfall": "Ignoring the required projection size"
   },
   {
@@ -1877,7 +1877,7 @@
     "topicCode": "M2",
     "level": 3,
     "marks": 1,
-    "prompt": "A detector flags $80$ of $100$ genuine faults and $20$ of $900$ healthy units. On a new line the fault rate is $10$ times the healthy-unit false alarm rate, with both conditional detection rates unchanged. What fraction of flags indicate faults?",
+    "prompt": "A detector flags $80$ of $100$ faulty units and $20$ of $900$ healthy units. On a new production line, the fraction of units that are faulty is ten times the false positive rate (the fraction of healthy units flagged). The detector’s true positive and false positive rates are unchanged. Among flagged units on the new line, what fraction are faulty?",
     "options": [
       "$8/9$",
       "$4/5$",
@@ -1886,7 +1886,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "The false alarm rate is $1/45$, so prevalence is $2/9$. True and false flag probabilities are $72/405$ and $7/405$. Normalize by their sum.",
+    "solution": "The false positive rate is $20/900=1/45$. The new fraction faulty is therefore $10/45=2/9$, while the true positive rate remains $80/100=4/5$.\n\nImagine $405$ units in these proportions. Of $90$ faulty units, $90(4/5)=72$ are flagged. Of $315$ healthy units, $315/45=7$ are flagged. Among the flags, the fraction corresponding to faults is $72/(72+7)=72/79$.",
     "pitfall": "Keeping the original prevalence"
   },
   {
@@ -1968,7 +1968,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "The period is $30/\\gcd(30,s)$. The common divisor must be $3$, giving steps $3$, $9$, $21$ and $27$.",
+    "solution": "Returning to the starting slot after $k$ steps means $ks$ is divisible by $30$. The smallest positive such $k$ is $30/\\gcd(30,s)$. For a period of $10$ we need $\\gcd(30,s)=3$. Write $s=3m$ with $1\\le m<10$. Only $1,3,7,9$ are coprime to $10$, so the $4$ possible steps are $3,9,21,27$.",
     "pitfall": "Counting every multiple of three"
   },
   {
@@ -1980,7 +1980,7 @@
     "options": [],
     "answer": "390",
     "format": "NAT",
-    "solution": "Write $f(x)=\\sum a_n x^n$. Matching terms gives $a_1=3$, $2a_2=4a_1+1=13$, $3a_3=5a_2$ and $4a_4=6a_3$. Thus $24a_4=390$.",
+    "solution": "Write $f(x)=\\sum_{n\\ge0}a_nx^n$, where $a_0=1$. In $(1-x)f'(x)$ the coefficient of $x^n$ is $(n+1)a_{n+1}-na_n$. The extra $x$ on the right contributes only at degree one. Matching successive coefficients gives $$\\begin{aligned}a_1&=3a_0=3,\\\\2a_2&=4a_1+1=13,\\\\3a_3&=5a_2=65/2,\\\\4a_4&=6a_3=65.\\end{aligned}$$The fourth derivative at zero is $4!$ times the fourth coefficient, giving $24(65/4)=390$.",
     "pitfall": "Reporting the coefficient as the derivative"
   },
   {
@@ -2033,7 +2033,7 @@
     "options": [],
     "answer": "-35",
     "format": "NAT",
-    "solution": "A rank-one update to identity has determinant one plus its trace increment. Hence the result is $7(1-2\\cdot3)=-35$.",
+    "solution": "Factor out $A$ to get $\\det(A)\\det(I-2A^{-1}uv^T)$. The second factor fixes every vector perpendicular to $v$. Along $A^{-1}u$ its multiplier is $1-2v^TA^{-1}u=1-6=-5$. This direction lies outside the fixed hyperplane because $v^TA^{-1}u=3$. The determinant is therefore $7(-5)=-35$.",
     "pitfall": "Dropping the negative multiplier"
   },
   {
@@ -2074,7 +2074,7 @@
     ],
     "answer": "B",
     "format": "MCQ",
-    "solution": "The ratio factors into $\\sin x/x$, $(1-\\cos x)/x^2$ and $1/\\cos x$. Their limits multiply to one half.",
+    "solution": "Write $\\tan x=\\sin x/\\cos x$ and combine the numerator terms. Then $$\\frac{\\tan x-\\sin x}{x^3}=\\frac{\\sin x}{x}\\frac{1-\\cos x}{x^2}\\frac1{\\cos x}.$$The middle factor tends to $1/2$ by $1-\\cos x=2\\sin^2(x/2)$. The other two tend to $1$, giving limit $1/2$.",
     "pitfall": "Cancelling only leading terms"
   },
   {
@@ -2120,7 +2120,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "A superkey needs at least one attribute from each pair. Each pair offers three nonempty choices, giving $9$.",
+    "solution": "The attributes $A,B$ determine each other, as do $C,D$. No rule crosses between the pairs. To recover all four attributes, choose one of $A,B,AB$ and independently one of $C,D,CD$. This gives $3\\cdot3=9$ superkeys. Counting only minimal choices would give the four candidate keys.",
     "pitfall": "Counting only minimal keys"
   },
   {
@@ -2207,7 +2207,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "The four image directions get multiplier $3$, the five kernel directions multiplier $1$. Their product is $81$.",
+    "solution": "A projector fixes its image and kills its kernel. Since $P$ has rank $4$ in dimension $9$, these subspaces have dimensions $4$ and $5$. On them $I+2P$ acts by $1+2=3$ and $1+0=1$, respectively. Multiplying the eigenvalues gives $3^4\\cdot1^5=81$.",
     "pitfall": "Using nullity in the exponent"
   },
   {
@@ -2321,7 +2321,7 @@
     "topicCode": "P11",
     "level": 4,
     "marks": 2,
-    "prompt": "Eight independent fair tosses produce exactly three heads. What is the probability that all heads form one consecutive block?",
+    "prompt": "Given that exactly three heads occurred in eight independent tosses of a fair coin, what is the probability that the three heads appeared consecutively?",
     "options": [
       "$\\frac3{128}$",
       "$\\frac1{56}$",
@@ -2330,7 +2330,7 @@
     ],
     "answer": "D",
     "format": "MCQ",
-    "solution": "There are $6$ possible starts among $\\binom83=56$ equally likely sets of head positions. Reduce $6/56$.",
+    "solution": "Conditioning on exactly three heads leaves $\\binom83=56$ equally likely choices of positions. A single block of three heads can begin anywhere from the first through the sixth toss. Each start fixes the entire string, so the probability is $6/56=3/28$.",
     "pitfall": "Ignoring conditioning"
   },
   {
@@ -2378,7 +2378,7 @@
     "options": [],
     "answer": "4",
     "format": "NAT",
-    "solution": "If $a$ is false the chain from $b$ forces $a$, a contradiction. With $a$ true only $b\\Rightarrow c\\Rightarrow d$ remains, with $4$ possible truth sequences.",
+    "solution": "The last three clauses give $b\\Rightarrow c$, $c\\Rightarrow d$ and $d\\Rightarrow a$. If $a$ were false, the first clause would require $b$, and the chain would force $a$ true. Thus $a$ must be true.\n\nThe remaining triple $(b,c,d)$ can switch from false to true but never back. Its possibilities are $000,001,011,111$ with $1$ denoting true. All four work, giving $4$ assignments.",
     "pitfall": "Treating the first clause as exclusive"
   },
   {
@@ -2386,7 +2386,7 @@
     "topicCode": "C5",
     "level": 4,
     "marks": 2,
-    "prompt": "Which polynomials agree with $\\sin x$ through degree three at zero?",
+    "prompt": "Which polynomials have the same value and the same first three derivatives at $0$ as $\\sin x$?",
     "options": [
       "$x-x^3/3$",
       "$x-x^3/6$",
@@ -2395,7 +2395,7 @@
     ],
     "answer": "BD",
     "format": "MSQ",
-    "solution": "The coefficients through degree three are $0,1,0,-1/6$. Higher powers do not affect these derivatives.",
+    "solution": "The value and the first three derivatives of $\\sin x$ at zero are $0,1,0,-1$. A cubic term $cx^3$ has third derivative $6c$, so the required coefficient is $-1/6$. Both $x-x^3/6$ and $x-x^3/6+x^4$ work because the extra fourth power and its first three derivatives vanish at zero.",
     "pitfall": "Demanding identical higher terms"
   },
   {
@@ -2489,7 +2489,7 @@
     "options": [],
     "answer": "0.3456",
     "format": "NAT",
-    "solution": "The conditional count is binomial with $5$ trials and success probability $2/5$. Thus $\\binom52(0.4)^2(0.6)^3=0.3456$.",
+    "solution": "Let the two counts be $X,Y$. Given the total $5$, the event $X=2$ requires $Y=3$. Independence gives a product of Poisson probabilities in the numerator, and $X+Y$ is Poisson with mean $5$. Thus $$\\frac{P(X=2)P(Y=3)}{P(X+Y=5)}=\\frac{e^{-2}2^2 e^{-3}3^3}{2!\\,3!}\\frac{5!}{e^{-5}5^5}.$$Canceling the exponential factors gives $\\binom52(2/5)^2(3/5)^3=0.3456$.",
     "pitfall": "Using the unconditional count"
   },
   {
@@ -2514,7 +2514,7 @@
     "topicCode": "M4",
     "level": 4,
     "marks": 2,
-    "prompt": "An intercept-free regression has columns $u,v,u+2v$, where $u,v$ are independent vectors. Which predictions are identical for every least-squares minimizer at the indicated new rows?",
+    "prompt": "An intercept-free regression has columns $u,v,u+2v$, where $u,v$ are linearly independent vectors. Which predictions are identical for every least-squares minimizer at the indicated new rows?",
     "options": [
       "$(2,-1,0)$",
       "$(1,1,3)$",
@@ -2523,7 +2523,7 @@
     ],
     "answer": "ABD",
     "format": "MSQ",
-    "solution": "All minimizers differ by multiples of $(1,2,-1)$. A row gives a unique prediction exactly when its dot product with this direction vanishes.",
+    "solution": "Changing the coefficient vector by $(1,2,-1)$ changes the fitted vector by $u+2v-(u+2v)=0$. The design has rank $2$ and three columns, so this spans its entire null space. All least-squares solutions give the same projection of the response onto the column space, hence differ only along this direction.\n\nFor a new row $(a,b,c)$, the change in prediction per unit step is $a+2b-c$. The four rows give $0,0,3,0$ respectively. Only the third prediction can vary.",
     "pitfall": "Assuming every new prediction is unique"
   },
   {
@@ -2540,7 +2540,7 @@
     ],
     "answer": "ACD",
     "format": "MSQ",
-    "solution": "The second application loses at most two dimensions. Two nilpotent chains of length two, one such chain plus a zero block, or two zero blocks realize losses of $2$, $1$ or $0$ respectively. Fill remaining dimensions with identity.",
+    "solution": "A second application of $T$ acts on the five-dimensional image of $T$. It loses exactly $\\dim(\\operatorname{im}T\\cap\\ker T)$ dimensions. Since the kernel has dimension $7-5=2$, the only possible ranks are $5,4,3$.\n\nTo realize each one, use $J=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$, which has rank $1$ but squares to zero. The block matrices $\\operatorname{diag}(I_5,0,0)$, $\\operatorname{diag}(I_4,J,0)$ and $\\operatorname{diag}(I_3,J,J)$ all have rank $5$. Their squares have ranks $5,4,3$ respectively.",
     "pitfall": "Assuming rank must fall"
   },
   {
@@ -2663,7 +2663,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "The remaining values sum to $6$ and multiply to $2$. They solve $t^2-6t+2=0$. The discarded variance is $3-\\sqrt7$.",
+    "solution": "The eigenvalues sum to the trace and multiply to the determinant. After removing $12$, the other two sum to $18-12=6$ and multiply to $24/12=2$. They are the roots of $t^2-6t+2=0$, namely $3\\pm\\sqrt7$. Keeping the two largest directions leaves only the smallest direction in the residual. With divisor equal to the sample size, its variance $3-\\sqrt7$ is exactly the mean squared reconstruction error.",
     "pitfall": "Discarding both smaller components"
   },
   {
@@ -2813,7 +2813,7 @@
     ],
     "answer": "A",
     "format": "MCQ",
-    "solution": "Take vectors $(1,t,t^2,t^3)$ at six distinct values. Every four are independent by the Vandermonde determinant. Thus all $15$ pairs work.",
+    "solution": "There are $\\binom62=15$ candidate pairs. To show they can all work, choose six distinct real numbers $t$ and form the vectors $(1,t,t^2,t^3)$ in $\\mathbb R^4$.\n\nIf four of these failed to span, a nonzero vector $(a,b,c,d)$ would be perpendicular to all four. Then $a+bt+ct^2+dt^3$ would have four distinct roots despite being a nonzero polynomial of degree at most three. This is impossible, so every removal works.",
     "pitfall": "Assuming only one chosen basis survives"
   },
   {
@@ -2837,7 +2837,7 @@
     "options": [],
     "answer": "9",
     "format": "NAT",
-    "solution": "Setting the second argument to zero after differentiation gives $f'=-3f$. Differentiate again to get $9f$.",
+    "solution": "Hold $x$ fixed and differentiate $f(x+y)=f(x)f(y)$ with respect to $y$. This gives $f'(x+y)=f(x)f'(y)$. At $y=0$ we get $f'(x)=-3f(x)$ for all $x$. The right side is differentiable, so the second derivative exists and $f''(0)=-3f'(0)=9$.",
     "pitfall": "Assuming the second derivative is unspecified"
   },
   {

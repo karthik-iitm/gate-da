@@ -168,7 +168,7 @@
       "$0.5$"
     ],
     "answer": "B",
-    "solution": "Predicting positive costs $1-p$ in expectation and negative costs $9p$. Equating gives $10p=1$.",
+    "solution": "Write $p$ for the probability that the case is positive. A positive prediction incurs cost $1$ only when the case is negative, giving expected cost $1-p$. A negative prediction risks the larger loss $9$ with probability $p$. At a tie, $1-p=9p$, so $p=1/10=0.1$.",
     "pitfall": "Placing the larger cost in the numerator"
   },
   {

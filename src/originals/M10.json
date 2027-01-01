@@ -195,7 +195,7 @@
     "prompt": "For samples $(-1,-1),(1,1)$ and score $wx$ with no bias, minimize $w^2/2+0.2\\sum_i\\max(0,1-y_iwx_i)$. Find $w$.",
     "options": [],
     "answer": "0.4",
-    "solution": "For $w\\le1$ the derivative is $w-0.4$, vanishing at $0.4$. Above $1$ the derivative is positive. Convexity confirms the minimum.",
+    "solution": "Both samples have $y_ix_i=1$, so the objective simplifies to $w^2/2+0.4\\max(0,1-w)$. For $w<1$ the derivative is $w-0.4$, changing from negative to positive at $0.4$. For $w>1$ the derivative is $w>0$. The function is continuous at the hinge and increasing on either side of it near $1$, so the global minimizer is $w=0.4$.",
     "pitfall": "Forcing zero slack"
   },
   {

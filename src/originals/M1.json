@@ -179,7 +179,7 @@
     "prompt": "A binary feature takes its two values with equal probability. The corresponding conditional means of a response are $2$ and $10$, and its conditional variances are $3$ and $7$. Under squared loss, how much lower is the minimum expected loss when the feature is observed than when a single constant prediction must be used?",
     "options": [],
     "answer": "16",
-    "solution": "With the feature the risk is $5$. Without it add the variance of the conditional means, $(4^2+4^2)/2=16$. Only that extra term disappears.",
+    "solution": "Under squared loss the best constant prediction is the overall mean $(2+10)/2=6$. Within either group this misses the group mean by $4$, adding $4^2=16$ to the average within-group variance $(3+7)/2=5$.\n\nObserving the feature lets us predict $2$ or $10$ as appropriate. The loss falls from $5+16=21$ to $5$, a reduction of $16$.",
     "pitfall": "Including irreducible variance"
   },
   {

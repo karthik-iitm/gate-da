@@ -179,7 +179,7 @@
     "prompt": "Find the largest real $t$ such that $x^2+4y^2-t(x+2y)^2\\ge0$ for all real inputs.",
     "options": [],
     "answer": "0.5",
-    "solution": "Set $u=x,v=2y$. Then $(u+v)^2\\le2(u^2+v^2)$ with equality for equal nonzero terms. Hence $t\\le1/2$ is sharp.",
+    "solution": "At $x=2,y=1$ the inequality becomes $8-16t\\ge0$, so $t$ cannot exceed $1/2$. Check that this upper bound actually works for all inputs. At $t=1/2$ the left side is $$x^2+4y^2-\\tfrac12(x+2y)^2=\\tfrac12(x-2y)^2\\ge0.$$Thus the maximum is $0.5$.",
     "pitfall": "Missing the equality direction"
   },
   {
@@ -195,7 +195,7 @@
       "If $b$ lies in the image of $A$, a minimum exists."
     ],
     "answer": "BCD",
-    "solution": "For $Az=b$, complete the square about $z$. Kernel shifts preserve the value and gradients vanish at minima. Otherwise $b$ has a nonzero kernel component along which the linear term drives the loss down. Explicitly, if $Az=b$ then $F(x)=(x-z)^TA(x-z)-z^TAz$. Otherwise take the nonzero kernel component $u$ of $b$ and let $x=tu$. Then $F(tu)=-2t\\Vert u\\Vert^2$.",
+    "solution": "At any minimum the gradient $2Ax-2b$ must vanish. If $Az=b$, completing the square gives $$F(x)=(x-z)^TA(x-z)-z^TAz.$$The first term is nonnegative and vanishes at $z$. It also vanishes after adding any kernel vector to $z$, so uniqueness can fail, for instance when $A=0$ and $b=0$.\n\nFor symmetric $A$, the orthogonal complement of its image is its kernel. If $b$ lies outside the image, its projection $u$ onto that kernel is nonzero. Since $Au=0$ and $b^Tu=\\|u\\|^2$, we get $F(tu)=-2t\\|u\\|^2\\to-\\infty$ as $t\\to\\infty$.",
     "pitfall": "Forgetting flat directions"
   },
   {

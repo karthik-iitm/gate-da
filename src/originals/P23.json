@@ -137,7 +137,7 @@
     "prompt": "A one-sided $z$-test rejects when $Z>1.645$. Under the alternative, $Z$ is normal with mean $2.645$ and variance one. Given $\\Phi(1)=0.8413$, estimate the power. Give your estimate to four decimal places.",
     "options": [],
     "answer": "0.8413",
-    "solution": "Relative to the alternative mean, the threshold is $1.645-2.645=-1$. The probability above it is $\\Phi(1)=0.8413$.",
+    "solution": "Power is the chance of rejection when the alternative holds. Under that law $Z-2.645$ is standard normal. Subtracting $2.645$ from the threshold gives $-1$, so the rejection probability is $1-\\Phi(-1)=\\Phi(1)=0.8413$ by symmetry.",
     "pitfall": "Evaluating the rejection probability under the null"
   },
   {

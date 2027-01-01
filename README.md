@@ -33,7 +33,7 @@ Project credits
 | Artificial Intelligence | 120 |
 | General Aptitude | 150 |
 
-[Mock papers](https://karthik-iitm.github.io/gate-da/#Tests) has one Difficult paper with 65 additional questions worth 100 marks. Practice mode offers untimed feedback and retries. Exam mode runs for three hours without pausing. Only exam attempts receive a scorecard, subject chart and answer review on submission or timeout.
+[Mock papers](https://karthik-iitm.github.io/gate-da/#Tests) has one Difficult paper with 65 additional questions worth 100 marks. Practice mode offers untimed feedback and retries. The three-hour exam timer keeps running even if you leave the site. Only exam attempts receive a scorecard, subject chart and answer review on submission or timeout.
 
 ## How to use the website
 

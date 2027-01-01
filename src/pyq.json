@@ -234,7 +234,7 @@
   "Confusing classification with generative modelling"
  ],
  "2024-Q19": [
-  "Euclidean $k$-means with $k=3$ assigns both $(1,1)$ and $(-1,1)$ to cluster $3$ in a dataset of $100$ points. Assume a fixed rule for breaking ties between centers. Which of the following points, if present, must also be assigned to cluster $3$?",
+  "Euclidean $k$-means with $k=3$ assigns both $(1,1)$ and $(-1,1)$ to cluster $3$ in a dataset of $100$ points. Assume a fixed priority ordering of the centers for all distance ties. Which of the following points, if present, must also be assigned to cluster $3$?",
   [
    "$[0,0]$",
    "$[0,2]$",
@@ -242,7 +242,7 @@
    "$[0,1]$"
   ],
   "D",
-  "With fixed Euclidean centroids each Voronoi cell is an intersection of half-spaces. The segment between the two assigned points lies in that cell, including its midpoint ($0$,$1$), subject to consistent tie handling.",
+  "Compare center $3$ with any rival $j$. The difference $\\|x-c_3\\|^2-\\|x-c_j\\|^2$ is affine in $x$ because the two $x^\\top x$ terms cancel. Its value at the midpoint $(0,1)$ is the average of its values at the endpoints.\n\nBoth endpoint values are nonpositive. If the average is zero, both endpoints were ties and center $3$ had priority. Thus the midpoint also goes to cluster $3$.",
   false,
   "Assuming a cluster contains arbitrary points outside the joining segment"
  ],
@@ -916,7 +916,7 @@
    "$O(n^{4})$"
   ],
   "B",
-  "Count the scalar work for one output entry first. A dot product of length $k$ uses $k$ multiplications and $k-1$ additions because the first product initializes the sum.\n\nThe official answer assumes that solving the triangular system includes back substitution. Row lengths sum to $1+2+\\cdots+n=n(n+1)/2$, so the work is quadratic. Strictly, if only forward elimination is meant, the matrix is already triangular.",
+  "The last equation has just one unknown. Moving upward, row $i$ uses the $n-i$ values already found to compute $$x_i=\\frac{b_i-\\sum_{j=i+1}^n a_{ij}x_j}{a_{ii}}.$$Each term costs one multiplication and one subtraction. Summing over rows gives $0+1+\\cdots+(n-1)=n(n-1)/2$ of each, so the work grows as $\\Theta(n^2)$. The cubic cost of reducing a general dense matrix does not apply because the given matrix is already triangular.",
   false,
   "Charging for dense elimination on an already triangular matrix"
  ],
@@ -1545,7 +1545,7 @@
   "Let $G=(V,E)$ be a directed graph with vertices $V=\\{0,1,\\ldots,100\\}$ and edges $(i,j)$ whenever $0<j-i\\le2$. Each adjacency list is in decreasing order of vertex number. Depth-first search starts at vertex $0$. How many vertices are discovered after vertex $50$?",
   [],
   "75",
-  "Descending adjacency sends DFS through $0$,$2$,…,$50$ first. These are $26$ vertices including $50$. Of $101$ total reachable vertices, $75$ remain to be discovered.",
+  "Recursive DFS follows the larger neighbor $i+2$ before $i+1$. Its first descent is therefore $0,2,4,\\ldots,50$, with no backtracking yet. This includes $50/2+1=26$ vertices, counting the start and $50$ itself.\n\nEvery vertex is reachable via increments of one. Of the $101$ vertices, $101-26=75$ are discovered strictly after $50$, including the odd vertices skipped on the initial descent.",
   false,
   "Counting only the larger-numbered vertices"
  ],
@@ -2191,7 +2191,7 @@
   "Treating an idempotent projection as its own inverse"
  ],
  "2026-Q53": [
-  "Let $X_1,\\ldots,X_n$ be independent standard normal variables with sample mean $\\bar X$. Which statements are correct?",
+  "Let $X_1,\\ldots,X_n$ be independent standard normal variables with sample mean $\\bar X$, where $n\\ge 2$. Which statements are correct?",
   [
    "$\\sum_{i=1}^n X_i^2$ has the chi-squared distribution with $n$ degrees of freedom.",
    "$\\sum_{i=1}^n(X_i-\\bar X)^2$ has the chi-squared distribution with $n-1$ degrees of freedom.",

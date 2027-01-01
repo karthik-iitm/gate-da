@@ -195,7 +195,7 @@
     "prompt": "The singular values of a real matrix $A$ are $7,5,2$. Among real matrices $B$ of rank at most $1$ and spectral norm at most $4$, minimize $\\Vert A-B\\Vert_F^2$.",
     "options": [],
     "answer": "38",
-    "solution": "Write $B=suv^T$ for unit vectors and $0\\le s\\le4$. The cross term uses $u^TAv\\le7$, attained by leading singular vectors. Minimize $(7-s)^2+25+4$ at $s=4$ to get $38$.",
+    "solution": "Write $B=suv^T$ with unit vectors $u,v$ and $0\\le s\\le4$. Expanding the squared Frobenius distance gives $$\\|A-B\\|_F^2=7^2+5^2+2^2+s^2-2s\\,u^TAv.$$For fixed $s$, we want the largest possible $u^TAv$. It is at most $\\|Av\\|\\le7$, and matching leading left and right singular vectors attain $7$.\n\nThe remaining expression is $(7-s)^2+5^2+2^2$. Its minimum on the allowed interval occurs at $s=4$, giving $9+25+4=38$.",
     "pitfall": "Ignoring the cap on the retained value"
   },
   {

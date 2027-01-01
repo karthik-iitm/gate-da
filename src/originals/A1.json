@@ -129,7 +129,7 @@
     "skill": "Infinite spaces",
     "level": 3,
     "marks": 2,
-    "prompt": "Consider a possibly infinite search tree with finite branching, a goal at finite depth and all edge costs at least a fixed $\\epsilon>0$. Which algorithms are guaranteed to find a goal?",
+    "prompt": "Consider a possibly infinite, finitely branching search tree with a goal at finite depth. Every edge costs at least a fixed $\\epsilon>0$. Iterative deepening, if used, starts at depth zero and raises its limit by one after each unsuccessful iteration. Which algorithms are guaranteed to find a goal?",
     "options": [
       "Unbounded depth-first search",
       "Iterative deepening with successive depth limits",
@@ -137,7 +137,7 @@
       "Uniform-cost search testing on removal"
     ],
     "answer": "BCD",
-    "solution": "Each bounded depth contains finitely many nodes. A finite cost bound also bounds depth by the positive cost floor. DFS can instead follow one infinite branch forever.",
+    "solution": "There are finitely many nodes through any fixed depth. BFS therefore reaches the goal layer, and iterative deepening finishes each smaller search before trying that depth. If one goal costs $C$, a node costing at most $C$ lies at depth at most $\\lfloor C/\\epsilon\\rfloor$. Uniform-cost search has only finitely many such nodes to remove. Unbounded DFS can instead follow an infinite first branch forever while a goal waits on the second.",
     "pitfall": "Assuming finite branching implies a finite tree"
   },
   {

@@ -157,7 +157,7 @@
       "The system is consistent for every $b$."
     ],
     "answer": "ABC",
-    "solution": "The image has codimension $2$ and is orthogonal to the left kernel. The right kernel has dimension $4-3=1$.",
+    "solution": "A right-hand side is attainable exactly when it lies in the column space of $A$. Its orthogonal complement is $\\ker A^T$, of dimension $5-3=2$. Orthogonality to a basis of this kernel gives two independent conditions on $b$, so some right-hand sides are impossible.\n\nFor an attainable $b$, choose one solution $x_0$. All solutions have the form $x_0+v$ with $v\\in\\ker A$. This kernel has dimension $4-3=1$, so each nonempty solution set is a line.",
     "pitfall": "Swapping the kernels"
   },
   {
@@ -168,7 +168,7 @@
     "prompt": "Among real solutions of $x+2y+2z=9$, find the minimum squared norm.",
     "options": [],
     "answer": "9",
-    "solution": "The normal has squared length $9$. Cauchy gives $81\\le9\\Vert(x,y,z)\\Vert^2$. Equality holds at $(1,2,2)$.",
+    "solution": "Put $a=(1,2,2)$ and $v=(x,y,z)$. The constraint fixes $a^Tv=9$. Cauchy–Schwarz gives $81=(a^Tv)^2\\le\\|a\\|^2\\|v\\|^2=9\\|v\\|^2$. Hence $\\|v\\|^2\\ge9$. Taking $v=a$ satisfies the constraint and attains $9$, so the bound is the minimum.",
     "pitfall": "Using the norm instead of its square"
   },
   {

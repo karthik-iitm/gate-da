@@ -252,7 +252,7 @@
       "$(M^2)_{BE}=2$"
     ],
     "answer": "BCD",
-    "solution": "A has two neighbours to visit and return from. B and E have common neighbours C and D. The three-edge routes from A to F run via B, D or C, E. Each of the two triangles contributes six oriented closed walks with a chosen start, giving trace $12$.",
+    "solution": "The entry $(M^k)_{ij}$ counts walks of exactly $k$ edges from $i$ to $j$. There are two ways to leave A and immediately return. B and E share two neighbors, C and D, so there are also two walks of length two from B to E.\n\nThe three-edge walks from A to F are $A\\to B\\to D\\to F$ and $A\\to C\\to E\\to F$. The trace counts closed three-edge walks. Each triangle has three possible starting vertices and two directions, so the two triangles contribute $2\\cdot3\\cdot2=12$.",
     "pitfall": "Counting an undirected triangle only once in the trace",
     "figure": {
       "path": "illustrations/D14-15.svg",

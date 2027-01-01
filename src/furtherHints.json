@@ -596,7 +596,7 @@
     "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
   ],
   "A5-13": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "Start at a vertex and follow outgoing arrows. On a finite domain some vertex must recur. Which cycle lengths do the two restrictions forbid?"
   ],
   "A5-14": [
     "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
@@ -850,7 +850,7 @@
     "Write one column per dimension. For each aggregation level list the distinct keys that survive. Check whether absent combinations are included or only observed ones."
   ],
   "B13-15": [
-    "Write one column per dimension. For each aggregation level list the distinct keys that survive. Check whether absent combinations are included or only observed ones."
+    "Try changing only the customer IDs on a pair of transactions. Which requested results could change while all stored totals stay fixed?"
   ],
   "B14-05": [
     "Write one column per dimension. For each aggregation level list the distinct keys that survive. Check whether absent combinations are included or only observed ones."
@@ -910,7 +910,7 @@
     "Recover the numerator and denominator in each group. A group of size $n$ with mean $m$ and population variance $v$ contributes $nm$ to the sum and $n(v+m^2)$ to the squared sum."
   ],
   "B15-15": [
-    "Recover the numerator and denominator in each group. A group of size $n$ with mean $m$ and population variance $v$ contributes $nm$ to the sum and $n(v+m^2)$ to the squared sum."
+    "Keep the two extreme values fixed. Can you move two interior values closer together without changing their sum?"
   ],
   "B2-06": [
     "For a proposed key, count possible distinct combinations of its columns. More rows than combinations force a repeated combination."
@@ -970,7 +970,7 @@
     "Follow one shared value through the join. Pair each matching left row with each matching right row, then remove duplicates only where set semantics require it."
   ],
   "B3-15": [
-    "Follow one shared value through the join. Pair each matching left row with each matching right row, then remove duplicates only where set semantics require it."
+    "Interpret membership in $R^2$ as a walk of exactly two edges. Compare reversing a walk, extending a single edge by a loop and combining two such walks."
   ],
   "B4-05": [
     "Bracket the expression governed by each quantifier. Mark only occurrences of the variable named by that quantifier as bound."
@@ -2811,7 +2811,7 @@
     "The score $w^Tx+b$ is a signed quantity. Divide by $\\lVert w\\rVert$ for signed distance and check whether the question asks for one side or the full width."
   ],
   "M10-14": [
-    "The score $w^Tx+b$ is a signed quantity. Divide by $\\lVert w\\rVert$ for signed distance and check whether the question asks for one side or the full width."
+    "Evaluate $y_ix_i$ for each sample. Write the objective separately on each side of the point where the hinge loss becomes zero."
   ],
   "M10-15": [
     "The score $w^Tx+b$ is a signed quantity. Divide by $\\lVert w\\rVert$ for signed distance and check whether the question asks for one side or the full width."
@@ -2872,7 +2872,7 @@
     "Multiplying an estimator by $a$ multiplies its mean by $a$ and variance by $a^2$. Subtract the target from the new mean before squaring the bias."
   ],
   "M12-15": [
-    "In the variance of a sum, make a square table with variances on the diagonal and covariances off it. For an average divide the sum of all entries by the square of the count."
+    "Split $T-f$ into its centered part and its bias. When you square the prediction error, which cross term involves two random quantities with mean zero?"
   ],
   "M13-04": [
     "For one validation prediction list every observation used to fit preprocessing, select settings and train the model. Check whether any information from the held-out unit entered those steps."
@@ -3112,10 +3112,10 @@
     "For a fit with intercept, center both columns. The slope divides the sum of cross products by the predictor sum of squares. Recompute the centers if the sample changes."
   ],
   "M3-11": [
-    "For a fit with intercept, center both columns. The slope divides the sum of cross products by the predictor sum of squares. Recompute the centers if the sample changes."
+    "Call the missing residuals $a$ and $b$. First sum all four residuals. Then multiply each residual by its corresponding $x$ value and sum again. Both sums must vanish."
   ],
   "M3-12": [
-    "For a fit with intercept, center both columns. The slope divides the sum of cross products by the predictor sum of squares. Recompute the centers if the sample changes."
+    "Compare the old and new sums of squared residuals at the same coefficients. For leverage, hold the individual row fixed and examine how duplication changes $X^TX$."
   ],
   "M3-13": [
     "For a fit with intercept, center both columns. The slope divides the sum of cross products by the predictor sum of squares. Recompute the centers if the sample changes."
@@ -3186,7 +3186,7 @@
     "Write the objective for two different coefficient vectors. At a fixed penalty the fitted vector cannot have a higher objective than the other vector. Compare whole squared norms separately from individual entries."
   ],
   "M5-12": [
-    "Write the objective for two different coefficient vectors. At a fixed penalty the fitted vector cannot have a higher objective than the other vector. Compare whole squared norms separately from individual entries."
+    "The two identical columns make the fitted vector depend only on $b_1+b_2$. For a fixed sum, which split makes $b_1^2+b_2^2$ smallest?"
   ],
   "M5-13": [
     "Write the objective for two different coefficient vectors. At a fixed penalty the fitted vector cannot have a higher objective than the other vector. Compare whole squared norms separately from individual entries."
@@ -3195,7 +3195,7 @@
     "Write the objective for two different coefficient vectors. At a fixed penalty the fitted vector cannot have a higher objective than the other vector. Compare whole squared norms separately from individual entries."
   ],
   "M5-15": [
-    "Write the objective for two different coefficient vectors. At a fixed penalty the fitted vector cannot have a higher objective than the other vector. Compare whole squared norms separately from individual entries."
+    "For squared singular value $d$, the corresponding fitted-value eigenvalue is $d/(d+\\lambda)$. Add the two contributions and clear both denominators."
   ],
   "M6-03": [
     "In the expression $1/(1+e^{-x})$, change $x$ to $-x$. Put the two resulting fractions over the same denominator and compare."
@@ -3268,7 +3268,7 @@
     "Track both the number of neighbours and the fraction of the dataset they occupy. What happens if the count grows but the fraction shrinks?"
   ],
   "M7-15": [
-    "Compute one distance per training point after any rescaling. Sort the distances before looking at the labels and check whether a tie can change the vote."
+    "Condition on the input locations and write the prediction as an average of $k$ independent responses. For test error, also account for the variability of the new response."
   ],
   "M8-04": [
     "Start with prior odds once. Each observed feature contributes a ratio of class-conditional likelihoods. Keep the result as odds unless a probability is requested."
@@ -3422,7 +3422,7 @@
     "The linear score is on the log-odds scale. To convert a probability $p$ to that scale, form $p/(1-p)$ before taking a natural logarithm."
   ],
   "Mixed-027": [
-    "Trace both boundaries before and after each probe. Check whether the midpoint remains eligible and whether a two-element range actually shrinks."
+    "Sketch the midpoint of the full array, then both remaining midpoints. How many keys can be found on the third probe, and how does this number change at each subsequent level?"
   ],
   "Mixed-028": [
     "Compare $\\det(A^T)$ with $\\det(-A)$ in odd dimension. For any proposed claim about the square, try a two-dimensional rotation block padded with zeros."
@@ -3609,7 +3609,7 @@
     "Give every sensor an independent choice of site. Mark the assignments in which all five choose the same site."
   ],
   "Mixed-089": [
-    "Draw the nodes once. For each assignment erase only the arrow on its left side. At the end trace reachable nodes separately from each named pointer."
+    "After $t$ rounds the pointers have traveled $t$ and $2t$ links. Once both are in the cycle, what must be true about the difference modulo the cycle length?"
   ],
   "Mixed-090": [
     "Fix the evidence and make one row per hidden assignment. Multiply the local factors in each row. Sum compatible rows for each query value before normalizing."
@@ -3844,7 +3844,7 @@
     "Multiply each group mean by its count to recover a total. Check whether any observations are missing or counted twice before combining totals."
   ],
   "Mixed-166": [
-    "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
+    "Convert the last three clauses to implications. When $a$ is false, what does the first clause force? When $a$ is true, count the remaining triples that respect the implications."
   ],
   "Mixed-167": [
     "Subtract the degree-three expansion of sine from each option. Check for any nonzero term of degree at most three. Higher powers do not change those coefficients."

@@ -195,7 +195,7 @@
     "prompt": "A file has $960$ records of $100$ bytes, stored $8$ per page. A new layout uses $1024$-byte pages with $24$-byte headers and $5$-byte slots per record, without spanning. How many fewer pages does a full repack need?",
     "options": [],
     "answer": "13",
-    "solution": "The old layout needs $120$ pages. Each new page fits nine records because $9(105)=945$. The new count is $\\lceil960/9\\rceil=107$, saving $13$.",
+    "solution": "The old file occupies $960/8=120$ pages. A new page has $1024-24=1000$ usable bytes, and each record with its slot uses $105$ bytes. Nine records fit, but ten would require $1050$ bytes. We need $\\lceil960/9\\rceil=107$ pages, including the partially full last page. The saving is $120-107=13$ pages.",
     "pitfall": "Rounding down the file size"
   },
   {

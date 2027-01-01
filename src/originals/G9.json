@@ -74,7 +74,7 @@
     "skill": "Implication",
     "level": 2,
     "marks": 1,
-    "prompt": "Whenever the laboratory door opens, a sensor records an event. Other triggers are possible. Assume the rule has no exceptions. Which statements follow about a fixed minute?",
+    "prompt": "Whenever the laboratory door opens, a sensor records an event in that same minute. Other triggers are possible. Assume the rule has no exceptions. Which statements follow about a fixed minute?",
     "options": [
       "An opening guarantees a record.",
       "No record implies no opening.",
