@@ -62,6 +62,14 @@ const originalCounts = S.map(([code, subject]) => ({
   count: originals.filter((q) => q.t[0] === code).length,
 })).filter(({ count }) => count > 0);
 const practiceOrder = [...originals, ...mixed, ...Q.filter((q) => q.year)];
+// These MSQs gained a new distractor. Old selections belong to the previous wording.
+const revisedProbabilityItems = [
+  "P1-06", "P2-03", "P3-06", "P4-06", "P5-03",
+  "P6-03", "P7-03", "P8-07", "P9-03", "P10-05",
+  "P11-01", "P12-03", "P13-02", "P14-09", "P15-15",
+  "P16-06", "P17-06", "P18-06", "P19-06", "P20-03",
+  "P21-03", "P22-06", "P23-03", "P24-06", "P25-06",
+];
 function defaultGroup(q) {
   if (q.t === "mixed") return mixed;
   if (q.year) return Q.filter((x) => x.year === q.year);
@@ -126,6 +134,15 @@ function Hub() {
         }
         stored.pdsaOrderVersion = 1;
       }
+      if (!stored.probabilityRevision) {
+        // Preserve first attempts, mistakes, bookmarks, hints and the activity log.
+        for (const id of revisedProbabilityItems) {
+          if (!object(stored[id])) continue;
+          delete stored[id].value;
+          delete stored[id].correct;
+        }
+        stored.probabilityRevision = 1;
+      }
       snapshot.current = raw;
       set(stored);
       warn(false);
@@ -172,7 +189,7 @@ function Hub() {
     window.scrollTo(0, 0);
   }
   function save(patch) {
-    const next = { ...d, ...patch, pdsaOrderVersion: 1 };
+    const next = { ...d, ...patch, pdsaOrderVersion: 1, probabilityRevision: 1 };
     try {
       // A blocked or unreadable save must never be overwritten by an empty session.
       if (snapshot.current !== undefined) {

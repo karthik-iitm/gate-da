@@ -34,12 +34,12 @@
     "prompt": "Suppose $X,Y$ are independent with finite, positive variances. Which statements must hold?",
     "options": [
       "$E[XY]=E[X]E[Y]$",
-      "$\\operatorname{Cov}(X,Y)=0$",
+      "$\\operatorname{Cov}(X,Y)=E[X]E[Y]$",
       "$\\operatorname{Var}(X+Y)$ equals the sum of the individual variances.",
       "$P(X=Y)=0$"
     ],
-    "answer": "ABC",
-    "solution": "Independence factors the mixed moment, giving zero covariance. The cross term in the variance of the sum therefore vanishes. Independent fair bits agree with probability $\\frac12$, disproving the last claim.",
+    "answer": "AC",
+    "solution": "Independence factors the mixed moment, giving zero covariance. The cross term in the variance of the sum therefore vanishes. Independent fair bits agree with probability $\\frac12$, disproving the last claim. For the same fair bits the product of means is $1/4$, whereas their covariance is zero.",
     "pitfall": "Treating independence as a ban on equal outcomes"
   },
   {

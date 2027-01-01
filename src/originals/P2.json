@@ -36,10 +36,10 @@
       "$P(A)+P(A^c)=1$",
       "$P(\\varnothing)=0$",
       "$P(A\\cup B)=P(A)+P(B)$",
-      "$P(A)\\le P(\\Omega)$"
+      "$P(A)<P(\\Omega)$"
     ],
-    "answer": "ABD",
-    "solution": "The empty event has mass zero and $\\Omega$ has mass one. Every event is contained in $\\Omega$, and an event and its complement partition $\\Omega$. Option C fails for $A=B=\\Omega$, where the proposed sum is two.",
+    "answer": "AB",
+    "solution": "The empty event has mass zero and $\\Omega$ has mass one. Every event is contained in $\\Omega$, and an event and its complement partition $\\Omega$. Option C fails for $A=B=\\Omega$, where the proposed sum is two. Equality is possible in D, for instance when $A=\\Omega$.",
     "pitfall": "Adding probabilities of overlapping events without a correction"
   },
   {

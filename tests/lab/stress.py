@@ -39,6 +39,21 @@ with sync_playwright() as p:
     a.locator('dialog button').last.click()
     a.wait_for_load_state('networkidle')
     assert state() is None
+    # Revised distractors invalidate the displayed selection only, once.
+    old={'attempts':1,'first':True,'correct':True,'value':'BCD','saved':True}
+    a.evaluate("([k,s])=>localStorage[k]=JSON.stringify(s)",[key,
+        {'currentId':'P1-06','P1-06':old,'P1-01':dict(old,value='A')}])
+    a.goto(url+'#Solve')
+    a.reload(wait_until='networkidle')
+    assert a.locator('.choice[aria-pressed="true"]').count()==0
+    for i in (1,2):
+        a.locator('.choice').nth(i).click()
+    a.get_by_text('Check answer',exact=True).click()
+    entry=state()['P1-06']
+    assert entry['correct'] and entry['attempts']==2 and entry['first'] and entry['saved']
+    assert state()['P1-01']==dict(old,value='A')
+    a.reload(wait_until='networkidle')
+    assert a.locator('.choice[aria-pressed="true"]').count()==2
     a.evaluate("k=>localStorage[k]='{broken'",key)
     a.reload(wait_until='networkidle')
     assert a.get_by_role('alert').is_visible()

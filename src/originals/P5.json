@@ -33,12 +33,12 @@
     "skill": "Uninformative evidence",
     "prompt": "Hypotheses $H$ and $H^c$ both have positive prior probability. Evidence $E$ has probability $0.3$ under either hypothesis. Which statements hold?",
     "options": [
-      "$P(E)=0.3$",
+      "$P(E)=0.6$",
       "$P(H\\mid E)=P(H)$",
       "$P(H\\mid E)=0.5$ regardless of the prior.",
       "$P(H\\mid E^c)=P(H)$"
     ],
-    "answer": "ABD",
+    "answer": "BD",
     "solution": "A weighted average of identical likelihoods is $0.3$. In Bayes’ formula the factor $0.3$ cancels. For the complement the common factor is $0.7$, so that update also leaves the prior unchanged. A prior of $0.2$ therefore stays $0.2$.",
     "pitfall": "Replacing unchanged priors with equal priors"
   },

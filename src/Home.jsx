@@ -128,7 +128,7 @@ export default function Home({ onReset }) {
         <p className="storage">
           <HardDrive aria-hidden="true" />
           Progress, bookmarks and mock attempts stay in this browser on this device.
-          {" "}If a storage warning appears, keep the tab open and check your browser’s storage settings.
+          {" "}When answer choices change, you may need to select an answer again. Your attempt history is preserved. If a storage warning appears, keep the tab open and check your browser’s storage settings.
         </p>
         <button className="clearData" onClick={() => resetDialog.current.showModal()}>
           Clear all site data

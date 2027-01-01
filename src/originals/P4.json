@@ -78,11 +78,11 @@
     "options": [
       "$P(X=1)=0.6$",
       "$P(Y=1)=0.6$",
-      "$P(X=0\\mid Y=1)=\\dfrac13$",
+      "$P(X=0\\mid Y=1)=\\dfrac23$",
       "$P(Y=0\\mid X=1)=\\dfrac37$"
     ],
-    "answer": "BCD",
-    "solution": "Summing over the other variable gives $P(X=1)=0.7$ and $P(Y=1)=0.6$. The conditional probabilities are $\\frac{0.2}{0.6}=\\frac13$ and $\\frac{0.3}{0.7}=\\frac37$.",
+    "answer": "BD",
+    "solution": "Summing over the other variable gives $P(X=1)=0.7$ and $P(Y=1)=0.6$. The conditional probabilities are $\\frac{0.2}{0.6}=\\frac13$ and $\\frac{0.3}{0.7}=\\frac37$. The value $2/3$ instead conditions on $X=0$, giving $P(Y=1\\mid X=0)$.",
     "pitfall": "Using the wrong marginal as denominator"
   },
   {
@@ -176,7 +176,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Stopping rules",
-    "prompt": "A fair coin is tossed independently until HH or TH first appears. Given that the game ends on an even-numbered toss, what is the probability that HH wins?",
+    "prompt": "A fair coin is tossed independently. Starting with toss $2$, stop as soon as the last two tosses are HH or TH, where H denotes heads and T denotes tails. Given that the game ends on an even-numbered toss, what is the probability that HH wins?",
     "options": [
       "$\\dfrac14$",
       "$\\dfrac38$",

@@ -74,14 +74,14 @@
     "level": 2,
     "marks": 1,
     "skill": "Unknown scale",
-    "prompt": "A normal sample has size $16$, mean $20$ and usual sample standard deviation $4$. Use $t_{0.975,15}=2.131$. Which statements hold for the usual central $95\\%$ Student interval?",
+    "prompt": "An i.i.d. sample from a normal population has size $16$, mean $20$ and usual sample standard deviation $4$. Use $t_{0.975,15}=2.131$. Which statements hold for the usual central $95\\%$ Student interval?",
     "options": [
-      "It uses $15$ degrees of freedom.",
+      "It uses $16$ degrees of freedom.",
       "The standard error is $1$.",
       "Its full width is $2.131$.",
       "It contains $22$."
     ],
-    "answer": "ABD",
+    "answer": "BD",
     "solution": "The estimated standard error is $4/\\sqrt{16}=1$. Estimating one mean leaves $15$ degrees of freedom. The interval $20\\pm2.131$ includes $22$ and has width $4.262$.",
     "pitfall": "Using the margin as the width"
   },

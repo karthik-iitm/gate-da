@@ -4,7 +4,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Median",
-    "prompt": "The observations are $12,4,9,2,7,20$. Find the median.",
+    "prompt": "For an even number of observations, use the average of the two middle values as the median. The observations are $12,4,9,2,7,20$. Find the median.",
     "options": [],
     "answer": "8",
     "solution": "Sorting gives $2,4,7,9,12,20$. With six observations the median is the average of positions three and four, $(7+9)/2=8$.",
@@ -95,10 +95,10 @@
       "The mean is $-2$.",
       "The median is $0$.",
       "The mode is $-2$.",
-      "The standard deviation is $6$."
+      "The standard deviation is $12$."
     ],
-    "answer": "ABD",
-    "solution": "The mean transforms to $10-12=-2$. Reversing order preserves the central position or pair, giving median $10-10=0$. Frequencies are unchanged, so the mode becomes $10-8=2$. The standard deviation is $2(3)=6$.",
+    "answer": "AB",
+    "solution": "The mean transforms to $10-12=-2$. Reversing order preserves the central position or pair, giving median $10-10=0$. Frequencies are unchanged, so the mode becomes $10-8=2$. The standard deviation is $2(3)=6$. The squared scale factor applies to variance, not standard deviation.",
     "pitfall": "Using a signed scale factor for standard deviation"
   },
   {
@@ -117,7 +117,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Inserting an observation",
-    "prompt": "Insert one real number $x$ into the dataset $2,5,7,12,18$. For which values of $x$ is the resulting median exactly $6$?",
+    "prompt": "For an even number of observations, use the average of the two middle values as the median. Insert one real number $x$ into the dataset $2,5,7,12,18$. For which values of $x$ is the resulting median exactly $6$?",
     "options": [
       "Only $x=5$",
       "$5\\le x\\le7$",
@@ -149,7 +149,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Replication",
-    "prompt": "A nonconstant dataset of five values has sample variance $s^2$ computed with divisor $4$. Each value is duplicated once to form ten observations. Which statements hold?",
+    "prompt": "For an even number of observations, use the average of the two middle values as the median. A nonconstant dataset of five values has sample variance $s^2$ computed with divisor $4$. Each observation is duplicated once to form ten observations. Which statements hold?",
     "options": [
       "The new sample variance is $\\frac89s^2$.",
       "The population variance doubles.",

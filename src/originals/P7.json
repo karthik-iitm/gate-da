@@ -34,12 +34,12 @@
     "prompt": "Let $X$ have finite second moment and $Y=2X+1$. Which identities hold almost surely?",
     "options": [
       "$E[Y\\mid X]=Y$",
-      "$\\operatorname{Var}(Y\\mid X)=0$",
+      "$\\operatorname{Var}(Y\\mid X)=4\\operatorname{Var}(X)$ for every distribution of $X$.",
       "$E[Y^2\\mid X]=Y^2$",
       "$E[Y\\mid X]=E[Y]$ for every distribution of $X$."
     ],
-    "answer": "ABC",
-    "solution": "Knowing $X$ fixes both $Y$ and its square. Their conditional means equal the known values and there is no residual variation. If $X$ is a fair bit, $Y$ takes both $1$ and $3$, while its unconditional mean is always $2$.",
+    "answer": "AC",
+    "solution": "Knowing $X$ fixes both $Y$ and its square. Their conditional means equal the known values and there is no residual variation. If $X$ is a fair bit, $Y$ takes both $1$ and $3$, while its unconditional mean is always $2$. In that example the unconditional variance of $Y$ is positive even though its conditional variance is zero.",
     "pitfall": "Averaging away a value already determined by the observation"
   },
   {
@@ -144,7 +144,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Coarser information",
-    "prompt": "A fair die gives $X$. Let $Y$ indicate an even result and $Z$ indicate $X>3$. What is $E[E[X\\mid Y]\\mid Z=1]$?",
+    "prompt": "Let $X$ be the result of rolling a fair die numbered $1$ through $6$. Let $Y$ indicate an even result and $Z$ indicate $X>3$. What is $E[E[X\\mid Y]\\mid Z=1]$?",
     "options": [
       "$\\dfrac{11}3$",
       "$\\dfrac{10}3$",

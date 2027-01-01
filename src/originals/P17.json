@@ -78,11 +78,11 @@
     "options": [
       "The rate of $S$ is $360$ per second.",
       "$E[S]=10$",
-      "$P(S>10)=e^{-1}$",
+      "$P(S>10)=1-e^{-1}$",
       "$\\operatorname{Var}(S)=100$"
     ],
-    "answer": "BCD",
-    "solution": "The survival law becomes $P(S>s)=e^{-6s/60}$. The new rate is $0.1$ per second. Hence the mean is $10$, variance $100$ and survival at $10$ is $e^{-1}$.",
+    "answer": "BD",
+    "solution": "The survival law becomes $P(S>s)=e^{-6s/60}$. The new rate is $0.1$ per second. Hence the mean is $10$, variance $100$ and survival at $10$ is $e^{-1}$. The expression $1-e^{-1}$ counts arrivals by $10$ seconds.",
     "pitfall": "Scaling the rate in the same direction as the waiting time"
   },
   {
@@ -90,7 +90,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Competing clocks",
-    "prompt": "Independent exponential clocks have rates $2$ and $3$. What is the probability the first clock rings earlier?",
+    "prompt": "Two independent exponential clocks start together. Their rates are $2$ and $3$ per minute, respectively. What is the probability the first clock rings earlier?",
     "options": [
       "$2/5$",
       "$3/5$",

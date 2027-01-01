@@ -20,7 +20,7 @@
     "level": 1,
     "marks": 1,
     "skill": "A fixed slice",
-    "prompt": "A point $(X,Y)$ is uniformly distributed over the triangle $0<x<y<1$. At $Y=0.8$, what is the length of the interval of possible values of $X$?",
+    "prompt": "A point $(X,Y)$ is uniformly distributed over the triangle $0<x<y<1$. What is the length of the horizontal cross section of the triangle at $y=0.8$?",
     "options": [],
     "answer": "0.8",
     "solution": "Substitution in the support inequalities leaves $0<x<0.8$. The length is $0.8-0=0.8$.",
@@ -58,7 +58,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Factorized density",
-    "prompt": "The joint density is $4xy$ on the unit square and zero elsewhere. For $0<y<1$, what is the conditional density of $X$ given $Y=y$ on $(0,1)$?",
+    "prompt": "The joint density is $4xy$ on the unit square and zero elsewhere. Using the normalized density slice at $0<y<1$, what is the conditional density of $X$ given $Y=y$ on $(0,1)$?",
     "options": [
       "$2x$",
       "$2y$",
@@ -101,7 +101,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Triangular kernel",
-    "prompt": "The joint density is $3x$ on $0<y<x<1$ and zero elsewhere. For $0<y<1$, what is $f_{X\\mid Y}(x\\mid y)$ on $y<x<1$?",
+    "prompt": "The joint density is $3x$ on $0<y<x<1$ and zero elsewhere. Using the normalized density slice at $0<y<1$, what is $f_{X\\mid Y}(x\\mid y)$ on $y<x<1$?",
     "options": [
       "$\\dfrac1{1-y}$",
       "$\\dfrac{2x}{1-y^2}$",
@@ -205,13 +205,13 @@
     "skill": "Compatibility of conditional laws",
     "prompt": "A joint density is strictly positive and continuous on the open unit square and zero outside it. The normalized slice densities satisfy $f_{Y\\mid X}(y\\mid x)=2y$ and $f_{X\\mid Y}(x\\mid y)=3x^2$ throughout the square. Which statements must hold?",
     "options": [
-      "The joint density is $6x^2y$.",
-      "$P(X<Y)=2/5$",
+      "On the open unit square, the joint density is $6x^2y$.",
+      "$P(X<Y)=3/5$",
       "$E[X\\mid Y=y]=2/3$ for the stated slices.",
       "$X$ and $Y$ are independent."
     ],
-    "answer": "ABD",
-    "solution": "Since the conditional law of $Y$ is the same for every $x$, averaging gives $f_Y(y)=2y$ and independence follows. The other conditional gives $f_X(x)=3x^2$. Their product is $6x^2y$. Thus $P(X<Y)=\\int_0^1 y^3(2y)\\,dy=2/5$. The conditional mean of $X$ is $\\int_0^1 3x^3\\,dx=3/4$.",
+    "answer": "AD",
+    "solution": "Since the conditional law of $Y$ is the same for every $x$, averaging gives $f_Y(y)=2y$ and independence follows. The other conditional gives $f_X(x)=3x^2$. Their product is $6x^2y$. Thus $P(X<Y)=\\int_0^1 y^3(2y)\\,dy=2/5$. The conditional mean of $X$ is $\\int_0^1 3x^3\\,dx=3/4$. The complementary probability $3/5$ belongs to $X>Y$.",
     "pitfall": "Confusing which variable has the quadratic density"
   }
 ]

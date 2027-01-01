@@ -31,15 +31,15 @@
     "level": 1,
     "marks": 1,
     "skill": "Approximation conditions",
-    "prompt": "Consider the classical central limit theorem for standardized sample means (the Lindeberg–Lévy theorem). Which of the following are hypotheses of this version of the theorem?",
+    "prompt": "For the classical central limit theorem for standardized sample means (Lindeberg–Lévy), which conditions are required in the usual statement?",
     "options": [
       "Independent observations",
       "Identical distributions",
-      "Finite positive variance",
+      "Finite fourth moment",
       "Symmetric population"
     ],
-    "answer": "ABC",
-    "solution": "The classical formulation uses independent copies with a finite nonzero variance for standardization. For example, an exponential population satisfies these assumptions despite being skewed.",
+    "answer": "AB",
+    "solution": "The classical formulation uses independent copies with a finite nonzero variance for standardization. For example, an exponential population satisfies these assumptions despite being skewed. A Student variable with three degrees of freedom has finite variance but infinite fourth moment. Its independent copies still satisfy this theorem.",
     "pitfall": "Requiring symmetry of the original observations"
   },
   {
@@ -63,7 +63,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Standardized deviation",
-    "prompt": "A sample of $64$ independent readings has population mean $20$ and standard deviation $8$. Find the standardized value of a sample mean of $21.5$.",
+    "prompt": "A sample consists of $64$ independent readings from a population with mean $20$ and standard deviation $8$. Find the standardized value of a sample mean of $21.5$.",
     "options": [],
     "answer": "1.5",
     "solution": "The standard error is $8/\\sqrt{64}=1$. The observed mean is $1.5$ above the centre, giving $z=1.5$.",

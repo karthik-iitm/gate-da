@@ -9,10 +9,10 @@
       "$P(B=0)=0.65$",
       "$E[B]=0.35$",
       "$E[B^2]=0.1225$",
-      "$P(B>0)=0.35$"
+      "$\\operatorname{Var}(B)=0.35$"
     ],
-    "answer": "ABD",
-    "solution": "Only $0$ and $1$ are possible. The success mass is $0.35$ and the remaining mass is $0.65$. Since $B^2=B$, both expectations equal $0.35$.",
+    "answer": "AB",
+    "solution": "Only $0$ and $1$ are possible. The success mass is $0.35$ and the remaining mass is $0.65$. Since $B^2=B$, both expectations equal $0.35$. The variance is $E[B^2]-E[B]^2=0.35-0.1225=0.2275$.",
     "pitfall": "Squaring the mean to obtain the second moment"
   },
   {

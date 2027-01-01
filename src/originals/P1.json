@@ -83,9 +83,9 @@
       "Exactly one of R and S serves in eight committees.",
       "Neither serves in four committees.",
       "At least one serves in sixteen committees.",
-      "Both R and S serve in four committees."
+      "Both R and S serve in six committees."
     ],
-    "answer": "BCD",
+    "answer": "BC",
     "solution": "Both serving leaves one place for any of four people. Exactly one serving gives $2\\binom42=12$ committees. Neither serving gives $\\binom43=4$. Thus at least one serves in $4+12=16$.",
     "pitfall": "Choosing only one of the remaining two members",
     "figure": {

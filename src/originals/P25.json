@@ -74,15 +74,15 @@
     "level": 2,
     "marks": 1,
     "skill": "Tail choice",
-    "prompt": "For Pearson’s chi-squared goodness-of-fit test with positive expected counts, which claims are true?",
+    "prompt": "For Pearson’s chi-squared goodness-of-fit test with at least two categories and positive expected counts, which claims are true?",
     "options": [
       "The statistic is nonnegative.",
-      "The statistic vanishes exactly when all observed counts match expectations.",
+      "The statistic vanishes whenever the total observed count equals the total expected count.",
       "Small positive values give the strongest evidence against the model.",
       "The usual $p$-value uses the upper tail."
     ],
-    "answer": "ABD",
-    "solution": "Every term is a squared deviation divided by a positive number. Only perfect agreement makes all terms vanish. Larger discrepancies correspond to larger statistics and smaller upper-tail probabilities.",
+    "answer": "AD",
+    "solution": "Every term is a squared deviation divided by a positive number. Only perfect agreement makes all terms vanish. Larger discrepancies correspond to larger statistics and smaller upper-tail probabilities. For instance, counts $(6,4)$ and expectations $(5,5)$ have equal totals but contribute $1/5+1/5=0.4$.",
     "pitfall": "Applying a two-tailed rule to an already squared discrepancy"
   },
   {

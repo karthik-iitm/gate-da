@@ -79,10 +79,10 @@
       "Independent differences across pairs",
       "Normally distributed differences with positive variance",
       "Equal marginal variances before and after",
-      "An independent random sample of pairs from the target population"
+      "Independence of the two measurements within each pair"
     ],
-    "answer": "ABD",
-    "solution": "A random sample of independent pairs with normal differences gives the usual one-sample $t$ distribution on the differences. Their component variances can differ because only the distribution of the differences enters the pivot.",
+    "answer": "AB",
+    "solution": "A random sample of independent pairs with normal differences gives the usual one-sample $t$ distribution on the differences. Their component variances can differ because only the distribution of the differences enters the pivot. The two measurements on one person may share a subject-specific effect that cancels in their difference.",
     "pitfall": "Demanding equal marginal spreads for paired data"
   },
   {

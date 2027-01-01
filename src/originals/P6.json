@@ -33,13 +33,13 @@
     "skill": "Support and mass",
     "prompt": "A discrete random variable $X$ has support exactly $\\{-2,0,3\\}$. Which statements must be true?",
     "options": [
-      "$P(X=0)>0$",
+      "$P(X=0)=\\frac13$",
       "$P(X=1)=0$",
       "$E[X]$ must belong to the support.",
       "$P(X<0)=P(X=-2)$"
     ],
-    "answer": "ABD",
-    "solution": "Each support point has positive mass, and all other points have zero mass. Only $-2$ is negative. Equal masses give mean $\\frac13$, which is outside the support.",
+    "answer": "BD",
+    "solution": "Each support point has positive mass, and all other points have zero mass. Only $-2$ is negative. Equal masses give mean $\\frac13$, which is outside the support. The masses need not be equal. For instance, assign probabilities $0.2,0.5,0.3$ in the given order.",
     "pitfall": "Assuming a mean must be an observable value"
   },
   {

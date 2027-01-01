@@ -4320,7 +4320,7 @@
     "Write $\\{\\max(X,Y)\\le t\\}$ as an intersection. Independence lets you multiply the two probabilities evaluated at the same threshold."
   ],
   "P14-09": [
-    "At $a$, the left limit counts $X<a$ and the function value counts $X\\le a$. Their difference is the mass at that single point."
+    "Mark each jump of $F$ and its new height. Move from left to right until the height first reaches or exceeds the target."
   ],
   "P14-10": [
     "At $a$, the left limit counts $X<a$ and the function value counts $X\\le a$. Their difference is the mass at that single point."
@@ -4419,7 +4419,7 @@
     "For one clock with rate $\\lambda$, the chance of still waiting at time $t$ is $e^{-\\lambda t}$. For independent clocks, multiply the probabilities of the required events."
   ],
   "P17-06": [
-    "For one clock with rate $\\lambda$, the chance of still waiting at time $t$ is $e^{-\\lambda t}$. For independent clocks, multiply the probabilities of the required events."
+    "Write $S>s$ in terms of $T$ before using the survival function. Which time unit goes with the rate $6$?"
   ],
   "P17-07": [
     "For one clock with rate $\\lambda$, the chance of still waiting at time $t$ is $e^{-\\lambda t}$. For independent clocks, multiply the probabilities of the required events."
@@ -4458,7 +4458,7 @@
     "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
   ],
   "P18-06": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "Write the average as $c(X_1+X_2+X_3+X_4)$. Independence lets you add variances inside the parentheses. What power of $c$ multiplies that sum?"
   ],
   "P18-07": [
     "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
@@ -4764,7 +4764,7 @@
     "For independent trials list the ways each can avoid the event. Multiply those complementary probabilities before returning to the original event."
   ],
   "P3-06": [
-    "Within the restricted sample space, compare the joint probability with the product of the two marginal probabilities. Repeat for each claim."
+    "If one event implies the other, what is their intersection? Compare its probability to the product of their probabilities."
   ],
   "P3-07": [
     "After fixing the first draw, remove that item. Count acceptable second choices separately for each possible first draw."
@@ -4800,7 +4800,7 @@
     "Cross out outcomes that violate the given information. Of the remaining probability mass, what fraction also satisfies the target event?"
   ],
   "P4-06": [
-    "Draw disjoint cells. Start with the deepest overlap and subtract it from each larger region that contains it. Every cell must have nonnegative mass."
+    "For $P(X=0\\mid Y=1)$, keep only the cells with $Y=1$. Which of those also has $X=0$?"
   ],
   "P4-07": [
     "Cross out outcomes that violate the given information. Of the remaining probability mass, what fraction also satisfies the target event?"
@@ -4822,7 +4822,7 @@
     "Write $p_i=P(H_i)$. Subtract $0.4(p_1+p_2+p_3)$ from the weighted sum of conditional rates. Which weight cancels?"
   ],
   "P4-13": [
-    "Cross out outcomes that violate the given information. Of the remaining probability mass, what fraction also satisfies the target event?"
+    "List the possibilities for stopping on toss $2$ or toss $4$. Which tosses must be tails to reach toss $4$? Can HH still win then?"
   ],
   "P4-14": [
     "Cross out outcomes that violate the given information. Of the remaining probability mass, what fraction also satisfies the target event?"
@@ -4923,7 +4923,7 @@
     "Make a row for each value of the information available. Compute a mean inside each row first, then use the row probabilities as weights."
   ],
   "P7-11": [
-    "Make a row for each value of the information available. Compute a mean inside each row first, then use the row probabilities as weights."
+    "Compute two averages, one for each parity. For each outcome satisfying $Z=1$, write down the corresponding average before taking the outer expectation."
   ],
   "P7-12": [
     "Make a row for each value of the information available. Compute a mean inside each row first, then use the row probabilities as weights."
@@ -4961,7 +4961,7 @@
     "Use the remaining count for both moments. The question asks for the square root of the resulting variance."
   ],
   "P8-11": [
-    "Keep separate columns for values and their squares. Variance is the weighted average of the squares minus the square of the weighted average, with weights summing to one."
+    "Track the sum of squared deviations first. Compare the divisors for sample and population variance before and after duplication."
   ],
   "P8-12": [
     "Recover the sum and sum of squares of all eight values. Subtract the corresponding totals of the six known observations.",

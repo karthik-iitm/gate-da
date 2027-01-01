@@ -74,15 +74,15 @@
     "level": 2,
     "marks": 1,
     "skill": "Complement stability",
-    "prompt": "Suppose $A$ and $B$ are independent, each with probability strictly between zero and one. Which pairs are independent?",
+    "prompt": "Suppose $A$ and $B$ are independent, each with probability strictly between zero and one. Which pairs of events are independent?",
     "options": [
       "$A,A^c$",
       "$A^c,B$",
-      "$A,B^c$",
+      "$A,A\\cup B$",
       "$A^c,B^c$"
     ],
-    "answer": "BCD",
-    "solution": "Write $p=P(A)$ and $q=P(B)$. The last three joint probabilities are $q-pq$, $p-pq$ and $1-p-q+pq$. Each factors into its corresponding marginals. The first pair has joint probability zero but product $p(1-p)>0$.",
+    "answer": "BD",
+    "solution": "Write $p=P(A)$ and $q=P(B)$. The joint probabilities for B and D are $(1-p)q$ and $(1-p)(1-q)$, respectively, so both pairs are independent. In A the joint probability is zero but $p(1-p)>0$. In C, knowing that $A$ occurred makes $A\\cup B$ certain, whereas its unconditional probability is $1-(1-p)(1-q)<1$.",
     "pitfall": "Extending the complement rule to an event paired with its own complement"
   },
   {

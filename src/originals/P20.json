@@ -34,12 +34,12 @@
     "prompt": "For $Q\\sim\\chi^2_3$, which statements hold?",
     "options": [
       "$P(Q<0)=0$",
-      "$E[Q]=3$",
+      "$E[Q]=6$",
       "$P(Q=0)>0$",
       "$Q$ is right-skewed."
     ],
-    "answer": "ABD",
-    "solution": "The sum of three squares is nonnegative and has mean three. All coordinates being exactly zero has probability zero. The skewness $\\sqrt{8/3}$ is positive.",
+    "answer": "AD",
+    "solution": "The sum of three squares is nonnegative and has mean three. All coordinates being exactly zero has probability zero. The skewness $\\sqrt{8/3}$ is positive. The value $6$ is the variance, since each independent squared standard normal has variance $2$.",
     "pitfall": "Treating a boundary value as a point mass"
   },
   {

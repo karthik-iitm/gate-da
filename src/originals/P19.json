@@ -31,7 +31,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Student representation",
-    "prompt": "Let $Z$ and $W$ be independent standard normal variables. Independently of both, draw $V\\sim\\chi^2_5$. Which expressions have a Student $t$ distribution with five degrees of freedom?",
+    "prompt": "Let $Z$ and $W$ be independent standard normal variables. Independently of the pair $(Z,W)$, draw $V\\sim\\chi^2_5$. Which expressions have a Student $t$ distribution with five degrees of freedom?",
     "options": [
       "$Z/\\sqrt V$",
       "$Z/\\sqrt{V/5}$",
@@ -76,13 +76,13 @@
     "skill": "Comparing shapes",
     "prompt": "Which claims hold for standard Student distributions?",
     "options": [
-      "They are symmetric about zero.",
+      "They have a finite mean for every positive number of degrees of freedom.",
       "All have variance one.",
-      "Their upper $97.5$th percentiles exceed the standard normal counterpart for finite positive degrees of freedom.",
+      "Their $97.5$th percentiles exceed the standard normal counterpart for finite positive degrees of freedom.",
       "They approach the standard normal as degrees of freedom grow."
     ],
-    "answer": "ACD",
-    "solution": "The independent random denominator preserves symmetry and produces heavier tails. At four degrees of freedom the variance is $2$. As the degrees of freedom grow the normalized denominator concentrates at one, giving the normal limit.",
+    "answer": "CD",
+    "solution": "The independent random denominator preserves symmetry and produces heavier tails. At four degrees of freedom the variance is $2$. As the degrees of freedom grow the normalized denominator concentrates at one, giving the normal limit. At one degree of freedom the density is $1/[\\pi(1+t^2)]$. The absolute first moment diverges, since the integrand decays only as $1/|t|$. For $T=Z/\\sqrt{V/\\nu}$ with independent standard normal $Z$ and $V\\sim\\chi^2_\\nu$, the upper tail at $a>0$ is $E[1-\\Phi(a\\sqrt{V/\\nu})]$. The function $u\\mapsto1-\\Phi(a\\sqrt u)$ is strictly convex for $u>0$, so Jensen’s inequality and $E[V/\\nu]=1$ make this tail strictly larger than $1-\\Phi(a)$.",
     "pitfall": "Assuming standard Student means unit variance"
   },
   {
@@ -176,7 +176,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Shared scale",
-    "prompt": "Let $Z_1,Z_2$ be independent standard normals independent of $V\\sim\\chi^2_8$. Put $T_i=Z_i/\\sqrt{V/8}$. Which statements are true?",
+    "prompt": "Let $Z_1,Z_2$ be independent standard normals, with the pair independent of $V\\sim\\chi^2_8$. Put $T_i=Z_i/\\sqrt{V/8}$. Which statements are true?",
     "options": [
       "Both variables have a $t_8$ law.",
       "They are independent.",

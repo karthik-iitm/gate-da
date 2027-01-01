@@ -76,12 +76,12 @@
     "skill": "Reflection",
     "prompt": "Let $X\\sim U(1,4)$ and $Y=7-2X$. Which statements hold?",
     "options": [
-      "$Y\\sim U(-1,5)$",
+      "$Y\\sim U(1,5)$",
       "$E[Y]=2$",
       "$P(Y<0)=1/3$",
       "$\\operatorname{Var}(Y)=3$"
     ],
-    "answer": "ABD",
+    "answer": "BD",
     "solution": "The endpoints map to $5$ and $-1$. Constant scaling preserves uniformity. The midpoint is $2$, the negative portion has length one of six, and variance is $6^2/12=3$.",
     "pitfall": "Overlooking reversal of the endpoints"
   },

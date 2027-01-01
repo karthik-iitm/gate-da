@@ -63,9 +63,9 @@
       "$P(Y=7)=0$",
       "$Y$ is uniform on $\\{1,3,5,7\\}$.",
       "$E[Y]=4$",
-      "$\\operatorname{Var}(Y)=4\\operatorname{Var}(X)$"
+      "$\\operatorname{Var}(Y)=2\\operatorname{Var}(X)$"
     ],
-    "answer": "BCD",
+    "answer": "BC",
     "solution": "Each original value produces a different output, so each output has mass $1/4$, including $7$. The mean is $7-2(1.5)=4$. The variance multiplier is $(-2)^2=4$.",
     "pitfall": "Treating a decreasing one-to-one map as a loss of uniformity"
   },
@@ -192,10 +192,10 @@
     "level": 5,
     "marks": 2,
     "skill": "Overlapping windows",
-    "prompt": "An integer $X$ is uniform on $\\{1,\\ldots,10\\}$. Select one of the seven length-four consecutive windows in this set independently and uniformly. Given that the window contains $X$, let $v$ be the conditional variance of $X$. Find $4v$.",
+    "prompt": "An integer $X$ is uniform on $\\{1,\\ldots,10\\}$. Select one of the seven length-four consecutive windows in this set independently and uniformly. You are told only that the window contains $X$, without being told which window was selected. Given this information, let $v$ be the conditional variance of $X$. Find $4v$.",
     "options": [],
     "answer": "21",
-    "solution": "Every window contains four eligible integers, so its start $S$ remains uniform on $1$ through $7$ after conditioning. Given any start, the offset $D=X-S$ is uniform on $0$ through $3$. This common conditional law makes $D$ independent of $S$ under the conditioning. Consequently$$v=\\frac{7^2-1}{12}+\\frac{4^2-1}{12}=\\frac{21}{4}.$$",
+    "solution": "Every window contains four eligible integers, so its start $S$ remains uniform on $1$ through $7$ after conditioning. Given any start, the offset $D=X-S$ is uniform on $0$ through $3$. This common conditional law makes $D$ independent of $S$ under the conditioning. Consequently$$v=\\frac{7^2-1}{12}+\\frac{4^2-1}{12}=\\frac{21}{4}.$$ Thus $4v=21$. Conditioning on a specific window instead would drop the variance of the start.",
     "pitfall": "Assuming the ten integers remain equally likely after selection"
   },
   {

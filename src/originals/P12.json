@@ -35,11 +35,11 @@
     "options": [
       "$P(X=0)=e^{-\\lambda}$",
       "$P(X>\\lambda)=0$",
-      "$P(X<0)=0$",
+      "$P(X\\le 0)=0$",
       "$E[X]=\\lambda$"
     ],
-    "answer": "ACD",
-    "solution": "The support is all nonnegative integers, each with positive mass. The zero term is $e^{-\\lambda}$ and the mean is $\\lambda$. Integers larger than the mean still have positive probability.",
+    "answer": "AD",
+    "solution": "The support is all nonnegative integers, each with positive mass. The zero term is $e^{-\\lambda}$ and the mean is $\\lambda$. Integers larger than the mean still have positive probability. In particular, $P(X\\le0)=P(X=0)>0$.",
     "pitfall": "Treating the average count as an upper limit"
   },
   {
@@ -160,7 +160,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Poisson thinning",
-    "prompt": "Let $N\\sim\\operatorname{Pois}(6)$. Each event is independently marked red with probability $\\frac13$ and blue otherwise. Write $R,B$ for the counts. Which statements hold?",
+    "prompt": "Let $N\\sim\\operatorname{Pois}(6)$. Given $N=n$, each of the $n$ events is independently marked red with probability $\\frac13$ and blue otherwise. Write $R,B$ for the counts. Which statements hold?",
     "options": [
       "$R$ and $B$ are independent.",
       "$\\operatorname{Var}(R)=\\frac43$",

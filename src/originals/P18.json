@@ -77,12 +77,12 @@
     "prompt": "Four independent normal measurements each have mean $8$ and variance $16$. Which claims about their average hold?",
     "options": [
       "Its variance is $16$.",
-      "Its standard deviation is $2$.",
+      "Its standard deviation is $1$.",
       "It is exactly normal.",
       "Its mean is $8$."
     ],
-    "answer": "BCD",
-    "solution": "The sum is normal with mean $32$ and variance $64$. Dividing by four gives mean $8$ and variance $64/16=4$, hence standard deviation $2$.",
+    "answer": "CD",
+    "solution": "The sum is normal with mean $32$ and variance $64$. Dividing by four gives mean $8$ and variance $64/16=4$, hence standard deviation $2$. Dividing the original standard deviation by four would ignore the increase in spread when the four measurements are added.",
     "pitfall": "Using the spread of an individual measurement"
   },
   {
