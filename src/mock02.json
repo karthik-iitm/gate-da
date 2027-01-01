@@ -9,11 +9,11 @@
       "marks": 1,
       "level": 1,
       "topicCode": "G1",
-      "prompt": "Choose the correct completion. “Each of the two machines ___ its own power supply.”",
+      "prompt": "Choose the correct simple present form for the sentence. “Each of the two machines ___ its own power supply.”",
       "options": [
-        "are having",
+        "having",
         "have",
-        "were having",
+        "have had",
         "has"
       ],
       "format": "MCQ",
@@ -43,7 +43,7 @@
       "marks": 1,
       "level": 1,
       "topicCode": "G5",
-      "prompt": "A $750$ rupee book is sold at a discount of $12$ percent. What is its selling price in rupees?",
+      "prompt": "A book marked at ₹$750$ is sold at a discount of $12$ percent. What is its selling price in rupees?",
       "options": [
         "$660$",
         "$90$",
@@ -60,7 +60,7 @@
       "marks": 1,
       "level": 1,
       "topicCode": "G9",
-      "prompt": "Mira arrives before Noor but after Jai. Dev arrives after Noor. Who arrives second?",
+      "prompt": "Four people arrive at different times. Mira arrives before Noor but after Jai. Dev arrives after Noor. Who arrives second?",
       "options": [
         "Jai",
         "Noor",
@@ -103,7 +103,7 @@
       ],
       "format": "MCQ",
       "answer": "C",
-      "solution": "The inner dimensions are $18-2=16$ and $12-2=10$. Subtract its area from the whole to get $216-160=56$.",
+      "solution": "The path takes up $1$ m at each end of both dimensions, so the unpaved rectangle measures $16$ m by $10$ m. The area of the path is $18(12)-16(10)=216-160=56$ square metres. Multiplying the outer perimeter by the width would count each corner twice.",
       "pitfall": "Counting the corner squares twice"
     },
     {
@@ -128,7 +128,7 @@
       "marks": 2,
       "level": 2,
       "topicCode": "G5",
-      "prompt": "A cyclist rides $12$ km at $12$ km/h and returns along the same route at $6$ km/h. What is the average speed in km/h?",
+      "prompt": "A cyclist travels $12$ km at $12$ km/h and immediately returns along the same route at $6$ km/h. What is the average speed over the entire trip in km/h?",
       "options": [
         "$9$",
         "$10$",
@@ -137,7 +137,7 @@
       ],
       "format": "MCQ",
       "answer": "C",
-      "solution": "The trips take $1$ and $2$ hours. The total distance of $24$ km divided by $3$ hours gives $8$ km/h.",
+      "solution": "The outward trip takes $12/12=1$ hour and the return trip takes $12/6=2$ hours. Average speed is total distance divided by total time, $24/(1+2)=8$ km/h. The slower leg takes twice as long as the faster one.",
       "pitfall": "Averaging speeds with unequal durations"
     },
     {
@@ -145,7 +145,7 @@
       "marks": 2,
       "level": 2,
       "topicCode": "G10",
-      "prompt": "An arrow points north. It turns clockwise through $135^\\circ$ and then anticlockwise through $45^\\circ$. Where does it point?",
+      "prompt": "An arrow points north on a map. It is rotated clockwise by $135^\\circ$ and then anticlockwise by $45^\\circ$. Which direction does it point in now?",
       "options": [
         "West",
         "South-east",
@@ -188,7 +188,7 @@
       ],
       "format": "MCQ",
       "answer": "C",
-      "solution": "The signed determinant is $3(1)-5(2)=3-10=-7$.",
+      "solution": "For $\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$ the determinant is $ad-bc$. Substituting the entries gives $3(1)-5(2)=3-10=-7$. A determinant can be negative.",
       "pitfall": "Taking the absolute value"
     },
     {
@@ -205,7 +205,7 @@
       ],
       "format": "MSQ",
       "answer": "ABD",
-      "solution": "As the threshold rises, the events $X\\le x$ grow to cover all outcomes, so the CDF is nondecreasing and tends to one. Approaching a threshold from above retains its mass, giving right continuity. An atom introduces a jump, so continuity everywhere is not guaranteed.",
+      "solution": "A CDF is $F(t)=P(X\\le t)$. Increasing $t$ never removes outcomes, and as $t\\to\\infty$ the probability tends to one. As thresholds decrease to $t$ from above, the events shrink to $\\{X\\le t\\}$, giving right continuity.\n\nFor a counterexample to continuity everywhere, take $X=0$ with probability one. Its CDF jumps from zero to one at $t=0$.",
       "pitfall": "Forgetting discrete variables"
     },
     {
@@ -213,7 +213,7 @@
       "marks": 1,
       "level": 1,
       "topicCode": "B14",
-      "prompt": "Sales totals are grouped by day and city. Replacing day with month while retaining city is which OLAP operation?",
+      "prompt": "A sales cube reports daily totals for each city. An analyst combines the daily totals into calendar-month totals for each city. Which OLAP operation is this?",
       "options": [
         "Slice",
         "Pivot",
@@ -281,7 +281,7 @@
       "marks": 1,
       "level": 1,
       "topicCode": "L3",
-      "prompt": "A matrix of size $4\\times 3$ multiplies one of size $3\\times 7$ on its right. How many entries are in the product?",
+      "prompt": "Let $A$ be a $4\\times3$ matrix and $B$ a $3\\times7$ matrix. How many scalar entries does $AB$ have?",
       "options": [
         "$28$",
         "$84$",
@@ -307,7 +307,7 @@
       ],
       "format": "MCQ",
       "answer": "A",
-      "solution": "Both names point to one list. Appending through `b` grows it from two entries to three, visible through `a`.",
+      "solution": "The assignment `b = a` makes both names refer to the same list. The call `b.append(8)` changes that list to `[3, 5, 8]`. Reading its length through `a` therefore prints $3$.",
       "pitfall": "Assuming assignment copies the list"
     },
     {
@@ -315,7 +315,7 @@
       "marks": 1,
       "level": 1,
       "topicCode": "B5",
-      "prompt": "A table has four rows with values $7$, NULL, $7$ and $9$ in column `v`. What does `SELECT COUNT(v) FROM T` return if the table is named `T`?",
+      "prompt": "The only four rows of table `T` have values $7$, NULL, $7$ and $9$ in column `v`. What value does this SQL query return?\n`SELECT COUNT(v) FROM T`",
       "options": [
         "$4$",
         "$3$",
@@ -324,7 +324,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "The count ignores NULL but includes both occurrences of $7$. The two sevens and one nine give $3$.",
+      "solution": "`COUNT(v)` counts the non-NULL values, including duplicates. The two copies of $7$ and one $9$ give $3$. In contrast, `COUNT(*)` would give $4$ and `COUNT(DISTINCT v)` would give $2$.",
       "pitfall": "Assuming an implicit DISTINCT"
     },
     {
@@ -349,7 +349,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "M15",
-      "prompt": "Which statements hold for standard Euclidean $k$-means with nonempty clusters?",
+      "prompt": "Consider Lloyd’s algorithm for Euclidean $k$-means with squared-distance loss. Assume no cluster becomes empty. Which statements are true?",
       "options": [
         "Assignment uses a nearest center.",
         "Every initialization yields the same partition.",
@@ -358,7 +358,7 @@
       ],
       "format": "MSQ",
       "answer": "AD",
-      "solution": "Squared distances are minimized by the mean for a fixed group and by a nearest center for a fixed point. The mean of $0$ and $2$ is $1$, absent from the sample. Different starting centers can lead to different local optima.",
+      "solution": "For fixed centers, assigning each point to a nearest center minimizes its contribution. For fixed assignments, the arithmetic mean minimizes the sum of squared distances in each cluster. The mean of $0$ and $2$ is $1$, which need not be a data point.\n\nInitialization can matter. On $\\{0,4,10\\}$ with $k=2$, starting at $0,4$ groups $4$ with $10$, while starting at $4,10$ groups $4$ with $0$. Each partition persists after the centers move to their means.",
       "pitfall": "Confusing means with medoids"
     },
     {
@@ -382,7 +382,7 @@
       "options": [],
       "format": "NAT",
       "answer": "25",
-      "solution": "The inner value is $-2-3=-5$. Squaring gives $g(-5)=25$.",
+      "solution": "The input to $g$ is $f(-1)=2(-1)-3=-5$. Therefore $g(f(-1))=(-5)^2=25$. Reversing the order would give $f(1)=-1$.",
       "pitfall": "Reversing the composition"
     },
     {
@@ -441,7 +441,7 @@
       "format": "MSQ",
       "answer": "ACD",
       "solution": "The dot product of $(a,b)$ with $(1,-2)$ is $a-2b$. It vanishes for $(2,1)$, $(-4,-2)$ and $(0,0)$. For $(1,2)$ it equals $-3$. Orthogonality in the dot product sense includes the zero vector.",
-      "pitfall": "Checking length instead of direction"
+      "pitfall": "Excluding the zero vector because it has no direction"
     },
     {
       "id": "Mock02-Q28",
@@ -465,7 +465,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "D10",
-      "prompt": "Which conditions together support ordinary binary search in logarithmic worst-case time on distinct integers?",
+      "prompt": "A binary search inspects the middle key and, on a mismatch, discards one half according to the comparison. Assume constant-time comparisons and no preprocessing. Which properties should be used together to guarantee correct results in $O(\\log n)$ worst-case time on $n$ distinct keys?",
       "options": [
         "Constant-time indexed access",
         "Random ordering of keys",
@@ -474,7 +474,7 @@
       ],
       "format": "MSQ",
       "answer": "AD",
-      "solution": "Sorted order tells which half to discard. Direct indexing reaches the midpoint in constant time. Random order loses the elimination rule and sequential traversal can cost linear time.",
+      "solution": "Ascending order lets one comparison rule out an entire half. With constant-time indexing, each midpoint takes constant time to inspect, so halving the interval repeatedly costs $O(\\log n)$. Arbitrary order can invalidate the elimination step, and sequential access can cost linear time just to reach the first midpoint.",
       "pitfall": "Counting comparisons alone"
     },
     {
@@ -503,7 +503,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "The characteristic polynomial is $(\\lambda-4)(\\lambda+2)$. The roots are $4$ and $-2$, of which only the latter is listed.",
+      "solution": "For a triangular matrix, $\\lambda I-A$ is also triangular, so its determinant is the product of its diagonal entries. Here $(\\lambda-4)(\\lambda+2)=0$ gives $4$ and $-2$. Only $-2$ appears among the options.",
       "pitfall": "Choosing an off-diagonal entry"
     },
     {
@@ -537,7 +537,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "A Poisson variable has variance equal to its mean. The standard deviation is $\\sqrt9=3$.",
+      "solution": "A Poisson variable with parameter $\\lambda$ has both mean and variance $\\lambda$. Here the variance is $9$. Taking its square root gives the standard deviation $\\sqrt{9}=3$.",
       "pitfall": "Returning the variance"
     },
     {
@@ -571,7 +571,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "Each sequence has probability $1/8$. Exactly three sequences have one tail, giving $3/8=0.375$.",
+      "solution": "The possible sequences with exactly one tail are T H H, H T H and H H T. Each has probability $(1/2)^3=1/8$ by independence, so the total is $3/8=0.375$.",
       "pitfall": "Counting only a tail on the first toss"
     },
     {
@@ -583,7 +583,7 @@
       "options": [],
       "format": "NAT",
       "answer": "8",
-      "solution": "For $x\\ne4$, the expression reduces to $x+4$. Its limit at $4$ is $8$.",
+      "solution": "Substituting $4$ directly gives the indeterminate form $0/0$. For $x\\ne4$, factor $x^2-16=(x-4)(x+4)$ and cancel $x-4$. The limit depends on nearby values of $x+4$, which approach $8$.",
       "pitfall": "Substituting before canceling"
     },
     {
@@ -630,7 +630,11 @@
       "format": "MCQ",
       "answer": "C",
       "solution": "Conditioning on B blocks the only path between A and C. The adjacent pairs retain direct edges, and without evidence the chain is open.",
-      "pitfall": "Treating the middle node as a collider"
+      "pitfall": "Treating the middle node as a collider",
+      "figure": {
+        "path": "illustrations/mocks/Mock02-Q39.svg",
+        "description": "A points to B, and B points to C."
+      }
     },
     {
       "id": "Mock02-Q40",
@@ -649,11 +653,11 @@
       "marks": 2,
       "level": 2,
       "topicCode": "M11",
-      "prompt": "A node has three examples of one class and one of another. Find its Gini impurity.",
+      "prompt": "At a decision tree node, three of the four training examples belong to class A and the remaining example belongs to class B. What is the Gini impurity of this node?",
       "options": [],
       "format": "NAT",
       "answer": "0.375",
-      "solution": "The proportions are $3/4$ and $1/4$. Impurity is $1-9/16-1/16=6/16=0.375$.",
+      "solution": "The class proportions are $3/4$ and $1/4$. Gini impurity is one minus the probability of drawing the same class twice with replacement. Thus $1-(3/4)^2-(1/4)^2=6/16=0.375$.",
       "pitfall": "Using counts instead of proportions"
     },
     {
@@ -699,7 +703,7 @@
       ],
       "format": "MSQ",
       "answer": "AC",
-      "solution": "The transpose is the inverse. Taking determinants gives $(\\det Q)^2=1$. A quarter-turn rotation has a negative entry and differs from its transpose.",
+      "solution": "Orthogonality gives $Q^TQ=I$, so $Q^{-1}=Q^T$. Taking determinants gives $(\\det Q)^2=1$ and hence $\\lvert\\det Q\\rvert=1$.\n\nFor example, the quarter-turn rotation $Q=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ is orthogonal. It has a negative entry and differs from its transpose.",
       "pitfall": "Assuming orthogonality means symmetry"
     },
     {
@@ -707,7 +711,7 @@
       "marks": 2,
       "level": 2,
       "topicCode": "M7",
-      "prompt": "A one-dimensional classifier has red points at $0$ and $4$ and blue points at $6$ and $11$. With three nearest neighbors and majority voting, what label does $5$ receive?",
+      "prompt": "A one-dimensional training set has red points at $0$ and $4$ and blue points at $6$ and $11$. With absolute distance and one vote per neighbor, what label does a three-nearest-neighbors classifier assign to $5$?",
       "options": [
         "A tied vote",
         "Red",
@@ -728,7 +732,7 @@
       "options": [],
       "format": "NAT",
       "answer": "4",
-      "solution": "The domain splits dimensionally into kernel and rank. Thus the image has dimension $8-4=4$, which fits the codomain.",
+      "solution": "Let $T$ be the map. By rank–nullity, $\\dim(\\ker T)+\\operatorname{rank}T=8$, the dimension of the domain. The rank is the dimension of the image, so it equals $8-4=4$. The codomain dimension $5$ only sets an upper bound.",
       "pitfall": "Subtracting from the codomain dimension"
     },
     {
@@ -753,7 +757,7 @@
       "marks": 2,
       "level": 2,
       "topicCode": "P4",
-      "prompt": "A fair die is rolled once. Given that the result is greater than $2$, what is the probability it is divisible by $3$?",
+      "prompt": "A fair six-sided die numbered $1$ through $6$ is rolled once. Given that the result is greater than $2$, what is the probability that it is divisible by $3$?",
       "options": [],
       "format": "NAT",
       "answer": "0.5",
@@ -798,7 +802,7 @@
       ],
       "format": "MSQ",
       "answer": "AB",
-      "solution": "Multiplication is symmetric and centering a constant gives zero. Self-covariance is the variance, which can vary. For $X$ uniform on $\\{-1,0,1\\}$, $X^2$ depends on $X$ but their covariance is zero by symmetry.",
+      "solution": "Covariance is the expectation of $(X-E[X])(Y-E[Y])$. Swapping the factors has no effect, and centering a constant gives zero. With both factors equal, the result is $\\operatorname{Var}(X)$, which need not be one.\n\nTake $X$ uniform on $\\{-1,0,1\\}$ and $Y=X^2$. Then $E[X]=E[X^3]=0$, so $\\operatorname{Cov}(X,Y)=0$. Yet knowing $X=0$ guarantees $Y=0$, which otherwise has probability $1/3$.",
       "pitfall": "Treating covariance as correlation"
     },
     {
@@ -835,7 +839,7 @@
       "marks": 2,
       "level": 2,
       "topicCode": "P16",
-      "prompt": "A bus arrives uniformly between $8$ and $20$ minutes from now. Find the probability it arrives between $11$ and $14$ minutes from now.",
+      "prompt": "The waiting time until a bus arrives is uniformly distributed on $[8,20]$ minutes. What is the probability that the wait is between $11$ and $14$ minutes?",
       "options": [],
       "format": "NAT",
       "answer": "0.25",
@@ -859,7 +863,7 @@
       "marks": 2,
       "level": 2,
       "topicCode": "M18",
-      "prompt": "Principal components have variances $9$, $4$ and $2$. What percentage of total variance does the first component explain?",
+      "prompt": "A data set has exactly three principal components, with variances $9$, $4$ and $2$ in decreasing order. What percentage of total variance does the first component explain? Enter the percentage as a number.",
       "options": [],
       "format": "NAT",
       "answer": "60",
@@ -880,7 +884,7 @@
       ],
       "format": "MCQ",
       "answer": "A",
-      "solution": "Both A and D must be supplied. From A derive B and then C. Thus AD covers all attributes and ABD contains a redundant B.",
+      "solution": "Neither $A$ nor $D$ appears on the right of a dependency. Every key must therefore include both. Starting from $AD$, derive $B$ from $A$ and then $C$ from $B$. Thus $(AD)^+=ABCD$. Adding $B$ to $AD$ preserves coverage but loses minimality.",
       "pitfall": "Ignoring minimality"
     },
     {
@@ -888,7 +892,7 @@
       "marks": 2,
       "level": 2,
       "topicCode": "P5",
-      "prompt": "A factory uses lines A and B for $60$ and $40$ percent of production. Their defect rates are $2$ and $3$ percent respectively. Given a defective unit, what is the probability it came from A?",
+      "prompt": "Lines A and B produce $60$ percent and $40$ percent of a factory’s output, respectively. Their defect rates are $2$ percent and $3$ percent. A unit is selected uniformly from all output and found defective. What is the probability it came from A?",
       "options": [
         "$0.02$",
         "$0.6$",
@@ -905,7 +909,7 @@
       "marks": 2,
       "level": 2,
       "topicCode": "B12",
-      "prompt": "Min-max scaling maps $15$ to zero and $55$ to one. Where does $25$ map under this linear scaling?",
+      "prompt": "A feature is rescaled by min–max normalization so that $15$ maps to zero and $55$ maps to one. What is the rescaled value of $25$?",
       "options": [],
       "format": "NAT",
       "answer": "0.25",
@@ -921,7 +925,7 @@
       "options": [],
       "format": "NAT",
       "answer": "3",
-      "solution": "The projected point is $(t,t)$. Orthogonality requires $(5-t)+(1-t)=0$, so $t=3$.",
+      "solution": "A point on the line has the form $(t,t)$. At the projection, the residual $(5-t,1-t)$ must have zero dot product with the line’s direction $(1,1)$. This gives $6-2t=0$, so the first coordinate is $3$.",
       "pitfall": "Using the sum instead of the average"
     },
     {
@@ -929,7 +933,7 @@
       "marks": 2,
       "level": 2,
       "topicCode": "A3",
-      "prompt": "A MAX root has two MIN children with terminal payoffs $(7,3)$ and $(5,6)$ respectively. Find the minimax value.",
+      "prompt": "In a two-player game tree, the root is a MAX node. Its two children are MIN nodes. The left child has terminal payoffs $7,3$ and the right child has terminal payoffs $5,6$, all measured from MAX’s perspective. What is the minimax value at the root?",
       "options": [
         "$7$",
         "$3$",
@@ -939,7 +943,11 @@
       "format": "MCQ",
       "answer": "D",
       "solution": "The MIN children return $3$ and $5$. MAX takes the larger of these, namely $5$.",
-      "pitfall": "Selecting the largest leaf"
+      "pitfall": "Selecting the largest leaf",
+      "figure": {
+        "path": "illustrations/mocks/Mock02-Q61.svg",
+        "description": "MAX root with MIN children. Leaf groups from left to right: (7, 3), (5, 6)"
+      }
     },
     {
       "id": "Mock02-Q62",
@@ -955,7 +963,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "The $8$ swaps with $2$, then $6$, then $4$. The other entries keep their relative order, yielding $[2,6,4,8]$.",
+      "solution": "Each comparison moves $8$ one position to the right. The successive arrays are $[2,8,6,4]$, $[2,6,8,4]$ and $[2,6,4,8]$. The pass ends there, even though $6$ and $4$ are still out of order.",
       "pitfall": "Performing a complete sort"
     },
     {
@@ -992,12 +1000,16 @@
       "marks": 2,
       "level": 2,
       "topicCode": "D16",
-      "prompt": "A directed network has only the arcs $S\\to A$, $A\\to T$, $S\\to B$, $B\\to T$ and $S\\to T$ with costs $3,6,5,2,8$ respectively. Find the minimum cost from $S$ to $T$.",
+      "prompt": "A directed network has exactly five arcs. Their costs are $S\\to A:3$, $A\\to T:6$, $S\\to B:5$, $B\\to T:2$ and $S\\to T:8$. Find the minimum path cost from $S$ to $T$.",
       "options": [],
       "format": "NAT",
       "answer": "7",
       "solution": "Via A the cost is $3+6=9$. Via B it is $5+2=7$. The direct arc costs $8$, so the minimum is $7$.",
-      "pitfall": "Choosing the cheapest first arc"
+      "pitfall": "Choosing the cheapest first arc",
+      "figure": {
+        "path": "illustrations/mocks/Mock02-Q65.svg",
+        "description": "Five directed routes with costs. S to A 3, A to T 6, S to B 5, B to T 2, S to T 8."
+      }
     }
   ]
 }

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 191" font-family="Arial,sans-serif" fill="#193c36" font-size="17" text-anchor="middle">
+<title>Undirected edges AB, AC, BD, BE, CE and CF.</title>
+<path d="M180 25 L104 95" stroke="#436961" stroke-width="2"/>
+<path d="M180 25 L256 95" stroke="#436961" stroke-width="2"/>
+<path d="M104 95 L38 165" stroke="#436961" stroke-width="2"/>
+<path d="M104 95 L180 165" stroke="#436961" stroke-width="2"/>
+<path d="M256 95 L180 165" stroke="#436961" stroke-width="2"/>
+<path d="M256 95 L322 165" stroke="#436961" stroke-width="2"/>
+<circle cx="180" cy="25" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="180" y="31" font-weight="bold">A</text>
+<circle cx="104" cy="95" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="104" y="101" font-weight="bold">B</text>
+<circle cx="256" cy="95" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="256" y="101" font-weight="bold">C</text>
+<circle cx="38" cy="165" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="38" y="171" font-weight="bold">D</text>
+<circle cx="180" cy="165" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="180" y="171" font-weight="bold">E</text>
+<circle cx="322" cy="165" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="322" y="171" font-weight="bold">F</text>
+</svg>

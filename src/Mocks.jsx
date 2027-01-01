@@ -5,7 +5,7 @@ export const papers = Object.keys(files).sort().map(file=>files[file]);
 export const getPaper = id => papers.find(p=>p.id===id) ?? papers[0];
 const banks = Object.fromEntries(papers.map(p=>[p.id,p.questions.map(q => [
   q.id, topics[q.topicCode][0], q.marks, q.prompt, q.options, q.answer, q.solution,
-  { format:q.format, level:q.level, pitfall:q.pitfall, related:[] }
+  { format:q.format, level:q.level, pitfall:q.pitfall, figure:q.figure, related:[] }
 ])]));
 export const bankFor = id => banks[getPaper(id).id];
 const total = paper => paper.questions.reduce((sum,q)=>sum+q.marks,0);

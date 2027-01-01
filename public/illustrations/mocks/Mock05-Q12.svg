@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 155" font-family="Arial,sans-serif" fill="#193c36" font-size="17" text-anchor="middle">
+<title>Directed costs from S to A 2, A to G 5 and S to G 9.</title>
+<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#436961"/></marker></defs>
+<path d="M36 128 L162.8 39.1" stroke="#436961" stroke-width="2" marker-end="url(#tip)"/>
+<text x="108.0" y="83.5" stroke="#f7fbf9" stroke-width="8" paint-order="stroke" font-weight="bold">2</text>
+<path d="M180 27 L306.8 115.9" stroke="#436961" stroke-width="2" marker-end="url(#tip)"/>
+<text x="252.0" y="83.5" stroke="#f7fbf9" stroke-width="8" paint-order="stroke" font-weight="bold">5</text>
+<path d="M36 128 L303.0 128.0" stroke="#436961" stroke-width="2" marker-end="url(#tip)"/>
+<text x="180.0" y="134.0" stroke="#f7fbf9" stroke-width="8" paint-order="stroke" font-weight="bold">9</text>
+<circle cx="36" cy="128" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="36" y="134" font-weight="bold">S</text>
+<circle cx="180" cy="27" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="180" y="33" font-weight="bold">A</text>
+<circle cx="324" cy="128" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="324" y="134" font-weight="bold">G</text>
+</svg>

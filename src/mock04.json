@@ -9,16 +9,16 @@
       "marks": 1,
       "level": 2,
       "topicCode": "G1",
-      "prompt": "Choose the correct completion. “Had the guard noticed the leak, she ___ the valve immediately.”",
+      "prompt": "Choose the completion that describes the unrealized result of a missed opportunity in the past. “Had the guard noticed the leak, she ___ the valve immediately.”",
       "options": [
-        "would close yesterday",
-        "will close",
+        "would close",
+        "would have close",
         "had closed",
         "would have closed"
       ],
       "format": "MCQ",
       "answer": "D",
-      "solution": "“Had she noticed” means “if she had noticed”. This unreal past condition calls for “would have closed” in the result.",
+      "solution": "“Had the guard noticed” means “if the guard had noticed”. The sentence describes a past condition that was never met. Its result takes “would have” followed by the past participle “closed”, giving “would have closed”.",
       "pitfall": "Using a future result for a missed past action"
     },
     {
@@ -35,7 +35,7 @@
       ],
       "format": "MCQ",
       "answer": "C",
-      "solution": "Sporadic events occur at irregular intervals. Intermittent best captures those breaks without claiming anyone caused them deliberately.",
+      "solution": "“Sporadic” means occurring occasionally at irregular intervals. “Intermittent” is the closest option because the interruptions came and went. Their timing need not be predictable, and the sentence says nothing about anyone’s intentions.",
       "pitfall": "Inferring intention"
     },
     {
@@ -52,7 +52,7 @@
       ],
       "format": "MCQ",
       "answer": "D",
-      "solution": "The failure statement guarantees a tested design exists. It might have been submitted or might come from outside the submission pool, so submission outcomes remain unknown.",
+      "solution": "“Some tested designs failed” guarantees that at least one design was tested. To see what remains unknown, imagine a submitted design that passed and an unsubmitted design that failed. This satisfies both premises. A submitted design could also have failed. The premises therefore settle neither the origin of every tested design nor the results of the submissions.",
       "pitfall": "Assuming only submissions were tested"
     },
     {
@@ -60,7 +60,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "G5",
-      "prompt": "A map uses the scale $1:25000$. What actual distance in kilometres corresponds to $6$ cm?",
+      "prompt": "A map uses a scale of $1:25{,}000$. What actual distance in kilometres corresponds to $6$ cm on the map?",
       "options": [
         "$150$",
         "$0.15$",
@@ -128,7 +128,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "G4",
-      "prompt": "A shop sold $30$ percent more units in May than in April but received $10$ percent less per unit. Relative to April, how did revenue change?",
+      "prompt": "A shop sold $30$ percent more units in May than in April. Its average revenue per unit fell by $10$ percent over the same period. Relative to April, how did total revenue change?",
       "options": [
         "Increased by $20$ percent",
         "Decreased by $13$ percent",
@@ -145,7 +145,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "G9",
-      "prompt": "There are three closed boxes labeled Apples, Oranges and Mixed. Each label is wrong. One box contains only apples, one only oranges and one both. An apple is drawn from the box labeled Mixed. What is in the box labeled Oranges?",
+      "prompt": "Three boxes are labeled Apples, Oranges and Mixed. All three labels are wrong. One box holds only apples, one holds only oranges, and one holds both fruits. You draw an apple from the box labeled Mixed. What is in the box labeled Oranges?",
       "options": [
         "Both fruits",
         "Only oranges",
@@ -154,7 +154,7 @@
       ],
       "format": "MCQ",
       "answer": "A",
-      "solution": "The Mixed label is false, so the observed apple identifies an all-apple box. The Oranges label cannot contain only oranges and apples alone are taken. It must contain both.",
+      "solution": "The box labeled Mixed cannot contain both fruits. Since it yielded an apple, it must be the apples-only box. The box labeled Oranges cannot be oranges-only, and the apples-only box is already identified. It must contain both fruits.",
       "pitfall": "Assuming one sample identifies a mixture"
     },
     {
@@ -179,7 +179,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "M7",
-      "prompt": "The two nearest neighbors have responses $3$ and $9$ at distances $1$ and $3$. What does normalized inverse-square weighting predict?",
+      "prompt": "A regression model uses two nearest neighbors. The closer one has response $3$ at distance $1$, and the other has response $9$ at distance $3$. What prediction does the model make using normalized inverse-square distance weights?",
       "options": [
         "$6$",
         "$3.6$",
@@ -188,7 +188,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "Weights are proportional to $9:1$. The weighted mean is $(9(3)+9)/10=3.6$.",
+      "solution": "The unnormalized weights are $1/1^2=1$ and $1/3^2=1/9$. Dividing each by their sum gives $9/10$ and $1/10$. The prediction is $(9/10)3+(1/10)9=3.6$.",
       "pitfall": "Using inverse distance instead"
     },
     {
@@ -205,7 +205,7 @@
       ],
       "format": "MSQ",
       "answer": "BD",
-      "solution": "Excluded middle always holds, and a conjunction implies either conjunct. The suggested assignment falsifies both other implications.",
+      "solution": "At least one of $p$ and $\\neg p$ is always true, so $p\\lor\\neg p$ is a tautology. Also, whenever $p\\land q$ is true, $p$ is true, establishing $(p\\land q)\\Rightarrow p$.\n\nSet $p$ true and $q$ false. Then both $p$ and $p\\lor q$ are true, but their proposed conclusion $q$ is false. This single assignment disproves both remaining implications.",
       "pitfall": "Checking only the all-true row"
     },
     {
@@ -213,7 +213,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "M4",
-      "prompt": "A full-rank regression design has $40$ rows and six columns including its intercept. What are the residual degrees of freedom?",
+      "prompt": "An ordinary least-squares regression has a full-column-rank design matrix with $40$ rows and six columns, including the intercept column. What are the residual degrees of freedom?",
       "options": [
         "$34$",
         "$35$",
@@ -251,7 +251,7 @@
       ],
       "format": "MCQ",
       "answer": "A",
-      "solution": "The first three rows and four columns can vary freely before the margins determine the rest. This gives $3(4)=12$.",
+      "solution": "With the margins fixed, choose the entries in the upper-left $3\\times4$ block. The first three row totals then determine their last entries, and the column totals determine the final row. This leaves $(4-1)(5-1)=12$ degrees of freedom.",
       "pitfall": "Counting all cells independently"
     },
     {
@@ -268,7 +268,7 @@
       ],
       "format": "MCQ",
       "answer": "C",
-      "solution": "There are $258$ patterns. Eight bits provide $256$, while nine provide $512$. Thus nine are necessary and sufficient.",
+      "solution": "The field must distinguish $256+2=258$ codes. Eight bits provide $2^8=256$ patterns. Nine provide $2^9=512$, so the minimum width is $9$ bits.",
       "pitfall": "Forgetting the special codes"
     },
     {
@@ -285,7 +285,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "The numeric values $1$, `True` and `1.0` coincide. Zero and `False` coincide. The string `\"1\"` is separate, giving three elements.",
+      "solution": "A Python set stores a single representative of equal values with the same hash. The entries `1`, `True` and `1.0` form one group. The entries `False` and `0` form a second. The string `\"1\"` is distinct from the numbers, giving a third group. The length is $3$.",
       "pitfall": "Counting distinct types"
     },
     {
@@ -319,7 +319,7 @@
       ],
       "format": "MSQ",
       "answer": "BD",
-      "solution": "Strict shifts and adjacent strict swaps preserve tie order. Selection on $[2_a,2_b,1]$ reverses the twos. Choosing the right half first reverses equal keys across a merge.",
+      "solution": "A stable sort preserves the original order of equal keys. Strictly greater shifts in insertion sort and strictly inverted adjacent swaps in bubble sort never move one equal key past another.\n\nOn $[2_a,2_b,1]$, selection sort swaps $1$ with $2_a$ to give $[1,2_b,2_a]$. In a merge of $[2_a]$ and $[2_b]$, choosing the right half first also puts $2_b$ ahead of $2_a$. Both reverse the original tie order.",
       "pitfall": "Ignoring identities of equal keys"
     },
     {
@@ -327,7 +327,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "P20",
-      "prompt": "Independent standard normal variables $Z_1,\\ldots,Z_6$ are observed. Which distribution describes $\\sum_{i=1}^6(Z_i-\\bar Z)^2$?",
+      "prompt": "Let $Z_1,\\ldots,Z_6$ be independent standard normal variables and $\\bar Z$ their sample mean. What is the distribution of $\\sum_{i=1}^6(Z_i-\\bar Z)^2$?",
       "options": [
         "$\\chi^2_6$",
         "$t_5$",
@@ -336,7 +336,7 @@
       ],
       "format": "MCQ",
       "answer": "D",
-      "solution": "Centering removes the direction of the all-ones vector. The other five orthonormal coordinates remain independent standard normals, giving $\\chi^2_5$.",
+      "solution": "The six deviations sum to zero, leaving five independent directions of variation. For a normal sample, the sum of squared deviations divided by the population variance follows a chi-squared distribution with $n-1$ degrees of freedom. Here the variance is $1$, so the required sum has distribution $\\chi^2_5$.",
       "pitfall": "Counting the removed direction"
     },
     {
@@ -344,7 +344,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "D4",
-      "prompt": "What value does a stack evaluator return for the postfix expression below?\n`9 3 1 + 2 * -`",
+      "prompt": "Evaluate the following postfix expression using a stack. Each operator is binary. What value remains on the stack?\n`9 3 1 + 2 * -`",
       "options": [
         "$10$",
         "$1$",
@@ -412,7 +412,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "D8",
-      "prompt": "A table has $13$ buckets. Five keys all hash to bucket $6$ under separate chaining. How many key comparisons does an unsuccessful search in bucket $6$ require using a plain unsorted linked list?",
+      "prompt": "An initially empty hash table has $13$ buckets. Five distinct keys are inserted, all hashing to bucket $6$. Collisions use separate chaining with an unsorted linked list. How many key comparisons are needed to search for an absent key that also hashes to bucket $6$?",
       "options": [
         "$6$",
         "$1$",
@@ -429,7 +429,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "A1",
-      "prompt": "Uniform-cost search first enqueues a goal at cost $11$. A pending state at cost $4$ has a direct edge of cost $3$ to that goal. There are no other routes. What cost should the search return?",
+      "prompt": "Uniform-cost search tests for a goal when removing a state from the priority queue. A goal is first inserted at cost $11$. Another state in the queue has path cost $4$ and an edge of cost $3$ to that same goal. There are no other routes. What solution cost is returned?",
       "options": [
         "$11$",
         "$7$",
@@ -446,7 +446,7 @@
       "marks": 1,
       "level": 3,
       "topicCode": "M5",
-      "prompt": "Which statements hold for ridge regression minimizing $\\Vert y-Xb\\Vert ^2+\\lambda\\Vert b\\Vert ^2$ with $\\lambda>0$?",
+      "prompt": "For $\\lambda>0$, ridge regression minimizes $\\lVert y-Xb\\rVert_2^2+\\lambda\\lVert b\\rVert_2^2$ over $b$. Which statements are guaranteed for arbitrary real data of compatible dimensions?",
       "options": [
         "Every irrelevant feature receives exactly zero weight.",
         "The coefficient norm is penalized.",
@@ -455,7 +455,7 @@
       ],
       "format": "MSQ",
       "answer": "BC",
-      "solution": "Adding $\\lambda I$ makes $X^TX+\\lambda I$ positive definite. The squared norm penalizes magnitude irrespective of sign and does not generally force exact zeros.",
+      "solution": "For every nonzero $v$, $v^T(X^TX+\\lambda I)v=\\lVert Xv\\rVert_2^2+\\lambda\\lVert v\\rVert_2^2>0$. The objective is therefore strictly convex and its minimizer is unique, even when $X$ has dependent columns.\n\nThe penalty uses the squared coefficient norm. It treats positive and negative values symmetrically, and shrinkage alone does not guarantee exact zeros for irrelevant predictors.",
       "pitfall": "Confusing ridge with sparse selection"
     },
     {
@@ -463,7 +463,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "A8",
-      "prompt": "Four likelihood-weighted samples have weights $1,2,3,4$. The query is true only for the second and fourth samples. Find its self-normalized estimate.",
+      "prompt": "A likelihood-weighting sampler returns four samples with weights proportional to $1,2,3,4$, respectively. A query is true only for the second and fourth samples. Find the self-normalized estimate of its probability.",
       "options": [],
       "format": "NAT",
       "answer": "0.6",
@@ -475,11 +475,11 @@
       "marks": 1,
       "level": 2,
       "topicCode": "M11",
-      "prompt": "A binary split sends $20$ examples to a pure leaf and $60$ to a leaf with Gini impurity $0.4$. Find the weighted child impurity.",
+      "prompt": "A decision tree splits $96$ equally weighted training examples into two leaves. All $36$ examples in the left leaf belong to class A. The right leaf contains $36$ examples of class A and $24$ of class B. Find the weighted mean of the two child Gini impurities.",
       "options": [],
       "format": "NAT",
       "answer": "0.3",
-      "solution": "The pure leaf contributes zero. The other contributes $(60/80)(0.4)=0.3$.",
+      "solution": "The left leaf is pure, so its impurity is zero. In the right leaf the class proportions are $36/60=0.6$ and $24/60=0.4$. Its impurity is $1-0.6^2-0.4^2=0.48$.\n\nWeight each leaf by its share of all examples. The weighted impurity is $(36/96)0+(60/96)0.48=0.3$. This is the impurity after the split, before any comparison with the parent.",
       "pitfall": "Taking an unweighted average"
     },
     {
@@ -496,7 +496,7 @@
       ],
       "format": "MCQ",
       "answer": "A",
-      "solution": "Only occurrences of $y$ lie under a quantifier binding their variable. Both $x$ and $z$ remain free.",
+      "solution": "The quantifier $\\exists y$ binds the two occurrences of $y$ in $S(y)\\land y.a=x.a$. It does not bind $x$, even inside those parentheses. No quantifier binds $z$ in $T(z)$ either. The free variables are $x$ and $z$.",
       "pitfall": "Treating relation membership as a quantifier"
     },
     {
@@ -504,11 +504,11 @@
       "marks": 1,
       "level": 2,
       "topicCode": "P10",
-      "prompt": "A fair spinner shows an integer from $2$ through $9$ inclusive. Find the expected square of its value.",
+      "prompt": "A spinner produces each of the integers $2,3,\\ldots,9$ with equal probability. If $X$ is the result, find $E[X^2]$.",
       "options": [],
       "format": "NAT",
       "answer": "35.5",
-      "solution": "The squares sum to $4+9+16+25+36+49+64+81=284$. Dividing by eight gives $35.5$.",
+      "solution": "Each outcome has probability $1/8$, so average the eight squared values. For outcomes $2$ through $5$ the squares sum to $4+9+16+25=54$. For $6$ through $9$ they sum to $36+49+64+81=230$. Hence $E[X^2]=(54+230)/8=35.5$.",
       "pitfall": "Squaring the mean"
     },
     {
@@ -622,7 +622,7 @@
       ],
       "format": "MCQ",
       "answer": "A",
-      "solution": "The cumulative probability crosses one half at $4$. This unique median minimizes absolute error. The mean $6.6$ minimizes squared error instead.",
+      "solution": "Expected absolute error is minimized at a median. The probability below $4$ is $0.2$ and the probability at or below $4$ is $0.8$. Thus the distribution crosses the halfway point at $4$, making it the unique median.\n\nThe mean, $0.2(1)+0.6(4)+0.2(20)=6.6$, would minimize squared error. The distant value $20$ pulls the mean above the median.",
       "pitfall": "Using the mean for every loss"
     },
     {
@@ -630,7 +630,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "P1",
-      "prompt": "A committee of three is chosen uniformly from five engineers and four designers. Find the probability that exactly two are designers. Give a fraction in lowest terms by selecting one option.",
+      "prompt": "A committee of three people is selected uniformly from a group of five engineers and four designers. Each person belongs to exactly one of the two professions. What is the probability that the committee includes exactly two designers?",
       "options": [
         "$2/7$",
         "$5/21$",
@@ -647,7 +647,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "B12",
-      "prompt": "A dataset has minimum $10$ and maximum $50$. A linear transformation maps them to $-1$ and $1$ respectively. Find the transformed value of $18$.",
+      "prompt": "A feature with minimum $10$ and maximum $50$ is rescaled to $[-1,1]$ using an affine map that preserves order. Find the rescaled value of $18$.",
       "options": [],
       "format": "NAT",
       "answer": "-0.6",
@@ -659,7 +659,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "D10",
-      "prompt": "A binary search for the first index with value at least $7$ uses a half-open interval $[l,r)$ initialized to $[0,8)$. Set $m=\\lfloor(l+r)/2\\rfloor$, then $r=m$ if the value qualifies and $l=m+1$ otherwise. How many probes occur before $l=r$ on $[1,2,4,7,7,7,9,12]$?",
+      "prompt": "A binary search on the zero-indexed array $[1,2,4,7,7,7,9,12]$ seeks the first index whose value is at least $7$. Initially $[l,r)=[0,8)$.\n\nWhile $l<r$, probe index $m=\\lfloor(l+r)/2\\rfloor$ once. If the value there is at least $7$, set $r=m$. Otherwise set $l=m+1$. How many probes are made?",
       "options": [
         "$3$",
         "$4$",
@@ -693,7 +693,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "A5",
-      "prompt": "Over three named objects, how many different unary predicates satisfy $\\exists x\\,P(x)$ but fail $\\forall x\\,P(x)$?",
+      "prompt": "The domain consists of three distinct elements. How many interpretations of a unary predicate $P$ make $\\exists x\\,P(x)$ true and $\\forall x\\,P(x)$ false?",
       "options": [],
       "format": "NAT",
       "answer": "6",
@@ -705,7 +705,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "M8",
-      "prompt": "A Bernoulli naive Bayes class has eight training examples. A feature is present in two. Estimate its probability of presence using add-one smoothing.",
+      "prompt": "Among eight training examples of class A, a binary feature is present in two and absent in six. In Bernoulli naive Bayes, what is the add-one smoothed estimate of the probability that this feature is present given class A?",
       "options": [],
       "format": "NAT",
       "answer": "0.3",
@@ -717,11 +717,11 @@
       "marks": 2,
       "level": 3,
       "topicCode": "A7",
-      "prompt": "A binary root has probability $0.4$ of being true. Its two children are independent given the root. Their probabilities of being true are $0.8,0.5$ for a true root and $0.2,0.5$ otherwise. Find the probability both children are true.",
+      "prompt": "In a Bayesian network, a binary root $R$ has $P(R=1)=0.4$. Its children $X,Y$ are conditionally independent given $R$.\n\nWhen $R=1$, the probabilities that $X=1$ and $Y=1$ are $0.5$ and $0.8$, respectively. When $R=0$, they are $0.4$ and $0.25$. Find $P(X=1,Y=1)$.",
       "options": [],
       "format": "NAT",
       "answer": "0.22",
-      "solution": "The conditional joint probabilities are $0.4$ and $0.1$. Weighting gives $0.4(0.4)+0.6(0.1)=0.22$.",
+      "solution": "With the root fixed, conditional independence lets us multiply the two child probabilities. When $R=1$, the probability that both children equal $1$ is $0.5(0.8)=0.4$. When $R=0$, it is $0.4(0.25)=0.1$.\n\nWeighting these cases by their root probabilities gives $0.4(0.4)+0.6(0.1)=0.22$. Multiplying the two marginal child probabilities would assume unconditional independence.",
       "pitfall": "Ignoring the false-root case"
     },
     {
@@ -738,7 +738,7 @@
       ],
       "format": "MSQ",
       "answer": "ABC",
-      "solution": "Since $u^Tu=9$, multiplication gives $P^2=P$ and $Pu=u$. Every output is proportional to $u$, so the rank is one and the matrix is singular.",
+      "solution": "Since $u^Tu=1+4+4=9$, $Pu=u(u^Tu)/9=u$. The same inner product gives $P^2=u(u^Tu)u^T/81=uu^T/9=P$. Every output is a multiple of $u$, and $u$ itself is an output. The image therefore has dimension one, so this matrix of order three cannot be invertible.",
       "pitfall": "Assuming a nonzero diagonal implies invertibility"
     },
     {
@@ -763,7 +763,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "B3",
-      "prompt": "Enrollments are $(a,X),(a,Y),(b,X),(c,Y),(c,X),(c,Z)$. Divide this set by the course set $\\{X,Y\\}$. Which students remain?",
+      "prompt": "In the relation Enrolled(student, course), the tuples are $(a,X),(a,Y),(b,X),(c,Y),(c,X),(c,Z)$. The unary relation Required(course) contains $X$ and $Y$. Which students appear in the relational division of Enrolled by Required?",
       "options": [
         "All three",
         "a and c",
@@ -780,7 +780,7 @@
       "marks": 2,
       "level": 4,
       "topicCode": "P24",
-      "prompt": "Eight paired differences have mean $3$ and sample variance $8$. For a paired t-test against zero, which statements hold under independent normal differences?",
+      "prompt": "Eight paired differences are independent observations from the same normal distribution. Their sample mean is $3$ and their sample variance, computed with divisor $7$, is $8$. For a paired $t$-test of a zero mean difference, which statements are correct?",
       "options": [
         "The standard error is $1$.",
         "The statistic is $3$.",
@@ -801,7 +801,7 @@
       "options": [],
       "format": "NAT",
       "answer": "2",
-      "solution": "Forward substitution gives $Ux=(6,26-18)^T=(6,8)^T$. Thus $x_2=2$ and $2x_1=6-2=4$, giving $x_1=2$.",
+      "solution": "Set $z=Ux$ and solve $Lz=(6,26)^T$. The first row gives $z_1=6$ and the second gives $z_2=26-3(6)=8$.\n\nNow solve $Ux=(6,8)^T$ from the bottom up. The second row gives $4x_2=8$, so $x_2=2$. Then $2x_1+x_2=6$ yields $x_1=2$.",
       "pitfall": "Solving the factors in reverse order"
     },
     {
@@ -809,11 +809,11 @@
       "marks": 2,
       "level": 3,
       "topicCode": "C7",
-      "prompt": "A closed rectangular pen uses $36$ m of fencing, with one extra internal divider parallel to its width included in that total. Find the maximum area in square metres.",
+      "prompt": "A rectangular enclosure is fenced on all four sides. A straight internal fence parallel to the width runs from one side to the opposite side. If the total length of fencing, including this divider, is $36$ m, what is the maximum enclosed area in square metres?",
       "options": [],
       "format": "NAT",
       "answer": "54",
-      "solution": "Writing $2l+3w=36$ gives area $18w-1.5w^2$. The derivative vanishes at $w=6$ and the quadratic is concave. Then $l=9$ and area is $54$.",
+      "solution": "If the length is $l$ and the width is $w$, the divider gives $2l+3w=36$. Substituting $l=18-1.5w$ into $lw$ gives $A(w)=18w-1.5w^2$. The derivative $18-3w$ vanishes at $w=6$. This quadratic opens downward, so the maximum occurs there. With $l=9$, the area is $54$ square metres.",
       "pitfall": "Ignoring the divider"
     },
     {
@@ -838,7 +838,7 @@
       "marks": 2,
       "level": 4,
       "topicCode": "D16",
-      "prompt": "A directed graph has arcs $S\\to A:2$, $S\\to B:6$, $A\\to B:1$, $A\\to T:7$, $B\\to T:3$. Which statements hold for Dijkstra’s algorithm from S?",
+      "prompt": "A directed graph has only the following weighted arcs. $S\\to A:2$, $S\\to B:6$, $A\\to B:1$, $A\\to T:7$, $B\\to T:3$. Which statements hold for Dijkstra’s algorithm started at $S$?",
       "options": [
         "T is settled before B.",
         "B retains predecessor S.",
@@ -848,18 +848,22 @@
       "format": "MSQ",
       "answer": "CD",
       "solution": "After A is settled the labels for B and T are $3$ and $9$. B is settled next and lowers T to $6$. The final path goes through both A and B.",
-      "pitfall": "Keeping the first tentative distances"
+      "pitfall": "Keeping the first tentative distances",
+      "figure": {
+        "path": "illustrations/mocks/Mock04-Q53.svg",
+        "description": "Directed edges with costs. S to A 2, S to B 6, A to B 1, A to T 7, B to T 3."
+      }
     },
     {
       "id": "Mock04-Q54",
       "marks": 2,
       "level": 3,
       "topicCode": "P15",
-      "prompt": "A point has joint density $2$ on $0<x<y<1$ and zero elsewhere. Find $E[Y\\mid X=0.4]$.",
+      "prompt": "The joint density of $(X,Y)$ is $2$ on $0<x<y<1$ and zero elsewhere. Using the conditional density obtained by dividing the joint density by the marginal density of $X$, find $E[Y\\mid X=0.4]$.",
       "options": [],
       "format": "NAT",
       "answer": "0.7",
-      "solution": "The density along that slice is constant for $0.4<y<1$. After normalization the conditional distribution is uniform there, with midpoint $0.7$.",
+      "solution": "For $X=0.4$, the possible $y$ values run from $0.4$ to $1$. The marginal density at that input is $f_X(0.4)=2(1-0.4)=1.2$. The conditional density is constant at $2/1.2=1/0.6$ on this interval. Its mean is the midpoint $(0.4+1)/2=0.7$.",
       "pitfall": "Using the marginal mean"
     },
     {
@@ -867,11 +871,11 @@
       "marks": 2,
       "level": 3,
       "topicCode": "M9",
-      "prompt": "One-dimensional Gaussian classes have common variance $2$, means $0$ and $2$ and prior probabilities in ratio $e:1$ favoring the first. At what input are their posterior probabilities equal?",
+      "prompt": "In a classifier with two classes, $X$ given class A is normal with mean $0$, and $X$ given class B is normal with mean $2$. Both conditional variances are $2$. The prior odds of A to B are $e:1$. At what value of $x$ are the two posterior probabilities equal?",
       "options": [],
       "format": "NAT",
       "answer": "2",
-      "solution": "The first log posterior minus the second, up to cancellation of common terms, is $1+((x-2)^2-x^2)/4=2-x$. It vanishes at $2$.",
+      "solution": "Equal posterior probabilities mean the log posterior odds are zero. The log prior odds are $\\ln e=1$. The two Gaussian normalizing constants cancel because the variances agree.\n\nThe log posterior odds of A over B are therefore $$1-\\frac{x^2}{4}+\\frac{(x-2)^2}{4}=2-x.$$Setting this to zero gives $x=2$. The higher prior for A shifts the boundary toward B.",
       "pitfall": "Ignoring unequal priors"
     },
     {
@@ -920,7 +924,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "B10",
-      "prompt": "An internal index page has $510$ usable bytes. With $p$ child pointers of $6$ bytes each and $p-1$ separators of $12$ bytes each, what is the maximum fanout?",
+      "prompt": "An internal B+ tree page has $510$ usable bytes. A node with $p$ child pointers uses $6$ bytes per pointer and $12$ bytes for each of its $p-1$ separator keys. Assume no other overhead. Find its maximum fanout.",
       "options": [],
       "format": "NAT",
       "answer": "29",
@@ -932,11 +936,11 @@
       "marks": 2,
       "level": 3,
       "topicCode": "M17",
-      "prompt": "A centered point $(4,2)$ is projected orthogonally onto the span of $(1,1)$. Find the squared Euclidean reconstruction error.",
+      "prompt": "A data point has coordinates $(4,2)$ after subtracting the training mean. It is reconstructed by orthogonal projection onto the span of $(1,1)$. What is its squared Euclidean reconstruction error?",
       "options": [],
       "format": "NAT",
       "answer": "2",
-      "solution": "The projection is $(3,3)$, the coordinate average repeated. The residual $(1,-1)$ has squared length $1+1=2$.",
+      "solution": "A point on the reconstruction line is $(t,t)$. The residual must be perpendicular to $(1,1)$, giving $(4-t)+(2-t)=0$ and $t=3$. The residual is $(1,-1)$, so the squared error is $1^2+(-1)^2=2$.",
       "pitfall": "Measuring the projection length"
     },
     {
@@ -944,7 +948,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "B5",
-      "prompt": "Table `L(k)` has keys $1$, $2$ and $3$. Table `R(k)` contains $1$, $1$, $3$ and $4$. How many rows are returned by `SELECT * FROM L LEFT JOIN R ON L.k = R.k`?",
+      "prompt": "Table `L(k)` has three rows with values $1,2,3$. Table `R(k)` has four rows with values $1,1,3,4$. How many rows does the following SQL query return?\n`SELECT * FROM L\nLEFT JOIN R ON L.k = R.k`",
       "options": [],
       "format": "NAT",
       "answer": "4",
@@ -992,7 +996,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "P21",
-      "prompt": "Independent measurements have mean $20$ and standard deviation $5$. Using the normal approximation with $\\Phi(2)=0.9772$, estimate the probability that their sum over $100$ measurements exceeds $2100$.",
+      "prompt": "A sample contains $100$ independent, identically distributed continuous measurements, each with mean $20$ and standard deviation $5$. Using the normal approximation and $\\Phi(2)=0.9772$, estimate the probability that the sum exceeds $2100$. Give your answer to four decimal places.",
       "options": [],
       "format": "NAT",
       "answer": "0.0228",

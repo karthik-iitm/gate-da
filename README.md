@@ -11,8 +11,8 @@ Previous-year questions and answer keys come from official GATE papers. Transcri
 Project credits
 
 - GPT-6.3 Astra (Light) for website UI/UX.
-- GPT-6.3 Astra (Light/Medium) for question creation and review.
-- GPT-6.3 Astra (High) for question review.
+- GPT-6.3 Astra (Light/Medium) for question creation.
+- GPT-6.3 Astra (Medium/High) for question review.
 
 ## What's available
 

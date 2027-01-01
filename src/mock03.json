@@ -18,7 +18,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "The turning preceded another completed past event. Past perfect “had already turned” marks that sequence.",
+      "solution": "The tide turned before the boat arrived. To mark the earlier of two past events, use the past perfect “had already turned”. The rescue boat’s arrival supplies the past reference time.",
       "pitfall": "Using the present perfect with a past reference"
     },
     {
@@ -69,7 +69,7 @@
       ],
       "format": "MCQ",
       "answer": "C",
-      "solution": "The new price is $125$. A reduction of $25$ on a base of $125$ is $100(25/125)=20$ percent.",
+      "solution": "Take an original price of ₹$100$. After the increase it is ₹$125$. To recover the original price the discount must be ₹$25$ on a base of ₹$125$. This is $100(25/125)=20$ percent.",
       "pitfall": "Using the old base twice"
     },
     {
@@ -94,7 +94,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "G6",
-      "prompt": "Four different files are arranged on a shelf. Exactly one file must lie between A and B. How many orders are possible?",
+      "prompt": "Four distinct files A, B, C and D are placed in a row. In how many arrangements is there exactly one file between A and B?",
       "options": [
         "$12$",
         "$16$",
@@ -205,7 +205,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "The two cases have probabilities $0.4(0.5)$ and $0.6(0.5)$. Adding gives $0.5$.",
+      "solution": "Call the events $A$ and $B$. Exactly one occurs in either of two disjoint cases, $A\\cap B^c$ or $A^c\\cap B$. Independence gives $0.4(1-0.5)+(1-0.4)0.5=0.5$.",
       "pitfall": "Including the intersection"
     },
     {
@@ -222,7 +222,7 @@
       ],
       "format": "MCQ",
       "answer": "C",
-      "solution": "Slicing copies the outer list. The first inner list is shared, so both see $4$ appended. Replacing the second slot changes only `b`.",
+      "solution": "After `b = a[:]` there are two outer lists, both referencing the same two inner lists. Appending to the first changes it to `[1, 4]` in both. Assigning `b[1] = [9]` replaces only the second reference in `b`. The printed value of `a` is `[[1, 4], [2]]`.",
       "pitfall": "Treating a slice as a deep copy"
     },
     {
@@ -230,7 +230,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "B2",
-      "prompt": "A relation has exactly three possible distinct tuples. How many nonempty instances exist under set semantics?",
+      "prompt": "The domains of a relational schema allow exactly three distinct tuples. With no additional constraints and under set semantics, how many different nonempty relation instances are possible?",
       "options": [],
       "format": "NAT",
       "answer": "7",
@@ -251,7 +251,7 @@
       ],
       "format": "MSQ",
       "answer": "AB",
-      "solution": "Adding $h(u)\\le c(u,v)+h(v)$ along a path bounds the estimate by path cost and makes $g+h$ nondecreasing. The zero heuristic disproves the stronger claims on a positive-cost edge.",
+      "solution": "For any edge $u\\to v$, consistency gives $h(u)\\le c(u,v)+h(v)$. Add the cost $g(u)$ of the path so far. Since $g(v)=g(u)+c(u,v)$ along this path, $g+h$ cannot decrease.\n\nApply this along a cheapest path to a goal. The final heuristic is zero, so the starting estimate cannot exceed the path cost. This proves admissibility. On a single edge of cost $1$ to the goal, the zero heuristic is consistent but neither exact nor strictly positive at the start.",
       "pitfall": "Demanding equality on every edge"
     },
     {
@@ -280,7 +280,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "Failure means there is an $x$ for which no $y$ works. Thus every $y$ fails for that same $x$.",
+      "solution": "Move the negation through one quantifier at a time. First $\\neg\\forall x\\,\\exists y\\,R(x,y)$ becomes $\\exists x\\,\\neg\\exists y\\,R(x,y)$. Thus there must be a single $x$ for which every $y$ fails, giving $\\exists x\\,\\forall y\\,\\neg R(x,y)$.",
       "pitfall": "Changing only the outer quantifier"
     },
     {
@@ -300,7 +300,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "P8",
-      "prompt": "Each observation is replaced by $7-3x$. If the original population variance was $5$, find the new variance.",
+      "prompt": "A data set has population variance $5$. Each observation $x$ is replaced by $7-3x$. What is the population variance of the transformed data?",
       "options": [
         "$12$",
         "$15$",
@@ -321,7 +321,7 @@
       "options": [],
       "format": "NAT",
       "answer": "4",
-      "solution": "The arguments are $27,13,6,3,1$. Their contributions are $1,1,0,1,1$, summing to $4$.",
+      "solution": "The arguments descend as $27,13,6,3,1$ because `//` performs integer division here. The four remainders from `n % 2` are $1,1,0,1$. The base call returns $1$, giving $1+1+0+1+1=4$.",
       "pitfall": "Counting calls rather than values"
     },
     {
@@ -329,7 +329,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "B5",
-      "prompt": "A table `T(k)` contains values $2$, $2$, $4$, NULL, NULL. How many rows does `SELECT k FROM T GROUP BY k HAVING COUNT(*) > 1` return?",
+      "prompt": "Table `T(k)` has exactly five rows with values $2$, $2$, $4$, NULL and NULL. How many result rows does this SQL query return?\n`SELECT k\nFROM T\nGROUP BY k\nHAVING COUNT(*) > 1`",
       "options": [
         "$4$",
         "$2$",
@@ -338,7 +338,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "The groups for $2$ and NULL each contain two rows. The single $4$ fails the condition, leaving two groups.",
+      "solution": "SQL puts both NULL entries into the same group. The groups for $2$, $4$ and NULL contain $2$, $1$ and $2$ rows respectively. Since `COUNT(*)` counts rows even when `k` is NULL, the first and third groups pass, giving two result rows.",
       "pitfall": "Using COUNT of the nullable column"
     },
     {
@@ -358,7 +358,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "L3",
-      "prompt": "For invertible square matrices $A,B$ of equal order, which expression equals $(AB^T)^{-1}$?",
+      "prompt": "Let $A$ and $B$ be invertible real square matrices of the same order. Which expression equals $(AB^T)^{-1}$ for every such pair?",
       "options": [
         "$A^{-1}(B^{-1})^T$",
         "$B^TA^{-1}$",
@@ -367,7 +367,7 @@
       ],
       "format": "MCQ",
       "answer": "D",
-      "solution": "Inverting a product reverses its factors. Also $(B^T)^{-1}=(B^{-1})^T$, giving $(B^{-1})^TA^{-1}$.",
+      "solution": "To undo the product, first undo $A$ and then $B^T$. The inverse is $(B^T)^{-1}A^{-1}=(B^{-1})^TA^{-1}$. As a check, multiplying on the left by $AB^T$ cancels the two middle factors first. Interchanging the factors would require commutation, which the question does not assume.",
       "pitfall": "Preserving factor order"
     },
     {
@@ -379,7 +379,7 @@
       "options": [],
       "format": "NAT",
       "answer": "2.5",
-      "solution": "Both $\\sin u/u$ and $\\tan u/u$ tend to one. The remaining ratio is $5/2=2.5$.",
+      "solution": "For $x$ near zero and nonzero, write $$\\frac{\\sin(5x)}{\\tan(2x)}=\\frac{\\sin(5x)}{5x}\\cdot\\frac{2x}{\\tan(2x)}\\cdot\\frac52.$$The first two factors tend to one in radians. The remaining factor gives the limit $2.5$.",
       "pitfall": "Canceling different arguments"
     },
     {
@@ -416,12 +416,12 @@
       "marks": 1,
       "level": 3,
       "topicCode": "B10",
-      "prompt": "Which queries can exploit the ordering of an ordinary B+ tree on integer age?",
+      "prompt": "An employee table has a B+ tree index on age alone. Which tasks can directly use the order of its keys to locate the requested age or range, assuming no relationship between age and other attributes?",
       "options": [
-        "A range of ages",
-        "The smallest age",
-        "The longest employee name",
-        "Rows ordered by an unrelated salary column"
+        "Find employees aged $25$ through $35$.",
+        "Find the smallest age in the table.",
+        "Find the longest employee name.",
+        "List employees in salary order."
       ],
       "format": "MSQ",
       "answer": "AB",
@@ -530,16 +530,16 @@
       "marks": 1,
       "level": 3,
       "topicCode": "M13",
-      "prompt": "Which practices avoid validation leakage when selecting a model by cross-validation?",
+      "prompt": "A team evaluates a classifier by cross-validation. For each fold, which procedures prevent the held-out rows from influencing how the training features are constructed? Consider each procedure separately.",
       "options": [
         "Select features using all labels before splitting.",
-        "Fit imputation separately on each training fold.",
-        "Keep a final independent test set untouched.",
-        "Normalize using all validation and training rows together."
+        "Fit an imputer on the training rows and apply that same imputer to the validation rows.",
+        "Choose features using only the training rows and their labels, then apply that column selection to the validation rows.",
+        "Estimate scaling parameters from the combined training and validation rows."
       ],
       "format": "MSQ",
       "answer": "BC",
-      "solution": "Fold-specific imputation excludes validation data and a reserved test set gives independent evaluation. Full-data feature selection or scaling lets held-out observations influence fitting.",
+      "solution": "A fitted transformation can leak information even without labels. Fitting the imputer and selecting columns using only the training fold both keep the validation rows out of the fitting step. The learned transformations can then be applied unchanged to that fold’s validation rows.\n\nSelecting columns with all labels uses validation outcomes directly. Scaling with all rows also leaks information because the validation features affect the means and scales used during training.",
       "pitfall": "Assuming preprocessing is exempt"
     },
     {
@@ -547,7 +547,7 @@
       "marks": 1,
       "level": 3,
       "topicCode": "P22",
-      "prompt": "Which changes individually halve the width of a two-sided normal mean interval with known population standard deviation and fixed confidence level?",
+      "prompt": "Consider a two-sided $z$ confidence interval for the mean of a normal population with known positive standard deviation. With confidence level fixed, which changes, each made in isolation, halve the interval width?",
       "options": [
         "Halve the sample mean.",
         "Halve the population standard deviation.",
@@ -568,7 +568,7 @@
       "options": [],
       "format": "NAT",
       "answer": "2",
-      "solution": "The exponential must contribute degree two. Its coefficient is $2^2/2!=2$, shifted up one degree by $x$.",
+      "solution": "The factor $x$ contributes one degree. In $e^{2x}=1+2x+(2x)^2/2!+\\cdots$, the quadratic term is $2x^2$. Multiplying it by $x$ gives $2x^3$, so the coefficient is $2$.",
       "pitfall": "Extracting degree three from the exponential"
     },
     {
@@ -576,11 +576,11 @@
       "marks": 2,
       "level": 3,
       "topicCode": "D13",
-      "prompt": "Quicksort on distinct keys always picks the smallest pivot. A partition of size $m$ uses $m-1$ comparisons. If there are $66$ comparisons in total, how many keys were sorted?",
+      "prompt": "Quicksort always chooses the smallest key as pivot and excludes it from both recursive calls. Each partition of $m$ distinct keys uses $m-1$ key comparisons. Count only these partition comparisons. If the total is $66$, how many keys were sorted?",
       "options": [],
       "format": "NAT",
       "answer": "12",
-      "solution": "The costs sum to $n(n-1)/2=66$. Since $12(11)=132$, the input size was $12$.",
+      "solution": "Each pivot leaves one empty part and one part smaller by a single key. The successive costs are $n-1,n-2,\\ldots,1$, so $n(n-1)/2=66$. Since $12(11)=132$, the input had $12$ keys.",
       "pitfall": "Including pivot comparisons with itself"
     },
     {
@@ -592,7 +592,7 @@
       "options": [],
       "format": "NAT",
       "answer": "2",
-      "solution": "C is required and supplies D. Either A or B supplies the other. AC and BC are minimal and exhaust the possibilities.",
+      "solution": "No dependency produces $C$, so every key needs $C$. This gives $D$ but neither $A$ nor $B$. Supplying either one recovers the other. Thus $AC$ and $BC$ are minimal, and any larger set that covers all attributes contains one of them. The count is $2$.",
       "pitfall": "Counting ABC as minimal"
     },
     {
@@ -600,7 +600,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "M12",
-      "prompt": "A predictor has squared bias $4$, variance $6$ and independent mean-zero noise variance $3$. A change halves its variance and doubles its squared bias. Find the new expected squared prediction error.",
+      "prompt": "At a fixed input a predictor has squared bias $4$ and variance $6$ over training sets. Independent mean-zero test noise has variance $3$. A model change halves the prediction variance and doubles the squared bias, leaving the noise unchanged. Find the new expected squared prediction error.",
       "options": [],
       "format": "NAT",
       "answer": "14",
@@ -621,7 +621,7 @@
       ],
       "format": "MCQ",
       "answer": "D",
-      "solution": "AB and AC share A, which determines AB. Shared B or C cannot determine either corresponding component. Disjoint components can introduce a Cartesian product.",
+      "solution": "For two components, the join is guaranteed lossless if and only if the shared attributes determine all attributes of at least one component. The intersection of $AB$ and $AC$ is $A$, and $A\\to B$ lets us recover $AB$.\n\nThe other proposed intersections are $C$, $B$ and the empty set. None can determine either of its corresponding components under the given dependency, so those joins can introduce spurious tuples.",
       "pitfall": "Checking only attribute coverage"
     },
     {
@@ -629,7 +629,7 @@
       "marks": 2,
       "level": 4,
       "topicCode": "D15",
-      "prompt": "A BFS starts at A in an undirected graph with edges AB, AC, BD, BE, CE, CF. Neighbors are scanned alphabetically and marked on discovery. Which statements hold?",
+      "prompt": "An undirected graph has vertices $A,B,C,D,E,F$ and edges $AB,AC,BD,BE,CE,CF$. A breadth-first search starts at $A$, scans neighbors alphabetically and marks vertices when they enter the queue. Which statements hold?",
       "options": [
         "C discovers E.",
         "D leaves the queue before F.",
@@ -639,14 +639,18 @@
       "format": "MSQ",
       "answer": "BD",
       "solution": "A enqueues B then C. B enqueues D and E. C sees E already marked and adds F. Thus D precedes F and E is two edges away.",
-      "pitfall": "Letting the later parent reclaim E"
+      "pitfall": "Letting the later parent reclaim E",
+      "figure": {
+        "path": "illustrations/mocks/Mock03-Q41.svg",
+        "description": "Undirected edges AB, AC, BD, BE, CE and CF."
+      }
     },
     {
       "id": "Mock03-Q42",
       "marks": 2,
       "level": 3,
       "topicCode": "B13",
-      "prompt": "A dense cube has four regions, six products and three periods. How many cells are in the full cube including every combination of ALL totals?",
+      "prompt": "A dense sales cube has four regions, six products and three time periods. Each dimension has only its base values and an ALL total. How many cells are in the full cube, including subtotals and the grand total?",
       "options": [],
       "format": "NAT",
       "answer": "140",
@@ -679,7 +683,7 @@
       ],
       "format": "MCQ",
       "answer": "A",
-      "solution": "The retained direction accounts for $6^2$. The discarded energy is $4^2+3^2=25$, so the error norm is $5$.",
+      "solution": "The best rank-one approximation retains the largest singular value and its singular vectors. In the singular vector bases the remaining error has diagonal values $0,4,3$. Its squared Frobenius norm is $4^2+3^2=25$, so the requested norm is $\\sqrt{25}=5$.",
       "pitfall": "Returning squared error"
     },
     {
@@ -696,7 +700,7 @@
       ],
       "format": "MCQ",
       "answer": "C",
-      "solution": "Expanding the centered square gives $4(4)+9-4(2)=17$. The negative coefficient makes the covariance contribution negative.",
+      "solution": "Write $U=2X$ and $V=-Y$. Squaring each coefficient gives $\\operatorname{Var}(U)=4(4)=16$ and $\\operatorname{Var}(V)=9$.\n\nThe variance of the sum also includes twice the covariance. Since $\\operatorname{Cov}(U,V)=-2(2)=-4$, the total is $16+9-8=17$. The minus sign survives in the cross term.",
       "pitfall": "Dropping the factor of two"
     },
     {
@@ -721,7 +725,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "M14",
-      "prompt": "A fully connected network has three inputs, four hidden units and two outputs. Every noninput unit has a bias. How many scalar parameters are there?",
+      "prompt": "A fully connected feed-forward network consists of an input layer with three features, one hidden layer with four units and an output layer with two units. Each noninput unit has its own bias. With connections only between consecutive layers and no weight sharing, how many trainable scalar parameters are there?",
       "options": [
         "$24$",
         "$28$",
@@ -805,7 +809,7 @@
       "options": [],
       "format": "NAT",
       "answer": "0.375",
-      "solution": "The outcomes $(1,0)$ and $(0,1)$ have masses $3e^{-8}$ and $5e^{-8}$. Normalizing gives $3/8=0.375$.",
+      "solution": "Exactly two ordered outcomes have total one. By independence, the mass at $(1,0)$ is $(3e^{-3})e^{-5}=3e^{-8}$. Similarly the mass at $(0,1)$ is $5e^{-8}$. Conditioning on the total renormalizes these two weights, giving $3/(3+5)=0.375$.",
       "pitfall": "Ignoring the zero count in the other process"
     },
     {
@@ -813,7 +817,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "M8",
-      "prompt": "Naive Bayes uses prior odds $2:1$ for class A over B. Observed features have A-to-B likelihood ratios $1/2$ and $3$. Find the posterior probability of A.",
+      "prompt": "A naive Bayes classifier has exactly two classes, A and B. The prior odds of A to B are $2:1$. For the two observed features, the likelihood ratios in favor of A over B are $1/2$ and $3$. Find the posterior probability of A.",
       "options": [],
       "format": "NAT",
       "answer": "0.75",
@@ -846,7 +850,7 @@
       ],
       "format": "MCQ",
       "answer": "D",
-      "solution": "The first minor is positive. The determinant must satisfy $16-t^2>0$, equivalent to $-4<t<4$. At equality the matrix is singular.",
+      "solution": "By the leading principal minor criterion for real symmetric matrices, both the top-left entry and the determinant must be positive. The entry $2$ already qualifies. The remaining condition is $2(8)-t^2>0$, giving $-4<t<4$. At either endpoint the determinant vanishes, so the matrix is singular.",
       "pitfall": "Including semidefinite endpoints"
     },
     {
@@ -854,7 +858,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "B15",
-      "prompt": "Branches serve $30$ and $70$ transactions with mean values $80$ and $50$ rupees respectively. Find the overall mean transaction value in rupees.",
+      "prompt": "Two branches process $30$ and $70$ transactions with mean values of ₹$80$ and ₹$50$, respectively. What is the overall mean transaction value in rupees?",
       "options": [],
       "format": "NAT",
       "answer": "59",
@@ -870,7 +874,7 @@
       "options": [],
       "format": "NAT",
       "answer": "75",
-      "solution": "The sum and difference directions have eigenvalues $6$ and $2$. The leading fraction is $6/(6+2)=0.75$, or $75$ percent.",
+      "solution": "Multiplication by the covariance matrix sends $(1,1)^T$ to $(6,6)^T$ and $(1,-1)^T$ to $(2,-2)^T$. Its eigenvalues are therefore $6$ and $2$. The first principal component captures the larger variance, or $100(6/8)=75$ percent of the total.",
       "pitfall": "Using a diagonal entry as an eigenvalue"
     },
     {
@@ -899,8 +903,12 @@
       ],
       "format": "MCQ",
       "answer": "A",
-      "solution": "Summing $P(X)P(Y)P(Z\\mid X,Y)$ over $Z$ leaves $P(X)P(Y)$. Observing the child can induce dependence, but special conditional tables may preserve independence.",
-      "pitfall": "Interpreting an open path as forced dependence"
+      "solution": "The graph factorizes the joint mass as $P(X)P(Y)P(Z\\mid X,Y)$. Summing over $Z$ leaves $P(X)P(Y)$ because the conditional probabilities sum to one. Thus the parents are independent before observing the child.\n\nConditioning on $Z$ can make the parents dependent, but need not do so. For instance, the conditional distribution could ignore $Y$. The edge from $X$ to $Z$ also allows $Z$ to depend on $X$, and nothing requires one parent to determine the other.",
+      "pitfall": "Interpreting an open path as forced dependence",
+      "figure": {
+        "path": "illustrations/mocks/Mock03-Q59.svg",
+        "description": "X and Y both point to Z."
+      }
     },
     {
       "id": "Mock03-Q60",
@@ -916,7 +924,7 @@
       ],
       "format": "MSQ",
       "answer": "BD",
-      "solution": "Both variances equal $1+1=2$. Their covariance is $1-1=0$, hence joint normality gives independence. Opposite signs have positive probability.",
+      "solution": "Each variance is $1+1=2$, since the two inputs are independent and the signs square away. The covariance of the sum and difference is $\\operatorname{Var}(X)-\\operatorname{Var}(Y)=0$. These linear combinations are jointly normal, so zero covariance implies independence here. Opposite signs occur with probability $1/2$, so the product need not be positive.",
       "pitfall": "Applying subtraction to variances"
     },
     {
@@ -933,7 +941,7 @@
       ],
       "format": "MSQ",
       "answer": "BD",
-      "solution": "The first quotient is $\\lvert x\\rvert$ and the second is $x\\sin x$, both tending to zero. The third has opposite one-sided slopes and the fourth has unbounded slope magnitude.",
+      "solution": "At zero each listed function vanishes, so examine $f(h)/h$ as $h\\to0$. For $x\\lvert x\\rvert$ the quotient is $\\lvert h\\rvert$, and for $x^2\\sin x$ it is $h\\sin h$. Both approach zero.\n\nFor $\\lvert x\\rvert$, the quotient takes opposite signs on the two sides. For $\\sqrt{\\lvert x\\rvert}$, its magnitude is $1/\\sqrt{\\lvert h\\rvert}$, which grows without bound. Neither function has a derivative at zero.",
       "pitfall": "Inferring differentiability from continuity"
     },
     {
@@ -941,7 +949,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "P7",
-      "prompt": "A fair coin selects a fair four-sided or six-sided die numbered from one. The selected die is rolled once. Find the expected roll.",
+      "prompt": "A fair coin determines which die to roll. Heads selects a fair die labeled $1$ through $4$, and tails selects a fair die labeled $1$ through $6$. What is the expected value of the number rolled?",
       "options": [],
       "format": "NAT",
       "answer": "3",
@@ -953,7 +961,7 @@
       "marks": 2,
       "level": 4,
       "topicCode": "M16",
-      "prompt": "On the real line, clusters contain $\\{0,3\\}$ and $\\{5,9\\}$. Using absolute distance, which statements hold?",
+      "prompt": "Two clusters on the real line are $\\{0,3\\}$ and $\\{5,9\\}$. Use absolute distance and define average linkage as the mean of all cross-cluster pair distances. Which statements hold?",
       "options": [
         "Centroid distance is $5.5$.",
         "Single linkage gives $2$.",
@@ -996,7 +1004,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "The successive queues are CDEA, EAC and CE. The discarded items are B, D and A, leaving C at the front.",
+      "solution": "Write the front on the left. Moving A and discarding B leaves C, D, E, A. Moving C and discarding D leaves E, A, C. Moving E and discarding A leaves C, E. Thus C is now first.",
       "pitfall": "Discarding before rotating"
     }
   ]

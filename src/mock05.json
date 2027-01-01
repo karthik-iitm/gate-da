@@ -14,11 +14,11 @@
         "No sooner did the bell rang than the gates opened.",
         "No sooner the bell had rung than the gates opened.",
         "No sooner had the bell rung than the gates opened.",
-        "No sooner had the bell rang when the gates opened."
+        "No sooner had the bell rung when the gates opened."
       ],
       "format": "MCQ",
       "answer": "C",
-      "solution": "Fronted “no sooner” requires auxiliary inversion and pairs with “than”. The past participle after “had” is “rung”.",
+      "solution": "The sentence begins with “No sooner”, so the auxiliary must come before the subject. “Had” takes the past participle “rung”, whereas “did” takes the base form “ring”. The paired conjunction is “than”. Together these give “No sooner had the bell rung than the gates opened.”",
       "pitfall": "Using the simple past after an auxiliary"
     },
     {
@@ -52,7 +52,7 @@
       ],
       "format": "MCQ",
       "answer": "D",
-      "solution": "Two reviews imply the deadline was met. Approval implies two reviews, so every approval was timely. A timely rejection shows timeliness alone is insufficient.",
+      "solution": "An approved proposal must have two reviews. By the contrapositive of the deadline rule, a proposal with two reviews cannot have missed the deadline. Combining the two statements shows that every approval was timely.\n\nA timely rejection rules out the claim that all rejected proposals were late. Such a rejection could have received either zero or two reviews. Thus timeliness alone does not guarantee two reviews, and two reviews alone do not guarantee approval.",
       "pitfall": "Reading necessary conditions backwards"
     },
     {
@@ -79,9 +79,9 @@
       "topicCode": "G9",
       "prompt": "Two cards labeled A and B lie face down. Exactly one of the statements “Card A is red”, “Card B is red” and “A and B have the same color” is true. Each card is red or black. What can be ruled out?",
       "options": [
-        "Only B is red among A and B.",
+        "B is red and A is black.",
         "Both A and B are black.",
-        "Only A is red among A and B.",
+        "A is red and B is black.",
         "Both A and B are red."
       ],
       "format": "MCQ",
@@ -120,7 +120,7 @@
       ],
       "format": "MCQ",
       "answer": "D",
-      "solution": "The legs sum to $28$ and their squared sum is $400$. Thus $2ab=28^2-400=384$, and the area is $ab/2=96$.",
+      "solution": "Write the leg lengths as $a$ and $b$. The perimeter gives $a+b=48-20=28$. By Pythagoras, $a^2+b^2=20^2=400$. Subtract this from $(a+b)^2$ to get $2ab=28^2-400=384$. The area is $ab/2=96$ square centimetres.",
       "pitfall": "Using the product without halving"
     },
     {
@@ -145,7 +145,7 @@
       "marks": 2,
       "level": 4,
       "topicCode": "G10",
-      "prompt": "A rectangular block of unit cubes measures $3$ by $4$ by $6$. Two opposite faces of size $3$ by $4$ are left unpainted. All other faces are painted. How many unit cubes have exactly two painted faces?",
+      "prompt": "A solid block measures $3\\times4\\times6$ units and is made of unit cubes. The two opposite $3\\times4$ faces are left bare. The other four outer faces are painted. How many unit cubes have exactly two painted faces?",
       "options": [
         "$16$",
         "$8$",
@@ -179,11 +179,11 @@
       "marks": 1,
       "level": 3,
       "topicCode": "M6",
-      "prompt": "A single positive example has logit $z=wx+b$ and input $x=-3$. At $z=0$, find the derivative of its natural-log binary cross-entropy loss with respect to $w$.",
+      "prompt": "For a binary logistic model, $P(Y=1\\mid x)=\\sigma(z)$ where $z=wx+b$ and $\\sigma(z)=1/(1+e^{-z})$. A single example has $x=-3$ and label $1$. At $z=0$, find the derivative of its natural-log cross-entropy loss with respect to $w$, holding $b$ fixed.",
       "options": [],
       "format": "NAT",
       "answer": "1.5",
-      "solution": "The logit derivative is $\\sigma(z)-1=-1/2$. Multiplying by $x=-3$ gives $1.5$.",
+      "solution": "With label $1$, the loss is $-\\ln\\sigma(z)=\\ln(1+e^{-z})$. Differentiation gives $-1/(1+e^z)$, which equals $-1/2$ at zero. The chain rule multiplies this by $\\partial z/\\partial w=x=-3$, so the requested derivative is $(-1/2)(-3)=1.5$.",
       "pitfall": "Dropping the negative input"
     },
     {
@@ -191,17 +191,21 @@
       "marks": 1,
       "level": 4,
       "topicCode": "A2",
-      "prompt": "In a directed graph with only edges $S\\to A:2$, $A\\to G:5$, $S\\to G:9$, let $h(S)=7,h(A)=3,h(G)=0$. Which statements hold?",
+      "prompt": "A* searches from $S$ to goal $G$ in a directed graph with only three weighted arcs, $S\\to A:2$, $A\\to G:5$ and $S\\to G:9$. It orders frontier nodes by $g+h$ and tests for the goal on removal. The heuristic values are $h(S)=7$, $h(A)=3$ and $h(G)=0$. Which statements hold?",
       "options": [
         "The heuristic violates consistency.",
-        "The first successor expanded by A* after S is G.",
+        "The next node removed from the frontier after $S$ is $G$.",
         "The heuristic is admissible.",
         "The optimal path costs $9$."
       ],
       "format": "MSQ",
       "answer": "AC",
-      "solution": "True costs to go are $7,5,0$, bounding the estimates. But $7>2+3$, violating consistency on the first edge. The priority falls from $7$ to $5$ there. The best route costs $7$ via A. The frontier priorities are $5$ for A and $9$ for G, so A comes first.",
-      "pitfall": "Assuming admissibility implies consistency"
+      "solution": "The true remaining costs from $S,A,G$ are respectively $7,5,0$. No estimate exceeds its corresponding cost, so the heuristic is admissible. Consistency fails on $S\\to A$ because $h(S)=7>2+h(A)=5$.\n\nAfter $S$ is expanded, the priorities of $A$ and $G$ are $2+3=5$ and $9+0=9$. Thus $A$ is removed next. It offers a path of cost $2+5=7$ to $G$, improving on the direct route.",
+      "pitfall": "Assuming admissibility implies consistency",
+      "figure": {
+        "path": "illustrations/mocks/Mock05-Q12.svg",
+        "description": "Directed costs from S to A 2, A to G 5 and S to G 9."
+      }
     },
     {
       "id": "Mock05-Q13",
@@ -229,7 +233,7 @@
       "options": [],
       "format": "NAT",
       "answer": "4",
-      "solution": "Choose one of A and B and one of C and D. These choices recover both pairs and then E. Neither group can be generated from outside it, so the four choices are minimal and exhaustive.",
+      "solution": "The rules $A\\to B$ and $B\\to A$ allow either attribute to supply the other, but neither can be obtained without one of them initially. The same reasoning applies to $C,D$.\n\nChoosing one from each pair yields both $A$ and $C$, so $AC\\to E$ supplies the last attribute. The four minimal choices are $AC,AD,BC,BD$. Including $E$ cannot replace a missing pair member.",
       "pitfall": "Including E in minimal keys"
     },
     {
@@ -237,11 +241,11 @@
       "marks": 1,
       "level": 4,
       "topicCode": "M18",
-      "prompt": "A centered data matrix has covariance eigenvalues $9,5,4,2$. Which statements hold for ordinary PCA?",
+      "prompt": "A covariance matrix has eigenvalues $9,5,4,2$. In ordinary PCA, retain components in decreasing order of explained variance. Which statements are correct?",
       "options": [
         "The first two components explain $80$ percent.",
-        "At least three components are needed for $85$ percent.",
-        "Two components explain $70$ percent.",
+        "At least three components are needed to explain at least $85$ percent of total variance.",
+        "The first two components explain $70$ percent of total variance.",
         "Discarding the last component loses $10$ percent of variance."
       ],
       "format": "MSQ",
@@ -254,7 +258,7 @@
       "marks": 1,
       "level": 3,
       "topicCode": "D7",
-      "prompt": "How many ordered binary trees on distinct labels have preorder A B C D E and postorder C B E D A?",
+      "prompt": "How many distinct binary trees have preorder A B C D E and postorder C B E D A? The labels are distinct, and a single left child and a single right child count as different configurations.",
       "options": [
         "$4$",
         "$2$",
@@ -263,7 +267,7 @@
       ],
       "format": "MCQ",
       "answer": "A",
-      "solution": "A has subtrees B C and D E. Both B and D have one child whose side is undetermined. Independent left or right choices give $2^2=4$.",
+      "solution": "Preorder identifies A as the root and B as the first child visited. In postorder the subtree rooted at B ends at B, so it contains exactly C and B. The remaining E D must be the second subtree of A, rooted at D.\n\nThe lone child C can go on either side of B. Likewise E can go on either side of D. These independent choices leave both traversals unchanged and give $2^2=4$ trees.",
       "pitfall": "Assuming preorder and postorder fix a unique tree"
     },
     {
@@ -275,7 +279,7 @@
       "options": [],
       "format": "NAT",
       "answer": "16",
-      "solution": "Since $v^Tu=2$, the determinant is $2^3(1+v^Tu/2)=8(2)=16$.",
+      "solution": "Factor $2$ from each of the three rows. This gives $$\\det(2I_3+uv^T)=2^3\\det(I_3+\\tfrac12uv^T).$$Use the rank-one identity $\\det(I+ab^T)=1+b^Ta$. Since $v^Tu=3(1)+0(2)+1(-1)=2$, the determinant is $8(1+2/2)=16$.",
       "pitfall": "Scaling only the identity after factoring"
     },
     {
@@ -283,7 +287,7 @@
       "marks": 1,
       "level": 3,
       "topicCode": "D13",
-      "prompt": "In randomized quicksort on distinct keys, every pivot is chosen uniformly within its subarray. What is the probability that keys of sorted ranks $3$ and $9$ are compared directly?",
+      "prompt": "Randomized quicksort sorts at least nine distinct keys. In each subarray it selects a pivot uniformly at random, compares it with each other key exactly once, and makes no other key comparisons. What is the probability of a direct comparison between the keys of sorted ranks $3$ and $9$?",
       "options": [
         "$2/7$",
         "$1/3$",
@@ -292,7 +296,7 @@
       ],
       "format": "MCQ",
       "answer": "A",
-      "solution": "Pivots outside the interval keep both keys together. The first of the seven interval keys to become a pivot must be one of the two endpoints for a direct comparison, giving $2/7$.",
+      "solution": "Until a pivot from ranks $3$ through $9$ is selected, both target keys move into the same recursive subarray. A pivot strictly between them separates them permanently. A pivot at either endpoint compares the two immediately.\n\nThe first pivot selected from these seven ranks is equally likely to be any of them. Exactly two ranks work, giving $2/7$.",
       "pitfall": "Excluding the endpoints from the interval"
     },
     {
@@ -309,7 +313,7 @@
       ],
       "format": "MSQ",
       "answer": "ABC",
-      "solution": "A is required. Either B or C supplies the missing attribute with A. Thus AB and AC are keys and every attribute is prime, satisfying third normal form. C alone cannot derive A, so its dependency violates BCNF.",
+      "solution": "Every key needs $A$, which never occurs on the right of a given dependency. Adding $B$ gives $C$ through $AB\\to C$, and adding $C$ gives $B$ through $C\\to B$. Thus $AB$ and $AC$ are minimal keys.\n\nEvery attribute appears in a candidate key and is therefore prime. This satisfies third normal form. BCNF requires every nontrivial determinant to be a superkey, but $C^+=BC$ omits $A$. Thus $C\\to B$ violates BCNF.",
       "pitfall": "Testing only one candidate key"
     },
     {
@@ -321,7 +325,7 @@
       "options": [],
       "format": "NAT",
       "answer": "27",
-      "solution": "Each row excludes its diagonal and must select a nonempty subset of two other entries. The three choices per row are independent, giving $3^3=27$.",
+      "solution": "View the relation as a truth table with rows indexed by $x$ and columns by $y$. The diagonal must be false. Each row needs at least one true entry among the other two, so its allowed patterns there are $01,10,11$. No symmetry constraint couples different rows. This gives $3^3=27$ relations.",
       "pitfall": "Forcing exactly one successor"
     },
     {
@@ -346,7 +350,7 @@
       "marks": 1,
       "level": 3,
       "topicCode": "D1",
-      "prompt": "What does this Python code print?\n`def make():\n    return [lambda x: x+i for i in range(4)]\nf = make()\nprint(sum(g(1) for g in f))`",
+      "prompt": "What does this Python code print?\n`def make():\n    return [\n        lambda x: x + i\n        for i in range(4)\n    ]\n\nf = make()\nprint(sum(g(1) for g in f))`",
       "options": [
         "$4$",
         "$16$",
@@ -355,7 +359,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "All four closures capture the same variable whose final value is $3$. Each call returns $1+3=4$, so the sum is $16$.",
+      "solution": "Each lambda looks up `i` when called. All four functions refer to the same variable in the list comprehension, whose final value is $3$. The calls occur after the comprehension has finished, so each returns $1+3=4$. The printed sum is $4(4)=16$.",
       "pitfall": "Binding the current value at creation time"
     },
     {
@@ -384,7 +388,7 @@
       ],
       "format": "MCQ",
       "answer": "D",
-      "solution": "The image lies in the kernel, giving $r\\le9-r$, hence $r\\le4$. Map the first four basis vectors to the next four and all others to zero. This attains $4$.",
+      "solution": "From $A^2x=0$ for every $x$, every output $Ax$ lies in the kernel. Thus $\\operatorname{im} A\\subseteq\\ker A$. If the rank is $r$, rank-nullity gives $r\\le 9-r$, so the integer rank is at most $4$.\n\nTo attain the bound, send $e_i$ to $e_{i+4}$ for $i=1,2,3,4$ and send $e_5,\\ldots,e_9$ to zero. The four nonzero outputs are independent, and applying $A$ twice gives zero on every basis vector.",
       "pitfall": "Rounding the upper bound upward"
     },
     {
@@ -409,7 +413,7 @@
       "marks": 1,
       "level": 3,
       "topicCode": "P4",
-      "prompt": "A pair of fair dice is rolled independently. Given that at least one shows $4$, what is the probability that their sum is even?",
+      "prompt": "Two fair six-sided dice labeled $1$ through $6$ are rolled independently. Given that at least one shows $4$, what is the probability that their sum is even?",
       "options": [
         "$1/3$",
         "$1/2$",
@@ -426,7 +430,7 @@
       "marks": 1,
       "level": 3,
       "topicCode": "L8",
-      "prompt": "A real symmetric matrix has eigenvalues $-1,3,6$. Find the largest possible value of $x^TAx$ subject to $x^Tx=4$.",
+      "prompt": "A real symmetric matrix $A$ of order three has eigenvalues $-1,3,6$. Find the largest possible value of $x^TAx$ over $x\\in\\mathbb R^3$ subject to $x^Tx=4$.",
       "options": [
         "$36$",
         "$24$",
@@ -435,7 +439,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "The Rayleigh quotient cannot exceed $6$ and reaches it along a leading eigenvector. Multiplying by the squared norm gives $6(4)=24$.",
+      "solution": "Write $x$ in an orthonormal eigenbasis with coordinates $a,b,c$. The constraint becomes $a^2+b^2+c^2=4$ and the objective is $x^TAx=-a^2+3b^2+6c^2$.\n\nEach squared coordinate is nonnegative and its coefficient is at most $6$. Thus the objective is at most $6(a^2+b^2+c^2)=24$. Taking $a=b=0$ and $c=2$ attains this bound.",
       "pitfall": "Multiplying by the norm instead of its square"
     },
     {
@@ -469,7 +473,7 @@
       ],
       "format": "MSQ",
       "answer": "BCD",
-      "solution": "The triples are $000,011,101,110$. Either input paired with the output gives all four bit pairs equally often. Only the first triple has all bits equal. Knowing both inputs determines the third, precluding mutual independence.",
+      "solution": "The four equally likely triples $(X,Y,Z)$ are $(0,0,0),(0,1,1),(1,0,1),(1,1,0)$. Looking at either input together with $Z$ gives every bit pair exactly once, establishing independence for each such pair. Only the first triple has all bits equal.\n\nThe three bits cannot be mutually independent. Given both inputs, $Z$ is fixed, while without that information each output occurs with probability $1/2$.",
       "pitfall": "Extending pairwise independence to a collection"
     },
     {
@@ -477,7 +481,7 @@
       "marks": 1,
       "level": 3,
       "topicCode": "B5",
-      "prompt": "Table `T(x)` contains $1$, $2$, $3$ and NULL. How many rows does this SQL query return?\n`SELECT x FROM T\nWHERE x NOT IN (2, NULL)`",
+      "prompt": "Under standard SQL three-valued logic, table `T(x)` contains four rows with values $1$, $2$, $3$ and NULL. How many rows does this query return?\n`SELECT x FROM T\nWHERE x NOT IN (2, NULL)`",
       "options": [
         "$3$",
         "$1$",
@@ -486,7 +490,7 @@
       ],
       "format": "MCQ",
       "answer": "D",
-      "solution": "Comparison with NULL gives UNKNOWN. The conjunction can be false or unknown but never true. The WHERE clause therefore keeps no rows.",
+      "solution": "The condition is equivalent to `x <> 2 AND x <> NULL`. The second comparison is UNKNOWN for every row. For $x=2$ the first comparison is false, so the conjunction is false. For the other rows the conjunction is UNKNOWN. A WHERE clause keeps only TRUE, so no rows remain.",
       "pitfall": "Ignoring NULL inside the list"
     },
     {
@@ -503,7 +507,7 @@
       ],
       "format": "MSQ",
       "answer": "BC",
-      "solution": "The bound $\\lvert f(x)\\rvert\\le\\lvert x\\rvert$ gives continuity and the absolute value reaches zero. The quotient $\\sin(1/x)$ oscillates. The function takes both signs arbitrarily close to zero, ruling out a strict minimum.",
+      "solution": "For every $x$, $\\lvert f(x)\\rvert\\le\\lvert x\\rvert$. Squeezing shows $f(x)\\to0=f(0)$. Also $\\lvert f\\rvert$ is nonnegative and attains zero at the origin, so it has a minimum there.\n\nFor $h\\ne0$ the difference quotient is $\\sin(1/h)$. It takes both $1$ and $-1$ arbitrarily close to zero, so the derivative does not exist. For positive $h$ this also gives both signs of $f(h)$ arbitrarily near zero. Thus $f$ itself has no local minimum there.",
       "pitfall": "Inferring a limiting slope from a limiting value"
     },
     {
@@ -520,7 +524,7 @@
       ],
       "format": "MCQ",
       "answer": "C",
-      "solution": "With three or more components the maximum is a clique of eight and two isolated vertices, giving only $28$ edges. A clique of eight plus one attached vertex and one isolate gives $29$ edges and two components.",
+      "solution": "To maximize edges for fixed component sizes, make each component complete. If two components have sizes $a\\ge b\\ge2$, moving one vertex from the smaller clique to the larger gains $a$ edges and loses $b-1$. Thus the largest possible edge count concentrates vertices in one component.\n\nWith at least three components the best case is sizes $8,1,1$, allowing only $\\binom82=28$ edges. Two components are possible. Start with a clique of eight, attach a ninth vertex by one edge, and leave the tenth isolated. This gives exactly $29$ edges.",
       "pitfall": "Assuming high density implies connectivity"
     },
     {
@@ -528,7 +532,7 @@
       "marks": 1,
       "level": 3,
       "topicCode": "P6",
-      "prompt": "A fair die is rolled until a $6$ appears or four rolls have been made, whichever comes first. What is the expected number of rolls?",
+      "prompt": "A fair six-sided die labeled $1$ through $6$ is rolled independently until a $6$ appears or four rolls have been made, whichever happens first. What is the expected number of rolls?",
       "options": [
         "$671/216$",
         "$4$",
@@ -537,7 +541,7 @@
       ],
       "format": "MCQ",
       "answer": "A",
-      "solution": "The successive probabilities are $1,5/6,25/36,125/216$. Their sum is $(216+180+150+125)/216=671/216$.",
+      "solution": "If $N$ is the number of rolls, each roll actually made adds one to $N$. By linearity of expectation, $E[N]$ is the sum of the four probabilities that the corresponding rolls are needed.\n\nThe first is certain. To need roll $k$, all of the preceding $k-1$ rolls must avoid $6$. Thus $$E[N]=1+\\frac56+\\frac{25}{36}+\\frac{125}{216}=\\frac{671}{216}.$$",
       "pitfall": "Ignoring truncation"
     },
     {
@@ -554,7 +558,7 @@
       ],
       "format": "MSQ",
       "answer": "ABD",
-      "solution": "The annihilating polynomial has distinct roots $2$ and $3$, so the minimal polynomial splits without repeats. Also $A(5I-A)=6I$, proving invertibility and the inverse formula. The matrix $2I$ needs only one root.",
+      "solution": "Rearranging gives $A(5I-A)=6I$, so $A$ is invertible and $6A^{-1}=5I-A$. The polynomial factors as $(A-2I)(A-3I)=0$.\n\nFor any vector $x$, write $x=(3I-A)x+(A-2I)x$. The first term belongs to $\\ker(A-2I)$ and the second to $\\ker(A-3I)$ by the factorization. Hence these eigenspaces span the entire space and $A$ is diagonalizable. One of the kernels may be trivial, as $A=2I$ shows.",
       "pitfall": "Requiring every polynomial root to occur"
     },
     {
@@ -562,11 +566,11 @@
       "marks": 1,
       "level": 3,
       "topicCode": "P13",
-      "prompt": "A density equals $k(x+y)$ on the unit square and zero elsewhere. Find $6E[X]$.",
+      "prompt": "The pair $(X,Y)$ has joint density $f(x,y)=k(x+y)$ on $0<x<1,\\ 0<y<1$ and zero elsewhere. Find $6E[X]$.",
       "options": [],
       "format": "NAT",
       "answer": "3.5",
-      "solution": "Total mass is $k(1/2+1/2)$, so $k=1$. The marginal is $x+1/2$ on the unit interval. Thus $E[X]=1/3+1/4=7/12$ and the requested multiple is $3.5$.",
+      "solution": "Integrating out $y$ gives $f_X(x)=\\int_0^1 k(x+y)\\,dy=k(x+1/2)$ for $0<x<1$. Its integral over that interval is $k$, so $k=1$.\n\nThe mean is $\\int_0^1 x(x+1/2)\\,dx=1/3+1/4=7/12$. The requested multiple is $6(7/12)=3.5$.",
       "pitfall": "Assuming a uniform marginal"
     },
     {
@@ -615,11 +619,11 @@
       "marks": 2,
       "level": 4,
       "topicCode": "C4",
-      "prompt": "A differentiable function satisfies $f(x)+2f(1-x)=x^2$. Find $3f'(0)$.",
+      "prompt": "A differentiable function $f:\\mathbb R\\to\\mathbb R$ satisfies $f(x)+2f(1-x)=x^2$ for all real $x$. Find $3f'(0)$.",
       "options": [],
       "format": "NAT",
       "answer": "-4",
-      "solution": "Write $a=f'(0)$ and $b=f'(1)$. The chain rule gives $a-2b=0$ and $b-2a=2$. Thus $a=2b$ and $-3b=2$, giving $3a=-4$.",
+      "solution": "The chain rule gives $f'(x)-2f'(1-x)=2x$. Let $a=f'(0)$ and $b=f'(1)$. At $x=0$ the equation becomes $a-2b=0$, and at $x=1$ it becomes $b-2a=2$.\n\nSubstitute $a=2b$ to obtain $-3b=2$. Hence $a=-4/3$ and the requested value is $3a=-4$.",
       "pitfall": "Losing the minus sign from reflection"
     },
     {
@@ -648,7 +652,7 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "The five failures create six gaps including both ends. Choose three distinct gaps for the successes. The probability is $\\binom63/\\binom83=20/56=5/14$.",
+      "solution": "Given exactly three successes, each possible set of three positions has the same probability because its original probability was $(1/3)^3(2/3)^5$. There are $\\binom83$ such sets.\n\nLine up the five failures. The four interior gaps and two ends provide six slots. Using at most one success per slot avoids consecutive successes, giving $\\binom63$ choices. The conditional probability is $20/56=5/14$.",
       "pitfall": "Weighting positions differently after conditioning"
     },
     {
@@ -656,11 +660,11 @@
       "marks": 2,
       "level": 4,
       "topicCode": "M10",
-      "prompt": "Positive examples are $(3,0),(0,3)$ and negative examples are $(0,0),(1,1)$. For the maximum-margin linear separator, find the squared distance between the two supporting hyperplanes.",
+      "prompt": "A hard-margin linear SVM with an intercept separates the positive examples $(3,0),(0,3)$ from the negative examples $(0,0),(1,1)$. Find the square of the full Euclidean distance between its two supporting hyperplanes.",
       "options": [],
       "format": "NAT",
       "answer": "0.5",
-      "solution": "The positive segment lies on $x+y=3$. The negative hull reaches $x+y=2$ at $(1,1)$, whose perpendicular projection $(1.5,1.5)$ lies on the positive segment. Thus the gap is $1/\\sqrt2$, with square $1/2$.",
+      "solution": "On the positive side the segment joining the points lies on $x+y=3$. On the negative side the largest value of $x+y$ is $2$, at $(1,1)$. Thus the parallel lines $x+y=3$ and $x+y=2$ support the two classes and have gap $1/\\sqrt2$.\n\nTo show that no larger gap is possible, take the positive midpoint $(1.5,1.5)$ and the negative point $(1,1)$. Any linear separator must keep the whole positive segment on the positive side. Its gap cannot exceed the distance between this pair, which is exactly $1/\\sqrt2$. The squared gap is therefore $1/2=0.5$.",
       "pitfall": "Using the nearest observed pair"
     },
     {
@@ -711,8 +715,12 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "The first child needs all three leaves and returns $4$. In the second, $3$ causes a cutoff after two leaves. In the third, equality at $4$ also cuts off after two leaves. The total is $3+2+2=7$.",
-      "pitfall": "Pruning only on strict inequality"
+      "solution": "The root starts without a lower bound, so the first MIN node must evaluate all three leaves and returns $4$. The root now has $\\alpha=4$.\n\nThe second MIN node sees $7$ then $3$. Its value can be at most $3$, so it cannot improve the root and $9$ is skipped. The third sees $5$ then $4$. Equality with $\\alpha$ is enough to skip $10$. This gives $3+2+2=7$ leaf evaluations.",
+      "pitfall": "Pruning only on strict inequality",
+      "figure": {
+        "path": "illustrations/mocks/Mock05-Q45.svg",
+        "description": "MAX root with MIN children. Leaf groups from left to right: (4, 8, 6), (7, 3, 9), (5, 4, 10)"
+      }
     },
     {
       "id": "Mock05-Q46",
@@ -746,14 +754,18 @@
       "format": "MSQ",
       "answer": "ABD",
       "solution": "The trail $A\\to C\\leftarrow B\\to E$ is blocked at C without evidence. Observing D opens C. Observing B blocks the trail regardless of C because B is a noncollider.",
-      "pitfall": "Assuming evidence always blocks paths"
+      "pitfall": "Assuming evidence always blocks paths",
+      "figure": {
+        "path": "illustrations/mocks/Mock05-Q47.svg",
+        "description": "A and B point to C. C points to D. B points to E."
+      }
     },
     {
       "id": "Mock05-Q48",
       "marks": 2,
       "level": 4,
       "topicCode": "P1",
-      "prompt": "Five distinct parcels are placed independently and uniformly in three labeled bins. How many assignments use every bin and leave exactly one bin with three parcels?",
+      "prompt": "Five distinct parcels are assigned to three labeled bins, one bin per parcel. How many assignments use all three bins and place exactly three parcels in one of them?",
       "options": [
         "$60$",
         "$30$",
@@ -782,11 +794,11 @@
       "marks": 2,
       "level": 4,
       "topicCode": "B3",
-      "prompt": "Under set semantics, $R(A,B)$ has $12$ tuples and $S(B,C)$ has $15$. Each has exactly three distinct B values, the same three in both tables. Find the maximum size of their natural join.",
+      "prompt": "Relations $R(A,B)$ and $S(B,C)$ contain $12$ and $15$ distinct tuples, respectively. The same three distinct $B$ values occur in both relations, with no other $B$ values. There are no further constraints, and the domains of $A$ and $C$ are large enough for all required distinct tuples. What is the maximum possible number of tuples in the natural join?",
       "options": [],
       "format": "NAT",
       "answer": "132",
-      "solution": "For fixed counts in S, all nine spare R rows should join the largest S group. Its size is at most $13$. The mandatory R rows yield $15$ matches, so the bound is $15+9(13)=132$. Counts $(10,1,1)$ and $(13,1,1)$ attain it.",
+      "solution": "For each shared $B$ value, every matching row of $R$ pairs with every matching row of $S$. The resulting triples stay distinct because $R$ and $S$ are sets. Reserve one row of $R$ for each value. Together those rows produce exactly $15$ tuples.\n\nEach of the remaining $9$ rows can match at most $13$ rows in $S$, because the other two groups in $S$ need at least one row each. The upper bound is $15+9(13)=132$. Group sizes $(10,1,1)$ in $R$ and $(13,1,1)$ in $S$ attain it, giving $10(13)+1+1=132$.",
       "pitfall": "Ignoring the required presence of all three keys"
     },
     {
@@ -798,7 +810,7 @@
       "options": [],
       "format": "NAT",
       "answer": "7",
-      "solution": "A column of squared length $d$ scales its coefficient by $d/(d+3)$. The results are $8(3/6)=4$ and $4(9/12)=3$, summing to $7$.",
+      "solution": "The ridge normal equations are $(X^TX+3I)b=X^Ty$. Orthogonality makes $X^TX$ diagonal, with entries $3$ and $9$. The OLS equations give $X^Ty=X^TXb_{\\rm OLS}=(24,36)^T$.\n\nAdding the penalty changes the diagonal to $6,12$. Thus the ridge coefficients are $24/6=4$ and $36/12=3$. Their sum is $7$.",
       "pitfall": "Applying uniform shrinkage to unequal column lengths"
     },
     {
@@ -816,7 +828,11 @@
       "format": "MSQ",
       "answer": "BC",
       "solution": "The path through A then B costs $4-5+2=1$. The graph is acyclic, so topological order works. Dijkstra settles B at $1$ and T at $3$ before processing A at $4$, missing the improvement.",
-      "pitfall": "Assuming the first goal removal is safe with negative costs"
+      "pitfall": "Assuming the first goal removal is safe with negative costs",
+      "figure": {
+        "path": "illustrations/mocks/Mock05-Q52.svg",
+        "description": "Directed edges with costs. S to A 4, S to B 1, A to B minus 5, B to T 2, A to T 1."
+      }
     },
     {
       "id": "Mock05-Q53",
@@ -827,7 +843,7 @@
       "options": [],
       "format": "NAT",
       "answer": "22",
-      "solution": "Total size is $12600$ bytes, so internal boundaries occur at $500,1000,\\ldots,12500$. Common multiples of $500$ and $140$ occur every $3500$ bytes, at $3500$, $7000$ and $10500$. Thus $25-3=22$ boundaries split records, each a different record.",
+      "solution": "Total file size is $90(140)=12600$ bytes. The $25$ internal boundaries are at offsets $500,1000,\\ldots,12500$. A boundary splits a record unless its offset is also a multiple of $140$.\n\nThe least common multiple of $500$ and $140$ is $3500$. The aligned boundaries are at $3500,7000,10500$. Each record is shorter than a block, so no record can cross two boundaries. Therefore $25-3=22$ distinct records cross a boundary.",
       "pitfall": "Counting aligned ends as splits"
     },
     {
@@ -856,7 +872,7 @@
       ],
       "format": "MCQ",
       "answer": "C",
-      "solution": "Memorylessness restores the original rates. At time $t$ the required first-ring density is $2e^{-2t}e^{-3t}$. Its integral from zero to one is $\\frac25(1-e^{-5})$.",
+      "solution": "By memorylessness, start the time variable $t$ at the end of the first hour. The slower clock has rate $2$. Its density at $t$ is $2e^{-2t}$, and independently the faster clock is still silent with probability $e^{-3t}$.\n\nIntegrate over the one remaining hour to get $$\\int_0^1 2e^{-2t}e^{-3t}\\,dt=\\frac25(1-e^{-5}).$$",
       "pitfall": "Ignoring competition during the next hour"
     },
     {
@@ -880,7 +896,7 @@
       "options": [],
       "format": "NAT",
       "answer": "3.25",
-      "solution": "Conditional variance is $N/4$, averaging to $5/4$. The conditional mean $N/2$ has variance $8/4=2$. Adding gives $13/4=3.25$.",
+      "solution": "Conditional on $N=n$, the binomial formulas give mean $n/2$ and variance $n/4$. The number of trials varies, so the total variance includes both the average conditional variance and the variance of the conditional mean.\n\nHere $E[N/4]=5/4$ and $\\operatorname{Var}(N/2)=8/4=2$. Their sum is $5/4+2=13/4=3.25$.",
       "pitfall": "Replacing a random count by its mean"
     },
     {
@@ -888,7 +904,7 @@
       "marks": 2,
       "level": 4,
       "topicCode": "L5",
-      "prompt": "Let $P$ project orthogonally onto the plane perpendicular to $(1,2,2)^T$. Find $9P_{23}$.",
+      "prompt": "Let $P$ be the matrix of the orthogonal projection onto the plane through the origin with normal $(1,2,2)^T$. Find $9P_{23}$.",
       "options": [],
       "format": "NAT",
       "answer": "-4",
@@ -900,7 +916,7 @@
       "marks": 2,
       "level": 4,
       "topicCode": "B15",
-      "prompt": "Two stores report $24$ and $31$ distinct customers in a month. Their combined distinct count is $43$. Of the customers visiting both stores, exactly a quarter made a return. How many visited both without a return?",
+      "prompt": "Two stores served $24$ and $31$ distinct customers in a month. Together they served $43$ distinct customers. Exactly one quarter of those who shopped at both stores returned at least one purchase that month. How many customers shopped at both stores without returning any purchase?",
       "options": [],
       "format": "NAT",
       "answer": "9",
@@ -912,7 +928,7 @@
       "marks": 2,
       "level": 4,
       "topicCode": "A8",
-      "prompt": "Four independent proposals match evidence with probability $1/2$ each. Given at least one acceptance, what is the probability that exactly two proposals are accepted?",
+      "prompt": "A rejection sampler makes four independent proposals. Each proposal matches the evidence with probability $1/2$ and is accepted exactly when it matches. Given that at least one proposal is accepted, what is the probability that exactly two are accepted?",
       "options": [],
       "format": "NAT",
       "answer": "0.4",
@@ -924,7 +940,7 @@
       "marks": 2,
       "level": 4,
       "topicCode": "M4",
-      "prompt": "A design matrix has columns $a,b,a-b$ for independent vectors $a,b$. One least-squares coefficient vector is $(3,1,2)$. Which vector has the smallest Euclidean norm among all minimizers?",
+      "prompt": "A regression design matrix has exactly three columns $a,b,a-b$, where $a,b$ are linearly independent. One least-squares coefficient vector is $(3,1,2)^T$. Which of the following vectors has the smallest Euclidean norm among all least-squares minimizers?",
       "options": [
         "$(2,2,3)$",
         "$(4,0,1)$",
@@ -933,7 +949,7 @@
       ],
       "format": "MCQ",
       "answer": "D",
-      "solution": "The direction $(1,-1,-1)$ leaves the fit unchanged. Its dot product with $(3,1,2)$ is $3-1-2=0$. Thus moving by $t$ along it adds $3t^2$ to the squared norm. The given vector is already shortest.",
+      "solution": "Since $a-b-(a-b)=0$, the direction $v=(1,-1,-1)^T$ is in the null space. The design has rank two, so this direction spans the whole null space. Every least-squares minimizer produces the same fitted vector and thus has the form $b_0+tv$ for $b_0=(3,1,2)^T$.\n\nThe dot product $b_0^Tv=3-1-2=0$. Therefore $\\lVert b_0+tv\\rVert^2=\\lVert b_0\\rVert^2+3t^2$, minimized only at $t=0$. The given vector already has minimum norm.",
       "pitfall": "Assuming a zero coefficient minimizes norm"
     },
     {
@@ -987,7 +1003,7 @@
       "marks": 2,
       "level": 5,
       "topicCode": "D12",
-      "prompt": "A merge compares the current front keys until one sorted input empties. The lengths are $4$ and $5$ with distinct keys. Which comparison counts are attainable?",
+      "prompt": "Two sorted lists of lengths $4$ and $5$ contain nine distinct keys. Each comparison removes the smaller front key. Once a list is empty, the remainder of the other is copied without comparisons. Which total numbers of key comparisons are possible?",
       "options": [
         "$4$",
         "$6$",

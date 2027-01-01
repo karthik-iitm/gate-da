@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 68" font-family="Arial,sans-serif" fill="#193c36" font-size="17" text-anchor="middle">
+<title>A points to B, and B points to C.</title>
+<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#436961"/></marker></defs>
+<path d="M56 34 L159.0 34.0" stroke="#436961" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M180 34 L283.0 34.0" stroke="#436961" stroke-width="2" marker-end="url(#tip)"/>
+<circle cx="56" cy="34" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="56" y="40" font-weight="bold">A</text>
+<circle cx="180" cy="34" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="180" y="40" font-weight="bold">B</text>
+<circle cx="304" cy="34" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="304" y="40" font-weight="bold">C</text>
+</svg>

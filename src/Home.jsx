@@ -24,8 +24,8 @@ export default function Home({ onReset }) {
           <p>Project credits</p>
           <ul>
             <li>GPT-6.3 Astra (Light) for website UI/UX.</li>
-            <li>GPT-6.3 Astra (Light/Medium) for question creation and review.</li>
-            <li>GPT-6.3 Astra (High) for question review.</li>
+            <li>GPT-6.3 Astra (Light/Medium) for question creation.</li>
+            <li>GPT-6.3 Astra (Medium/High) for question review.</li>
           </ul>
         </div>
       </section>

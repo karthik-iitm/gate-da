@@ -5027,7 +5027,7 @@
     "Compare the distances to the third and fourth neighbors. A tie inside the first three need not affect which three are selected."
   ],
   "Mock02-Q40": [
-    "The first two collisions fill the end of the table and then wrap to its beginning. Track each occupied index after insertion."
+    "Write down the first slot tried by each key. After slot $9$, the next probe visits slot $0$, even if the key itself is much larger."
   ],
   "Mock03-Q40": [
     "For a binary decomposition, intersect the attribute sets and take the closure of the intersection. Does it contain an entire component?"
@@ -5103,5 +5103,20 @@
   ],
   "Mock05-Q47": [
     "Observing a descendant can open a collider. A different observed node on the same trail can still block it if that node is a noncollider."
+  ],
+  "Mock02-Q51": [
+    "For the independence claim try a distribution symmetric about zero and let $Y=X^2$. Which odd moments vanish?"
+  ],
+  "Mock03-Q15": [
+    "Write the consistency inequality for two consecutive edges and cancel the intermediate heuristic. What happens if you continue to a goal?"
+  ],
+  "Mock03-Q61": [
+    "All four functions have the same value at zero. Simplify the quotient for positive and negative increments separately before comparing the limits."
+  ],
+  "Mock04-Q29": [
+    "For each leaf use $1-\\sum_c p_c^2$. When combining the two results, use the fraction of the training set reaching each leaf."
+  ],
+  "Mock05-Q32": [
+    "Compare the total numbers of edges in two cliques before and after moving one vertex from the smaller to the larger. Keep each clique nonempty."
   ]
 }

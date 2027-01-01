@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 198" font-family="Arial,sans-serif" fill="#193c36" font-size="17" text-anchor="middle">
+<title>A and B point to C. C points to D. B points to E.</title>
+<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#436961"/></marker></defs>
+<path d="M32 29 L99.8 84.7" stroke="#436961" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M202 29 L132.4 84.9" stroke="#436961" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M116 98 L116.0 149.0" stroke="#436961" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M202 29 L301.9 87.4" stroke="#436961" stroke-width="2" marker-end="url(#tip)"/>
+<circle cx="32" cy="29" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="32" y="35" font-weight="bold">A</text>
+<circle cx="202" cy="29" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="202" y="35" font-weight="bold">B</text>
+<circle cx="116" cy="98" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="116" y="104" font-weight="bold">C</text>
+<circle cx="116" cy="170" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="116" y="176" font-weight="bold">D</text>
+<circle cx="320" cy="98" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="320" y="104" font-weight="bold">E</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 140" font-family="Arial,sans-serif" fill="#193c36" font-size="17" text-anchor="middle">
+<title>X and Y both point to Z.</title>
+<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#436961"/></marker></defs>
+<path d="M69 29 L163.0 97.6" stroke="#436961" stroke-width="2" marker-end="url(#tip)"/>
+<path d="M291 29 L197.0 97.6" stroke="#436961" stroke-width="2" marker-end="url(#tip)"/>
+<circle cx="69" cy="29" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="69" y="35" font-weight="bold">X</text>
+<circle cx="291" cy="29" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="291" y="35" font-weight="bold">Y</text>
+<circle cx="180" cy="110" r="18" fill="#e0f5ed" stroke="#00745c" stroke-width="1.8"/>
+<text x="180" y="116" font-weight="bold">Z</text>
+</svg>
