@@ -53,3 +53,4 @@ html[data-mode=dark] {
 }
 .row .modeToggle:hover { border-color: var(--green); color: var(--green); }
 @media (max-width: 800px) { .storageHint { display: none; } }
+.saveWarning { background:var(--warm);color:var(--warn);padding:12px;border-radius:8px; }

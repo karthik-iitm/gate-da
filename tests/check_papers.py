@@ -77,7 +77,7 @@ def merge(n):
     return 0 if n==1 else n-1+2*merge(n//2)
 
 values={
-    11:s.solve(r(2,5)+x-r(2,5)*x-r(7,10),x)[0],
+    11:s.solve(r(2,5)*(1-x)+r(3,5)*x-r(1,2),x)[0],
     15:9-5,
     18:s.limit((s.exp(3*x)-1-3*x)/x**2,x,0),
     21:probe([12,19,26,33]),26:24-13,28:1-r(1,4)**2-r(3,4)**2,

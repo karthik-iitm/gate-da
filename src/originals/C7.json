@@ -195,7 +195,7 @@
       "$1$"
     ],
     "answer": "C",
-    "solution": "Values below $0$ or above $1$ cannot improve on clipping $a$ to $[0,1]$, since $x^2-ax=x(x-a)$. On this interval the largest positive error is $1-a$ and the deepest negative error has magnitude $a^2/4$ at $x=a/2$. Balance these decreasing and increasing quantities to obtain $a=2(\\sqrt2-1)$.",
+    "solution": "For $a<0$ the error at $x=1$ exceeds $1$. For $a>1$ the error at $x=1/2$ exceeds $1/4$, whereas $a=1$ gives a maximum error of just $1/4$. Thus it suffices to consider $0\\le a\\le1$.\n\nThe signed error $x^2-ax$ is an upward-opening parabola. Its minimum is $-a^2/4$ at $x=a/2$, and its maximum is $1-a$ at $x=1$. The larger of $a^2/4$ and $1-a$ is smallest where they meet, as one increases and the other decreases. Solving $a^2+4a-4=0$ gives the only feasible root $2(\\sqrt2-1)$.",
     "pitfall": "Balancing only the endpoint errors"
   },
   {

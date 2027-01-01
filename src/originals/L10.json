@@ -192,7 +192,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Trailing updates",
-    "prompt": "In dense elimination on a $6\\times6$ coefficient matrix, each trailing entry update costs one multiplication and one subtraction. Count these operations together, excluding multipliers and right sides.",
+    "prompt": "Perform Gaussian elimination on a dense $6\\times6$ matrix with nonzero pivots. At each step update every entry in the trailing square block using one multiplication and one subtraction. How many such arithmetic operations are performed in total? Exclude multiplier calculations and right-hand-side updates.",
     "options": [],
     "answer": "110",
     "solution": "Trailing squares have sides $5$ through $1$. The cost is $2(25+16+9+4+1)=110$. The factor of two counts one multiplication and one subtraction per updated entry.",

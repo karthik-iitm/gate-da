@@ -494,7 +494,7 @@
       "marks": 1,
       "level": 1,
       "topicCode": "L11",
-      "prompt": "Which number is an eigenvalue of $\\begin{pmatrix}4&7\\\\0&-2\\end{pmatrix}$?",
+      "prompt": "A real matrix $A$ satisfies $Av=(6,-4)^T$ for $v=(-3,2)^T$. Which number must be an eigenvalue of $A$?",
       "options": [
         "$0$",
         "$-2$",
@@ -503,8 +503,8 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "For a triangular matrix, $\\lambda I-A$ is also triangular, so its determinant is the product of its diagonal entries. Here $(\\lambda-4)(\\lambda+2)=0$ gives $4$ and $-2$. Only $-2$ appears among the options.",
-      "pitfall": "Choosing an off-diagonal entry"
+      "solution": "The two ratios are $6/(-3)=-2$ and $-4/2=-2$. Thus $Av=-2v$. Since $v$ is nonzero, the defining relation for an eigenvector guarantees that $-2$ is an eigenvalue. The other eigenvalue is not determined.",
+      "pitfall": "Losing the sign when comparing vector lengths"
     },
     {
       "id": "Mock02-Q32",
@@ -579,12 +579,12 @@
       "marks": 2,
       "level": 2,
       "topicCode": "C2",
-      "prompt": "Evaluate $\\lim_{x\\to 4}(x^2-16)/(x-4)$.",
+      "prompt": "A sensor reports $f(x)=x+4$ for $x<4$ and $f(x)=2x$ for $x>4$. Its reading at $4$ is missing. Find $\\lim_{x\\to4}f(x)$.",
       "options": [],
       "format": "NAT",
       "answer": "8",
-      "solution": "Substituting $4$ directly gives the indeterminate form $0/0$. For $x\\ne4$, factor $x^2-16=(x-4)(x+4)$ and cancel $x-4$. The limit depends on nearby values of $x+4$, which approach $8$.",
-      "pitfall": "Substituting before canceling"
+      "solution": "As $x$ approaches $4$ from below, the readings approach $4+4=8$. From above they approach $2(4)=8$. Since the one-sided limits agree, the two-sided limit is $8$ regardless of the missing reading.",
+      "pitfall": "Checking just one branch without verifying that the two limits agree"
     },
     {
       "id": "Mock02-Q37",

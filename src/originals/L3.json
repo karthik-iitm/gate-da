@@ -160,7 +160,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Rectangular inverses",
-    "prompt": "Suppose $A$ is $3\\times5$, $B$ is $5\\times3$ and $AB=I_3$. Which of the following statements are true?",
+    "prompt": "Let $A$ and $B$ be real matrices of sizes $3\\times5$ and $5\\times3$, respectively, with $AB=I_3$. Which statements must hold for every such pair?",
     "options": [
       "$(BA)^2=BA$",
       "$B$ is injective.",

@@ -206,7 +206,7 @@
     "prompt": "For square-integrable $X$, write $U=E[X\\mid Y]$ and $V=E[X\\mid Y,Z]$. Which claims always hold?",
     "options": [
       "$E[V\\mid Y]=U$",
-      "$\\begin{aligned}E[(X-U)^2]&=E[(X-V)^2]\\\\&\\quad+E[(V-U)^2]\\end{aligned}$",
+      "$\\begin{aligned}&E[(X-U)^2]\\\\&=E[(X-V)^2]\\\\&\\quad+E[(V-U)^2]\\end{aligned}$",
       "$\\operatorname{Var}(V)\\le\\operatorname{Var}(U)$",
       "$\\operatorname{Var}(X\\mid Y,Z)\\le\\operatorname{Var}(X\\mid Y)$ almost surely."
     ],

@@ -209,10 +209,10 @@
     "level": 5,
     "marks": 2,
     "skill": "Continuous difference",
-    "prompt": "A continuous $f$ on $[0,1]$ satisfies $f(0)=f(1)$. For how many integers $n$ from $2$ through $10$ must some $x\\in[0,1-1/n]$ satisfy $f(x)=f(x+1/n)$?",
+    "prompt": "Let $f:[0,1]\\to\\mathbb R$ be continuous with $f(0)=f(1)$. For how many integers $n$ from $2$ through $10$ is there guaranteed to be some $x\\in[0,1-1/n]$ satisfying $f(x)=f(x+1/n)$? The choice of $x$ may depend on $n$.",
     "options": [],
     "answer": "9",
-    "solution": "For fixed $n$, let $g(x)=f(x+1/n)-f(x)$. Its values at $k/n$ for $0\\le k<n$ sum to zero by telescoping. Either one vanishes or there are opposite signs. Continuity gives a zero in both cases. All nine integers work.",
+    "solution": "Fix $n$ and define $g(x)=f(x+1/n)-f(x)$ on $[0,1-1/n]$. At the $n$ grid points $k/n$ for $0\\le k<n$, the differences telescope when added. Their sum is $f(1)-f(0)=0$.\n\nIf any difference is zero, its grid point works. Otherwise some differences must be positive and others negative. Since $g$ is continuous, the intermediate value theorem gives a zero between two points of opposite signs. This works for each of the $9$ integers.",
     "pitfall": "Assuming the same point must work for every spacing"
   }
 ]

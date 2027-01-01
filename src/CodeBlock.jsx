@@ -13,7 +13,7 @@ export default function CodeBlock({ text }) {
   }
   const html = Prism.highlight(text, Prism.languages[language], language)
   return (
-    <span className="listing">
+    <span className="listing" data-language={language}>
       <span className="listingTitle">{language === 'sql' ? 'SQL' : 'Python 3'}</span>
       <span className="listingBody">
         <span aria-hidden="true" className="lineNumbers">

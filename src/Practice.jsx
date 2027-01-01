@@ -82,7 +82,7 @@ function MathText({ s }) {
   });
 }
 
-function Hint({ used, attempted, reveal, text, steps = [] }) {
+export function Hint({ used, attempted, reveal, text, steps = [] }) {
   const [count, setCount] = useState(0);
   const [visible, setVisible] = useState(false);
   return (
@@ -116,6 +116,24 @@ function Hint({ used, attempted, reveal, text, steps = [] }) {
     </div>
   );
 }
+
+// Only the old and new positions change on a typical palette jump.
+const PaletteButton = memo(function PaletteButton({ id, index, mock, current, saved, state }) {
+  const number = index + 1;
+  return (
+    <button
+      type="button"
+      data-index={index}
+      title={mock ? "Question " + number : id}
+      aria-label={mock ? "Open question " + number : "Open " + id + ", question " + number}
+      aria-current={current ? "step" : undefined}
+      className={state + (current ? " current" : "")}
+    >
+      {number}
+      {saved && <Bookmark />}
+    </button>
+  );
+});
 
 export default function Practice({
   bank,
@@ -412,6 +430,10 @@ export default function Practice({
           </strong>
           <div
             className="palette"
+            onClick={event => {
+              const button = event.target.closest("button[data-index]");
+              if (button) go(Number(button.dataset.index));
+            }}
             ref={(node) => {
               if (node) {
                 let b = node.children[i];
@@ -425,22 +447,19 @@ export default function Practice({
             }}
           >
             {bank.map(([k], j) => (
-              <button
+              <PaletteButton
                 key={k}
-                title={mock ? "Question " + (j + 1) : k}
-                aria-label={mock ? "Open question " + (j + 1) : "Open " + k}
-                className={
-                  (test
-                    ? (bank[j][4].length ? data[k]?.value : validNumber(data[k]?.value))
-                      ? "Answered"
-                      : "Unattempted"
-                    : status(data[k])) + (i === j ? " current" : "")
-                }
-                onClick={() => go(j)}
-              >
-                {j + 1}
-                {data[k]?.saved && <Bookmark />}
-              </button>
+                id={k}
+                index={j}
+                mock={mock}
+                current={i === j}
+                saved={data[k]?.saved}
+                state={test
+                  ? (bank[j][4].length ? data[k]?.value : validNumber(data[k]?.value))
+                    ? "Answered"
+                    : "Unattempted"
+                  : status(data[k])}
+              />
             ))}
           </div>
           <div className="legend">
@@ -464,7 +483,7 @@ export default function Practice({
                   {tried}/{graded}
                 </b>
               </div>
-              <progress value={tried} max={graded || 1} />
+              <progress aria-label="Scored progress" value={tried} max={graded || 1} />
               <p className="row">
                 Solved <b>{solved}</b>
               </p>

@@ -208,7 +208,7 @@
   "Reversing queue and stack removal orders"
  ],
  "2024-Q17": [
-  "A hard-margin linear SVM is trained on six points, listed in order as $(1,0),(0,1),(0,-1),(-1,0),(2,2),(-2,-2)$. Points $1$, $2$ and $5$ have label $+1$ and the others have label $-1$. Which set of points could be the support vectors?",
+  "A hard-margin linear SVM is trained on six points, listed in order as $(1,0)$, $(0,1)$, $(0,-1)$, $(-1,0)$, $(2,2)$, $(-2,-2)$. Points $1$, $2$ and $5$ have label $+1$ and the others have label $-1$. Which set of points could be the support vectors?",
   [
    "$\\{x_1,x_2,x_5\\}$",
    "$\\{x_3,x_4,x_6\\}$",
@@ -451,7 +451,7 @@
   "Matching function values without matching slopes"
  ],
  "2024-Q38": [
-  "What is the output of the following Python code?\n`def count(child_dict, i):\n    if i not in child_dict.keys():\n        return 1\n    ans = 1\n    for j in child_dict[i]:\n        ans += count(child_dict, j)\n    return ans\n\nchild_dict = {\n    0: [1, 2],\n    1: [3, 4, 5],\n    2: [6, 7, 8]\n}\nprint(count(child_dict,0))`",
+  "What is the output of the following Python code?\n`def count(child_dict, i):\n    if (i not in\n            child_dict.keys()):\n        return 1\n    ans = 1\n    for j in child_dict[i]:\n        ans += count(\n            child_dict, j\n        )\n    return ans\n\nchild_dict = {\n    0: [1, 2],\n    1: [3, 4, 5],\n    2: [6, 7, 8]\n}\nprint(count(child_dict,0))`",
   [
    "$6$",
    "$1$",
@@ -1166,7 +1166,7 @@
   "Evaluate $\\displaystyle\\lim_{t\\to+\\infty}(\\sqrt{t^2+t}-t)$ to one decimal place.",
   [],
   "0.5",
-  "Multiply by the conjugate and divide by $t>0$.$$\\begin{aligned}\\sqrt{t^2+t}-t&=\\frac{t}{\\sqrt{t^2+t}+t}\\\\&=\\frac1{\\sqrt{1+1/t}+1}\\longrightarrow\\frac12.\\end{aligned}$$",
+  "Multiply by the conjugate to obtain $\\frac{t}{\\sqrt{t^2+t}+t}$. Divide numerator and denominator by $t>0$. This gives $$\\frac1{\\sqrt{1+1/t}+1}\\longrightarrow\\frac12.$$",
   false,
   "Subtracting the two divergent terms separately"
  ],
@@ -1518,7 +1518,7 @@
   "Treating the draws as sampling without replacement"
  ],
  "2025-Q62": [
-  "Using the Loan and Borrower tables shown, how many tuples does this expression return? Here $\\bowtie$ denotes natural join.$$\\begin{aligned}&\\pi_{\\mathrm{branch\\_name},\\,\\mathrm{customer\\_name}}(\\mathrm{Loan}\\bowtie\\mathrm{Borrower})\\\\&\\qquad\\div\\pi_{\\mathrm{branch\\_name}}(\\mathrm{Loan})\\end{aligned}$$",
+  "Using the Loan and Borrower tables shown, how many tuples does $R\\div S$ return? Here $\\bowtie$ denotes natural join. Define $J=\\mathrm{Loan}\\bowtie\\mathrm{Borrower}$ and $$\\begin{aligned}R&=\\pi_{\\mathrm{branch\\_name},\\,\\mathrm{customer\\_name}}(J),\\\\S&=\\pi_{\\mathrm{branch\\_name}}(\\mathrm{Loan}).\\end{aligned}$$",
   [],
   "1",
   "Division retains customers with loans in every branch. Karteek covers Banjara Hills, Kondapur, SR Nagar and Balanagar. Every other customer misses at least one branch.",
@@ -1978,7 +1978,7 @@
    "$P_2,P_4$"
   ],
   "D",
-  "For each pair, sum the absolute coordinate differences. The distances for pairs $(1,2),(1,3),(1,4),(2,3),(2,4),(3,4)$ are $5,11,5,7,4,7$, respectively. The minimum is $|3-3|+|1-3|+|1-3|=4$ for $P_2$ and $P_4$.",
+  "For each pair, sum the absolute coordinate differences. The distances for pairs $(1,2)$, $(1,3)$, $(1,4)$, $(2,3)$, $(2,4)$, $(3,4)$ are $5,11,5,7,4,7$, respectively. The minimum is $|3-3|+|1-3|+|1-3|=4$ for $P_2$ and $P_4$.",
   false,
   "Using Euclidean distance"
  ],
@@ -2183,7 +2183,7 @@
    "$M^\\top=M$",
    "$M^2=I_n$",
    "$\\operatorname{tr}(M)=n$",
-   "$M\\text{ is a projection matrix.}$"
+   "$M$ is a projection matrix."
   ],
   "AD",
   "Put $J=\\mathbf1\\mathbf1^\\top/n$. Multiplying by $J$ replaces every coordinate by the sample mean, so a second application changes nothing. Hence $J^2=J$ and $M^2=I-2J+J^2=I-J=M$. Together with $M^\\top=M$ this makes $M$ an orthogonal projection onto the zero-sum subspace.\n\nSince $M\\mathbf1=0$, its square cannot be the identity. Each diagonal entry is $1-1/n$, so the trace is $n-1$.",
@@ -2249,7 +2249,7 @@
   "Resetting the input list on each pass"
  ],
  "2026-Q59": [
-  "The tuples in $X(P,Q,R)$ are $(P1,Q1,R1),(P2,Q2,R2),(P3,Q3,R2)$. The tuples in $Y(P,S)$ are $(P1,10),(P1,15),(P2,20),(P3,1)$. How many tuples does the following tuple relational calculus expression return?$$\\begin{aligned}\\{t\\mid{}&t\\in X\\land\\exists z\\in X\\,(t[P]=z[P])\\\\&\\land\\exists m\\in Y\\,(m[P]=t[P]\\land m[S]>1)\\}\\end{aligned}$$",
+  "The tuples in $X(P,Q,R)$ are $(P1,Q1,R1)$, $(P2,Q2,R2)$, $(P3,Q3,R2)$. The tuples in $Y(P,S)$ are $(P1,10)$, $(P1,15)$, $(P2,20)$, $(P3,1)$. How many tuples does the following tuple relational calculus expression return?$$\\begin{aligned}\\{t\\mid{}&t\\in X\\land\\exists z\\in X\\,(t[P]=z[P])\\\\&\\land\\exists m\\in Y\\,(m[P]=t[P]\\\\&\\qquad\\land m[S]>1)\\}\\end{aligned}$$",
   [],
   "2 to 3",
   "Choose $z=t$ to satisfy the first existential condition. The second requires a matching row in $Y$ with $S>1$. Both P1 and P2 qualify, but P3 does not. Set semantics give two tuples. The official accepted range also includes $3$.",

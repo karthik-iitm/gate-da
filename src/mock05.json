@@ -275,12 +275,12 @@
       "marks": 1,
       "level": 3,
       "topicCode": "L12",
-      "prompt": "For $u=(1,2,-1)^T$ and $v=(3,0,1)^T$, evaluate $\\det(2I_3+uv^T)$.",
+      "prompt": "Let $A$ be a real $3\\times3$ matrix with $\\det A=2$. Form $B$ by replacing its rows $r_1,r_2,r_3$ simultaneously with $2r_1+r_2$, $2r_2+r_3$ and $2r_3$, respectively. Find $\\det B$.",
       "options": [],
       "format": "NAT",
       "answer": "16",
-      "solution": "Factor $2$ from each of the three rows. This gives $$\\det(2I_3+uv^T)=2^3\\det(I_3+\\tfrac12uv^T).$$Use the rank-one identity $\\det(I+ab^T)=1+b^Ta$. Since $v^Tu=3(1)+0(2)+1(-1)=2$, the determinant is $8(1+2/2)=16$.",
-      "pitfall": "Scaling only the identity after factoring"
+      "solution": "Write $B=TA$, where each row of $T$ lists the coefficients of the original rows. Thus $$T=\\begin{pmatrix}2&1&0\\\\0&2&1\\\\0&0&2\\end{pmatrix}.$$ Since $T$ is triangular, $\\det T=2^3=8$. Multiplicativity gives $\\det B=8\\cdot2=16$.",
+      "pitfall": "Counting just one factor of two for the entire matrix"
     },
     {
       "id": "Mock05-Q18",
@@ -607,12 +607,12 @@
       "marks": 2,
       "level": 4,
       "topicCode": "D2",
-      "prompt": "What integer is printed by this Python program?\n`a = [1, 2, 3, 4]\nfor i in range(4):\n    a[i] += a[i-1]\nprint(sum(a))`",
+      "prompt": "What integer is printed by this Python program?\n`a = [[2, 3, 4]] * 2\nfor i, row in enumerate(a):\n    for j in range(3):\n        row[j] += i + j\nprint(sum(map(sum, a)))`",
       "options": [],
       "format": "NAT",
       "answer": "36",
-      "solution": "The first value becomes $1+4=5$. In-place updates then yield $7,10,14$. The sum is $5+7+10+14=36$.",
-      "pitfall": "Reading every operand from the initial list"
+      "solution": "Both entries of `a` refer to the same inner list. With `i = 0`, the loop adds $0,1,2$ to the three entries, producing `[2, 4, 6]`. With `i = 1`, it adds $1,2,3$ to that updated list, giving `[3, 6, 9]`.\n\nEach reference now contributes the same row sum of $18$, so the printed total is $36$.",
+      "pitfall": "Treating the two rows as independent copies"
     },
     {
       "id": "Mock05-Q39",

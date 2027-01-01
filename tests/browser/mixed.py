@@ -19,6 +19,7 @@ with sync_playwright() as p:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(url+'#Practice-mixed', wait_until='networkidle')
     tabs = page.locator('.sourceSwitch button')
+    tabs.first.wait_for()
     assert tabs.all_text_contents() == ['All questions','Originals','Mixed Practice','PYQs']
     items = page.locator('.item')
     assert items.count() == 200 and not page.locator('.filters').count()
@@ -27,7 +28,7 @@ with sync_playwright() as p:
     assert page.locator('[aria-label^="Open Mixed-"]').count() == 200
     for fmt in ('MCQ','MSQ','NAT'):
         q = next(x for x in mixed if x['format']==fmt)
-        page.locator(f'[aria-label="Open {q["id"]}"]').click()
+        page.locator(f'[aria-label^="Open {q["id"]},"]').click()
         assert page.locator('.badges').inner_text().splitlines() == [fmt, str(q['marks'])+(' mark' if q['marks']==1 else ' marks'), {3:'Medium',4:'Hard',5:'Challenge'}[q['level']],f"Est. {q['level']-1} min"]
         page.get_by_text('Show hint',exact=True).click()
         if fmt == 'NAT':

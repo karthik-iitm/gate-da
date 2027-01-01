@@ -15,7 +15,7 @@
     "level": 1,
     "marks": 1,
     "skill": "Projection laws",
-    "prompt": "Which hold for every real orthogonal projector $P$?",
+    "prompt": "Which identities hold for every real orthogonal projection matrix $P$?",
     "options": [
       "$P^TP=I$",
       "$P(I-P)=0$",
@@ -176,7 +176,7 @@
     "level": 5,
     "marks": 2,
     "skill": "Repeated fits",
-    "prompt": "For distinct nonperpendicular lines through zero with orthogonal projectors $P,Q$ and acute angle $t$, what is $\\Vert(PQ)^k\\Vert_2$ for all positive integers $k$?",
+    "prompt": "Let $P,Q$ be the orthogonal projection matrices onto two lines through the origin meeting at an acute angle $t$. Which expression equals the spectral norm $\\lVert(PQ)^k\\rVert_2$ for every positive integer $k$?",
     "options": [
       "$\\cos^{2k}t$",
       "$1$",

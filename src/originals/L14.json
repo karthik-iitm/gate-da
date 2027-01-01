@@ -47,15 +47,15 @@
     "level": 2,
     "marks": 1,
     "skill": "Permutation",
-    "prompt": "Let $PA=LU$ be a factorization of an invertible matrix $A$, where $P$ is a permutation matrix, $L$ is unit lower triangular and $U$ is upper triangular. Which statements must be true?",
+    "prompt": "Let $PA=LU$ be a factorization of an invertible real matrix $A$ of order $n\\ge3$. Here $P$ is a permutation matrix, $L$ is unit lower triangular and $U$ is upper triangular. Which statements hold for every such factorization?",
     "options": [
       "$Ax=b$ reduces to $LUx=Pb$.",
       "$\\det A=\\det P\\det U$",
-      "$A=PLU$ for every permutation",
-      "$P^2=I$ for every permutation"
+      "$A=PLU$",
+      "$P^2=I$"
     ],
     "answer": "AB",
-    "solution": "Permute both sides. A permutation has orthonormal rows and determinant equal to its reciprocal. Recover $A=P^TLU$, where a three-cycle differs from its transpose. Applying a three-cycle twice still moves the entries.",
+    "solution": "Multiplying $Ax=b$ by $P$ gives $LUx=Pb$. Taking determinants in $PA=LU$ gives $\\det(P)\\det(A)=\\det(U)$ because $\\det L=1$. Since $\\det P=\\pm1$, dividing by it is equivalent to multiplying by it.\n\nTo recover $A$, use $P^{-1}=P^T$. For a counterexample to both remaining claims, let $P$ cycle three coordinates, $L=U=I$ and $A=P^T$. Then $PA=I$, but $P^2\\ne I$ and $PLU=P\\ne A$.",
     "pitfall": "Assuming every permutation undoes itself"
   },
   {

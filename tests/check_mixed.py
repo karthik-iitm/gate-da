@@ -586,7 +586,7 @@ check(117, len(frontier) - frontier.index("E") - 1)
 named(120, r"\min(h,k)", r"\max(h,k)", "(h+2k)/3")
 named(123, ["East", "North", "West", "South"][((-135 + 270 - 45) % 360) // 90])
 check(124, R(3 * 8 * 5, 3 * 8 * 5 + 7 * 2 * 4))
-check(127, sum(p <= q <= r <= t for p, q, r, t in product(bits, repeat=4)))
+check(127, sum((p or q) and p <= r and q <= t for p, q, r, t in product(bits, repeat=4)))
 check(129, s.solve((150 - x - 10) * 40 + 70 * x - 7700, x)[0])
 u, v = s.solve([2 * (x + y) - 60, x * x + y * y - 22**2], [x, y])[0]
 check(132, (u - 2) * (v - 2))

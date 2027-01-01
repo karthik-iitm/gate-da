@@ -75,3 +75,17 @@ An original with exactly one correct option defaults to MCQ. Set `"format": "MSQ
 ## Progressive hints
 
 Keep the first clue in `src/hints.json`. Store any additional steps in `src/furtherHints.json` as an ordered array under the same question ID. Omit the entry when the first clue is enough. The review export keeps the original `hint` string and adds `furtherHints`. Check that each step gives a usable intermediate action without stating the final answer. Run `npm run review:json`, `node tests/bank.mjs` and the browser hint test after changes.
+
+## Private Quality Lab
+
+Run `npm ci` and use Python 3.11+ with NumPy, SciPy, SymPy and Playwright. Use a system Chromium on PATH or run `python3 -m playwright install chromium`. Launch the lab from the project root.
+
+- `npm run quality` builds the site at the root path and refreshes the bank export. It runs the subject and bank checks, duplicate search, mock scoring, browser regressions, storage stress, navigation benchmark and automated accessibility audit.
+- `npm run quality:full` adds the layout sweep. Allow several minutes. Both commands use a temporary loopback server, disposable browser profiles and local files. The lab never sends test traffic to GitHub Pages.
+- Read `.quality/GATE-DA-Quality-Report.md` for the summary and `.quality/results.json` for per-check results and the individual JSON reports for details. A failed check returns a nonzero exit status. Only full runs refresh `layout.json`. The reports and test bundle are excluded from Git and the deployed site.
+
+The layout sweep mounts the real practice components in a test shell with the production CSS. It checks the question, options, images, expanded hints and worked answer at 320, 360, 430, 768, 1280 and 1920 pixels in both themes. A locally scrollable formula or code block is a review item. Overflow of the surrounding content fails the sweep. This measures geometry and image loading. Inspect diagram semantics and visual quality separately.
+
+The duplicate report flags identical stems, stems with numbers replaced by placeholders, similar token triples (Dice similarity of at least 0.72) and repeated first hints. Inspect candidates before editing. The score measures lexical overlap only.
+
+The accessibility report uses axe-core on eleven routes in desktop light and narrow dark layouts. The navigation benchmark times twenty palette jumps through two animation frames with a large saved history. Browser timings depend on machine load and are diagnostics. Use real devices and assistive technology for additional checks.

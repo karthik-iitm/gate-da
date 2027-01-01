@@ -63,7 +63,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Block row",
-    "prompt": "What is $[A\\ B]\\binom{X}{Y}$ for conformable blocks?",
+    "prompt": "Let $A,B,X,Y$ be square matrices of the same order. Which expression always equals the block product $$\\begin{pmatrix}A&B\\end{pmatrix}\\begin{pmatrix}X\\\\Y\\end{pmatrix}\\,?$$",
     "options": [
       "$XA+YB$",
       "$AY+BX$",
@@ -71,7 +71,7 @@
       "$AX+BY$"
     ],
     "answer": "D",
-    "solution": "Split the inner summation at the block boundary. Its two partial sums are $AX$ and $BY$.",
+    "solution": "Multiply the first block in the row by the first block in the column to get $AX$. The second pair contributes $BY$. Adding gives $AX+BY$. Moving the column blocks to the left would give $XA+YB$, which need not agree because matrix multiplication need not commute.",
     "pitfall": "Pairing crossed blocks"
   },
   {

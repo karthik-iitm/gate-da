@@ -98,7 +98,7 @@
     "skill": "Stack implementation",
     "level": 3,
     "marks": 2,
-    "prompt": "An iterative depth-first search starts with A on a stack. Each expansion pushes all unseen neighbours in alphabetical order, marking them on push. Which vertex is popped third?",
+    "prompt": "An iterative depth-first search marks $A$ and pushes it onto an empty stack. Each expansion pushes all unseen outgoing neighbours in alphabetical order, marking them on push. Counting $A$ as the first pop, which vertex is popped third?",
     "options": [
       "B",
       "D",
@@ -165,7 +165,7 @@
     "skill": "Frontier size",
     "level": 4,
     "marks": 2,
-    "prompt": "BFS on a ternary tree with every level through depth $4$ completely filled has just finished expanding all nodes above depth $4$. After $17$ more expansions at depth $4$, what is the queue size? All expanded nodes have three children.",
+    "prompt": "Breadth-first tree search starts at a root of depth $0$. Every node at depths $0$ through $4$ has exactly three children. Once all nodes at depths below $4$ have been expanded, the search expands another $17$ nodes at depth $4$. How many nodes are now in the queue?",
     "options": [],
     "answer": "115",
     "solution": "Initially the queue contains $3^4=81$ nodes. Each expansion removes one and adds three, so the new size is $81+2(17)=115$.",

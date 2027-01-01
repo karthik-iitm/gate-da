@@ -91,7 +91,7 @@ export const mixed = mixedData.map(
 );
 export const questions = [...previous, ...originals, ...mixed];
 export const papers = { 2024: true, 2025: true, 2026: true };
-export const validNumber = value => /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(value);
+export const validNumber = value => Number.isFinite(Number(value)) && /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(value);
 export function grade(answer, value, nat) {
   if (!nat) return answer === value;
   if (!validNumber(value)) return false;

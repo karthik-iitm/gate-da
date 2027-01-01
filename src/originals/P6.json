@@ -168,7 +168,7 @@
       "$L(0)=11$"
     ],
     "answer": "ABD",
-    "solution": "Write $X-a=(X-3)+(3-a)$. Squaring and averaging gives $$L(a)=E[(X-3)^2]+2(3-a)E[X-3]+(3-a)^2=2+(3-a)^2.$$The middle term vanishes because the mean is $3$. The square vanishes only at $a=3$, so even the smallest loss is $2$. The equally distant inputs $2$ and $4$ both give $3$, while $L(0)=2+9=11$.",
+    "solution": "Write $X-a=(X-3)+(3-a)$. After squaring, the cross term averages to zero because $E[X-3]=0$. The first square has expectation $\\operatorname{Var}(X)=2$, and the second is constant. Hence $L(a)=2+(3-a)^2$.\n\nThe square vanishes only at $a=3$, so even the smallest loss is $2$. The equally distant inputs $2$ and $4$ both give $3$, while $L(0)=2+9=11$.",
     "pitfall": "Ignoring the spread of $X$ around its mean"
   },
   {

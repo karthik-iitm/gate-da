@@ -875,3 +875,19 @@ article.bad strong {
 .paperPicker .difficulty {font-size:13px;padding:3px 9px}
 .difficulty[data-level=Easy] {background:var(--ok);color:var(--success)}
 .difficulty[data-level=Medium] {background:var(--warm);color:var(--warn)}
+/* KaTeX keeps each base intact and supplies breaks at top-level operators. */
+.equation.wideMath .katex,
+.equation.wideMath .katex-html,
+.equation.wideMath .katex-display > .katex {
+  white-space: normal;
+  max-width: 100%;
+  overflow-wrap: normal;
+  text-align: left;
+  line-height: 1.8;
+}
+@media (max-width: 380px) {
+  .shell .layout > section:first-child { padding-inline: 12px; }
+  .lineNumbers { display: none; }
+  .listingBody code { padding-inline: 6px; }
+}
+.listing[data-language="sql"] code { white-space: pre-wrap; }

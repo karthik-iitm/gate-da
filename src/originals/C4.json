@@ -203,11 +203,11 @@
     "level": 5,
     "marks": 2,
     "skill": "Symmetric differences",
-    "prompt": "Suppose $\\lim_{h\\to0}[f(h)-f(-h)]/(2h)=2$. Which statements must hold?",
+    "prompt": "Let $f:\\mathbb R\\to\\mathbb R$. Suppose $\\lim_{h\\to0}[f(h)-f(-h)]/(2h)=2$. Which statements must hold?",
     "options": [
       "If $f'(0)$ exists, it equals $2$.",
       "$f$ is continuous at zero.",
-      "Adding any even function preserves the stated limit.",
+      "Adding any even function on $\\mathbb R$ to $f$ preserves the stated limit.",
       "If both one-sided derivatives exist and are finite, their sum is $4$."
     ],
     "answer": "ACD",

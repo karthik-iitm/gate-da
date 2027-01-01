@@ -117,7 +117,7 @@
     "skill": "Distribution laws",
     "level": 3,
     "marks": 2,
-    "prompt": "Let $P,Q$ be unary predicates on a nonempty domain. Each option specifies a quantifier $K$ and a connective $\\circ$. For which choices are the following formulas equivalent for all $P,Q$?$$\\begin{gathered}Kx\\,(P(x)\\circ Q(x))\\\\ (Kx\\,P(x))\\circ(Kx\\,Q(x))\\end{gathered}$$",
+    "prompt": "Each option specifies a quantifier $K$ and a connective $\\circ$. Which choices make these two formulas equivalent on every nonempty domain, for every pair of unary predicates $P,Q$?$$\\begin{gathered}Kx\\,(P(x)\\circ Q(x))\\\\ (Kx\\,P(x))\\circ(Kx\\,Q(x))\\end{gathered}$$",
     "options": [
       "Distributing $\\forall$ over $\\land$",
       "Distributing $\\exists$ over $\\lor$",
@@ -125,7 +125,7 @@
       "Distributing $\\forall$ over $\\lor$"
     ],
     "answer": "AB",
-    "solution": "Universal conjunction and existential disjunction distribute. If one element satisfies only $P$ and the other only $Q$, separate existential witnesses need not coincide and a disjunction can cover everyone without either predicate doing so alone.",
+    "solution": "If every element satisfies both predicates, each predicate holds everywhere, and conversely. Likewise, an element satisfying at least one predicate exists exactly when at least one of the two predicates has a witness.\n\nThe other laws fail on a domain $\\{a,b\\}$ where only $a$ satisfies $P$ and only $b$ satisfies $Q$. Both predicates have witnesses, but no element satisfies both. Every element satisfies the disjunction, but neither predicate holds everywhere. On a one-element domain all four laws would work, so a single example there cannot establish universal validity.",
     "pitfall": "Combining different witnesses into one"
   },
   {

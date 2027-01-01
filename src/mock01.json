@@ -386,11 +386,11 @@
       "marks": 1,
       "level": 3,
       "format": "NAT",
-      "prompt": "Events A and B are independent with $P(A)=0.4$ and $P(A\\cup B)=0.7$. Find $P(B)$.",
+      "prompt": "Events $A$ and $B$ are independent. Given $P(A)=0.4$ and a probability of $0.5$ that exactly one of the two events occurs, find $P(B)$.",
       "options": [],
       "answer": "0.5",
-      "solution": "Use independence to compute the probability of neither event. We have $0.3=(1-0.4)(1-P(B))$. Dividing by $0.6$ gives $1-P(B)=0.5$, hence $P(B)=0.5$.",
-      "pitfall": "Adding without removing overlap"
+      "solution": "Let $p=P(B)$. Exactly one event occurs in two disjoint cases. By independence, $A$ alone has probability $0.4(1-p)$ and $B$ alone has probability $0.6p$. Their sum is $0.4+0.2p=0.5$, so $p=0.5$.",
+      "pitfall": "Including the outcome where both events occur"
     },
     {
       "id": "Mock01-Q34",
@@ -979,7 +979,7 @@
         "The boundary passes through $(1.5,0)$."
       ],
       "answer": "ABD",
-      "solution": "With equal priors, compare squared Mahalanobis distances. Their common quadratic term cancels. A normal pointing toward class two is $$w=\\Sigma^{-1}(\\mu_2-\\mu_1)=\\frac13\\begin{pmatrix}2&-1\\\\-1&2\\end{pmatrix}\\begin{pmatrix}3\\\\0\\end{pmatrix}=\\begin{pmatrix}2\\\\-1\\end{pmatrix}.$$The midpoint $(1.5,0)$ is equally distant from both means. The score relative to it is $2x_1-x_2-3$, so the second coordinate matters. At $(2,2)$ the score is $-1$, on the side containing the zero mean.",
+      "solution": "With equal priors, compare squared Mahalanobis distances. Their common quadratic term cancels. A normal pointing toward class two satisfies $\\Sigma w=\\mu_2-\\mu_1$. The equations are $$\\begin{aligned}2w_1+w_2&=3,\\\\w_1+2w_2&=0.\\end{aligned}$$ Substituting $w_1=-2w_2$ into the first gives $w_2=-1$ and $w_1=2$.\n\nThe midpoint $(1.5,0)$ is equally distant from both means. The score relative to it is $2x_1-x_2-3$, so the second coordinate matters. At $(2,2)$ the score is $-1$, on the side containing the zero mean.",
       "pitfall": "Ignoring correlation when marginal means match"
     },
     {

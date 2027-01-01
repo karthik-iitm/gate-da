@@ -438,7 +438,7 @@
     "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
   ],
   "A1-07": [
-    "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
+    "Write down the stack immediately after expanding $A$, with the most recently pushed neighbour on the right. Pop that neighbour and add its unseen successors before the third pop."
   ],
   "A1-08": [
     "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
@@ -450,7 +450,7 @@
     "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
   ],
   "A1-11": [
-    "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
+    "Count the nodes initially waiting at depth $4$. For each expansion, subtract the node removed and add its children."
   ],
   "A1-12": [
     "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
@@ -465,13 +465,13 @@
     "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
   ],
   "A2-04": [
-    "Write three columns for each candidate. Keep the cost already paid, estimated remaining cost and actual queue priority separate. Mark closed states before considering improvements."
+    "Greedy search compares the two estimates directly. For A*, add the cost of the edge from $A$ to each candidate’s estimate."
   ],
   "A2-05": [
-    "For each directed edge compare the estimate at its start with the edge cost plus the estimate at its end. A check against true remaining distance alone tests admissibility."
+    "Separate the horizontal displacement from the vertical displacement. Can a single legal move reduce both?"
   ],
   "A2-06": [
-    "For each directed edge compare the estimate at its start with the edge cost plus the estimate at its end. A check against true remaining distance alone tests admissibility."
+    "Test each combination when both estimates equal the same positive true cost. Then check whether the bound holds for unequal estimates too."
   ],
   "A2-07": [
     "For each directed edge compare the estimate at its start with the edge cost plus the estimate at its end. A check against true remaining distance alone tests admissibility."
@@ -483,10 +483,10 @@
     "For each directed edge compare the estimate at its start with the edge cost plus the estimate at its end. A check against true remaining distance alone tests admissibility."
   ],
   "A2-10": [
-    "For each directed edge compare the estimate at its start with the edge cost plus the estimate at its end. A check against true remaining distance alone tests admissibility."
+    "Start with $v\\in S_2$. If you replace $h_2(v)$ by $h_1(v)$ in its defining inequality, can the left side increase? Consider equal heuristics before claiming strict inclusion."
   ],
   "A2-11": [
-    "For each directed edge compare the estimate at its start with the edge cost plus the estimate at its end. A check against true remaining distance alone tests admissibility."
+    "Call the scale factor $s$. Each edge with a positive drop in the original estimate gives an upper bound on $s$ through $s(h(u)-h(v))\\le c(u,v)$."
   ],
   "A2-12": [
     "Admissibility bounds remaining cost at each vertex. Consistency also relates neighbouring vertices. Which property would prevent the priority from dropping along a path?",
@@ -497,7 +497,7 @@
     "When $C$ is expanded, check whether $B$ is still waiting. What does the stated reopening rule allow you to change at that point?"
   ],
   "A2-14": [
-    "Write three columns for each candidate. Keep the cost already paid, estimated remaining cost and actual queue priority separate. Mark closed states before considering improvements."
+    "Take a frontier node on an optimal path. Bound its remaining estimate by $24-g$ and compare its priority with that of a goal on the frontier."
   ],
   "A2-15": [
     "Write the modified costs of two consecutive edges and add them. Check which heuristic terms cancel. Then compare two paths sharing both endpoints."
@@ -548,7 +548,7 @@
     "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
   ],
   "A4-08": [
-    "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
+    "Locate the first true value, if there is one. Which values can still follow it? Remember to consider an assignment with no true values."
   ],
   "A4-09": [
     "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
@@ -584,7 +584,7 @@
     "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
   ],
   "A5-09": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "On the two-element example, compare “each predicate has a witness” with “a single witness satisfies both”. Then compare “each element satisfies at least one” with “one predicate holds everywhere”."
   ],
   "A5-10": [
     "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
@@ -645,46 +645,46 @@
     "Call the common multiplier $c$. The three scaled weights must sum to one. Find $c$ before applying it to the requested hypothesis."
   ],
   "A7-06": [
-    "Fix the evidence and make one row per hidden assignment. Multiply the local factors in each row. Sum compatible rows for each query value before normalizing."
+    "Try eliminating the centre of a star before its leaves, then reverse the order. Compare the scopes of the intermediate products."
   ],
   "A7-07": [
-    "Fix the evidence and make one row per hidden assignment. Multiply the local factors in each row. Sum compatible rows for each query value before normalizing."
+    "Condition on the two possible values of $A$. Weight each conditional probability by the chance of that value of $A$."
   ],
   "A7-08": [
-    "List the union of the scopes of the factors containing the eliminated variable. After summing it out, multiply the cardinalities of the remaining distinct variables to size the table."
+    "For each state of $B$, multiply the two entries from that same state. Combine the contributions using the elimination operation in the question."
   ],
   "A7-09": [
-    "Fix the evidence and make one row per hidden assignment. Multiply the local factors in each row. Sum compatible rows for each query value before normalizing."
+    "Start at the terminal nodes. Once an unobserved leaf is removed, check whether its parent still has another child that must remain."
   ],
   "A7-10": [
-    "Fix the evidence and make one row per hidden assignment. Multiply the local factors in each row. Sum compatible rows for each query value before normalizing."
+    "Multiply the prior odds by the two likelihood ratios. If the result is $r$, solve $p/(1-p)=r$ for the requested probability."
   ],
   "A7-11": [
-    "List the union of the scopes of the factors containing the eliminated variable. After summing it out, multiply the cardinalities of the remaining distinct variables to size the table."
+    "Write down every distinct variable appearing in a factor containing $B$. Count assignments before removing $B$ from that list."
   ],
   "A7-12": [
-    "Fix the evidence and make one row per hidden assignment. Multiply the local factors in each row. Sum compatible rows for each query value before normalizing."
+    "Track the scope after summing out a single leaf. Compare that with the union of all factor scopes involving the central variable."
   ],
   "A7-13": [
-    "Fix the evidence and make one row per hidden assignment. Multiply the local factors in each row. Sum compatible rows for each query value before normalizing."
+    "Your prediction must be the same in both columns. For each possible prediction add the probabilities of all cells in which it would be right."
   ],
   "A7-14": [
-    "List the union of the scopes of the factors containing the eliminated variable. After summing it out, multiply the cardinalities of the remaining distinct variables to size the table."
+    "At the first elimination, count the variable being removed as well as its two neighbours. What edge does the resulting factor introduce?"
   ],
   "A7-15": [
     "Fix the evidence and make one row per hidden assignment. Multiply the local factors in each row. Sum compatible rows for each query value before normalizing."
   ],
   "A8-04": [
-    "Make columns for the sample weight and the weight times the event indicator. Compare their column totals rather than counting rows equally."
+    "The denominator should count only draws that survive rejection. Within that set, count those with $H=1$."
   ],
   "A8-05": [
-    "Make columns for the sample weight and the weight times the event indicator. Compare their column totals rather than counting rows equally."
+    "Start at weight $1$ and use the two observed nodes’ conditional probabilities for this particular sampled parent value."
   ],
   "A8-07": [
     "Make columns for the sample weight and the weight times the event indicator. Compare their column totals rather than counting rows equally."
   ],
   "A8-08": [
-    "Make columns for the sample weight and the weight times the event indicator. Compare their column totals rather than counting rows equally."
+    "First find the chance of rejecting one draw. Then use independence to combine three rejections."
   ],
   "A8-09": [
     "Try both values of the variable while leaving the rest fixed. Cancel any factor common to both products before normalizing."
@@ -694,10 +694,10 @@
     "If you multiply the sample size by $k$, the variance of the average falls by a factor of $k$. What happens to its square root?"
   ],
   "A8-11": [
-    "Make columns for the sample weight and the weight times the event indicator. Compare their column totals rather than counting rows equally."
+    "Compute the square of the sum and the sum of the squares separately. Check that the result lies between one and the number of samples."
   ],
   "A8-12": [
-    "Make columns for the sample weight and the weight times the event indicator. Compare their column totals rather than counting rows equally."
+    "For the omitted state, what is the value of its indicator on every possible proposal draw? Consider whether multiplying by weights can change that value."
   ],
   "A8-13": [
     "Make a grid of joint states with positive mass. A single-coordinate update moves within a row or a column. Can you reach every occupied cell?"
@@ -1213,7 +1213,7 @@
     "Replace $|u|=a$ by the two branches $u=a$ and $u=-a$ only when $a\\ge0$. Merge repeated roots at the end."
   ],
   "C1-15": [
-    "Trace the input through one operation at a time. At each stage exclude zero denominators and negative arguments of real square roots before simplifying."
+    "For a proposed output $y$, collect powers of $x$ in $y(x^2+1)=2x+1$. Test whether a real root exists."
   ],
   "C2-03": [
     "Try bounding the absolute value by a positive sequence that approaches zero. For alternating signs, check whether the magnitude shrinks."
@@ -1320,7 +1320,7 @@
     "At a point where the formula changes, form $[f(a+h)-f(a)]/h$ using the actual value at $a$. Compare the limits for positive and negative $h$."
   ],
   "C4-15": [
-    "At a point where the formula changes, form $[f(a+h)-f(a)]/h$ using the actual value at $a$. Compare the limits for positive and negative $h$."
+    "Insert and subtract $f(0)$ in the numerator. To test continuity separately, consider whether changing only $f(0)$ affects the given limit."
   ],
   "C5-02": [
     "The coefficient of $(x-a)^k$ multiplies by $k!$ when you differentiate $k$ times and evaluate at $a$. Which direction are you converting?"
@@ -1376,7 +1376,7 @@
     "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
   ],
   "C6-09": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Count the inputs where the function changes direction. Compare the two one-sided slopes at each zero of the expression inside the absolute value."
   ],
   "C6-10": [
     "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
@@ -2190,7 +2190,7 @@
     "List equally likely elementary outcomes, preserving draw order. Mark the outcomes satisfying any given condition before counting successes."
   ],
   "G8-10": [
-    "Multiply each group mean by its count to recover a total. Check whether any observations are missing or counted twice before combining totals."
+    "The recorded total includes $83$ in place of $38$. Work out how this changes the total, then spread the correction across all $15$ readings."
   ],
   "G8-11": [
     "List equally likely elementary outcomes, preserving draw order. Mark the outcomes satisfying any given condition before counting successes."
@@ -2254,7 +2254,7 @@
     "Write one equation per constraint in the same coordinates. Count independent equations after elimination before subtracting from the ambient dimension."
   ],
   "L1-10": [
-    "Put the vectors in columns and solve the homogeneous system for their coefficients. Pivot columns give independent directions and free variables describe relations."
+    "Separate existence of a decomposition from uniqueness. Which property would fail for two distinct lines through the origin spanning only a plane in three dimensions?"
   ],
   "L1-11": [
     "Vanishing of a polynomial and its consecutive derivatives at a point forces a repeated root. Determine the required factor at each point.",
@@ -2286,7 +2286,7 @@
     "Record the current pivot before each update. The multiplier is the entry to eliminate divided by that pivot. Check for a zero pivot before dividing."
   ],
   "L10-08": [
-    "Record the current pivot before each update. The multiplier is the entry to eliminate divided by that pivot. Check for a zero pivot before dividing."
+    "Count the sign changes from row exchanges. Row additions leave the determinant unchanged, and the triangular determinant is the product of its diagonal entries."
   ],
   "L10-09": [
     "Reduce the augmented matrix alongside the coefficient matrix. A pivot in the last column signals inconsistency. Otherwise count the free unknowns."
@@ -2304,7 +2304,7 @@
     "Subtract the first augmented row from the other two, carrying the right-hand sides along. Compare the cases $t=1$ and $t\\ne1$ before cancelling a factor of $t-1$."
   ],
   "L10-14": [
-    "Record the current pivot before each update. The multiplier is the entry to eliminate divided by that pivot. Check for a zero pivot before dividing."
+    "After the first pivot the trailing block has $5^2$ entries. Repeat for the smaller blocks and count both operations per entry."
   ],
   "L10-15": [
     "Record the current pivot before each update. The multiplier is the entry to eliminate divided by that pivot. Check for a zero pivot before dividing."
@@ -2408,13 +2408,13 @@
     "For attainability try splitting a basis into chains of length at most three. Map each vector to the previous one in its chain and the first to zero."
   ],
   "L13-14": [
-    "Restrict the second map to the image of the first. The dimensions lost are those in the intersection of that image with the second kernel."
+    "Apply the updated matrix to $A^{-1}u$. Then ask how much rank a single outer product can remove."
   ],
   "L13-15": [
     "Restrict the second map to the image of the first. The dimensions lost are those in the intersection of that image with the second kernel."
   ],
   "L14-04": [
-    "Record the current pivot before each update. The multiplier is the entry to eliminate divided by that pivot. Check for a zero pivot before dividing."
+    "To undo a row permutation, compare $P^{-1}$ with $P$. Test a cycle taking the first row to the second, the second to the third and the third to the first."
   ],
   "L14-05": [
     "Record the current pivot before each update. The multiplier is the entry to eliminate divided by that pivot. Check for a zero pivot before dividing."
@@ -2432,13 +2432,13 @@
     "Record the current pivot before each update. The multiplier is the entry to eliminate divided by that pivot. Check for a zero pivot before dividing."
   ],
   "L14-11": [
-    "Record the current pivot before each update. The multiplier is the entry to eliminate divided by that pivot. Check for a zero pivot before dividing."
+    "Write the determinant of each leading block as a product of successive pivots. Taking ratios of adjacent determinants isolates each new pivot."
   ],
   "L14-12": [
     "Record the current pivot before each update. The multiplier is the entry to eliminate divided by that pivot. Check for a zero pivot before dividing."
   ],
   "L14-13": [
-    "Record the current pivot before each update. The multiplier is the entry to eliminate divided by that pivot. Check for a zero pivot before dividing."
+    "Use symmetry to compare the two triangular factors after extracting the diagonal of $U$. Positive definiteness makes the pivots positive."
   ],
   "L14-14": [
     "Record the current pivot before each update. The multiplier is the entry to eliminate divided by that pivot. Check for a zero pivot before dividing."
@@ -2501,7 +2501,7 @@
     "Put the vectors in columns and solve the homogeneous system for their coefficients. Pivot columns give independent directions and free variables describe relations."
   ],
   "L2-14": [
-    "Put the vectors in columns and solve the homogeneous system for their coefficients. Pivot columns give independent directions and free variables describe relations."
+    "Look for one common eigenvector of the Gram matrix with all coordinates equal. How does the matrix act on vectors whose coordinates sum to zero?"
   ],
   "L2-15": [
     "Put the vectors in columns and solve the homogeneous system for their coefficients. Pivot columns give independent directions and free variables describe relations."
@@ -2540,7 +2540,7 @@
     "Use $\\operatorname{tr}(AB)=\\operatorname{tr}(BA)$. Compare the trace of the difference with the trace required by the proposed equation."
   ],
   "L4-05": [
-    "Apply the matrix to a vector with matching blocks. Write a separate equation for each output block and preserve the order of every matrix product."
+    "In the block row, pair $A$ with the upper block and $B$ with the lower block. Keep the factor from the row on the left."
   ],
   "L4-07": [
     "Apply the matrix to a vector with matching blocks. Write a separate equation for each output block and preserve the order of every matrix product."
@@ -2598,7 +2598,7 @@
     "Write the input as a fitted vector in the target space plus a residual perpendicular to each basis vector. Dot products give equations for the fitted coefficients."
   ],
   "L5-13": [
-    "Write the input as a fitted vector in the target space plus a residual perpendicular to each basis vector. Dot products give equations for the fitted coefficients."
+    "Write each projector as the outer product of a unit direction vector with itself. Count the inner products left after multiplying $2k$ alternating projectors."
   ],
   "L5-14": [
     "For a unit vector $x$, write $x^TPx$ as the squared length of its projection. Bound the two projected lengths separately before subtracting."
@@ -2634,13 +2634,13 @@
     "A planar rotation contributes two copies of the cosine to the trace. Account separately for any fixed axis before inferring the angle."
   ],
   "L6-13": [
-    "Use $Q^TQ=I$ inside a dot product. What happens to lengths and angles when both vectors are transformed by $Q$?"
+    "Write the trace as $a\\cos t+b\\sin t$. Compare it with the dot product of $(a,b)$ and a unit vector."
   ],
   "L6-14": [
     "Use $Q^TQ=I$ inside a dot product. What happens to lengths and angles when both vectors are transformed by $Q$?"
   ],
   "L6-15": [
-    "Use $Q^TQ=I$ inside a dot product. What happens to lengths and angles when both vectors are transformed by $Q$?"
+    "Expand the squared norm of the average applied to $x$. For the equality case, ask when two vectors of equal length have an average of that same length."
   ],
   "L7-01": [
     "Rewrite $P^3$ as $P^2P$. Repeat the same substitution one power at a time before applying the matrix to the vector."
@@ -3725,7 +3725,7 @@
     "Write the transformation as subtracting a reference point and dividing by a spread. Identify the data used to estimate both quantities."
   ],
   "Mixed-127": [
-    "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
+    "For each allowed pair $(p,q)$, check which conclusions are forced. Each free conclusion doubles the number of completions."
   ],
   "Mixed-128": [
     "If $k$ values qualify, reserve three rows for each. Every other distinct value of $A$ still needs at least one row. Compare this lower bound with the row budget."
@@ -3979,7 +3979,7 @@
     "Use one whole job as the unit. Convert each individual time into a fraction of the job per hour or day. Split the timeline where the active workers or pipes change."
   ],
   "Mock01-Q11": [
-    "Draw disjoint cells. Start with the deepest overlap and subtract it from each larger region that contains it. Every cell must have nonnegative mass."
+    "If $p=P(B)$, the chance that only $A$ occurs is $P(A)(1-p)$. Write the corresponding term for only $B$ before adding."
   ],
   "Mock01-Q12": [
     "If the interval has expected count $m$, the weight for count $k$ is $e^{-m}m^k/k!$. For a conditional question divide by the total weight of the allowed counts."
@@ -4944,7 +4944,7 @@
     "Keep separate columns for values and their squares. Variance is the weighted average of the squares minus the square of the weighted average, with weights summing to one."
   ],
   "P8-06": [
-    "Multiply each group mean by its count to recover a total. Check whether any observations are missing or counted twice before combining totals."
+    "Only one measurement changes. Compute the difference between the correct and recorded entries, then divide that difference by $20$ to find the change in the mean."
   ],
   "P8-07": [
     "Write the sorted observations in reverse before applying the negative multiplier. Track what happens to the center and to distances from it separately."

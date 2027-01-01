@@ -4,3 +4,5 @@ dist/
 
 /review/
 /scripts/__pycache__/
+/.quality/
+/tests/lab/__pycache__/

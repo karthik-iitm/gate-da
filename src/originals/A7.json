@@ -110,7 +110,7 @@
     "skill": "Factor product",
     "level": 3,
     "marks": 2,
-    "prompt": "Binary B is eliminated from two factors. For fixed $A=a,C=c$ the entries of $f(a,B)$ are $(2,5)$ and those of $g(B,c)$ are $(3,4)$, both in state order $0,1$. What is the resulting entry at $(a,c)$?",
+    "prompt": "In sum-product variable elimination, the only factors involving a binary variable $B$ are $f(A,B)$ and $g(B,C)$. At $A=a$ and $C=c$, their entries in state order $B=0,1$ are $(2,5)$ and $(3,4)$, respectively. What is the entry at $(a,c)$ in the factor obtained by eliminating $B$?",
     "options": [],
     "answer": "26",
     "solution": "The terms for the two states are $2(3)$ and $5(4)$. Summing them gives $26$. Multiplying separate row sums would include mismatched states.",

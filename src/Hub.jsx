@@ -1,5 +1,5 @@
 import Appearance from "./Appearance";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   Layers,
   LayoutDashboard,
@@ -38,7 +38,7 @@ import Home from "./Home";
 
 import { Catalogue, Scorecard, scoreExam, bankFor, papers as mockPapers, getPaper } from "./Mocks";
 const testsEnabled = mockPapers.length > 0;
-const questionIds = new Set(Q.map((q) => q.id));
+const byId = new Map(Q.map(q => [q.id,q]));
 const routes = {
   Home: House,
   Dashboard: LayoutDashboard,
@@ -76,9 +76,21 @@ function Hub() {
     [now, tick] = useState(0),
     [result, R] = useState(0),
     [idx, I] = useState(0);
-  useEffect(() => {
+  const snapshot = useRef();
+  function loadProgress() {
     try {
-      const stored = JSON.parse(localStorage.getItem(key)) || {};
+      const raw = localStorage.getItem(key);
+      const stored = raw === null ? {} : JSON.parse(raw);
+      const object = x => !!x && typeof x === "object" && !Array.isArray(x);
+      if (!object(stored)) throw new Error("Invalid progress record");
+      if (!Array.isArray(stored.group)) delete stored.group;
+      if (!Array.isArray(stored.log)) stored.log = [];
+      if (!object(stored.checks)) stored.checks = {};
+      if (!object(stored.drills)) stored.drills = {};
+      if (stored.mockExam && !Number.isFinite(stored.mockExam.end)) delete stored.mockExam;
+      if (!Array.isArray(stored.mockHistory)) stored.mockHistory = [];
+      stored.mockHistory = stored.mockHistory.filter(x => object(x) &&
+        Number.isFinite(x.score) && object(x.breakdown) && object(x.answers));
       for (const { id } of Q)
         if (stored[id]) {
           delete stored[id].stage;
@@ -88,7 +100,7 @@ function Hub() {
       if (!stored.currentId && Number.isInteger(stored.position))
         stored.currentId = Q[stored.position - 12]?.id;
       stored.log = (stored.log || []).filter((entry) =>
-        questionIds.has(entry.id),
+        byId.has(entry?.id),
       );
       // Older attempts saved a position in the original subject-grouped order.
       if(stored.mockPractice) {
@@ -96,7 +108,7 @@ function Hub() {
         delete stored.mockPractice;
       }
       for (const attempt of [...Object.values(stored.drills || {}), stored.mockExam]) {
-        if (!attempt) continue;
+        if (!object(attempt)) continue;
         const mockBank = bankFor(attempt.paperId);
         const id = attempt.currentId ?? (attempt.paperId
           ? mockBank[attempt.i]?.[0]
@@ -114,12 +126,22 @@ function Hub() {
         }
         stored.pdsaOrderVersion = 1;
       }
+      snapshot.current = raw;
       set(stored);
+      warn(false);
     } catch {
+      snapshot.current = undefined;
       warn(true);
     }
+  }
+  useEffect(() => {
+    loadProgress();
     function sync() {
-      const next = decodeURIComponent(location.hash.slice(1)) || "Home";
+      let next;
+      try { next = decodeURIComponent(location.hash.slice(1)); } catch { next = ""; }
+      if (!Object.hasOwn(routes, next) && !S.some(([id]) => next === "Syllabus-" + id) &&
+          !["Practice-mixed","Solve","Scorecard","MockPractice","Review","Exam"].includes(next))
+        next = "Home";
       route(
         !testsEnabled && ["Tests", "Exam", "Review"].includes(next)
           ? "Home"
@@ -132,7 +154,9 @@ function Hub() {
     sync();
     window.addEventListener("hashchange", sync);
     function onReset(event) {
-      if (event.key === key && event.newValue === null) location.reload();
+      if (event.key !== key && event.key !== null) return;
+      if (event.newValue === null) location.reload();
+      else loadProgress();
     }
     window.addEventListener("storage", onReset);
     return () => {
@@ -149,12 +173,22 @@ function Hub() {
   }
   function save(patch) {
     const next = { ...d, ...patch, pdsaOrderVersion: 1 };
-    set(next);
     try {
-      localStorage.setItem(key, JSON.stringify(next));
+      // A blocked or unreadable save must never be overwritten by an empty session.
+      if (snapshot.current !== undefined) {
+        if (localStorage.getItem(key) !== snapshot.current) {
+          loadProgress();
+          return;
+        }
+        const raw = JSON.stringify(next);
+        localStorage.setItem(key, raw);
+        snapshot.current = raw;
+        warn(false);
+      }
     } catch {
       warn(true);
     }
+    set(next);
   }
   const { log = [], checks = {}, mockHistory: tests = [] } = d;
   const test = d.mockExam, paper = getPaper(test ? test.paperId : d.selectedPaper);
@@ -533,7 +567,7 @@ function Hub() {
             ? d.group
             : defaultGroup(current).map((x) => x.id)
         )
-          .map((id) => Q.find((q) => q.id === id))
+          .map(id => byId.get(id))
           .filter(Boolean);
         return (
           <Practice
@@ -760,6 +794,7 @@ function Hub() {
         <button
           className="mobile"
           aria-label="Toggle menu"
+          aria-expanded={menu}
           onClick={() => toggle(!menu)}
         >
           <Menu />
@@ -796,6 +831,9 @@ function Hub() {
           </small>
           <Appearance />
         </div>
+        {fail && <p className="saveWarning" role="alert">
+          Progress may not be saved. Keep this tab open and check your browser’s storage settings.
+        </p>}
         <h1>{title}</h1>
         {test && page !== "Exam" && (
           <button className="bar" onClick={() => show("Exam")}>

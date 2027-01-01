@@ -8,7 +8,7 @@
     "options": [
       "$\\{H,TH,TTH\\}$",
       "All eight strings of length three.",
-      "$\\{H,T,HH,HT,TH,TT\\}$",
+      "$\\{H,T,HH,$ $HT,TH,TT\\}$",
       "$\\{H,TH,TTH,TTT\\}$"
     ],
     "answer": "D",

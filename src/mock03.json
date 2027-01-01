@@ -271,7 +271,7 @@
       "marks": 1,
       "level": 2,
       "topicCode": "A5",
-      "prompt": "Which formula negates $\\forall x\\,\\exists y\\,R(x,y)$?",
+      "prompt": "Let $R(x,y)$ mean that student $x$ has read book $y$. The variables $x$ and $y$ range over students and books respectively. Which formula says that at least one student has read no books?",
       "options": [
         "$\\forall y\\,\\exists x\\,R(x,y)$",
         "$\\exists x\\,\\forall y\\,\\neg R(x,y)$",
@@ -280,8 +280,8 @@
       ],
       "format": "MCQ",
       "answer": "B",
-      "solution": "Move the negation through one quantifier at a time. First $\\neg\\forall x\\,\\exists y\\,R(x,y)$ becomes $\\exists x\\,\\neg\\exists y\\,R(x,y)$. Thus there must be a single $x$ for which every $y$ fails, giving $\\exists x\\,\\forall y\\,\\neg R(x,y)$.",
-      "pitfall": "Changing only the outer quantifier"
+      "solution": "Choose one student $x$ who satisfies the condition. For that same student, every book $y$ must satisfy $\\neg R(x,y)$. This gives $\\exists x\\,\\forall y\\,\\neg R(x,y)$.\n\nThe weaker statement $\\exists x\\,\\exists y\\,\\neg R(x,y)$ only says that some student has missed at least one book.",
+      "pitfall": "Confusing having read no books with having missed one book"
     },
     {
       "id": "Mock03-Q18",

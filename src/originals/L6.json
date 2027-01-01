@@ -90,7 +90,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Complex spectrum",
-    "prompt": "Which number cannot be an eigenvalue of a real orthogonal matrix of any order?",
+    "prompt": "Allowing complex eigenvalues, which number cannot be an eigenvalue of any real orthogonal matrix?",
     "options": [
       "$1$",
       "$2$",

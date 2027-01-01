@@ -145,7 +145,7 @@
     "skill": "Dominance",
     "level": 4,
     "marks": 2,
-    "prompt": "On a fixed search tree, $g(v)$ is the path cost to node $v$ and $C^*$ is the optimal goal cost. Two admissible heuristics satisfy $h_2(v)\\ge h_1(v)$ at every node. Define $$S_i=\\{v:g(v)+h_i(v)<C^*\\}.$$Which relation is guaranteed?",
+    "prompt": "On a fixed search tree, $g(v)$ is the path cost to node $v$ and $C^*$ is the optimal goal cost. Two admissible heuristics satisfy $h_2(v)\\ge h_1(v)$ at every node. Define $$S_i=\\{v:g(v)+h_i(v)<C^*\\}.$$ Which relation is guaranteed?",
     "options": [
       "$S_2\\subseteq S_1$",
       "$S_1=S_2$",

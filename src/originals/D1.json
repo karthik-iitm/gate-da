@@ -161,7 +161,7 @@
     "level": 4,
     "marks": 2,
     "skill": "Dictionary keys",
-    "prompt": "In Python $3$, after the loop, which expressions are true?\n`d = {}\nfor x in (1, True, 1.0, 0, False):\n    d[x] = d.get(x, 0) + 1`",
+    "prompt": "In Python $3$, after the loop, which expressions are true?\n`d = {}\nfor x in (\n    1, True, 1.0, 0, False\n):\n    d[x] = d.get(x, 0) + 1`",
     "options": [
       "`len(d) == 2`",
       "`d[True] == 1`",

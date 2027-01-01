@@ -119,13 +119,13 @@
     "skill": "Nonsmooth extrema",
     "prompt": "For $f(x)=\\lvert x^2-1\\rvert$, which claims hold?",
     "options": [
-      "Zero is a strict local maximum.",
-      "Both $\\pm1$ are global minimizers.",
+      "$f$ has a strict local maximum at $x=0$.",
+      "Both $x=-1$ and $x=1$ are global minimizers.",
       "The derivative exists everywhere.",
-      "There are exactly three local extrema on $\\mathbb R$."
+      "Exactly three distinct inputs are local maximizers or local minimizers."
     ],
     "answer": "ABD",
-    "solution": "Inside $(-1,1)$ the graph is $1-x^2$, peaking at zero. Outside it follows $x^2-1$. The junctions are corners with value zero, and no other turns occur.",
+    "solution": "For $|x|<1$ the graph is $1-x^2$, with a strict local maximum at $x=0$. For $|x|>1$ it follows $x^2-1$. At $x=\\pm1$ the two pieces meet at zero, the least possible absolute value. Both junctions are corners, so the derivative fails to exist there. There are three extremizing inputs but only two distinct extremal values, $0$ and $1$.",
     "pitfall": "Ignoring nondifferentiable candidates"
   },
   {

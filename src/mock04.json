@@ -763,7 +763,7 @@
       "marks": 2,
       "level": 3,
       "topicCode": "B3",
-      "prompt": "In the relation Enrolled(student, course), the tuples are $(a,X),(a,Y),(b,X),(c,Y),(c,X),(c,Z)$. The unary relation Required(course) contains $X$ and $Y$. Which students appear in the relational division of Enrolled by Required?",
+      "prompt": "In the relation Enrolled(student, course), the tuples are $(a,X)$, $(a,Y)$, $(b,X)$, $(c,Y)$, $(c,X)$, $(c,Z)$. The unary relation Required(course) contains $X$ and $Y$. Which students appear in the relational division of Enrolled by Required?",
       "options": [
         "All three",
         "a and c",
@@ -972,12 +972,12 @@
       "marks": 2,
       "level": 3,
       "topicCode": "C2",
-      "prompt": "Evaluate $\\lim_{x\\to0}(1-\\cos(3x))/x^2$.",
+      "prompt": "Evaluate the limit $\\displaystyle\\lim_{x\\to 0}\\frac{\\sqrt{1+9x}-1}{\\sin x}$, with angles measured in radians.",
       "options": [],
       "format": "NAT",
       "answer": "4.5",
-      "solution": "The expansion $\\cos(3x)=1-9x^2/2+O(x^4)$ leaves $9x^2/2$ as the leading numerator term. The limit is $9/2=4.5$.",
-      "pitfall": "Forgetting to square the frequency"
+      "solution": "Rationalizing turns the numerator into $(1+9x)-1=9x$. For nonzero $x$ near zero the expression becomes $$\\frac{9}{\\sqrt{1+9x}+1}\\cdot\\frac{x}{\\sin x}.$$ The first factor approaches $9/2$. The second approaches $1$ by the standard sine limit in radians. Their product approaches $4.5$.",
+      "pitfall": "Dropping the conjugate in the denominator"
     },
     {
       "id": "Mock04-Q64",
