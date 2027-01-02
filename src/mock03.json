@@ -242,7 +242,7 @@
       "marks": 1,
       "level": 3,
       "topicCode": "A2",
-      "prompt": "Which properties hold for a consistent heuristic with zero goal value on a finite graph with nonnegative costs and a reachable goal from every node?",
+      "prompt": "Which properties hold for a nonnegative consistent heuristic with zero goal value on a finite graph with nonnegative costs and a reachable goal from every node?",
       "options": [
         "Path cost plus heuristic never decreases along a path.",
         "It is admissible.",

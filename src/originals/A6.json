@@ -12,7 +12,7 @@
       "$A\\perp B$"
     ],
     "answer": "A",
-    "solution": "B is a noncollider on the chain. Conditioning on B blocks the only path from A to C. Direct edges do not imply independence.",
+    "solution": "B is a noncollider on the chain. Conditioning on B blocks the only path from A to C. To disprove the other guarantees, take a fair bit $A$ and copy it along the chain so $A=B=C$. This rules out both marginal independences. For the conditional claim about $B,C$ given $A$, instead draw $B$ independently of $A$ and set $C=B$. The two still agree perfectly within each value of $A$.",
     "pitfall": "Dropping the conditioning variable",
     "figure": {
       "path": "illustrations/A6-01.svg",
@@ -47,7 +47,7 @@
       "The joint factors as $P(B)P(A\\mid B)P(C\\mid B)$."
     ],
     "answer": "BD",
-    "solution": "B is a common cause. Conditioning on it separates its children. The child distributions may ignore B, so marginal dependence is possible but not compulsory.",
+    "solution": "The parent sets give $P(B)P(A\\mid B)P(C\\mid B)$. Both arrows leave B, making it a common cause. Conditioning on it separates its children. The child distributions may ignore B, so marginal dependence is possible but not compulsory.",
     "pitfall": "Reading an open path as forced dependence",
     "figure": {
       "path": "illustrations/A6-03.svg",
@@ -212,7 +212,7 @@
       "$X\\perp Z\\mid Y,W$"
     ],
     "answer": "ACD",
-    "solution": "The hypothesis says $P(x\\mid y,z,w)=P(x\\mid w)$. Summing against $P(z\\mid y,w)$ leaves the right side unchanged because these weights sum to one. The same argument works after exchanging $Y$ and $Z$.\n\nMarginalizing either member of the pair gives both individual independences. Conditioning on Y still leaves the same law for X. No factorization between Y and Z is required.",
+    "solution": "The hypothesis says $P(x\\mid y,z,w)=P(x\\mid w)$. Summing against $P(z\\mid y,w)$ leaves the right side unchanged because these weights sum to one. The same argument works after exchanging $Y$ and $Z$.\n\nMarginalizing either member of the pair gives both individual independences. Conditioning on Y still leaves the same law for X. For example, take independent fair bits $X,W,Y$ and copy $Y$ to $Z$ with probability $0.9$, flipping it otherwise. All joint assignments have positive probability and the premise holds, yet $Y,Z$ agree more often than independent fair bits would.",
     "pitfall": "Assuming the pair must be internally independent"
   },
   {

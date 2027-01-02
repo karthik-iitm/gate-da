@@ -153,7 +153,7 @@
       "$9$"
     ],
     "answer": "B",
-    "solution": "D is reached at $2$ before E at $4$. D generates F with cost $11$, while E could reach it at $5$. The loss is $11-5=6$.",
+    "solution": "C and D tie at cost $2$. Even if C is removed first, it puts E on the frontier at cost $4$, so D is removed before E. D generates F with cost $11$, while E could reach it at $5$. The loss is $11-5=6$.",
     "pitfall": "Testing a weighted goal at generation",
     "figure": {
       "path": "illustrations/A1-10.svg",
@@ -176,7 +176,7 @@
     "skill": "Depth-limited search",
     "level": 4,
     "marks": 2,
-    "prompt": "A depth-limited depth-first search (DFS) checks for a goal before applying the cutoff. It never expands a node at the limit. Which claims hold for a finitely branching tree?",
+    "prompt": "The root has depth zero and the limit is a nonnegative integer. A depth-limited depth-first search (DFS) checks for a goal before applying the cutoff. It never expands a node at the limit. Which claims hold for a finitely branching tree?",
     "options": [
       "A finite nonnegative limit ensures termination.",
       "A cutoff proves that no goal exists deeper.",

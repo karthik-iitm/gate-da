@@ -153,7 +153,7 @@
     "prompt": "Five propositions are arranged on a cycle. Adjacent propositions cannot both be true. How many assignments satisfy the restriction? Include the all-false assignment.",
     "options": [],
     "answer": "11",
-    "solution": "At most two vertices can be true. There is one empty choice and five singleton choices. Of $\\binom52=10$ pairs, five are adjacent. The total is $1+5+5=11$.",
+    "solution": "Each true position must be followed by a distinct false position around the cycle. Three true positions would therefore require at least six positions. There is one empty choice and five singleton choices. Of $\\binom52=10$ pairs, five are adjacent. The total is $1+5+5=11$.",
     "pitfall": "Ignoring the closing edge"
   },
   {
@@ -169,7 +169,7 @@
       "$K$ has a satisfying assignment."
     ],
     "answer": "ABC",
-    "solution": "P forces Q, contradicting its negation. There are no countermodels to either conclusion about R. Removing P allows both false, removing the rule allows only P true among P and Q, and removing the last premise allows both true.",
+    "solution": "P forces Q, contradicting its negation. There are no countermodels to either conclusion about R. Removing P allows both false, removing the rule allows P true and Q false, and removing the last premise allows both true.",
     "pitfall": "Assuming an inconsistent theory entails nothing"
   },
   {

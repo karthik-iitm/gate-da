@@ -24,7 +24,7 @@
     "Scaling a nonzero direction does not change the ratio. Fix the within-class quadratic form at one and compare the resulting stationary equation with an eigenvalue problem."
   ],
   "2024-Q24": [
-    "Trace one trail at a time. A node with two incoming arrows along the trail needs evidence at itself or a descendant. At other internal nodes, observation blocks the trail."
+    "Draw the arrows into $W$ and out to $X,Y$. Which path has $W$ as a common effect, and on which paths does it act as a common cause or intermediate step?"
   ],
   "2024-Q26": [
     "A subset claim fails when a tuple appears in the first result and not the second. Compare the projected attributes before forming that difference."
@@ -68,7 +68,7 @@
     "Mark where each input to a ReLU changes sign. Between adjacent breakpoints replace every inactive unit by zero and every active unit by its input."
   ],
   "2024-Q44": [
-    "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
+    "Record only the first expansion of each distinct state. For BFS, compare the last new state in each layer with the next state visited by recursive DFS."
   ],
   "2024-Q46": [
     "Start with $VW$ and use the rule for $V$. Can the resulting attributes trigger the two rules requiring $WX$? Check separately whether any rule can supply $U$."
@@ -210,7 +210,7 @@
     "Mark where each input to a ReLU changes sign. Between adjacent breakpoints replace every inactive unit by zero and every active unit by its input."
   ],
   "2025-Q43": [
-    "At a MAX node update the lower bound after each child. At a MIN node update the upper bound. Pass both bounds down and mark the point where the interval closes."
+    "In the first tree compare $x$ with the left payoff. In the second, write the left MIN value as a function of $y$ before comparing it with the first payoff under E. Include equality in both comparisons."
   ],
   "2025-Q44": [
     "Record each entry as $(g,h,g+h)$. When a cheaper route appears, check whether the old entry is still waiting or has already been expanded.",
@@ -298,7 +298,7 @@
     "Draw the four parts separated by three dividers. To require each part to be positive, first put one unit in each part and distribute the remainder."
   ],
   "2026-Q24": [
-    "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
+    "Try making $Y$ true while $X$ is false. Would this contradict the definition of entailment? Compare that case with $X$ true and $Y$ false."
   ],
   "2026-Q25": [
     "Preorder places a root before its descendants. Inorder separates its two subtrees at the root. Apply the same constraints inside each subtree."
@@ -313,7 +313,7 @@
     "Differentiate only the loss for the selected training example. Evaluate the gradient at the current parameter before subtracting the learning-rate-scaled update."
   ],
   "2026-Q30": [
-    "Work one level above the leaves first. Replace each sibling group by the value chosen by the player moving there before moving up another level."
+    "Write the worst payoff MAX could receive under each strategy. Compare those guarantees and report the strategy label, not the payoff."
   ],
   "2026-Q32": [
     "With $m$ child pointers an internal node separates $m$ ordered ranges. Count the gaps between ranges before writing the byte constraint."
@@ -365,7 +365,7 @@
     "Draw a table with actual classes as rows and predicted classes as columns. For each requested rate, circle its denominator before counting correct cases."
   ],
   "2026-Q48": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "For a mixed predicate, compare the truth of the universal and existential claims. Then try a predicate true everywhere. Is there still a witness to its negation?"
   ],
   "2026-Q49": [
     "Trace each algorithm with two counters. Increment the comparison count even when a comparison finds the pair in order. Check when the stated stopping rule first applies."
@@ -429,40 +429,40 @@
     "Write the first number as $10a+b$. Split the next number into the cases $b<9$ and $b=9$ before comparing the digits."
   ],
   "A1-04": [
-    "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
+    "At B, which outgoing neighbour would a recursive call enter first? Return to A only when that branch finishes."
   ],
   "A1-05": [
-    "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
+    "When the first depth-four node reaches the front, which levels have already left the queue? Does testing that node generate children?"
   ],
   "A1-06": [
-    "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
+    "Compare the direct cost to B with the cost through C. Use the cheaper entry when relaxing the edge to D."
   ],
   "A1-07": [
     "Write down the stack immediately after expanding $A$, with the most recently pushed neighbour on the right. Pop that neighbour and add its unseen successors before the third pop."
   ],
   "A1-08": [
-    "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
+    "Draw one row per depth limit. In each row count every level from the root through that limit, including the last level."
   ],
   "A1-09": [
-    "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
+    "Suppose a goal costs C. If every edge costs at least $\\epsilon$, how many edges can a path costing at most C contain? Why does finite branching matter?"
   ],
   "A1-10": [
-    "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
+    "C and D can tie. In either order, compare D’s removal cost with E’s. Which parent can generate F first?"
   ],
   "A1-11": [
     "Count the nodes initially waiting at depth $4$. For each expansion, subtract the node removed and add its children."
   ],
   "A1-12": [
-    "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
+    "Try a tree with a goal at the limit on the left and a shallower goal on the right. What does left-first DFS test before it cuts off?"
   ],
   "A1-13": [
-    "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
+    "After the next zero-cost edge, is there ever a tie with the goal? Would a set of visited states filter out a new chain state?"
   ],
   "A1-14": [
-    "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
+    "At layer two, count the distinct paths from the root and the distinct endpoints. How does each count change at the next layer?"
   ],
   "A1-15": [
-    "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
+    "When A considers C directly, which earlier visit blocks the move? Compare how many more edges each route allows from C."
   ],
   "A2-04": [
     "Greedy search compares the two estimates directly. For A*, add the cost of the edge from $A$ to each candidate’s estimate."
@@ -471,7 +471,7 @@
     "Separate the horizontal displacement from the vertical displacement. Can a single legal move reduce both?"
   ],
   "A2-06": [
-    "Test each combination when both estimates equal the same positive true cost. Then check whether the bound holds for unequal estimates too."
+    "Let the true remaining cost be $C$. If each estimate lies in $[0,C]$, what upper bounds can you prove for the maximum and the average?"
   ],
   "A2-07": [
     "For each directed edge compare the estimate at its start with the edge cost plus the estimate at its end. A check against true remaining distance alone tests admissibility."
@@ -500,109 +500,109 @@
     "Take a frontier node on an optimal path. Bound its remaining estimate by $24-g$ and compare its priority with that of a goal on the frontier."
   ],
   "A2-15": [
-    "Write the modified costs of two consecutive edges and add them. Check which heuristic terms cancel. Then compare two paths sharing both endpoints."
+    "Add the transformed costs along a path. After the intermediate terms cancel, which term stays constant even when you compare different endpoints?"
   ],
   "A3-05": [
-    "At a MAX node update the lower bound after each child. At a MIN node update the upper bound. Pass both bounds down and mark the point where the interval closes."
+    "Begin with one root. How many times do you multiply the level size by three before reaching the terminal positions? Count only that final level."
   ],
   "A3-06": [
-    "Work one level above the leaves first. Replace each sibling group by the value chosen by the player moving there before moving up another level."
+    "Write the two branch minima before each change. For a change to improve the root, which minimum must exceed the original guarantee?"
   ],
   "A3-07": [
-    "At a MAX node update the lower bound after each child. At a MIN node update the upper bound. Pass both bounds down and mark the point where the interval closes."
+    "Compare the first payoff in the middle branch with the guarantee already available to MAX. Could a large second payoff force MIN to give MAX more?"
   ],
   "A3-08": [
-    "At a MAX node update the lower bound after each child. At a MIN node update the upper bound. Pass both bounds down and mark the point where the interval closes."
+    "Count both leaves of the first branch, then carry its guarantee to each remaining MIN node. Check whether each first leaf alone rules out an improvement."
   ],
   "A3-09": [
-    "At a MAX node update the lower bound after each child. At a MIN node update the upper bound. Pass both bounds down and mark the point where the interval closes."
+    "Imagine two moves with the same backed-up value. Swap them, then consider how finding a strong bound earlier affects pruning elsewhere."
   ],
   "A3-10": [
     "Work one level above the leaves first. Replace each sibling group by the value chosen by the player moving there before moving up another level."
   ],
   "A3-11": [
-    "At a MAX node update the lower bound after each child. At a MIN node update the upper bound. Pass both bounds down and mark the point where the interval closes."
+    "How many leaves must you inspect to certify the minimum in the first branch? Once that value is known, what single observation could rule out a competing branch?"
   ],
   "A3-12": [
-    "Work one level above the leaves first. Replace each sibling group by the value chosen by the player moving there before moving up another level."
+    "Treat cutoff evaluations as terminal payoffs in a smaller tree. Does solving that tree exactly imply that its ranking of moves is correct for the full game?"
   ],
   "A3-13": [
-    "Work one level above the leaves first. Replace each sibling group by the value chosen by the player moving there before moving up another level."
+    "Make two columns for each action, one for the lower payoff and one for the arithmetic mean. Compare the best entries in the two columns."
   ],
   "A3-14": [
-    "At a MAX node update the lower bound after each child. At a MIN node update the upper bound. Pass both bounds down and mark the point where the interval closes."
+    "Classify the four payoffs by whether they exceed the left branch’s guarantee. If one high payoff appears first, how many high payoffs remain among the three unseen leaves?"
   ],
   "A3-15": [
-    "At a MAX node update the lower bound after each child. At a MIN node update the upper bound. Pass both bounds down and mark the point where the interval closes."
+    "Try completing the unknown leaves twice, first with both above $5$ and then with one below zero. In either case can MIN’s value beat the existing MAX guarantee?"
   ],
   "A4-04": [
-    "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
+    "Apply De Morgan’s law to the negated disjunction. Which literal acquires a double negation?"
   ],
   "A4-05": [
     "The two sides of the outer AND must both hold. For the remaining pair, list all four truth assignments and cross out any that fail the OR."
   ],
   "A4-06": [
-    "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
+    "With $R$ false, which value of $Q$ would break the second implication? Repeat the test on the first implication with the surviving value of $Q$."
   ],
   "A4-07": [
-    "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
+    "In $\\neg P\\lor(Q\\land R)$, distribute the same literal across both members of the conjunction. Check your result when $P$ is false."
   ],
   "A4-08": [
     "Locate the first true value, if there is one. Which values can still follow it? Remember to consider an assignment with no true values."
   ],
   "A4-09": [
-    "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
+    "For each value of $P$, mark which clause is already satisfied. Can you set both $Q$ and $R$ false? Try setting just $Q$ true to test the other claims."
   ],
   "A4-10": [
-    "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
+    "Write the two allowed triples in the order $P,Q,R$. A candidate must pass both rows, even if it is true on the first."
   ],
   "A4-11": [
-    "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
+    "How many false neighbours must separate consecutive true positions around the cycle? For pairs of true positions, remember that the last and first positions are adjacent."
   ],
   "A4-12": [
-    "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
+    "Try satisfying all three premises before assigning $R$. If no model exists, can either claim about $R$ have a countermodel? Then drop one premise at a time."
   ],
   "A4-13": [
     "Write the truth table with identical inputs. Then test what you can build by feeding the output back into another copy of the gate."
   ],
   "A4-14": [
-    "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
+    "If a group contains $k$ assignments, how many distinct unordered pairs can you make within it? Apply the count separately to each truth value."
   ],
   "A4-15": [
-    "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
+    "Combine the two results with OR to express the existence of a working choice. Does that same result force both choices to work?"
   ],
   "A5-04": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "A failure of the outer universal statement needs just one failing $x$. What must happen for that $x$ so that no choice of $y$ succeeds?"
   ],
   "A5-06": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "Draw a two-by-two relation table with exactly one full column and all other entries empty. Check the diagonal and whether each column needs a witness."
   ],
   "A5-07": [
     "Put brackets around the formula controlled by each quantifier. A variable name can be bound inside those brackets yet free elsewhere."
   ],
   "A5-08": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "For a failing $y$ to count against $x$, it must also satisfy $y<x$. Check the strict boundary and the case where there is no smaller $y$."
   ],
   "A5-09": [
     "On the two-element example, compare “each predicate has a witness” with “a single witness satisfies both”. Then compare “each element satisfies at least one” with “one predicate holds everywhere”."
   ],
   "A5-10": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "Test each formula on a two-element domain, first with $P$ false everywhere and then with $P$ true everywhere. Remember that two quantified names may denote the same element."
   ],
   "A5-11": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "In a three-column row, count the possible subsets of marked cells and exclude the empty subset. Can the next row choose independently?"
   ],
   "A5-12": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "Suppose $f(a)=f(b)$. Under the two-application condition, what happens if you apply $f$ again? For the fixed-point claim, test a constant map on two elements."
   ],
   "A5-13": [
-    "Start at a vertex and follow outgoing arrows. On a finite domain some vertex must recur. Which cycle lengths do the two restrictions forbid?"
+    "Try a directed triangle, then add an outside vertex pointing into it. Separately test a directed square and ask what transitivity would force along a cycle."
   ],
   "A5-14": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "An empty row forces the corresponding column empty by symmetry. After removing those indices, how many entries on or above the diagonal remain free?"
   ],
   "A5-15": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "At the choice of $w$, the earlier witness $y$ is already a function of $x$. Which inputs remain necessary after substituting that function? Test a constant for $y$ on a relation requiring $y=x$."
   ],
   "A6-04": [
     "Trace one trail at a time. A node with two incoming arrows along the trail needs evidence at itself or a descendant. At other internal nodes, observation blocks the trail."
@@ -611,7 +611,7 @@
     "A binary child needs one free probability for each setting of its parents, since the other probability completes the row. A node with $k$ binary parents has $2^k$ settings."
   ],
   "A6-07": [
-    "Trace one trail at a time. A node with two incoming arrows along the trail needs evidence at itself or a descendant. At other internal nodes, observation blocks the trail."
+    "Trace the route through $B$ while observing only $C$, then reverse their roles. Can either route be blocked by conditioning on a vertex outside it?"
   ],
   "A6-08": [
     "For each node, count how many different assignments its parents can take. Each such assignment needs its own normalized probability row."
@@ -620,23 +620,23 @@
     "Draw a ring around the target, its parents and its children. Inspect the arrows entering the children from outside the ring."
   ],
   "A6-10": [
-    "Trace one trail at a time. A node with two incoming arrows along the trail needs evidence at itself or a descendant. At other internal nodes, observation blocks the trail."
+    "Substitute the observed value of $A$ into the OR rule. Which value of $B$ is compatible with the alarm still being on?"
   ],
   "A6-11": [
-    "Trace one trail at a time. A node with two incoming arrows along the trail needs evidence at itself or a descendant. At other internal nodes, observation blocks the trail."
+    "First decide whether $B$ must be observed to block the chain. Then test what observing $E$ would do to the path through $C$."
   ],
   "A6-12": [
-    "Start from the conditional joint probability and factor it according to the stated independence. Check what happens when one variable is summed out."
+    "Compare $P(x\\mid y,z,w)$ with $P(x\\mid y,w)$ after averaging over $Z$. For the claim about $Y,Z$, could they remain correlated if $X$ were generated separately?"
   ],
   "A6-13": [
-    "Trace one trail at a time. A node with two incoming arrows along the trail needs evidence at itself or a descendant. At other internal nodes, observation blocks the trail."
+    "Draw arrows pointing away from a chosen source. If you add a second source on the same path, what must happen where their arrows meet?"
   ],
   "A6-14": [
     "Trace $A\\to B\\leftarrow C\\to D\\leftarrow E$. At which internal nodes do the arrows meet head to head?",
     "For each collider list the ways it can become active. Check whether observing $F$ changes one of those lists. Also check what must happen at $C$."
   ],
   "A6-15": [
-    "Trace one trail at a time. A node with two incoming arrows along the trail needs evidence at itself or a descendant. At other internal nodes, observation blocks the trail."
+    "Give the parents independent fair priors. Compare a child that ignores its parents with one that is more likely to turn on when they agree. In each case compare agreement before and after observing the child."
   ],
   "A7-03": [
     "Write the sum over $B$ around the product of all three factors. Pull outside the sum any factor that stays the same when $B$ changes."
@@ -672,7 +672,7 @@
     "At the first elimination, count the variable being removed as well as its two neighbours. What edge does the resulting factor introduce?"
   ],
   "A7-15": [
-    "Fix the evidence and make one row per hidden assignment. Multiply the local factors in each row. Sum compatible rows for each query value before normalizing."
+    "For each fixed $A$, weight the two probabilities of $C=1$ by the corresponding probabilities of $B$. Combine the results using the prior on $A$ before reversing the conditioning."
   ],
   "A8-04": [
     "The denominator should count only draws that survive rejection. Within that set, count those with $H=1$."
@@ -687,14 +687,14 @@
     "First find the chance of rejecting one draw. Then use independence to combine three rejections."
   ],
   "A8-09": [
-    "Try both values of the variable while leaving the rest fixed. Cancel any factor common to both products before normalizing."
+    "Write the joint mass as one factor per node. Hold $A,C,D,E$ fixed and cross out factors whose values stay the same for every candidate state of $B$."
   ],
   "A8-10": [
     "Each indicator has variance $p(1-p)$. Add the variances of the independent indicators, then account for dividing their sum by the sample size.",
     "If you multiply the sample size by $k$, the variance of the average falls by a factor of $k$. What happens to its square root?"
   ],
   "A8-11": [
-    "Compute the square of the sum and the sum of the squares separately. Check that the result lies between one and the number of samples."
+    "Divide each weight by the total weight. The effective size is the reciprocal of the sum of these normalized weights squared. How much does the largest weight contribute to that sum?"
   ],
   "A8-12": [
     "For the omitted state, what is the value of its indicator on every possible proposal draw? Consider whether multiplying by weights can change that value."
@@ -706,7 +706,7 @@
     "Hold all neighbouring assignments fixed. Keep only the probability factors containing the variable being resampled, then normalize their products across its possible values."
   ],
   "A8-15": [
-    "Separate the distribution of a single draw from the behavior of a long average. In the latter, check whether cross-time covariances vanish."
+    "Which conclusion follows from linearity of expectation, and which needs the ergodic theorem? Test independence with a two-state chain that usually stays in its current state."
   ],
   "B1-06": [
     "Try drawing two instances on each side. Mark how many links each instance must have and how many are permitted before deciding where a reference belongs."
@@ -3354,7 +3354,7 @@
     "Write the input as a fitted vector in the target space plus a residual perpendicular to each basis vector. Dot products give equations for the fitted coefficients."
   ],
   "Mixed-005": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "Draw a three-by-three table. Mark one cell in every row, avoid the diagonal and cover all three columns. After choosing the first row’s mark, which placements can still complete the table?"
   ],
   "Mixed-006": [
     "Give the source distance zero. For an edge from $u$ to $v$, compare the current cost at $v$ with $d(u)+w(u,v)$. Keep ties if different routes matter."
@@ -3641,7 +3641,7 @@
     "Treat repeated values as distinct rows. For each left row, tally right rows with a strictly larger value. A right row can match more than once."
   ],
   "Mixed-100": [
-    "Write three columns for each candidate. Keep the cost already paid, estimated remaining cost and actual queue priority separate. Mark closed states before considering improvements."
+    "Write a strict inequality comparing $4+9w$ with $10+2w$. Test which side of the tie favours the smaller path cost."
   ],
   "Mixed-101": [
     "For a fixed $x$, the height of the retained strip is the smaller of $x$ and $0.5$. Use that height to weight $x$, then normalize by the retained area."
@@ -3681,7 +3681,7 @@
     "At a point where the formula changes, form $[f(a+h)-f(a)]/h$ using the actual value at $a$. Compare the limits for positive and negative $h$."
   ],
   "Mixed-113": [
-    "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
+    "At each limit, count the nodes on all included levels. With left-first traversal, which nodes on the last level could be skipped before reaching the rightmost leaf?"
   ],
   "Mixed-114": [
     "Mark the chosen pivot in sorted order. Record the work of this partition separately from the sizes of the subproblems that are actually processed."
@@ -3702,7 +3702,7 @@
     "For positive numbers the larger is at least their geometric mean. Where do the first two expressions coincide, and how large is the third there?"
   ],
   "Mixed-120": [
-    "For each directed edge compare the estimate at its start with the edge cost plus the estimate at its end. A check against true remaining distance alone tests admissibility."
+    "Take the minimum of both left sides of the edge inequalities, then the minimum of both right sides. Can you factor out the shared cost? Compare this with adding the two inequalities."
   ],
   "Mixed-121": [
     "Count independent standard normal directions before squaring. Estimating a common mean forces the centered observations to sum to zero, removing one direction."
@@ -3796,7 +3796,7 @@
     "Write one equation per constraint in the same coordinates. Count independent equations after elimination before subtracting from the ambient dimension."
   ],
   "Mixed-151": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "Describe a single counterexample to the applicant rule. Which group supplies that individual, and how many approvals can that person have?"
   ],
   "Mixed-152": [
     "For an undirected graph, try counting edge ends per component. A connected component on $v$ vertices needs at least $v-1$ edges and a simple one permits at most $\\binom v2$."
@@ -3857,7 +3857,7 @@
     "Solve $1+x^2=5$ on the specified branch. Evaluate the derivative there before taking the reciprocal."
   ],
   "Mixed-171": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "If $R(a,b)$ holds, what reverse edge follows? Combine the two edges. Then test a relation consisting of one loop and an isolated vertex."
   ],
   "Mixed-172": [
     "Eliminate the lower-left block with a multiple of the top block row. For a block triangular matrix, multiply the determinants of the two diagonal blocks."
@@ -3878,7 +3878,7 @@
     "Restrict the second map to the image of the first. The dimensions lost are those in the intersection of that image with the second kernel."
   ],
   "Mixed-178": [
-    "For each directed edge compare the estimate at its start with the edge cost plus the estimate at its end. A check against true remaining distance alone tests admissibility."
+    "Rearrange the inequality on the incoming arc to get a lower bound on $h(U)$. Which outgoing arc gives an upper bound?"
   ],
   "Mixed-179": [
     "List the required states, including any sign or null information. Compare the number of bit patterns with the required range before rounding to whole bytes where applicable."
@@ -3944,7 +3944,7 @@
     "Write the objective for two different coefficient vectors. At a fixed penalty the fitted vector cannot have a higher objective than the other vector. Compare whole squared norms separately from individual entries."
   ],
   "Mixed-200": [
-    "Work one level above the leaves first. Replace each sibling group by the value chosen by the player moving there before moving up another level."
+    "Solve one strict inequality for each possible reply. Which integer values lie inside both ranges, excluding ties?"
   ],
   "Mock01-Q01": [
     "Find the noun nearest the verb in the paired subject. Check its number separately from the tense signalled by the arrival."
@@ -4040,13 +4040,13 @@
     "The centered rows sum to zero. Bound their independent count, then subtract the maximum possible covariance rank from the feature dimension."
   ],
   "Mock01-Q32": [
-    "Look for a row of the truth table where all premises are true and the proposed conclusion is false. An implication fails only for a true premise and a false conclusion."
+    "Rewrite the implication as a disjunction, then negate the entire expression. Which literal now has two negations?"
   ],
   "Mock01-Q33": [
-    "For each directed edge compare the estimate at its start with the edge cost plus the estimate at its end. A check against true remaining distance alone tests admissibility."
+    "Add the path cost to both sides of one edge inequality. To test the claims about strict positivity and exactness, try the same estimate of zero everywhere."
   ],
   "Mock01-Q34": [
-    "Work one level above the leaves first. Replace each sibling group by the value chosen by the player moving there before moving up another level."
+    "Write the smaller payoff in each pair on its parent. Which of those three values can MAX secure regardless of the reply?"
   ],
   "Mock01-Q35": [
     "Starting at the first comparison with one possible midpoint, double the number of possible new midpoints at each depth. Compare the cumulative capacity with the array length."
@@ -4130,13 +4130,13 @@
     "Solve $\\Sigma w=\\mu_2-\\mu_1$ so that $w$ points toward class two. With equal priors, compare the projection of the test point with that of the midpoint."
   ],
   "Mock01-Q62": [
-    "At a MAX node update the lower bound after each child. At a MIN node update the upper bound. Pass both bounds down and mark the point where the interval closes."
+    "After finishing the first child, compare each new MIN node’s running minimum with the root guarantee. Stop counting that branch as soon as it cannot improve the guarantee."
   ],
   "Mock01-Q63": [
-    "Fix the evidence and make one row per hidden assignment. Multiply the local factors in each row. Sum compatible rows for each query value before normalizing."
+    "If $A=1$, can the OR output be zero? Use that fact to simplify the numerator of the conditional probability."
   ],
   "Mock01-Q64": [
-    "On a two-element domain draw a row for each first argument and a column for each second argument. Decide whether every row may choose its own witness or all rows must share one."
+    "Draw a two-by-two table with one full row and the other empty. Does every column contain a mark? Does every row contain one?"
   ],
   "Mock01-Q65": [
     "The wait to the next accepted draw has a geometric distribution. Compute the mean of one such wait before adding the successive waits."

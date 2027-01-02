@@ -188,7 +188,7 @@
       "Increasing depth by one always improves the selected move’s true value."
     ],
     "answer": "ABC",
-    "solution": "Alpha-beta preserves the value of the tree it receives. Exact boundary values propagate exactly. Approximation errors may reverse action rankings, even at a deeper boundary.",
+    "solution": "Alpha-beta preserves the value of the tree it receives. Exact boundary values propagate exactly. For example, let two moves lead to MIN nodes with just one reply each, and let those replies lead to nonterminal positions worth $5$ and $2$ respectively. Accurate depth-one estimates choose the first move. If depth-two estimates are $1$ and $4$, the deeper search chooses the second move and receives a lower true value.",
     "pitfall": "Assuming more depth always repairs a poor evaluation"
   },
   {

@@ -168,7 +168,7 @@
       "Every element maps to itself after two applications of $f$."
     ],
     "answer": "BCD",
-    "solution": "Surjectivity implies injectivity on a finite set of equal size. If $f(f(x))=x$, equal images imply equal inputs. At most one preimage is injectivity itself. A constant map can have a fixed point without being injective.",
+    "solution": "If two inputs shared an image on a set of size $n$, at most $n-1$ distinct images could occur. Thus having a preimage for every element rules out collisions. If $f(f(x))=x$, equal images imply equal inputs. At most one preimage is injectivity itself. On a two-element set, a constant map can have a fixed point without being injective.",
     "pitfall": "Using a single fixed point to infer a global property"
   },
   {
@@ -196,7 +196,7 @@
     "prompt": "How many symmetric binary relations on a labelled three-element set have no empty row? Diagonal entries are allowed.",
     "options": [],
     "answer": "45",
-    "solution": "There are six independent entries on or above the diagonal. Fixing one empty row leaves three free entries, fixing two leaves one, and fixing all leaves none. The count is $64-3(8)+3(2)-1=45$.",
+    "solution": "There are six independent entries on or above the diagonal. An empty row also clears its column, leaving a smaller symmetric matrix. For $m$ remaining indices, the number of free entries is $m(m+1)/2$. Fixing one empty row leaves three free entries, fixing two leaves one, and fixing all leaves none. The count is $64-3(8)+3(2)-1=45$.",
     "pitfall": "Forgetting the column forced by a zero row"
   },
   {
@@ -212,7 +212,7 @@
       "The witness for $w$ may be represented by $g(x,z)$."
     ],
     "answer": "ACD",
-    "solution": "The first witness can depend on x. The second may depend on x and z, with the earlier choice already determined by x. Expanding a model by witness functions preserves satisfiability. Requiring $y=x$ on a two-element domain shows why a constant is insufficient.",
+    "solution": "The first witness can depend on x. The second may depend on x and z, with the earlier choice already determined by x. Choosing these witness functions in a model gives $\\forall x\\forall z\\,R(x,f(x),z,g(x,z))$. Conversely, in any model of this sentence the function values supply the original existential witnesses. Requiring $y=x$ on a two-element domain shows why a constant is insufficient.",
     "pitfall": "Ignoring dependencies between quantifiers"
   }
 ]

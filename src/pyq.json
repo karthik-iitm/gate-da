@@ -307,7 +307,7 @@
    "$Y$ and $X$ are conditionally independent given $W$."
   ],
   "C",
-  "U and V are parents of a common child W. Conditioning on this collider can introduce dependence. Given W, the factorization separates X and Y from each other and from their ancestors.",
+  "Given $W$, the factors for $X$ and $Y$ depend only on $W$, so their conditional joint law is the product of their two local laws. Neither factor depends on $U$ or $V$ once $W$ is fixed. In contrast, let $U,V$ be independent fair bits and let $W$ indicate that they agree. Given $W=1$, each parent is still fair, but they agree with certainty. Thus independence of the parents given $W$ is not guaranteed.",
   false,
   "Assuming independence survives conditioning on a common effect"
  ],
@@ -537,7 +537,7 @@
    "Neither BFS nor DFS reaches the goal."
   ],
   "C",
-  "With smaller successors considered first, DFS follows $1,2,3,4,5,6$. BFS reaches the same goal after visiting the same smaller states. Ignoring repeated states gives equal counts.",
+  "Recursive DFS takes the smaller successor each time, reaching $1,2,3,4,5,6$. In BFS, expanding $1$ discovers $2,3$. Expanding $2$ adds $4$ as a new state and expanding $3$ adds $5$. The next new states from $4$ and $5$ are $6$ and $7$ respectively, so $6$ is selected first among those two. Both searches expand five distinct non-goal states before selecting $6$.",
   false,
   "Ignoring the specified successor order"
  ],
@@ -667,7 +667,7 @@
    "$s_3\\land s_4$"
   ],
   "AC",
-  "The assertion requires both “non-rugby implies round” and “rugby implies non-round.” These are $s_1$ and $s_3$. The contrapositive of $s_1$ is $s_2$ and that of $s_3$ is $s_4$. We need one sentence from each equivalent pair.",
+  "The intended reading of “except” imposes two rules. Every non-rugby ball is round and every rugby ball is non-round. These are $s_1$ and $s_3$. Their contrapositives are $s_2$ and $s_4$ respectively. A full description needs one statement from each pair. Combining two versions of the same rule leaves the other group unrestricted.",
   false,
   "Taking two equivalent implications as a biconditional"
  ],
@@ -1727,7 +1727,7 @@
    "“All humans are mortal” is equivalent to $\\forall x\\,(H(x)\\Rightarrow M(x))$."
   ],
   "C",
-  "“Each king is a person” requires $\\forall x\\,(K(x)\\Rightarrow P(x))$. A conjunction would assert that every object is both a king and a person, so C is false.",
+  "“Each king is a person” says $\\forall x\\,(K(x)\\Rightarrow P(x))$. A domain containing a person who is not a king can satisfy this rule but fails the proposed conjunction. The classmate implication states the given symmetry. If everyone likes ice cream, there is no counterexample. The human statement restricts only humans, as required.",
   false,
   "Replacing a conditional statement by a conjunction"
  ],

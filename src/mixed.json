@@ -420,7 +420,7 @@
     "topicCode": "A3",
     "level": 3,
     "marks": 1,
-    "prompt": "A MAX root has three MIN children with terminal payoffs $(6,9,8),(4,12,7),(10,5,13)$ in traversal order. Using left-to-right alpha–beta search, how many leaves are evaluated?",
+    "prompt": "A MAX root has three MIN children with terminal payoffs $(6,9,8),(4,12,7),(10,5,13)$ in traversal order. Using left-to-right alpha–beta search with initially unbounded limits, how many leaves are evaluated?",
     "options": [],
     "answer": "6",
     "format": "NAT",
@@ -662,7 +662,7 @@
     "topicCode": "A2",
     "level": 5,
     "marks": 2,
-    "prompt": "Directed edges are $S\\to A:4$, $S\\to B:1$, $B\\to A:1$, $A\\to T:4$, $B\\to T:8$. Search from $S$ to goal $T$ using A-star with estimates $h(S)=0$, $h(A)=0$, $h(B)=5$, $h(T)=0$. Closed states never reopen and updates to them are ignored. By how much does the returned goal cost exceed the optimum?",
+    "prompt": "Directed edges are $S\\to A:4$, $S\\to B:1$, $B\\to A:1$, $A\\to T:4$, $B\\to T:8$. Search from $S$ to goal $T$ using A-star with estimates $h(S)=0$, $h(A)=0$, $h(B)=5$, $h(T)=0$. Test the goal on removal from the frontier. Closed states never reopen and updates to them are ignored. By how much does the returned goal cost exceed the optimum?",
     "options": [],
     "answer": "2",
     "format": "NAT",
@@ -1623,7 +1623,7 @@
     "topicCode": "A1",
     "level": 4,
     "marks": 2,
-    "prompt": "In a perfect binary tree of depth $4$, the root has depth $0$ and every internal node has two children. The only goal is the rightmost leaf. Iterative deepening performs depth-limited preorder searches with limits $0$ through $4$. How many node visits occur including repeats and the goal?",
+    "prompt": "In a perfect binary tree of depth $4$, the root has depth $0$ and every internal node has two children. The only goal is the rightmost leaf. Iterative deepening performs left-to-right depth-limited preorder searches with limits $0$ through $4$. How many node visits occur including repeats and the goal?",
     "options": [],
     "answer": "57",
     "format": "NAT",
@@ -1731,7 +1731,7 @@
     ],
     "answer": "ABC",
     "format": "MSQ",
-    "solution": "Taking either minimum or maximum preserves the inequalities because the edge cost is shared. A convex average preserves it too. Adding two exact unit estimates across a unit edge violates it.",
+    "solution": "For an edge $u\\to v$ of cost $c$, both $h(u)\\le c+h(v)$ and $k(u)\\le c+k(v)$ hold. Taking the minimum on each side gives $\\min(h(u),k(u))\\le c+\\min(h(v),k(v))$. The same argument works for the maximum. Weighting the inequalities by $1/3$ and $2/3$ keeps the cost term equal to $c$. All three combinations vanish at the goal. On a unit edge directly to the goal, two exact estimates sum to $2$, violating the bound of $1$.",
     "pitfall": "Assuming admissible estimates can always be added"
   },
   {
@@ -2634,7 +2634,7 @@
     "options": [],
     "answer": "250",
     "format": "NAT",
-    "solution": "Each accepted draw needs a geometric waiting time with mean $1/0.04=25$. Ten such waits average $250$ draws.",
+    "solution": "Each accepted draw needs a geometric waiting time with mean $1/0.04=25$. By linearity of expectation the total waiting time has mean $10\\cdot25=250$ draws.",
     "pitfall": "Counting rejected draws alone"
   },
   {
