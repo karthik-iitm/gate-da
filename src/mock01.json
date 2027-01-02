@@ -452,7 +452,7 @@
         "The derivative vanishes at $2$."
       ],
       "answer": "AD",
-      "solution": "The derivative changes from negative to positive at $-1$ and stays positive on either side of $2$. Integrating the leading fifth power gives unbounded growth above.",
+      "solution": "The derivative changes from negative to positive at $-1$ and stays positive on either side of $2$. The derivative has leading term $x^5$, so $f$ has leading term $x^6/6$ and grows without bound. It has no global maximum.",
       "pitfall": "Counting every stationary point as an extremum"
     },
     {

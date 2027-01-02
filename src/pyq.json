@@ -1372,7 +1372,7 @@
    "The derivative of $f$ attains its minimum at $x=-7/2$."
   ],
   "CD",
-  "The derivative $f'(x)=(x+5)(x+2)$ is minimized at $x=-7/2$. Check the endpoints and both stationary points. The values of $f$ at $-8,-5,-2,0$ are $239/6,187/3,347/6,133/2$, respectively. The maximum occurs at zero and the minimum at $-8$.",
+  "The derivative $f^\\prime(x)=(x+5)(x+2)$ is an upward-opening quadratic. Its minimum occurs halfway between its two zeros, at $x=(-5-2)/2=-7/2$. Check the endpoints and both stationary points. The values of $f$ at $-8,-5,-2,0$ are $239/6,187/3,347/6,133/2$, respectively. The maximum occurs at zero and the minimum at $-8$.",
   false,
   "Ignoring the endpoints of the closed interval"
  ],

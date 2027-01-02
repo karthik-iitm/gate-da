@@ -80,7 +80,7 @@
     "Split $x$ as $Px+(x-Px)$. Apply $P$ separately to both terms using $P^2=P$. The two parts need not be perpendicular."
   ],
   "2024-Q50": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Order the three zeros of the derivative. Starting to the right of the largest, track the slope sign as you cross each simple root."
   ],
   "2024-Q51": [
     "Number the vertices by position in a candidate sequence. On every edge the source position must be smaller than the destination position."
@@ -107,7 +107,7 @@
     "Make one row per possible source. Multiply its prior by the chance of the observation given that source. Divide each product by the sum of all products."
   ],
   "2024-Q60": [
-    "Write a column for each power up to the required degree. In a product, include every pair of terms whose degrees add to the target degree."
+    "Near zero both factors are positive, so split the logarithm into a sum. In $\\ln(\\cos x)$ use $\\ln(1+u)$ with $u=\\cos x-1$. Which terms survive division by $x^2$?"
   ],
   "2024-Q61": [
     "Write $(uv^T)x=u(v^Tx)$. As $x$ varies, which part can change direction, and which part only scales the result?"
@@ -144,7 +144,7 @@
     "If you can find one nonzero vector in the kernel of $B$, what happens when you multiply that vector by any real scalar?"
   ],
   "2025-Q14": [
-    "Differentiate the two exponentials separately. Track the sign on the second term after an even number of differentiations before substituting zero."
+    "Expanding $e^{-x}$ multiplies the coefficient of degree $k$ by $(-1)^k$ relative to $e^x$. Check which terms cancel in the difference."
   ],
   "2025-Q17": [
     "Follow one shared value through the join. Pair each matching left row with each matching right row, then remove duplicates only where set semantics require it."
@@ -226,7 +226,7 @@
     "At the join, check function values before slopes. Use the separate branch formulas on either side rather than differentiating only the branch containing the endpoint."
   ],
   "2025-Q49": [
-    "List both boundary values alongside the values at interior stationary points. Compare the actual function values rather than the input coordinates."
+    "For the original function compare both endpoints with the interior critical points. For the last claim, locate the vertex of the derivative itself."
   ],
   "2025-Q50": [
     "Write the input as a sum of a vector in the span and one perpendicular to it. Apply the transformation separately to those two components."
@@ -256,7 +256,7 @@
     "Give the source distance zero. For an edge from $u$ to $v$, compare the current cost at $v$ with $d(u)+w(u,v)$. Keep ties if different routes matter."
   ],
   "2025-Q59": [
-    "In the difference quotient replace a bounded oscillating term by a bound on its absolute value. Which power remains after division?"
+    "Set $y=x+h$ and divide the bound by $|h|$ for $h\\ne0$. What does this force about the derivative at every $x$? Apply the mean value theorem on $[0,1]$."
   ],
   "2025-Q6": [
     "Substitute the original noun for “it” in each proposed reply. Does the phrasal verb describe a sensible action on that noun?"
@@ -304,7 +304,7 @@
     "Preorder places a root before its descendants. Inorder separates its two subtrees at the root. Apply the same constraints inside each subtree."
   ],
   "2026-Q27": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Separate the two tasks. Compare the attained heights with the limiting height at $-1$, then factor out $x-1$ to check the proposed root count."
   ],
   "2026-Q28": [
     "Split the area at each intersection of the curves. On each interval compare the heights before deciding which density to integrate."
@@ -1184,22 +1184,22 @@
     "Subtract fixed page overhead before packing. For unspanned storage round capacity down to whole records before rounding the required page count up."
   ],
   "C1-06": [
-    "Trace the input through one operation at a time. At each stage exclude zero denominators and negative arguments of real square roots before simplifying."
+    "For $f(f(-3))$, compute the inner value and use its sign to choose the outer branch. Which formula includes zero?"
   ],
   "C1-07": [
-    "Trace the input through one operation at a time. At each stage exclude zero denominators and negative arguments of real square roots before simplifying."
+    "After subtracting $1$ from $y$, take the square root of $(x-2)^2$. What sign must $x-2$ have on this branch?"
   ],
   "C1-08": [
-    "Trace the input through one operation at a time. At each stage exclude zero denominators and negative arguments of real square roots before simplifying."
+    "The logarithm needs a strictly positive argument. A square root in a denominator must also be nonzero. Which integers satisfy both inequalities?"
   ],
   "C1-09": [
-    "Replace $|u|=a$ by the two branches $u=a$ and $u=-a$ only when $a\\ge0$. Merge repeated roots at the end."
+    "For a proposed output $y$, solve $x^2=4+y$ and $x^2=4-y$. When do the equations coincide, and when does one give only a single root?"
   ],
   "C1-10": [
-    "Write the equation again with the transformed input. Check whether the second substitution recovers the first argument."
+    "Write $a=f(5)$ and $b=f(-4)$. Substituting the two inputs swaps the roles of $a$ and $b$. Which multiple of the first equation lets you eliminate $b$?"
   ],
   "C1-11": [
-    "Trace the input through one operation at a time. At each stage exclude zero denominators and negative arguments of real square roots before simplifying."
+    "The inner and outer denominators are $1-x$ and $1-f(x)$. Find where each vanishes before cancelling any factors."
   ],
   "C1-12": [
     "To establish that every target is reached, place an arbitrary target between two attained function values and use continuity on the interval joining them."
@@ -1208,31 +1208,31 @@
     "Write $x,f(x),f(f(x)),\\ldots$ until an entry repeats. Separate any initial nonrepeating steps before using the remainder modulo the cycle length."
   ],
   "C1-14": [
-    "Replace $|u|=a$ by the two branches $u=a$ and $u=-a$ only when $a\\ge0$. Merge repeated roots at the end."
+    "Start by treating $|x^2-5|$ as one nonnegative unknown. For each possible value, solve for $x^2$ and count how many distinct inputs contribute that square."
   ],
   "C1-15": [
-    "For a proposed output $y$, collect powers of $x$ in $y(x^2+1)=2x+1$. Test whether a real root exists."
+    "For a proposed output $y$, collect powers of $x$ in $y(x^2+1)=2x+1$. All four proposed outputs are nonzero. What sign must the quadratic discriminant have?"
   ],
   "C2-03": [
     "Try bounding the absolute value by a positive sequence that approaches zero. For alternating signs, check whether the magnitude shrinks."
   ],
   "C2-04": [
-    "Substitute separately into numerator and denominator. If both vanish, factor out their leading powers and simplify away from the limiting point."
+    "Use the difference of squares to expose a factor of $x-3$. Why is cancellation valid for the nearby inputs used in a limit?"
   ],
   "C2-05": [
     "Divide every term above and below the fraction bar by $x^2$. Which terms still vary with $x$?"
   ],
   "C2-06": [
-    "If an oscillating part stays between $-1$ and $1$, check what multiplies it. If that factor does not vanish, try two sequences approaching zero."
+    "For the sine term alone, try reciprocal inputs with phases $\\pi/2+2n\\pi$ and $3\\pi/2+2n\\pi$. How does an extra factor of $x$ change the comparison?"
   ],
   "C2-07": [
-    "Substitute separately into numerator and denominator. If both vanish, factor out their leading powers and simplify away from the limiting point."
+    "Multiply by the conjugate. After the quadratic terms cancel, divide both parts of the fraction by $n$ and bring that divisor inside the square root."
   ],
   "C2-08": [
-    "Write a column for each power up to the required degree. In a product, include every pair of terms whose degrees add to the target degree."
+    "Set $u=3x/2$. Express the numerator as $2\\sin^2 u$ and rewrite the denominator in terms of $u$. Which standard sine limit now applies?"
   ],
   "C2-09": [
-    "Let the argument approach zero through positive values. Compare $\\ln t$ with $\\ln(1/t)$ before deciding the sign of the limit."
+    "Set $u=1/x$ so that $u$ grows without bound. Compare the growth of $\\ln u$ with $u$ and check the sign of the exponent in the last expression."
   ],
   "C2-10": [
     "For a positive base write the power as $\\exp(g(x)\\log f(x))$. Determine the limit of the exponent before exponentiating."
@@ -1241,38 +1241,38 @@
     "Substitute $u=2x$ into $e^u=1+u+u^2/2+O(u^3)$. Cancel the terms already subtracted in the numerator before dividing by $x^2$."
   ],
   "C2-12": [
-    "Bound each oscillatory piece separately in absolute value. Compare how fast the remaining powers approach zero."
+    "Substitute the given bound into each absolute value. Where does a power of $|x|$ remain? For a bound that stays constant, test $f(x)=x^2$."
   ],
   "C2-13": [
     "Evaluate the update at a proposed upper bound. Then compare consecutive terms using the monotonicity of the update. Only after that take limits."
   ],
   "C2-14": [
-    "Write a column for each power up to the required degree. In a product, include every pair of terms whose degrees add to the target degree."
+    "Expand $\\ln(1+1/n)$ through the quadratic term before multiplying by $n$. Subtract the logarithm of $e$, then use $e^t=1+t+O(t^2)$ for the small remainder."
   ],
   "C2-15": [
     "Compare the coefficients of $x$ and $x^2$ in the numerator with the degree of the denominator. A nonzero lower-order term would prevent a finite limit.",
     "Once lower powers cancel, the remaining cubic coefficient determines the limit. Check the sign of the cubic term in sine."
   ],
   "C3-04": [
-    "Make three entries at each suspect point. Record the left limit, the assigned value and the right limit. At an interior point of an interval all three must agree."
+    "Use $x^3-a^3=(x-a)(x^2+ax+a^2)$ with $a=2$. Which factor remains for $x\\ne2$?"
   ],
   "C3-05": [
-    "Make three entries at each suspect point. Record the left limit, the assigned value and the right limit. At an interior point of an interval all three must agree."
+    "Which branch gives the value at $2$? Equate that value to the expression approached from below, keeping $a$ in the equation."
   ],
   "C3-07": [
-    "Make three entries at each suspect point. Record the left limit, the assigned value and the right limit. At an interior point of an interval all three must agree."
+    "Just below an integer $k$ the floor is $k-1$. At $k$ it is $k$. When does multiplication by the input erase the difference?"
   ],
   "C3-08": [
     "Each sign change on a separate interval forces a crossing by continuity. Can you draw a continuous graph meeting those requirements without additional crossings?"
   ],
   "C3-09": [
-    "Make three entries at each suspect point. Record the left limit, the assigned value and the right limit. At an interior point of an interval all three must agree."
+    "For each oscillating term check its amplitude. For the two quotients, compare the standard sine limit with the sign of $|x|/x$ on each side."
   ],
   "C3-10": [
-    "Make three entries at each suspect point. Record the left limit, the assigned value and the right limit. At an interior point of an interval all three must agree."
+    "The line must connect the heights approached by the outer branches at $1$ and $3$. Use their difference to get the slope before solving for the intercept."
   ],
   "C3-11": [
-    "Make three entries at each suspect point. Record the left limit, the assigned value and the right limit. At an interior point of an interval all three must agree."
+    "Both kinds of inputs occur arbitrarily close to any $a$. What equation makes the two limiting heights agree? Check the assigned value at each candidate."
   ],
   "C3-12": [
     "If the jumping factor is bounded by $M$ near the join, bound the absolute product by $M$ times the magnitude of the other factor."
@@ -1281,10 +1281,10 @@
     "Examine the sign of $f(x)-x$. If $f$ exchanges two distinct inputs, what signs occur at those two points?"
   ],
   "C3-14": [
-    "Make three entries at each suspect point. Record the left limit, the assigned value and the right limit. At an interior point of an interval all three must agree."
+    "As $x$ increases through $1/3$, which way does $1/x$ cross $3$? At zero use $t-1<\\lfloor t\\rfloor\\le t$ with $t=1/x$ and multiply by $x^2$."
   ],
   "C3-15": [
-    "Write $f(x+h)-f(x)$ at successive starting points spaced $h$ apart. Add the equations and cancel the interior values."
+    "Write $g(x)=f(x+1/n)-f(x)$. Add its values at $0,1/n,\\ldots,(n-1)/n$. If no term is zero, what signs must occur, and what does continuity imply between them?"
   ],
   "C4-03": [
     "For each candidate form $[f(h)-f(0)]/h$. Simplify once for $h>0$ and once for $h<0$ before comparing."
@@ -1293,29 +1293,29 @@
     "For a product $u(x)v(x)$, differentiate one factor at a time while leaving the other unchanged. Add the two terms before substituting."
   ],
   "C4-07": [
-    "At a point where the formula changes, form $[f(a+h)-f(a)]/h$ using the actual value at $a$. Compare the limits for positive and negative $h$."
+    "First determine $a$ by matching the slope from the left. What equation for $b$ ensures the line also passes through the point on the quadratic?"
   ],
   "C4-08": [
     "If $f(a)=b$, the inverse slope at $b$ is the reciprocal of the original slope at $a$, provided the latter is nonzero."
   ],
   "C4-09": [
-    "At a point where the formula changes, form $[f(a+h)-f(a)]/h$ using the actual value at $a$. Compare the limits for positive and negative $h$."
+    "Compute $f(h)/h$ first. Next assemble a single formula for $f'$ from the two branches and test its one-sided slopes at zero."
   ],
   "C4-10": [
-    "When taking $n$ derivatives of a product, choose which $k$ differentiations land on the first factor. The rest land on the second."
+    "In $x^2 e^x$, which term of $e^x$ supplies the missing degree for $x^5$? Multiply the resulting coefficient by $5!$ to recover the derivative."
   ],
   "C4-11": [
     "After the first differentiation the expression is $f'(f(x))f'(x)$. Give each factor a name and differentiate their product before substituting.",
     "Differentiating the first factor alone gives $f''(f(x))f'(x)$. Keep the other factor in that term and include the second product-rule term too."
   ],
   "C4-12": [
-    "At a point where the formula changes, form $[f(a+h)-f(a)]/h$ using the actual value at $a$. Compare the limits for positive and negative $h$."
+    "Bound $f(h)/h$ at the origin. Away from it, differentiating $\\sin(1/x)$ introduces a factor of $-1/x^2$. Which oscillation survives multiplication by $x^2$?"
   ],
   "C4-13": [
     "Let $g$ be the inverse. Start with $f'(g(y))g'(y)=1$. Differentiate the left side as a product before isolating $g''(y)$."
   ],
   "C4-14": [
-    "At a point where the formula changes, form $[f(a+h)-f(a)]/h$ using the actual value at $a$. Compare the limits for positive and negative $h$."
+    "For $m>1$, determine $f'(0)$ first. Off zero, differentiating the oscillation costs two powers of $x$. How many remain after dividing $f'(x)-f'(0)$ by $x$?"
   ],
   "C4-15": [
     "Insert and subtract $f(0)$ in the numerator. To test continuity separately, consider whether changing only $f(0)$ affects the given limit."
@@ -1324,16 +1324,16 @@
     "The coefficient of $(x-a)^k$ multiplies by $k!$ when you differentiate $k$ times and evaluate at $a$. Which direction are you converting?"
   ],
   "C5-05": [
-    "Write a column for each power up to the required degree. In a product, include every pair of terms whose degrees add to the target degree."
+    "In $\\ln(1+u)=u-u^2/2+O(u^3)$, set $u=3x$. Which part of the substitution must also be squared?"
   ],
   "C5-06": [
-    "At center $a$ the coefficient of $(x-a)^k$ is $f^{(k)}(a)/k!$. Check which side of that identity the question asks for."
+    "Write $P$ in powers of $x-1$ through degree two. The matching conditions hold at $1$. Evaluate the polynomial separately at $0$."
   ],
   "C5-07": [
     "In the exponential series, write the general term as $(2x^2)^k/k!$. Match the exponent $2k$ to the requested power before substituting for $k$."
   ],
   "C5-08": [
-    "Write a column for each power up to the required degree. In a product, include every pair of terms whose degrees add to the target degree."
+    "Write $\\sin x$ through degree three. Which term cancels the leading $x$, and what sign does the subtraction give the cubic term?"
   ],
   "C5-09": [
     "Identify the ratio of consecutive terms. When its absolute value is one, check whether the terms themselves tend to zero."
@@ -1346,86 +1346,86 @@
     "The quadratic Taylor error uses the third derivative at an intermediate point. Bound its magnitude by the given maximum times $\\lvert x\\rvert^3/3!$ on the full interval."
   ],
   "C5-12": [
-    "Write the stated approximation with an explicit remainder. Which operations keep that remainder negligible, and which might amplify it?"
+    "Call the remainder $R(x)$, with $|R(x)|\\le M|x|^4$ near zero. Compare $R(x)/x^2$ with the quadratic coefficient. Could an odd fifth-degree term fit the bound?"
   ],
   "C5-13": [
-    "Write a column for each power up to the required degree. In a product, include every pair of terms whose degrees add to the target degree."
+    "Use odd symmetry to write $g(y)=y+ay^3+by^5+O(y^7)$. In $g(y)^3$, how many ways can two linear terms and one cubic term produce degree five?"
   ],
   "C5-14": [
-    "Write a column for each power up to the required degree. In a product, include every pair of terms whose degrees add to the target degree."
+    "Set $u=\\cos x-1$. In $u-u^2/2$, collect the fourth-degree term of $u$ and the square of its quadratic term. At what degree does $u^3$ start?"
   ],
   "C5-15": [
     "Put $t=1/x^2$. What happens to $t^m e^{-t}$ as $t$ grows for any fixed positive $m$?",
     "Use this comparison in the difference quotient at zero. Then ask whether the resulting Taylor coefficients can reproduce a positive value away from zero."
   ],
   "C6-04": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Compare a point just below $1$ with the value at $1$ using the negative slope. Repeat on the right with the positive slope."
   ],
   "C6-05": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Factor $3x^2-12$. At which root does the slope switch from positive to negative as $x$ increases?"
   ],
   "C6-06": [
     "Compare the behavior of $-x^2$ and $-x^4$ at the origin. Both peak there. Use them to test whether any claimed inequality must be strict."
   ],
   "C6-07": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Make a sign chart for $x+2$. Which of those signs can multiplication by $(x-1)^2$ reverse?"
   ],
   "C6-08": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Simplify the numerator in the quotient rule. The denominator stays positive, so look for a change from positive to negative in the numerator."
   ],
   "C6-09": [
     "Count the inputs where the function changes direction. Compare the two one-sided slopes at each zero of the expression inside the absolute value."
   ],
   "C6-10": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "After factoring out $4x$, ask when the remaining quadratic has two distinct real roots that are both different from zero."
   ],
   "C6-11": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Factor the derivative and use its sign to label the two roots. Substitute both inputs into the original cubic before subtracting."
   ],
   "C6-12": [
-    "Examine the first nonzero term after the constant. Does it have the same sign on both sides of the point?"
+    "After dividing the increment by $x^6$, what happens to the little-oh term? Test the claims about symmetry and distant values by adding a term of degree seven."
   ],
   "C6-13": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Factor out $2x$ from the derivative. Check both the discriminant of the remaining quadratic and whether one of its roots could already be the root $0$."
   ],
   "C6-14": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Put $u=\\cos x$ in the derivative. For each simple root in $(-1,1)$, count the angles at which cosine crosses it during one period."
   ],
   "C6-15": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Evaluate the derivative at $x_k=1/(k\\pi)$ for large odd and even $k$. On $[x_{2m+1},x_{2m}]$, could either endpoint be a maximum given its slope?"
   ],
   "C7-04": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "With one side $x$, the other side is half the perimeter minus $x$. Write the area as a quadratic and locate its vertex."
   ],
   "C7-06": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "First find the range of $x^2-4$. Which end of that range has greater absolute value? List all inputs that give it."
   ],
   "C7-07": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Set the slope of the logarithmic term equal to that of $2x$. How does the sign of their difference change as $x$ increases?"
   ],
   "C7-08": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Complete the square to find the bottom of the parabola. Then compare the value at $3$ with the limit at the missing left endpoint. Can the function reach that limit inside the domain?"
   ],
   "C7-09": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Write the two squared displacements in terms of $u=x^2$. Complete the square in $u$ and check whether the vertex satisfies $u\\ge0$."
   ],
   "C7-10": [
     "Sketch the competing costs and trace only the upper curve. Consider intersections as well as stationary points of the active pieces."
   ],
   "C7-11": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Express the objective as squared distance from $a$ plus a constant. For which positions of $a$ is $2$ the closest feasible point? Include the case of zero distance."
   ],
   "C7-12": [
     "Mark $0$, $3$ and $5$ on a number line. On each intervening interval remove the absolute values using the correct signs. Check whether a whole interval has slope zero."
   ],
   "C7-13": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Let $t=\\sqrt a$. When is $t$ inside the interval? Compare $f(t)$ with $f(-2)$ and separately check what happens if $t\\ge2$."
   ],
   "C7-14": [
     "For a proposed parameter, list the signed errors at the interior turning point and both endpoints. If the largest absolute error occurs on just one side, could a small parameter change reduce it?"
   ],
   "C7-15": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Substitute the closest feasible point to $a$ into the objective for each of the three ranges. At the two joins compare the one-sided values of $V'$ and then the one-sided slopes of $V'$."
   ],
   "D1-04": [
     "Draw one box per object and arrows from its names. An in-place change edits a box. Reassignment moves an arrow. Redraw only what changes on each line."
@@ -3342,7 +3342,7 @@
     "Solve $Sz=d$ without forming the inverse. Test the equality condition by choosing $w$ parallel to $z$. Remember the multiplier in the requested quantity."
   ],
   "Mixed-001": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "In the derivative, isolate the factor $x^2$. Can its zero cause a sign reversal? Test each of the other roots separately."
   ],
   "Mixed-002": [
     "Encode each route as a string of right and up moves. For a route through the forbidden point, count the ways to reach it and the ways to continue independently."
@@ -3375,7 +3375,7 @@
     "Trace a table with one row per iteration. Record the tested value before changing it, then the values read by the next iteration. Mark skipped statements explicitly."
   ],
   "Mixed-012": [
-    "Write a column for each power up to the required degree. In a product, include every pair of terms whose degrees add to the target degree."
+    "Write the power as $\\exp(\\ln(1+x)/x)$. Keep the quadratic term of the logarithm so that a linear correction survives division by $x$."
   ],
   "Mixed-013": [
     "For a gap greater than $d$, draw the two corner triangles in the arrival square. How do their leg lengths change as $d$ increases from $5$ to $10$?"
@@ -3435,7 +3435,7 @@
     "Underline the head of the subject and bracket intervening descriptions. Check agreement and time reference separately."
   ],
   "Mixed-032": [
-    "Make three entries at each suspect point. Record the left limit, the assigned value and the right limit. At an interior point of an interval all three must agree."
+    "Compare the bound $|x|^p$ with the actual values at $x=1/(2n\\pi)$, where the cosine is one. What happens for $p=0$ and $p<0$?"
   ],
   "Mixed-033": [
     "Use $L$ for an item from the shorter list and $R$ for one from the longer list. Choose the two positions for $L$ in a five-letter string.",
@@ -3466,7 +3466,7 @@
     "Try to keep every statement in the passage true while making one proposed conclusion false. Watch for changes from some to all or from association to cause."
   ],
   "Mixed-042": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Factor the derivative and discard roots outside $[1,5]$. Compare the value at each remaining root with both endpoint values."
   ],
   "Mixed-043": [
     "First locate the rejection boundary under the null. Keep that boundary fixed and recalculate the area on the required side under the alternative."
@@ -3556,7 +3556,7 @@
     "For one validation prediction list every observation used to fit preprocessing, select settings and train the model. Check whether any information from the held-out unit entered those steps."
   ],
   "Mixed-072": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "With $t=x^2$, the two squared displacements are $t$ and $(t-3)^2$. Complete the square in their sum and check that the chosen $t$ is feasible."
   ],
   "Mixed-073": [
     "Trace one trail at a time. A node with two incoming arrows along the trail needs evidence at itself or a descendant. At other internal nodes, observation blocks the trail."
@@ -3565,7 +3565,7 @@
     "Put the vectors in columns and solve the homogeneous system for their coefficients. Pivot columns give independent directions and free variables describe relations."
   ],
   "Mixed-075": [
-    "Write a column for each power up to the required degree. In a product, include every pair of terms whose degrees add to the target degree."
+    "Expand the exponential and cosine separately. When you subtract the cosine, what happens to the sign of its quadratic term?"
   ],
   "Mixed-076": [
     "At zero logit the predicted probability is $1/2$. For each observation calculate $(p-y)x$ and average before applying the descent step."
@@ -3660,7 +3660,7 @@
     "Label the base quantity of each percentage. Recover actual counts before combining groups with different bases."
   ],
   "Mixed-106": [
-    "First divide the daily cost by the output. Find the minimizing positive real input, then compare the integers on either side of it."
+    "Differentiate the cost per unit and locate its positive turning point. Compare the two adjacent integers using the original cost per unit."
   ],
   "Mixed-107": [
     "Write down the direct cost to $T$ first. Each time an expanded node has an edge to $T$, compare the proposed total with the current record. Count only successful replacements."
@@ -3747,7 +3747,7 @@
     "Start from $Av=\\lambda v$ with $v\\ne0$. A polynomial in $A$ acts on this vector by the same polynomial in $\\lambda$. A possible root need not occur."
   ],
   "Mixed-135": [
-    "Make three entries at each suspect point. Record the left limit, the assigned value and the right limit. At an interior point of an interval all three must agree."
+    "Substitute $2$ into both branch formulas. Remember that increasing $a$ raises the left limit but lowers the value on the right."
   ],
   "Mixed-136": [
     "Write the probe indices in order, wrapping at the table size. Mark each occupied, deleted and never-used slot separately before counting inspections."
@@ -3814,7 +3814,7 @@
     "Subtract the degree of the required factor from the maximum degree. Count the independent coefficients of a quotient of at most that degree."
   ],
   "Mixed-157": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Let $w$ be the length of a side perpendicular to the wall. How much fence remains for the side parallel to the wall after both copies of $w$ are accounted for?"
   ],
   "Mixed-158": [
     "Expand each covariance one term at a time. Replace $\\operatorname{Cov}(U,U)$ by $\\operatorname{Var}(U)$ and keep cross terms unless you can show they vanish."
@@ -3998,10 +3998,10 @@
     "For an arbitrary vector $x$, apply $A$ to $x+Ax/2$ and $x-Ax/2$. How can you recover $x$ from these two vectors?"
   ],
   "Mock01-Q18": [
-    "Write a column for each power up to the required degree. In a product, include every pair of terms whose degrees add to the target degree."
+    "In the expansion of $e^u$, set $u=3x$. Which term survives after subtracting $1+3x$ and dividing by $x^2$ in the limit?"
   ],
   "Mock01-Q19": [
-    "Split the allowed domain at stationary points and corners. Check the direction of change on each piece and compare eligible endpoints for a global optimum."
+    "Compare the signs of the odd and even powers across their roots. For the global claim, inspect the leading power of an antiderivative."
   ],
   "Mock01-Q20": [
     "Draw one box per object and arrows from its names. An in-place change edits a box. Reassignment moves an arrow. Redraw only what changes on each line."
@@ -4079,7 +4079,7 @@
     "A rank restriction forces some singular values to zero. A spectral cap also limits the largest value you may keep. Compare the changes in all three positions."
   ],
   "Mock01-Q45": [
-    "Write a column for each power up to the required degree. In a product, include every pair of terms whose degrees add to the target degree."
+    "Factor the function as $e^xe^{x^2}$. Which even degrees from the second series can pair with a term from the first to give total degree four?"
   ],
   "Mock01-Q46": [
     "Solve for the stationary point as a function of the parameter. Split the parameter line where that point coincides with either boundary."
@@ -5093,7 +5093,7 @@
     "Write the matrix as identity plus a strictly upper block matrix. Determine which terms vanish in the binomial expansion."
   ],
   "Mock05-Q39": [
-    "After differentiation, denote the two unknown endpoint derivatives by $a$ and $b$. Substitution at the two endpoints exchanges their roles."
+    "Let $a=f^\\prime(0)$ and $b=f^\\prime(1)$. Evaluate the differentiated identity at $0$ and $1$. How does the factor from the chain rule affect the two equations?"
   ],
   "Mock05-Q61": [
     "Check whether the given coefficient vector is already perpendicular to the null space. If so, use the Pythagorean identity to compare norms."
@@ -5121,5 +5121,20 @@
   ],
   "Mock04-Q38": [
     "As the prediction moves right between two possible outcomes, errors on one side grow and those on the other side shrink. Compare the probability mass on each side."
+  ],
+  "Mock04-Q51": [
+    "Label the sides $l$ and $w$. Does the divider add another $l$ or another $w$? Use the fencing constraint to eliminate one variable from $lw$."
+  ],
+  "Mock05-Q25": [
+    "Write the general term $(2x)^k/k!$. Which is the first index whose term was not subtracted? Check how division by $x^3$ changes the higher powers."
+  ],
+  "Mock05-Q31": [
+    "Compare the signs of $f(h)$ for positive $h$ where $\\sin(1/h)$ is alternately $1$ and $-1$. Which of these signs can the absolute value take?"
+  ],
+  "Mock05-Q36": [
+    "After writing the expression as $((x-1)^2-1)^2$, include both signs when taking the first square root. How many inputs does each resulting value of $(x-1)^2$ allow?"
+  ],
+  "Mock05-Q56": [
+    "Multiply the derivative by $x^2$, which is positive throughout the domain. Locate its sign change and substitute the corresponding input into the original cost."
   ]
 }

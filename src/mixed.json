@@ -4,7 +4,7 @@
     "topicCode": "C6",
     "level": 4,
     "marks": 2,
-    "prompt": "How many distinct local extrema does $x^5-5x^3$ have on the real line?",
+    "prompt": "At how many distinct real inputs does $f(x)=x^5-5x^3$ have a local maximum or a local minimum?",
     "options": [
       "$2$",
       "$3$",
@@ -806,7 +806,7 @@
     ],
     "answer": "BCD",
     "format": "MSQ",
-    "solution": "Substitution gives $f(1)=2f(1)$. Differentiation gives $xf'(x^2)=f'(x)$, so successive slopes are $3/2$ and $3/8$. The example $6\\ln x$ has nonzero derivative at $1$.",
+    "solution": "Substitution gives $f(1)=2f(1)$. Differentiation gives $xf'(x^2)=f'(x)$, so successive slopes are $3/2$ and $3/8$. At $x=1$ the derivative equation reduces to an identity. The increasing function $6\\ln x$ satisfies the original equation and has derivative $6/x$, giving the required $3$ at $2$ but $6$ at $1$.",
     "pitfall": "Forgetting the inner derivative"
   },
   {
@@ -1253,7 +1253,7 @@
     ],
     "answer": "AC",
     "format": "MSQ",
-    "solution": "The difference has opposite weak signs at the endpoints. Continuity gives a zero and compactness gives a maximum. Constant and identity maps refute the other claims.",
+    "solution": "The difference has opposite weak signs at the endpoints. Continuity gives a zero and compactness gives a maximum. The constant map $f(x)=1/2$ misses every other output, while the identity fixes every input. Thus neither surjectivity nor uniqueness is forced.",
     "pitfall": "Assuming strict contraction"
   },
   {
@@ -1488,7 +1488,7 @@
     "topicCode": "C5",
     "level": 4,
     "marks": 2,
-    "prompt": "The quadratic Taylor polynomial of $f$ about $2$ is $5-3(x-2)+4(x-2)^2$. What is the coefficient of $t^2$ in the Taylor polynomial of $f(2+t+t^2)$ about zero?",
+    "prompt": "The quadratic Taylor polynomial of $f$ about $2$ is $5-3(x-2)+4(x-2)^2$. What is the coefficient of $t^2$ in the second-order Taylor polynomial of $f(2+t+t^2)$ about zero?",
     "options": [],
     "answer": "1",
     "format": "NAT",
@@ -1538,7 +1538,7 @@
     ],
     "answer": "C",
     "format": "MCQ",
-    "solution": "The function $96/x+x$ decreases then increases around $\\sqrt{96}$. At $9$ it exceeds $19.66$ and at $10$ it is $19.6$.",
+    "solution": "For output $x>0$, cost per unit is $96/x+x$. Its derivative $1-96/x^2$ is negative below $\\sqrt{96}$ and positive above it. Since $9<\\sqrt{96}<10$, only the two adjacent integers can minimize the cost. At $9$ the cost is $59/3$, compared with $98/5$ at $10$. The latter is smaller by $1/15$, so produce $10$ units.",
     "pitfall": "Minimizing total cost"
   },
   {
@@ -2256,7 +2256,7 @@
     "topicCode": "C7",
     "level": 3,
     "marks": 1,
-    "prompt": "A rectangular pen against a wall needs fencing on three sides. With $44$ metres available, find the maximum area in square metres.",
+    "prompt": "A rectangular pen against a straight wall needs fencing on the other three sides. The wall is long enough for any feasible pen. With $44$ metres available, find the maximum area in square metres.",
     "options": [],
     "answer": "242",
     "format": "NAT",
@@ -2289,7 +2289,7 @@
     "options": [],
     "answer": "5",
     "format": "NAT",
-    "solution": "The increment is $5/(n+2)$. The logarithm divided by this increment tends to one, giving $5$.",
+    "solution": "The increment is $5/(n+2)$. With $u=5/(n+2)$, write the product as $\\frac{5n}{n+2}\\cdot\\frac{\\ln(1+u)}u$. Since $u\\to0$, the factors tend to $5$ and $1$, respectively.",
     "pitfall": "Taking the logarithm limit first"
   },
   {
@@ -2432,7 +2432,7 @@
     "topicCode": "C4",
     "level": 3,
     "marks": 1,
-    "prompt": "For $f(x)=\\ln(1+x^2)$, find the slope of the inverse of its positive branch at $\\ln 5$.",
+    "prompt": "Let $f(x)=\\ln(1+x^2)$ for $x>0$. Find the derivative of its inverse at $\\ln 5$.",
     "options": [],
     "answer": "1.25",
     "format": "NAT",

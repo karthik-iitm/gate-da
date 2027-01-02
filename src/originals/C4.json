@@ -136,7 +136,7 @@
     "prompt": "Find the fifth derivative of $x^2e^x$ at zero.",
     "options": [],
     "answer": "20",
-    "solution": "In the repeated product rule only terms differentiating $x^2$ exactly twice survive at zero. There are $\\binom52$ such choices, each contributing $2e^0=2$. The total is $20$.",
+    "solution": "In $e^x$, the cubic term is $x^3/3!$. Multiplying by $x^2$ gives the only term of degree five in the product, namely $x^5/3!$. The fifth derivative at zero is therefore $5!/3!=20$. Equivalently, in the repeated product rule exactly two derivatives must hit $x^2$ to leave a nonzero value at zero. The $\\binom52$ choices each contribute $2$.",
     "pitfall": "Forgetting the binomial multiplicity"
   },
   {
@@ -168,7 +168,7 @@
       "$f'$ is bounded near zero."
     ],
     "answer": "BCD",
-    "solution": "The difference quotient is $h\\sin(1/h)$, tending to zero. Off zero the derivative is $2x\\sin(1/x)-\\cos(1/x)$, bounded but oscillatory. Differentiability implies continuity of $f$.",
+    "solution": "The difference quotient is $h\\sin(1/h)$, tending to zero. Off zero the derivative is $2x\\sin(1/x)-\\cos(1/x)$, whose magnitude is at most $2|x|+1$. At $x=1/(k\\pi)$ the derivative is $-(-1)^k$, so it has no limit at zero. Differentiability implies continuity of $f$.",
     "pitfall": "Differentiating the off-zero expression at zero"
   },
   {
@@ -195,7 +195,7 @@
       "$5$"
     ],
     "answer": "C",
-    "solution": "For $m=1$ the first derivative fails. For $m>1$ it is zero at zero. The next difference quotient is$$mx^{m-2}\\sin(1/x)-x^{m-3}\\cos(1/x).$$At $m=2,3$ the cosine term has no limit, as seen along reciprocal multiples of $\\pi$. Both terms vanish for $m=4$.",
+    "solution": "The first difference quotient at zero is $h^{m-1}\\sin(1/h)$. It oscillates for $m=1$ and tends to zero for $m>1$. In the latter case, differentiating off zero and using $f^\\prime(0)=0$ gives $$\\frac{f^\\prime(h)-f^\\prime(0)}{h}=mh^{m-2}\\sin(1/h)-h^{m-3}\\cos(1/h).$$\n\nTake $h=1/(k\\pi)$. The sine vanishes and the cosine alternates between $1$ and $-1$. The quotient is unbounded for $m=2$ and alternates for $m=3$. For $m=4$ both powers of $h$ are positive, so both terms tend to zero for every approach. Thus $4$ is the least possible exponent.",
     "pitfall": "Testing continuity of the second derivative instead of existence"
   },
   {

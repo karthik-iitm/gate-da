@@ -82,7 +82,7 @@
       "$\\cos x$"
     ],
     "answer": "BCD",
-    "solution": "The middle expressions have magnitudes bounded by $\\lvert x\\rvert$ and $x^2$, so both vanish. Cosine tends to $1$. The first expression repeatedly reaches both signs of $1$.",
+    "solution": "The middle expressions have magnitudes bounded by $\\lvert x\\rvert$ and $x^2$, so both vanish. Cosine tends to $1$. For $x=1/(\\pi/2+2n\\pi)$ the first expression is $1$, while for $x=1/(3\\pi/2+2n\\pi)$ it is $-1$. Both sequences approach zero, so there is no common limit.",
     "pitfall": "Treating every oscillatory factor as fatal"
   },
   {
@@ -141,7 +141,7 @@
       "$e^6$"
     ],
     "answer": "D",
-    "solution": "Direct substitution gives the indeterminate form $1^\\infty$. Calling the positive expression $y$, write $\\ln y=(3/x)\\ln(1+2x)$. The factor $2x$ inside the logarithm suggests using $\\ln(1+u)/u\\to1$.\n\nThe logarithm is $6\\ln(1+2x)/(2x)$ and tends to $6$. Exponentiating gives $e^6$.",
+    "solution": "The base approaches one while the exponent tends to $+\\infty$ from the right and $-\\infty$ from the left. The base stays positive near zero, so logarithms work on both sides. Calling the positive expression $y$, write $\\ln y=(3/x)\\ln(1+2x)$. The factor $2x$ inside the logarithm suggests using $\\ln(1+u)/u\\to1$.\n\nThe logarithm is $6\\ln(1+2x)/(2x)$ and tends to $6$. Exponentiating gives $e^6$.",
     "pitfall": "Substituting directly into an indeterminate power"
   },
   {

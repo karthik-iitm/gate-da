@@ -74,7 +74,7 @@
     "level": 2,
     "marks": 1,
     "skill": "Piecewise rules",
-    "prompt": "Let $f(x)=x+2$ for $x<0$ and $f(x)=x^2$ otherwise. Which of the following statements are true?",
+    "prompt": "For real $x$, let $f(x)=x+2$ for $x<0$ and $f(x)=x^2$ otherwise. Which of the following statements are true?",
     "options": [
       "$f(0)=2$",
       "$f(-2)=0$",
@@ -136,7 +136,7 @@
     "prompt": "A real function satisfies $2f(x)+f(1-x)=3x$ for every real $x$. Find $f(5)$.",
     "options": [],
     "answer": "14",
-    "solution": "At $5$ and $-4$ the equations are $2a+b=15$ and $a+2b=-12$, with $a=f(5)$. Twice the first minus the second gives $3a=42$. Dividing by three yields $f(5)=14$.",
+    "solution": "At $5$ and $-4$ the equations are $2a+b=15$ and $a+2b=-12$, with $a=f(5)$ and $b=f(-4)$. Twice the first minus the second gives $3a=42$. Dividing by three yields $f(5)=14$.",
     "pitfall": "Assuming symmetry of the two function values"
   },
   {

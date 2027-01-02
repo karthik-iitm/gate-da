@@ -211,7 +211,7 @@
       "$f(x)=o(x^6)$ at zero."
     ],
     "answer": "BCD",
-    "solution": "The exponential decays faster than any power of $\\lvert x\\rvert$. Off zero each derivative is a polynomial in $1/x$ times the exponential. Successive difference quotients therefore tend to zero at zero. The zero series converges everywhere but misses every positive function value off zero.",
+    "solution": "The exponential decays faster than any power of $\\lvert x\\rvert$. For $t=1/x^2$ the ratio $f(x)/x^6=t^3e^{-t}$ tends to zero. Off zero each derivative is a polynomial in $1/x$ times the exponential, since differentiating the exponential adds the factor $2/x^3$. Successive difference quotients therefore tend to zero at zero. The zero series converges everywhere but misses every positive function value off zero.",
     "pitfall": "Assuming smoothness implies analyticity"
   }
 ]
