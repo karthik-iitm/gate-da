@@ -782,14 +782,14 @@
       "topicCode": "P24",
       "prompt": "Eight paired differences are independent observations from the same normal distribution. Their sample mean is $3$ and their sample variance, computed with divisor $7$, is $8$. For a paired $t$-test of a zero mean difference, which statements are correct?",
       "options": [
-        "The standard error is $1$.",
+        "The estimated standard error is $1$.",
         "The statistic is $3$.",
         "The null reference law has $7$ degrees of freedom.",
         "There are $14$ degrees of freedom."
       ],
       "format": "MSQ",
       "answer": "ABC",
-      "solution": "The standard error is $\\sqrt{8/8}=1$, giving $t=3/1=3$. Estimating the mean from eight differences leaves seven degrees of freedom.",
+      "solution": "The estimated standard error is $\\sqrt{8/8}=1$, giving $t=3/1=3$. Estimating the mean from eight differences leaves seven degrees of freedom.",
       "pitfall": "Analyzing the paired samples as independent"
     },
     {

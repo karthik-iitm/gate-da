@@ -1,0 +1,20 @@
+{
+  "Mock05-Q29": {
+    "index": 0,
+    "option": "The three bits are mutually independent.",
+    "answer": "BCD",
+    "solution": "The four equally likely triples $(X,Y,Z)$ are $(0,0,0),(0,1,1),(1,0,1),(1,1,0)$. Looking at either input together with $Z$ gives every bit pair exactly once, establishing independence for each such pair. Only the first triple has all bits equal.\n\nThe three bits cannot be mutually independent. Given both inputs, $Z$ is fixed, while without that information each output occurs with probability $1/2$."
+  },
+  "Mock03-Q60": {
+    "index": 1,
+    "option": "$X+Y$ has variance $2$.",
+    "answer": "BD",
+    "solution": "Each variance is $1+1=2$, since the two inputs are independent and the signs square away. The covariance of the sum and difference is $\\operatorname{Var}(X)-\\operatorname{Var}(Y)=0$. These linear combinations are jointly normal, so zero covariance implies independence here. Opposite signs occur with probability $1/2$, so the product need not be positive."
+  },
+  "Mock02-Q51": {
+    "index": 0,
+    "option": "$\\operatorname{Cov}(X,5)=0$",
+    "answer": "AB",
+    "solution": "Covariance is the expectation of $(X-E[X])(Y-E[Y])$. Swapping the factors has no effect, and centering a constant gives zero. With both factors equal, the result is $\\operatorname{Var}(X)$, which need not be one.\n\nTake $X$ uniform on $\\{-1,0,1\\}$ and $Y=X^2$. Then $E[X]=E[X^3]=0$, so $\\operatorname{Cov}(X,Y)=0$. Yet knowing $X=0$ guarantees $Y=0$, which otherwise has probability $1/3$."
+  }
+}

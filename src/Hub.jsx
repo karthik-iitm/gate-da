@@ -110,6 +110,7 @@ function Hub() {
       stored.log = (stored.log || []).filter((entry) =>
         byId.has(entry?.id),
       );
+      for (const result of stored.mockHistory) result.choiceVersion ??= 1;
       // Older attempts saved a position in the original subject-grouped order.
       if(stored.mockPractice) {
         stored.drills = {...stored.drills, mock01:stored.mockPractice};
@@ -117,7 +118,8 @@ function Hub() {
       }
       for (const attempt of [...Object.values(stored.drills || {}), stored.mockExam]) {
         if (!object(attempt)) continue;
-        const mockBank = bankFor(attempt.paperId);
+        attempt.choiceVersion ??= 1;
+        const mockBank = bankFor(attempt.paperId, attempt.choiceVersion);
         const id = attempt.currentId ?? (attempt.paperId
           ? mockBank[attempt.i]?.[0]
           : "Mock01-Q" + String(attempt.i + 1).padStart(2, "0"));
@@ -694,8 +696,8 @@ function Hub() {
             if(timed && !test){
               const start=Date.now();
               tick(start);
-              save({mockExam:{paperId:paper.id,i:0,end:start+paper.minutes*60000}});
-            } else if(!timed && !drill) saveDrill({paperId:paper.id,i:0});
+              save({mockExam:{paperId:paper.id,choiceVersion:2,i:0,end:start+paper.minutes*60000}});
+            } else if(!timed && !drill) saveDrill({paperId:paper.id,choiceVersion:2,i:0});
             show(timed?"Exam":"MockPractice");
           }}/>;
       case "Scorecard":
@@ -706,7 +708,7 @@ function Hub() {
         const x=timed?test:page==="MockPractice"?drill:tests[result];
         if(!x || (test && !timed)) return <button onClick={()=>show("Tests")}>Return to mock papers</button>;
         if(page==="Scorecard") return <Scorecard x={x} show={p=>{I(0);show(p)}}/>;
-        const mockBank=bankFor(x.paperId);
+        const mockBank=bankFor(x.paperId,x.choiceVersion);
         function persist(patch){
           if(timed && Date.now()>=test.end) return finish();
           if(timed) save({mockExam:{...x,...patch}});

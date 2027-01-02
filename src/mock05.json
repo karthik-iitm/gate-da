@@ -466,14 +466,14 @@
       "topicCode": "P3",
       "prompt": "Fair independent bits $X,Y$ define $Z$ as their sum modulo two. Which statements are true?",
       "options": [
-        "The three bits are mutually independent.",
+        "$P(X+Y+Z=2)=3/4$, using ordinary addition.",
         "$P(X=Y=Z)=1/4$",
         "$X$ and $Z$ are independent.",
         "$Y$ and $Z$ are independent."
       ],
       "format": "MSQ",
-      "answer": "BCD",
-      "solution": "The four equally likely triples $(X,Y,Z)$ are $(0,0,0),(0,1,1),(1,0,1),(1,1,0)$. Looking at either input together with $Z$ gives every bit pair exactly once, establishing independence for each such pair. Only the first triple has all bits equal.\n\nThe three bits cannot be mutually independent. Given both inputs, $Z$ is fixed, while without that information each output occurs with probability $1/2$.",
+      "answer": "ABCD",
+      "solution": "The four equally likely triples $(X,Y,Z)$ are $(0,0,0),(0,1,1),(1,0,1),(1,1,0)$. The last three triples each sum to two under ordinary addition. Looking at either input together with $Z$ gives every bit pair exactly once, establishing independence for each such pair. Only the first triple has all bits equal.\n\nThe three bits cannot be mutually independent. Given both inputs, $Z$ is fixed, while without that information each output occurs with probability $1/2$.",
       "pitfall": "Extending pairwise independence to a collection"
     },
     {

@@ -90,7 +90,7 @@
     "level": 3,
     "marks": 2,
     "skill": "Negative rescaling",
-    "prompt": "A dataset has mean $6$, median $5$, unique mode $4$ and standard deviation $3$. Replace each $x$ by $10-2x$. Which are correct for the new data?",
+    "prompt": "For an even number of observations, use the average of the two middle values as the median. A dataset has mean $6$, median $5$, unique mode $4$ and standard deviation $3$. Replace each $x$ by $10-2x$. Which are correct for the new data?",
     "options": [
       "The mean is $-2$.",
       "The median is $0$.",

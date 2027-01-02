@@ -211,7 +211,7 @@
       "Only one call reaches the base case."
     ],
     "answer": "ACD",
-    "solution": "Each frame evaluates one recursive call and doubles its result. Thus one chain reaches one leaf. Dividing the recurrence by $n$ gives a unit increment per halving, yielding $n\\log_2 n$. For $n=2$ there are two calls, disproving B.",
+    "solution": "Each frame evaluates one recursive call and doubles its result. Thus one chain reaches one leaf. Let $g(n)=f(n)/n$. Then $g(1)=0$ and $$g(n)=1+\\frac{f(n/2)}{n/2}=1+g(n/2).$$It takes $\\log_2 n$ halvings to reach one, so there are $1+\\log_2 n$ calls and $g(n)=\\log_2 n$. Multiplying by $n$ gives $n\\log_2 n$. For $n=2$ there are two calls, disproving B.",
     "pitfall": "Interpreting multiplication as repeated evaluation"
   }
 ]

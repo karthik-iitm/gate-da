@@ -176,7 +176,7 @@
       "The rule $B\\to C$ follows from $A\\to BC$ alone."
     ],
     "answer": "ABC",
-    "solution": "Splitting yields a repeated rule and a transitive consequence. The remaining chain is irredundant. Starting from B alone cannot activate a rule requiring A.",
+    "solution": "Splitting $A\\to BC$ gives $A\\to B$ and $A\\to C$. Discard the duplicate $A\\to B$. The chain $A\\to B\\to C$ already implies $A\\to C$, so every equivalent cover entails it. Removing either link breaks the chain: without the first, $A$ cannot reach $B$, and without the second, $B$ cannot reach $C$. Neither singleton left side can be reduced because the empty set determines nothing here. In particular, $A\\to BC$ alone cannot be applied starting from $B$.",
     "pitfall": "Confusing common right sides with implication"
   },
   {

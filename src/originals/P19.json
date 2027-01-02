@@ -82,7 +82,7 @@
       "They approach the standard normal as degrees of freedom grow."
     ],
     "answer": "CD",
-    "solution": "The independent random denominator preserves symmetry and produces heavier tails. At four degrees of freedom the variance is $2$. As the degrees of freedom grow the normalized denominator concentrates at one, giving the normal limit. At one degree of freedom the density is $1/[\\pi(1+t^2)]$. The absolute first moment diverges, since the integrand decays only as $1/|t|$. For $T=Z/\\sqrt{V/\\nu}$ with independent standard normal $Z$ and $V\\sim\\chi^2_\\nu$, the upper tail at $a>0$ is $E[1-\\Phi(a\\sqrt{V/\\nu})]$. The function $u\\mapsto1-\\Phi(a\\sqrt u)$ is strictly convex for $u>0$, so Jensen’s inequality and $E[V/\\nu]=1$ make this tail strictly larger than $1-\\Phi(a)$.",
+    "solution": "The independent random denominator preserves symmetry and produces heavier tails. At four degrees of freedom the variance is $2$. As the degrees of freedom grow the normalized denominator concentrates at one, giving the normal limit. At one degree of freedom the density is $1/[\\pi(1+t^2)]$. The absolute first moment diverges, since the integrand decays only as $1/|t|$. For $T=Z/\\sqrt{V/\\nu}$ with independent standard normal $Z$ and $V\\sim\\chi^2_\\nu$, the upper tail at $a>0$ is $E[1-\\Phi(a\\sqrt{V/\\nu})]$. Put $g(u)=1-\\Phi(a\\sqrt u)$. Its derivative is $$g^\\prime(u)=-\\frac{a}{2\\sqrt u}\\phi(a\\sqrt u),$$where $\\phi$ is the standard normal density. For $u>0$, both $1/\\sqrt u$ and $\\phi(a\\sqrt u)$ are positive and strictly decreasing. The negative sign therefore makes the derivative strictly increasing, so $g$ is strictly convex. Since $V/\\nu$ is nonconstant with mean one, Jensen’s inequality gives $E[g(V/\\nu)]>g(1)$. At the normal $97.5$th percentile the Student upper tail thus exceeds $0.025$, so its cutoff must be larger.",
     "pitfall": "Assuming standard Student means unit variance"
   },
   {
@@ -184,7 +184,7 @@
       "$(T_1+T_2)/\\sqrt2\\sim t_8$."
     ],
     "answer": "ACD",
-    "solution": "Each numerator $Z_i$ is standard normal and independent of $V$, as is $(Z_1+Z_2)/\\sqrt2$. Dividing each by $\\sqrt{V/8}$ therefore gives the three stated $t_8$ distributions.\n\nConditional on $V$, the two ratios are independent with mean zero, so $E[T_1T_2]=0$ and the covariance vanishes. But their conditional second moments both equal $8/V$. Hence $$E[T_1^2T_2^2]-E[T_1^2]E[T_2^2]=\\operatorname{Var}(8/V)>0.$$The shared random scale makes their squares dependent, which rules out independence of the original ratios as well.",
+    "solution": "Each numerator $Z_i$ is standard normal and independent of $V$, as is $(Z_1+Z_2)/\\sqrt2$. Dividing each by $\\sqrt{V/8}$ therefore gives the three stated $t_8$ distributions.\n\nConditional on $V$, the two ratios are independent with mean zero, so $E[T_1T_2]=0$ and the covariance vanishes. But their conditional second moments both equal $8/V$. The inverse second moment exists because the chi-squared density near zero is proportional in the limit to $v^{8/2-1}$, so multiplying by $v^{-2}$ leaves an integrable power. By conditional independence, the conditional product moment is $(8/V)^2$. Hence $$E[T_1^2T_2^2]-E[T_1^2]E[T_2^2]=\\operatorname{Var}(8/V)>0.$$The shared random scale makes their squares dependent, which rules out independence of the original ratios as well.",
     "pitfall": "Treating independent numerators as independent ratios"
   },
   {

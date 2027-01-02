@@ -49,7 +49,7 @@
     "At each join, write one equation for the left and right function values and another for their derivatives. Use the same unknowns at both joins."
   ],
   "2024-Q38": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "Track the initial value of the accumulator at internal nodes as well as the return value at leaves. How many times does each node contribute?"
   ],
   "2024-Q39": [
     "Make a row for each index, recording the current value and the previous entries read by the code. Identify which entry is reused when the comparison fails."
@@ -71,7 +71,7 @@
     "Keep separate columns for generated and expanded nodes. Record the frontier in removal order and mark exactly when the goal test happens."
   ],
   "2024-Q46": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Start with $VW$ and use the rule for $V$. Can the resulting attributes trigger the two rules requiring $WX$? Check separately whether any rule can supply $U$."
   ],
   "2024-Q48": [
     "Reduce the augmented matrix alongside the coefficient matrix. A pivot in the last column signals inconsistency. Otherwise count the free unknowns."
@@ -98,7 +98,7 @@
     "A search tree preserves key order. For each predicate ask whether the qualifying keys form an interval or can be reached by testing a single key."
   ],
   "2024-Q56": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "For a fixed $y$, which part of the interval from $1$ to $3$ lies above $y$? At what height does that part disappear?"
   ],
   "2024-Q57": [
     "For one clock with rate $\\lambda$, the chance of still waiting at time $t$ is $e^{-\\lambda t}$. For independent clocks, multiply the probabilities of the required events."
@@ -137,7 +137,7 @@
     "Multiply each group mean by its count to recover a total. Check whether any observations are missing or counted twice before combining totals."
   ],
   "2025-Q11": [
-    "Make a row for each value of the information available. Compute a mean inside each row first, then use the row probabilities as weights."
+    "Write the outer expectation as an average with respect to the distribution of $Y$. Which property of conditional expectation applies when you average over the entire sample space?"
   ],
   "2025-Q13": [
     "Call the all-ones vector $u$. Compute $Au$, then $A^2u$ and $A^3u$ without finding the matrix entries.",
@@ -201,7 +201,7 @@
     "For $t\\ge0$, draw the interval of values satisfying $x^2\\le t$. Intersect that interval with the support and use the appropriate CDF branches."
   ],
   "2025-Q40": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "Use the binomial variance to find the standard deviation. How many standard deviations from the mean are the two stated endpoints?"
   ],
   "2025-Q41": [
     "For one clock with rate $\\lambda$, the chance of still waiting at time $t$ is $e^{-\\lambda t}$. For independent clocks, multiply the probabilities of the required events."
@@ -250,7 +250,7 @@
     "For each insertion test the declared primary key first. Then check whether the referencing column is nullable and whether a parent row is required."
   ],
   "2025-Q57": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Compare the closures of $A$, $BC$ and $E$. For the normal form claim, check the determinant of the rule that produces $DG$."
   ],
   "2025-Q58": [
     "Give the source distance zero. For an edge from $u$ to $v$, compare the current cost at $v$ with $d(u)+w(u,v)$. Keep ties if different routes matter."
@@ -268,7 +268,7 @@
     "Make one set of branch names per customer. Compare each set against the required branches, ignoring repeated visits to the same branch."
   ],
   "2025-Q63": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "Trace the first argument down to zero. Beside each step, note whether the caller will double the returned value or add the second argument."
   ],
   "2025-Q64": [
     "Write the stack vertically and add a column for the running sum. Update it only when the popped item is actually included by the code."
@@ -289,7 +289,7 @@
     "For a pivot of rank $r$, write the sizes of both subarrays. Average the resulting cost over the equally likely ranks, including the work of the current partition."
   ],
   "2026-Q17": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Keep $D$ in each trial key. Check what happens when you pair it with $A$, $C$ or $E$, then test minimality."
   ],
   "2026-Q19": [
     "Mark the elements that can appear in a favourable subset. Count choices to include or omit each eligible element, applying the nonempty restriction to both counts."
@@ -337,7 +337,7 @@
     "Start with a person who is not creative. Check which candidate formulas impose additional restrictions on that person. Then test both directions of the equivalence for a creative person."
   ],
   "2026-Q39": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "Give every nonpositive argument a count of one. For positive arguments, add the two child counts and the current activation."
   ],
   "2026-Q40": [
     "If a path leads from $u$ to $v$, follow the same vertices backward in the reversed graph. Compare reachability in both directions before drawing conclusions about components."
@@ -883,10 +883,10 @@
     "Write one column per dimension. For each aggregation level list the distinct keys that survive. Check whether absent combinations are included or only observed ones."
   ],
   "B15-04": [
-    "Recover the numerator and denominator in each group. A group of size $n$ with mean $m$ and population variance $v$ contributes $nm$ to the sum and $n(v+m^2)$ to the squared sum."
+    "Recover each branch’s total by multiplying its mean by its invoice count. Which count belongs under the combined total?"
   ],
   "B15-07": [
-    "Recover the numerator and denominator in each group. A group of size $n$ with mean $m$ and population variance $v$ contributes $nm$ to the sum and $n(v+m^2)$ to the squared sum."
+    "Imagine merging all the rows into a single channel. Which two totals would you need to calculate its conversion rate?"
   ],
   "B15-08": [
     "Recover the numerator and denominator in each group. A group of size $n$ with mean $m$ and population variance $v$ contributes $nm$ to the sum and $n(v+m^2)$ to the squared sum."
@@ -898,13 +898,13 @@
     "Imagine one entity appearing in two groups. Check whether the summaries record enough information to identify this overlap."
   ],
   "B15-11": [
-    "Recover the numerator and denominator in each group. A group of size $n$ with mean $m$ and population variance $v$ contributes $nm$ to the sum and $n(v+m^2)$ to the squared sum."
+    "If two rows have different revenues, do their margins carry equal weight? First pool the profits and revenues separately."
   ],
   "B15-12": [
     "Try building two small groups with unchanged individual medians but different outer observations. Merge them and compare the middle ranks."
   ],
   "B15-13": [
-    "Recover the numerator and denominator in each group. A group of size $n$ with mean $m$ and population variance $v$ contributes $nm$ to the sum and $n(v+m^2)$ to the squared sum."
+    "Convert each hourly rate into a number of items processed. Divide the combined output by the total time spent."
   ],
   "B15-14": [
     "Recover the numerator and denominator in each group. A group of size $n$ with mean $m$ and population variance $v$ contributes $nm$ to the sum and $n(v+m^2)$ to the squared sum."
@@ -1076,52 +1076,52 @@
     "Circle every dependency whose left side is already available. Add its right side and make a fresh pass, including rules skipped earlier."
   ],
   "B7-04": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Which attributes could never be added by either rule? Start with just those and see whether the remaining columns follow."
   ],
   "B7-05": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Once you include $D$, try adding just one member of the $A,B$ cycle. Can $C$ start that cycle?"
   ],
   "B7-06": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "For each proposed dependency, look for two rows with equal left sides and different right sides. One such pair disproves it."
   ],
   "B7-07": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Compare $A^+$ with $B^+$. You may use the original first rule once both its inputs are available."
   ],
   "B7-08": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "After using $C$ to get $D$, which rule can now combine the new attribute with $A$? Check whether either $F$ or $G$ can ever be added."
   ],
   "B7-09": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Can an attribute from one pair unlock the other pair? Try keeping just one starting member of each pair."
   ],
   "B7-10": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Remove one arrow at a time. Can you still travel from its starting attribute to its ending attribute along the remaining arrows?"
   ],
   "B7-11": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Count supersets of $AB$ and of $BC$ separately. Which attributes must a set contain for you to have counted it twice?"
   ],
   "B7-12": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Split the right side of $A\\to BC$ and remove duplicates. Which remaining arrow can be replaced by a path of length two?"
   ],
   "B7-13": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Test $A$ and $E$ alone before evaluating the pairs. If one attribute already reaches every column, what does that imply for a pair containing it?"
   ],
   "B7-14": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "If you leave $C$ out, you must first obtain $AB$. Which member cannot be derived before $C$ appears, and what could supply the other?"
   ],
   "B7-15": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Compute $A^+$, then try adding $C$ or $D$. Separately, could a table with just one row violate a functional dependency?"
   ],
   "B8-04": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Would two enrolments by the same student require the course to determine the name? Check the condition for second normal form."
   ],
   "B8-05": [
     "For a two-way decomposition, take the closure of the shared attributes. Check whether it contains either whole side, including attributes absent from the other side."
   ],
   "B8-06": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Find the key, then ask whether the determinant of $B\\to C$ is a superkey or its right side is prime."
   ],
   "B8-07": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Try replacing $B$ in the proposed key $AB$ by $C$. How does that affect which attributes are prime?"
   ],
   "B8-08": [
     "For a two-way decomposition, take the closure of the shared attributes. Check whether it contains either whole side, including attributes absent from the other side."
@@ -1130,14 +1130,13 @@
     "For losslessness take the closure of the shared attribute. For preservation, separately list what can be inferred within each projected schema and try deriving the original dependencies from those lists."
   ],
   "B8-10": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time.",
-    "For a two-way decomposition, take the closure of the shared attributes. Check whether it contains either whole side, including attributes absent from the other side."
+    "For each proposed set of tables, check whether successive tables join on a key of one of them. Then look for a determinant that fails to be a key within its own table."
   ],
   "B8-11": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Write the two columns of each rule as a table. Does any such table contain all attributes that cannot be derived?"
   ],
   "B8-12": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Compute what $A$ reaches through $B$ in the original schema. Only then restrict the result to the retained columns."
   ],
   "B8-13": [
     "For a two-way decomposition, take the closure of the shared attributes. Check whether it contains either whole side, including attributes absent from the other side."
@@ -1146,8 +1145,7 @@
     "For a two-way decomposition, take the closure of the shared attributes. Check whether it contains either whole side, including attributes absent from the other side."
   ],
   "B8-15": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time.",
-    "For a two-way decomposition, take the closure of the shared attributes. Check whether it contains either whole side, including attributes absent from the other side."
+    "Which table is determined by the shared attribute $C$? Using only rules that hold locally, try computing the closure of $AB$."
   ],
   "B9-04": [
     "Subtract fixed page overhead before packing. For unspanned storage round capacity down to whole records before rounding the required page count up."
@@ -1725,40 +1723,40 @@
     "Think of a decrement as cancelling two different values. Can cancelling such a pair eliminate a strict majority? Test a separate example where no majority exists."
   ],
   "D3-04": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "Write a column for digits printed on entry and another for digits printed on return. Which frame resumes first?"
   ],
   "D3-05": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "Write the last digit minus the result for the remaining prefix. Keep the whole prefix calculation in parentheses before simplifying."
   ],
   "D3-06": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "List the number of calls at each depth. For the stack size, trace just one path from the root to a leaf."
   ],
   "D3-07": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "Keep two columns for the current index and the value there. Add the value to the index to get the next row. Stop before reading past the list."
   ],
   "D3-08": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "Let $C(n)$ count visits to argument $1$. Evaluate $C(0)$ and $C(1)$ first, then add the counts from both child calls."
   ],
   "D3-09": [
     "After the recursive call returns, does the caller still have to add, multiply or transform its result? Work done before making the call is different."
   ],
   "D3-10": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "The two slices of a list of length $m$ copy $m$ references in total. At what depth do some lists stop splitting before others?"
   ],
   "D3-11": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "A cache hit enters the function and returns at the first check. Which arguments produce two children on their first visit? Include the root separately."
   ],
   "D3-12": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "The same list is passed to every frame. Track its length at the base case and after each removal, then add the lengths used in the returns."
   ],
   "D3-13": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "Trace the inner descent to $1$. When the inner call returns, is its frame still present when the outer call starts?"
   ],
   "D3-14": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "Enter one leaf for each base input in your table. For a larger $n$, look up the entries for $\\lfloor n/2\\rfloor$ and $\\lceil n/3\\rceil$ and combine them."
   ],
   "D3-15": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "Separate the number of calls from the value returned. For the value, divide the recurrence by $n$ and compare $f(n)/n$ with $f(n/2)/(n/2)$."
   ],
   "D4-07": [
     "For each requested output, first inspect the top. If the item is still in the input, push up to it. If it is already buried, no further push will expose it."
@@ -3380,7 +3378,7 @@
     "Write a column for each power up to the required degree. In a product, include every pair of terms whose degrees add to the target degree."
   ],
   "Mixed-013": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "For a gap greater than $d$, draw the two corner triangles in the arrival square. How do their leg lengths change as $d$ increases from $5$ to $10$?"
   ],
   "Mixed-014": [
     "Use $Q^TQ=I$ inside a dot product. What happens to lengths and angles when both vectors are transformed by $Q$?"
@@ -3450,7 +3448,7 @@
     "The box labelled mixed contains exactly one kind. After identifying it, ask which remaining box cannot contain pure coffee."
   ],
   "Mixed-036": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Can any rule produce $C$? Once you identify the mandatory attributes, try dropping one remaining attribute from each proposed key."
   ],
   "Mixed-037": [
     "Start with prior odds once. Each observed feature contributes a ratio of class-conditional likelihoods. Keep the result as odds unless a probability is requested."
@@ -3462,7 +3460,7 @@
     "Count categories after grouping. With a fixed total, one count follows from the others. Each independent fitted parameter uses another degree of freedom."
   ],
   "Mixed-040": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "After using $C$ to obtain $D$, check which rule can use $B$ together with the new attribute. Can any rule supply $A$?"
   ],
   "Mixed-041": [
     "Try to keep every statement in the passage true while making one proposed conclusion false. Watch for changes from some to all or from association to cause."
@@ -3579,7 +3577,7 @@
     "Substitute $x=4$ and $x=-3$ separately. Treat the two function values as the unknowns of a small linear system."
   ],
   "Mixed-079": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "For every newly encountered argument at least two, record its two integer quotients. Skip previously expanded arguments and check whether base inputs reach the assignment."
   ],
   "Mixed-080": [
     "Count candidate fits for a single inner split. Multiply by the inner split count, include the refit and only then account for the outer folds."
@@ -3646,10 +3644,10 @@
     "Write three columns for each candidate. Keep the cost already paid, estimated remaining cost and actual queue priority separate. Mark closed states before considering improvements."
   ],
   "Mixed-101": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "For a fixed $x$, the height of the retained strip is the smaller of $x$ and $0.5$. Use that height to weight $x$, then normalize by the retained area."
   ],
   "Mixed-102": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "A call below the threshold contributes one activation. Above it, include the parent as well as both child counts, even if the arguments coincide."
   ],
   "Mixed-103": [
     "Substitute $t+t^2$ for the displacement from the center. Collect contributions to $t^2$ from both the first and second powers of that displacement."
@@ -3786,7 +3784,7 @@
     "Convert the observed $X$ to its standard score. Multiply that score by the correlation to find the conditional shift in units of the standard deviation of $Y$."
   ],
   "Mixed-147": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "For each mutually determining pair, count the nonempty subsets you could include. Can a choice from one pair supply a missing member of the other pair?"
   ],
   "Mixed-148": [
     "Use a convenient starting amount, then turn each percentage change into a multiplier. Work backwards by dividing by the multiplier of the last change."
@@ -3913,7 +3911,7 @@
     "For each requested output, first inspect the top. If the item is still in the input, push up to it. If it is already buried, no further push will expose it."
   ],
   "Mixed-189": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "The total mean scales with the packet count, while the standard deviation scales with its square root. Which tail lies above the given threshold?"
   ],
   "Mixed-190": [
     "First fix the positions affected by the restriction. Count ways of filling the remaining positions separately, checking whether swapping two items changes the outcome."
@@ -3997,7 +3995,7 @@
     "Use $Q^TQ=I$ inside a dot product. What happens to lengths and angles when both vectors are transformed by $Q$?"
   ],
   "Mock01-Q17": [
-    "Start from $Av=\\lambda v$ with $v\\ne0$. A polynomial in $A$ acts on this vector by the same polynomial in $\\lambda$. A possible root need not occur."
+    "For an arbitrary vector $x$, apply $A$ to $x+Ax/2$ and $x-Ax/2$. How can you recover $x$ from these two vectors?"
   ],
   "Mock01-Q18": [
     "Write a column for each power up to the required degree. In a product, include every pair of terms whose degrees add to the target degree."
@@ -4021,7 +4019,7 @@
     "Make separate columns for TRUE, FALSE and UNKNOWN. A WHERE filter retains only TRUE. Test the NULL row separately before counting."
   ],
   "Mock01-Q25": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Check which attribute must be supplied to obtain $D$. Then ask whether both members of the $A,B$ cycle are needed to start it."
   ],
   "Mock01-Q26": [
     "Label the overlap $x$. Write the two exclusive regions by subtracting $x$ from each relation’s size. Add the three disjoint regions."
@@ -4057,13 +4055,13 @@
     "Make one row per possible source. Multiply its prior by the chance of the observation given that source. Divide each product by the sum of all products."
   ],
   "Mock01-Q37": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "The slice weights are proportional to $x$. Divide the integral of $x$ times that weight by the integral of the weight over the allowed interval."
   ],
   "Mock01-Q38": [
     "Put the tails in order, then include both outer gaps as well as the inner gaps. How many heads fit into each gap under the restriction?"
   ],
   "Mock01-Q39": [
-    "Make a row for each value of the information available. Compute a mean inside each row first, then use the row probabilities as weights."
+    "Given $U=u$, write the probabilities of two successes and of two failures. How do you average these functions over the unit interval?"
   ],
   "Mock01-Q40": [
     "For one clock with rate $\\lambda$, the chance of still waiting at time $t$ is $e^{-\\lambda t}$. For independent clocks, multiply the probabilities of the required events."
@@ -4087,7 +4085,7 @@
     "Solve for the stationary point as a function of the parameter. Split the parameter line where that point coincides with either boundary."
   ],
   "Mock01-Q47": [
-    "Draw a node for each call starting at the initial argument. A base case still counts as a call. Distinguish entering a cached call from evaluating its body again."
+    "Let $C(n)$ count calls. Both base inputs contribute one. For larger inputs, how much must you add to the two child counts for the parent?"
   ],
   "Mock01-Q48": [
     "For each requested output, first inspect the top. If the item is still in the input, push up to it. If it is already buried, no further push will expose it."
@@ -4105,13 +4103,13 @@
     "For each left row write the count of matching right rows. Under a left join, a zero count produces one padded row. Apply any subsequent filter after this step."
   ],
   "Mock01-Q53": [
-    "Start with the proposed attributes. Whenever an entire left side is present add its right side. Repeat until nothing changes. For minimality try deleting one attribute at a time."
+    "Once you list the minimal keys, mark every attribute occurring in one. For $C\\to B$, compare the test on the determinant with the test on the right side."
   ],
   "Mock01-Q54": [
     "Use the full block size for data. First divide by record size. Take the integer part before computing how many blocks the file requires."
   ],
   "Mock01-Q55": [
-    "Recover the numerator and denominator in each group. A group of size $n$ with mean $m$ and population variance $v$ contributes $nm$ to the sum and $n(v+m^2)$ to the squared sum."
+    "Keep the two means fixed but give the larger group’s count to the other group. Which summaries detect the change in the pooled mean?"
   ],
   "Mock01-Q56": [
     "For each singular value $s$, compute the fitted-value multiplier $s^2/(s^2+\\lambda)$ under a sum-of-squares penalty convention. Add contributions with their multiplicities."
@@ -4129,7 +4127,7 @@
     "If two points from different columns share a center, consider just their horizontal squared errors. How small can those two errors together be?"
   ],
   "Mock01-Q61": [
-    "For two classes with shared invertible covariance, solve $\\Sigma w=\\mu_1-\\mu_2$. Separate the input-dependent term $w^Tx$ from the constant containing the priors."
+    "Solve $\\Sigma w=\\mu_2-\\mu_1$ so that $w$ points toward class two. With equal priors, compare the projection of the test point with that of the midpoint."
   ],
   "Mock01-Q62": [
     "At a MAX node update the lower bound after each child. At a MIN node update the upper bound. Pass both bounds down and mark the point where the interval closes."
@@ -4272,40 +4270,40 @@
     "For a fixed count $n$, find the mean and variance of the sum of $n$ contributions. Then include the variability of that conditional mean as the count changes."
   ],
   "P13-04": [
-    "The area under the density across its support must equal $1$. Use that to determine any missing constant before integrating over the event."
+    "Find an antiderivative of $3x^2$. Which endpoint value should you subtract from the other?"
   ],
   "P13-05": [
     "The area under the density across its support must equal $1$. Use that to determine any missing constant before integrating over the event."
   ],
   "P13-06": [
-    "The area under the density across its support must equal $1$. Use that to determine any missing constant before integrating over the event."
+    "The graph is symmetric. Find the area of the small triangle to the right of $1/2$, then use both tails to check the central probability."
   ],
   "P13-07": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "On a horizontal line at height $y$, which value of $x$ meets the diagonal? Multiply the remaining horizontal length by the density."
   ],
   "P13-08": [
-    "The area under the density across its support must equal $1$. Use that to determine any missing constant before integrating over the event."
+    "For fixed $x$, how tall is the vertical strip? Use that height as a weight for $x$ and divide by the total area."
   ],
   "P13-09": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "Reflect the square across its diagonal. Does the density change? To check independence separately, integrate over one coordinate and multiply the two marginal densities."
   ],
   "P13-10": [
-    "The area under the density across its support must equal $1$. Use that to determine any missing constant before integrating over the event."
+    "For $0<y<1$, write the interval of $x$ satisfying $x^2\\le y$. Which part of the density integrates to zero over this symmetric interval?"
   ],
   "P13-11": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "Solve $x^2<1/4<x$ for $x>0$. Divide the resulting horizontal length by the area between the two curves."
   ],
   "P13-12": [
-    "The area under the density across its support must equal $1$. Use that to determine any missing constant before integrating over the event."
+    "Integrate from $\\varepsilon$ to $1$ and let $\\varepsilon$ decrease to zero. Treat $a=1$ separately because the antiderivative changes form."
   ],
   "P13-13": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "Substitute $y=rx$. How does a small interval in $r$ stretch at fixed $x$? Include that factor before testing whether the density separates."
   ],
   "P13-14": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "Both $x$ and $3/2-x$ must lie between zero and one. Intersect those restrictions before multiplying the two density values."
   ],
   "P13-15": [
-    "The area under the density across its support must equal $1$. Use that to determine any missing constant before integrating over the event."
+    "Find the extreme values of $(2x-1)(2y-1)$ on the square. Then integrate the two factors separately over the lower-left quarter."
   ],
   "P14-04": [
     "At $a$, the left limit counts $X<a$ and the function value counts $X\\le a$. Their difference is the mass at that single point."
@@ -4344,37 +4342,37 @@
     "In a density conditional on $Y=y$, hold $y$ fixed. The resulting function must integrate to one over the possible values of $X$."
   ],
   "P15-04": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "At $x=0.6$ the density is constant along the vertical slice. Compare the length satisfying the event with the full length of the slice."
   ],
   "P15-05": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "Hold $y$ fixed and divide $4xy$ by its integral over $0<x<1$. Which factor cancels?"
   ],
   "P15-06": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "At the specified $x$, compare the length of the interval with its midpoint. Which determines the density height and which gives the mean?"
   ],
   "P15-07": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "At $y=1/2$, integrate $x+1/2$ for the denominator. What additional factor belongs in the numerator for a conditional mean?"
   ],
   "P15-08": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "For a fixed $y$, solve $y<x<1$ before integrating $3x$. Divide the original height by the area under this slice."
   ],
   "P15-09": [
     "For a candidate joint density, integrate over the second variable to recover the first marginal. Check the integration bounds for every fixed first value."
   ],
   "P15-10": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "At the given height, solve for the intersections with both circles. Exclude the central gap before comparing lengths."
   ],
   "P15-11": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "At height $y$, the horizontal segment runs from zero to $y$. Average its midpoint over the allowed heights, weighting by segment length."
   ],
   "P15-12": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "At fixed $x$, divide the endpoints of the vertical segment by $1-x$. Does the rescaled conditional distribution still depend on $x$?"
   ],
   "P15-13": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "Set $y=3/2-x$ and impose both support restrictions. Weight the feasible $x$ values by $2x$ before normalizing."
   ],
   "P15-14": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "At fixed $y$, the possible values of $x$ run from $y$ to $1$ with weight $1/x$. Compare the integral above $\\sqrt y$ with the integral over the full range."
   ],
   "P15-15": [
     "Write $f_{X\\mid Y}(x\\mid y)f_Y(y)=f_{Y\\mid X}(y\\mid x)f_X(x)$ on the common support. Can the ratio of the conditional densities separate into one factor per variable?"
@@ -4386,7 +4384,7 @@
     "A uniform percentile at fraction $p$ is $a+p(b-a)$. Subtract the two percentile equations to eliminate the lower endpoint."
   ],
   "P16-08": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "Draw the two lines where the arrival times differ by exactly a quarter of an hour. Which corner triangles correspond to missing each other?"
   ],
   "P16-09": [
     "Translate $X^2\\le t$ into a two-sided interval and intersect it with the original support before measuring its length."
@@ -4401,13 +4399,13 @@
     "At radius $r$, the enclosed area is $\\pi r^2$. Divide by the full disk area before taking a difference or solving for a radius."
   ],
   "P16-13": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "At fixed $u$, compare $1/(2u)$ with the upper edge of the square. Where does the shorter of these two heights change?"
   ],
   "P16-14": [
     "Draw the feasible region for the leftover lengths after subtracting the required minimum from each spacing. Compare its linear scale with the original region before taking an area or volume ratio."
   ],
   "P16-15": [
-    "Draw the boundary curves. Hold one coordinate fixed and mark where a line enters and leaves the region. Split the integral wherever the active boundary changes."
+    "Fold the square across its diagonal to order the two observations. At fixed maximum $b$, what interval is available for the minimum, and how does dividing by $b$ change it?"
   ],
   "P17-02": [
     "For a rate $\\lambda$ per unit time, use $P(T>t)=e^{-\\lambda t}$. Check that the time and the rate use the same units."
@@ -4455,16 +4453,16 @@
     "Mark the threshold on the original number line. Subtract the mean, divide by the standard deviation and check whether you want the area on the left or the right."
   ],
   "P18-05": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "Compare the areas outside the two symmetric cutoffs. How many copies of the upper tail must you remove from one?"
   ],
   "P18-06": [
     "Write the average as $c(X_1+X_2+X_3+X_4)$. Independence lets you add variances inside the parentheses. What power of $c$ multiplies that sum?"
   ],
   "P18-07": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "Write the event as $X-Y>0$. Which moments subtract and which add for independent variables? Standardize the zero threshold."
   ],
   "P18-08": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "How far below the median is the 10th percentile compared with the distance from the median to the 90th percentile?"
   ],
   "P18-09": [
     "Expand both linear combinations using bilinearity of covariance. Replace every self-covariance with the corresponding variance."
@@ -4473,7 +4471,7 @@
     "Use weights $w$ and $1-w$ and write the variance as a quadratic in $w$. Include twice the weighted covariance before finding the vertex."
   ],
   "P18-11": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "Which of the two tail events contains the other? Use symmetry to express the probability of the conditioning event in terms of $p$."
   ],
   "P18-12": [
     "Split the expectation at zero. On the negative half use $u=-x$ and compare the resulting integrand with the positive half."
@@ -4508,8 +4506,11 @@
   "P19-12": [
     "Count independent standard normal directions before squaring. Estimating a common mean forces the centered observations to sum to zero, removing one direction."
   ],
+  "P19-06": [
+    "Condition on the chi-squared denominator. For $a>0$, compare the average of $1-\\Phi(a\\sqrt u)$ with its value at the average of $u$ by checking curvature."
+  ],
   "P19-13": [
-    "Hold the shared scale fixed first. Compute the joint probability at that scale before averaging. Compare with averaging each factor separately."
+    "Find $E[T_i^2\\mid V]$ for each ratio. When $V$ is small, what happens to both conditional second moments? Compare the expectation of their product with the product of their expectations."
   ],
   "P19-14": [
     "Write prediction error as a new observation minus the sample mean. Since they are independent, add their variances before standardizing."
@@ -4593,25 +4594,25 @@
     "For a sample mean, write $\\sigma/\\sqrt n$ under the difference between the observed mean and the population mean. Check which tail the question asks for."
   ],
   "P21-04": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "Each cost contributes its variance to the variance of the sum. Square the individual standard deviation before combining the contributions."
   ],
   "P21-05": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "How many standard errors separate $21.5$ from $20$? Keep the sign of the observed difference."
   ],
   "P21-06": [
     "Write the old and new standard errors side by side. With fixed population spread, their ratio is $\\sqrt{n_{\\rm old}/n_{\\rm new}}$. Include any change in the multiplier separately."
   ],
   "P21-07": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "Express $11$ as a number of standard errors above the population mean. Which tail corresponds to a longer average lifetime?"
   ],
   "P21-08": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "A discrete mass at integer $k$ occupies the interval from $k-0.5$ to $k+0.5$ in the approximation. Which edge includes the first desired mass?"
   ],
   "P21-09": [
     "Test a finite sum of Bernoulli variables. Its support remains discrete at every finite sample size. What kind of convergence can the theorem provide?"
   ],
   "P21-10": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "Expand $\\operatorname{Var}(M_1-M_2)$ for the two averages. What happens to the covariance term under independence?"
   ],
   "P21-11": [
     "Write each observation as a common term plus an individual term, then factor the common term out of the sum before dividing by sample size."
@@ -4620,7 +4621,7 @@
     "Factor the statistic into one using the true scale and a ratio of true to estimated scale. Identify the probability limit of that ratio."
   ],
   "P21-13": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "Compare $1-\\sqrt{1-1/n}$ with zero and one. Which integer counts are below that cutoff for every finite $n$?"
   ],
   "P21-14": [
     "In the first-order expansion of $\\sqrt{x}$ about $\\mu>0$, the coefficient of $x-\\mu$ is $1/(2\\sqrt{\\mu})$. How does multiplying a fluctuation by this coefficient change its variance?"
@@ -4665,19 +4666,19 @@
     "Write the mean and variance of $\\bar X$ under the null. Then subtract $\\mu_0$ and divide by the standard error. Which distribution is exact here?"
   ],
   "P23-04": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "The observed statistic lies below zero. Which positive cutoff gives an equally extreme observation in the other tail?"
   ],
   "P23-06": [
     "First locate the rejection boundary under the null. Keep that boundary fixed and recalculate the area on the required side under the alternative."
   ],
   "P23-07": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "Under the null, what is the variance of the success count? Measure the gap between the observed and expected counts in null standard deviations."
   ],
   "P23-08": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "Combine the two sample mean variances using independence. Divide the squared departure from the hypothesized difference by this combined variance."
   ],
   "P23-09": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "Mark the observed value on a normal curve. Compare the area to its left, the area to its right and the sum of both equally extreme tails."
   ],
   "P23-10": [
     "First locate the rejection boundary under the null. Keep that boundary fixed and recalculate the area on the required side under the alternative."
@@ -4695,7 +4696,7 @@
     "First locate the rejection boundary under the null. Keep that boundary fixed and recalculate the area on the required side under the alternative."
   ],
   "P23-15": [
-    "Write the event as an inequality first. Subtract the mean and divide by the standard deviation of the quantity in that inequality. Shade the requested side."
+    "Sketch the rejection regions for both possible signs. Which observations lead to a small reported value once the tail depends on the data?"
   ],
   "P24-07": [
     "Convert each sample variance back to a centered sum of squares by multiplying by its degrees of freedom. Pool only if the test assumes a common variance."
@@ -4913,20 +4914,19 @@
     "Make a row for each value of the information available. Compute a mean inside each row first, then use the row probabilities as weights."
   ],
   "P7-08": [
-    "Make a row for each value of the information available. Compute a mean inside each row first, then use the row probabilities as weights."
+    "Take expectations on both sides of the conditional mean equation. How can you recover the second moment of $Y$ from its mean and variance?"
   ],
   "P7-09": [
     "Fix the first value. The required sum determines the second. Reject pairs outside the support and normalize the remaining weights."
   ],
   "P7-10": [
-    "Keep separate columns for values and their squares. Variance is the weighted average of the squares minus the square of the weighted average, with weights summing to one.",
-    "Make a row for each value of the information available. Compute a mean inside each row first, then use the row probabilities as weights."
+    "With the batch count fixed at $n$, find the mean and variance of the sum. Which of these two quantities needs to be averaged, and which needs its variance taken?"
   ],
   "P7-11": [
     "Compute two averages, one for each parity. For each outcome satisfying $Z=1$, write down the corresponding average before taking the outer expectation."
   ],
   "P7-12": [
-    "Make a row for each value of the information available. Compute a mean inside each row first, then use the row probabilities as weights."
+    "Compute $E[R\\mid Y]$. When conditioning the product $RM$ on $Y$, which factor can you pull outside the conditional expectation?"
   ],
   "P7-13": [
     "The zero outcome contributes nothing to either raw moment. Divide each original raw moment by the probability of a nonzero count before computing the new variance."
@@ -4935,7 +4935,7 @@
     "Make a row for each value of the information available. Compute a mean inside each row first, then use the row probabilities as weights."
   ],
   "P7-15": [
-    "Make a row for each value of the information available. Compute a mean inside each row first, then use the row probabilities as weights."
+    "Write $X-U=(X-V)+(V-U)$. After squaring, condition the cross term on $(Y,Z)$. Does an inequality between averages also imply a pointwise inequality?"
   ],
   "P8-03": [
     "Multiply each distinct observation by its number of occurrences. Use the number of observations, including repeats, as the denominator."
@@ -4954,7 +4954,7 @@
     "Add the raw totals across groups. Use the combined mean in the final variance calculation, rather than averaging the two variances."
   ],
   "P8-09": [
-    "Insert the new value in several possible gaps. Which two middle positions change when it crosses either original middle value?"
+    "Compare insertions below $5$, between $5$ and $7$, and above $7$. Write down the middle pair in each case and check both endpoints."
   ],
   "P8-10": [
     "Compute $\\sum x_i$ and $\\sum x_i^2$ before deleting the observation. Subtract $14$ from one and $14^2$ from the other.",
@@ -5075,7 +5075,7 @@
     "For each count $n$, write the conditional expectation and variance. Use $\\operatorname{Var}(S)=E[\\operatorname{Var}(S\\mid N)]+\\operatorname{Var}(E[S\\mid N])$."
   ],
   "Mock05-Q55": [
-    "After resetting the time origin, consider the slower clock ringing at $t$ while the faster one is still silent. Integrate over the allowed interval."
+    "Write a joint density for a ring of the slower clock at time $t$ and survival of the faster clock to $t$. Which limits measure the next hour from the restart?"
   ],
   "Mock05-Q41": [
     "Line up the failures first. Include the two ends as possible gaps and decide how many successes each gap can hold."
@@ -5118,5 +5118,8 @@
   ],
   "Mock05-Q32": [
     "Compare the total numbers of edges in two cliques before and after moving one vertex from the smaller to the larger. Keep each clique nonempty."
+  ],
+  "Mock04-Q38": [
+    "As the prediction moves right between two possible outcomes, errors on one side grow and those on the other side shrink. Compare the probability mass on each side."
   ]
 }

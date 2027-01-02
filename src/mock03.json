@@ -918,13 +918,13 @@
       "prompt": "Let $X$ and $Y$ be independent standard normal variables. Which statements hold?",
       "options": [
         "$X-Y$ has variance zero.",
-        "$X+Y$ has variance $2$.",
+        "$X+Y$ has variance $4$.",
         "$XY$ is always positive.",
         "$X+Y$ and $X-Y$ are independent."
       ],
       "format": "MSQ",
-      "answer": "BD",
-      "solution": "Each variance is $1+1=2$, since the two inputs are independent and the signs square away. The covariance of the sum and difference is $\\operatorname{Var}(X)-\\operatorname{Var}(Y)=0$. These linear combinations are jointly normal, so zero covariance implies independence here. Opposite signs occur with probability $1/2$, so the product need not be positive.",
+      "answer": "D",
+      "solution": "Both variance claims fail. Each variance is $1+1=2$, since the two inputs are independent and the signs square away. The covariance of the sum and difference is $\\operatorname{Var}(X)-\\operatorname{Var}(Y)=0$. These linear combinations are jointly normal, so zero covariance implies independence here. Opposite signs occur with probability $1/2$, so the product need not be positive.",
       "pitfall": "Applying subtraction to variances"
     },
     {

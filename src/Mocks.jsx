@@ -1,17 +1,28 @@
 import { BookOpen, Timer, ArrowRight } from "lucide-react";
 import { topics, subjects, day, grade } from "./content";
+import legacyChoices from "./legacyMockChoices.json";
 const files = import.meta.glob("./mock[0-9][0-9].json", {eager:true, import:"default"});
 export const papers = Object.keys(files).sort().map(file=>files[file]);
 export const getPaper = id => papers.find(p=>p.id===id) ?? papers[0];
-const banks = Object.fromEntries(papers.map(p=>[p.id,p.questions.map(q => [
+// Keep the original wording and grading together for pre-revision attempts.
+const previousPapers = papers.map(p => ({...p, questions:p.questions.map(q => {
+  const old = legacyChoices[q.id];
+  if (!old) return q;
+  const options = [...q.options];
+  options[old.index] = old.option;
+  return {...q, options, answer:old.answer, solution:old.solution};
+})}));
+const makeBanks = list => Object.fromEntries(list.map(p=>[p.id,p.questions.map(q => [
   q.id, topics[q.topicCode][0], q.marks, q.prompt, q.options, q.answer, q.solution,
   { format:q.format, level:q.level, pitfall:q.pitfall, figure:q.figure, related:[] }
 ])]));
-export const bankFor = id => banks[getPaper(id).id];
+const banks = makeBanks(papers), previousBanks = makeBanks(previousPapers);
+export const bankFor = (id, version) => (version === 1 ? previousBanks : banks)[getPaper(id).id];
 const total = paper => paper.questions.reduce((sum,q)=>sum+q.marks,0);
 
 export function scoreExam(test) {
-  const paper=getPaper(test.paperId);
+  const current=getPaper(test.paperId);
+  const paper=test.choiceVersion === 1 ? previousPapers.find(p=>p.id===current.id) : current;
   const answers = {}, breakdown = {};
   let thirds=0, answered=0, correctCount=0;
   for(const q of paper.questions){
@@ -29,7 +40,7 @@ export function scoreExam(test) {
     if(correct) correctCount++;
     answers[q.id]={value,correct,solved:correct,attempts:value?1:0};
   }
-  return {paperId:paper.id,answers,breakdown,answered,correctCount,score:thirds/3,day:day(),expired:Date.now()>=test.end};
+  return {choiceVersion:test.choiceVersion ?? 2,paperId:paper.id,answers,breakdown,answered,correctCount,score:thirds/3,day:day(),expired:Date.now()>=test.end};
 }
 import {validNumber} from "./content";
 

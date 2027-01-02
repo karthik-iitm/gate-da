@@ -185,7 +185,7 @@
       "$P(R<X)=2/3$"
     ],
     "answer": "BCD",
-    "solution": "Substituting $y=rx$ gives Jacobian $x$. The new joint density is $8rx^3=(2r)(4x^3)$ on the unit square. Both factors integrate to one, proving independence and identifying the marginals. Hence $P(R<X)=\\int_0^1 x^2(4x^3)\\,dx=2/3$.",
+    "solution": "Substituting $y=rx$ gives Jacobian $x$. The new joint density is $8rx^3=(2r)(4x^3)$ on the unit square. Both factors integrate to one, proving independence and identifying the marginals. At fixed $X=x$, independence gives $P(R<x\\mid X=x)=\\int_0^x 2r\\,dr=x^2$. Averaging over $X$ gives $P(R<X)=\\int_0^1 x^2(4x^3)\\,dx=2/3$.",
     "pitfall": "Forgetting the Jacobian when rescaling the second coordinate"
   },
   {

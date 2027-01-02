@@ -647,7 +647,7 @@
       "marks": 2,
       "level": 4,
       "format": "NAT",
-      "prompt": "A binary Naive Bayes model has prior odds $1$ to $4$ for class A against B. Two observed features have likelihood ratios $3$ and $2$ respectively. A bug treats the first feature as present twice independently. What posterior probability for A does the buggy model report, rounded to three decimals?",
+      "prompt": "A binary Naive Bayes model has prior odds $1$ to $4$ for class A against B. Two observed features have likelihood ratios (probability of the observation given A divided by that given B) $3$ and $2$ respectively. A bug treats the first feature as present twice independently. What posterior probability for A does the buggy model report, rounded to three decimals?",
       "options": [],
       "answer": "0.818",
       "solution": "Naive Bayes multiplies prior odds by each likelihood ratio. The duplicate makes the first factor appear twice, so the reported odds for A against B are $\\frac14\\cdot3\\cdot3\\cdot2=\\frac92$. That is nine parts A to two parts B, hence a probability of $9/(9+2)=9/11\\approx0.818$.",
@@ -979,7 +979,7 @@
         "The boundary passes through $(1.5,0)$."
       ],
       "answer": "ABD",
-      "solution": "With equal priors, compare squared Mahalanobis distances. Their common quadratic term cancels. A normal pointing toward class two satisfies $\\Sigma w=\\mu_2-\\mu_1$. The equations are $$\\begin{aligned}2w_1+w_2&=3,\\\\w_1+2w_2&=0.\\end{aligned}$$ Substituting $w_1=-2w_2$ into the first gives $w_2=-1$ and $w_1=2$.\n\nThe midpoint $(1.5,0)$ is equally distant from both means. The score relative to it is $2x_1-x_2-3$, so the second coordinate matters. At $(2,2)$ the score is $-1$, on the side containing the zero mean.",
+      "solution": "With equal priors, compare squared Mahalanobis distances. Their common quadratic term cancels. A normal oriented toward the class-two side satisfies $\\Sigma w=\\mu_2-\\mu_1$. The equations are $$\\begin{aligned}2w_1+w_2&=3,\\\\w_1+2w_2&=0.\\end{aligned}$$ Substituting $w_1=-2w_2$ into the first gives $w_2=-1$ and $w_1=2$.\n\nThe midpoint $(1.5,0)$ is equally distant from both means. The score relative to it is $2x_1-x_2-3$, so the second coordinate matters. At $(2,2)$ the score is $-1$, on the side containing the zero mean.",
       "pitfall": "Ignoring correlation when marginal means match"
     },
     {

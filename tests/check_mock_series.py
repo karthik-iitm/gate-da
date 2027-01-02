@@ -97,10 +97,10 @@ for paper,expected in zip(papers[1:],values,strict=True):
 # Choice keys recorded from solving the prompts in display order, skipping NATs.
 # These detect changes to the grading keys. They are not proofs of the options.
 reviewed = {
-    2: 'D A A C C C D C C A C ABD D D AB B A A B C AD A ACD ACD AD B D B D B C C A AC B D AB A A D D B BC',
-    3: 'B A A C B D C B A C ACD B C AB B D B D C AB A D ACD B A BC BC D BD A C D D B C A D A BD BD ABC A B',
+    2: 'D A A C C C D C C A C ABD D D AB B A A B C AD A ACD ACD AD B D B D B C C A AC B D B A A D D B BC',
+    3: 'B A A C B D C B A C ACD B C AB B D B D C AB A D ACD B A BC BC D BD A C D D B C A D A D BD ABC A B',
     4: 'D C D C C B D C A D B BD A A C B ABD BD D B C BD B C B BC A A B AD D A A D A D ABC AB B ABC AD CD ACD',
-    5: 'C A D A D A D B C D AC C BCD A A ABC D B D B C B A BCD D BC C A ABD C B BD AD B CD ABD A BC C D B B ABC',
+    5: 'C A D A D A D B C D AC C BCD A A ABC D B D B C B A ABCD D BC C A ABD C B BD AD B CD ABD A BC C D B B ABC',
 }
 for number, keys in reviewed.items():
     choices = [q for q in papers[number-1]['questions'] if q['options']]

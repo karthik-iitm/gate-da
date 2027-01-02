@@ -78,6 +78,22 @@ with sync_playwright() as pw:
     click('Review answers')
     t.locator('.solutionStep').first.wait_for()
     assert papers[1]['questions'][0]['solution'] in t.locator('article').inner_text()
+    # A saved exam from before the MSQ revision must still grade and display
+    # its original choices, including after the result is reloaded.
+    click('Scorecard')
+    click('Mock papers')
+    load({'mockExam':{'paperId':'mock05','currentId':'Mock05-Q29',
+                      'end':t.evaluate('Date.now()+600000'),'Mock05-Q29':{'value':'BCD'}}})
+    click('Resume exam')
+    t.get_by_text('The three bits are mutually independent.',exact=True).wait_for()
+    click('Submit exam')
+    t.locator('.mockTotal').wait_for()
+    result=state()['mockHistory'][0]
+    assert result['choiceVersion']==1 and result['answers']['Mock05-Q29']['correct']
+    t.reload(wait_until='networkidle')
+    click('Review answers')
+    t.get_by_label('Open question 29',exact=True).click()
+    t.get_by_text('The three bits are mutually independent.',exact=True).wait_for()
     assert not errors, errors
     print('All five mock papers passed practice, grading, timeout and history checks.')
     browser.close()
